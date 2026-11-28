@@ -40,6 +40,378 @@
       ],
       "ventana": null,
       "origen": "hechos"
+    },
+    {
+      "id": "mas-de-la-mitad-se-va",
+      "tema": "velocidad",
+      "idea": "Más de la mitad se va: el 53 % de las visitas desde el celular abandona si la página tarda más de 3 segundos en cargar.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "velocidad-tres-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-en-mi-compu-carga-bien",
+      "tema": "velocidad",
+      "idea": "Mito: si en tu compu carga bien, carga bien para todos. Desde el celular, pasados 3 segundos el 53 % ya se fue; la tuya carga en menos de 2.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "velocidad-tres-segundos",
+        "carga-en-menos-de-2-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "antes-despues-la-ruedita",
+      "tema": "velocidad",
+      "idea": "Antes: la página que tarda y el cliente aburrido mirando una ruedita. Después: carga en menos de 2 segundos y lo primero que ve es tu negocio.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "carga-en-menos-de-2-segundos",
+        "velocidad-tres-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "conta-mientras-abre",
+      "tema": "velocidad",
+      "idea": "¿Cuánto tarda tu página en abrir desde el celular? Una que carga en menos de 2 segundos ya está lista antes de que termines de contar.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "carga-en-menos-de-2-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "chat-zoom-para-ver-el-horario",
+      "tema": "celular",
+      "idea": "Chat del cliente que entra desde el celular, tiene que hacer zoom para leer tu horario y termina escribiéndole a la competencia.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-vista-desde-el-celular",
+      "tema": "celular",
+      "idea": "Errores de una página vista desde el celular: letras que no se leen, botones que no se pueden tocar y una carga que pasa los 3 segundos.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "se-adapta-al-celular",
+        "velocidad-tres-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "antes-despues-vidriera-cortada",
+      "tema": "celular",
+      "idea": "Antes: una página pensada para la compu que en el celular se ve cortada. Después: tu vidriera se acomoda a cualquier pantalla.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "se-adapta-al-celular",
+        "diseno-a-medida-sin-plantillas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-con-una-plantilla-alcanza",
+      "tema": "diseno-a-medida",
+      "idea": "Mito: con una plantilla alcanza. Si tu página se parece a la de cualquier otro negocio, el cliente no sabe por qué elegirte a vos.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "plantilla-contra-a-medida",
+      "tema": "diseno-a-medida",
+      "idea": "Plantilla contra diseño 100 % a medida: la misma foto de stock que usa medio rubro o una página con los colores y los servicios de tu negocio.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-pagina-hecha-a-las-apuradas",
+      "tema": "diseno-a-medida",
+      "idea": "Errores de la página hecha a las apuradas: plantilla genérica, fotos que no son tuyas y nada que diga por qué elegirte a vos y no al de enfrente.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas",
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "chat-copiar-el-numero",
+      "tema": "whatsapp",
+      "idea": "Chat de alguien que quiere consultarte, copia tu número de la página, lo agenda mal y lo deja para después. Nunca más te escribe.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "antes-despues-boton-de-whatsapp",
+      "tema": "whatsapp",
+      "idea": "Antes: el cliente busca tu número, lo copia y piensa qué escribir. Después: toca un botón y te llega por WhatsApp la consulta ya escrita.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "te-visitan-pero-no-te-escriben",
+      "tema": "whatsapp",
+      "idea": "¿Te visitan la página pero nadie te escribe? Puede que para consultarte haya que dar demasiadas vueltas.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "whatsapp-con-consulta-escrita",
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "chat-la-consulta-a-medias",
+      "tema": "formularios",
+      "idea": "Chat de la consulta a medias: hola, precio, y media hora de ida y vuelta para saber qué quería. Un formulario bien armado te la trae completa.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "formulario-que-trabaja-por-vos",
+      "tema": "formularios",
+      "idea": "Cómo funciona un formulario que trabaja por vos: le pide al cliente lo que necesitás saber y cada consulta te llega completa, lista para responder.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "que-aparece-cuando-te-buscan",
+      "tema": "google",
+      "idea": "¿Qué aparece cuando alguien busca tu rubro y tu barrio en Google? Si no aparece tu negocio, aparece el de otro.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "seo-tecnico"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "seo-tecnico-sin-jerga",
+      "tema": "google",
+      "idea": "El SEO técnico sin jerga: que tu página cargue rápido y esté armada para que Google la entienda y se la muestre a quien busca lo que hacés.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "seo-tecnico",
+        "carga-en-menos-de-2-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-con-instagram-alcanza",
+      "tema": "pagina-o-redes",
+      "idea": "Mito: con Instagram alcanza. Quien te busca en Google no te encuentra en un perfil, y tu página atiende las 24 horas aunque no publiques nada.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "seo-tecnico",
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "perfil-contra-pagina-propia",
+      "tema": "pagina-o-redes",
+      "idea": "Perfil de Instagram contra página propia: a uno llegan los que ya te siguen, a la otra llegan los que te buscan en Google y te escriben con un botón.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "seo-tecnico",
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "chat-a-medianoche",
+      "tema": "vendedor-24-horas",
+      "idea": "Chat de un cliente que a medianoche quiere saber si hacés envíos y no tiene dónde mirarlo. Tu página contesta eso las 24 horas.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "tu-local-contra-tu-pagina",
+      "tema": "vendedor-24-horas",
+      "idea": "Tu local contra tu página: uno abre en horario de comercio, la otra muestra lo que vendés las 24 horas, también los domingos y feriados.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-la-pagina-tiene-abono",
+      "tema": "cambios-y-mantenimiento",
+      "idea": "Mito: tener página es pagar un abono todos los meses. Acá el hosting está incluido, sin abono, y el mantenimiento es gratis de por vida.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-pagina-que-nadie-actualiza",
+      "tema": "cambios-y-mantenimiento",
+      "idea": "Errores de la página que nadie actualiza: el horario viejo, el servicio que ya no das y el sobrino que iba a cambiarlo y nunca lo cambió.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "chat-pedir-un-cambio",
+      "tema": "cambios-y-mantenimiento",
+      "idea": "Chat pidiendo cambiar una foto de la página y la respuesta es un presupuesto nuevo. Con cambios ilimitados de por vida, lo pedís y listo.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-pagar-antes-de-ver",
+      "tema": "demo-gratis",
+      "idea": "Mito: para tener página hay que pagar antes de ver nada. Acá la demo es gratis, la ves antes, y si no te convence no pagás nada.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "y-si-no-me-gusta",
+      "tema": "demo-gratis",
+      "idea": "¿Y si me arman la página y no me gusta? Primero la ves armada gratis, y recién cuando te gusta pagás la primera cuota para avanzar.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "demo-gratis-antes-de-pagar",
+        "primera-cuota-tras-ver-la-demo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "antes-despues-imaginar-la-pagina",
+      "tema": "demo-gratis",
+      "idea": "Antes: pagar una seña e imaginarte cómo va a quedar tu página. Después: la ves hecha, gratis, y recién ahí pagás la primera cuota.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "primera-cuota-tras-ver-la-demo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "como-se-paga-tu-pagina",
+      "tema": "formas-de-pago",
+      "idea": "Cómo se paga tu página: de una vez o en 3 cuotas sin interés, al contratar, a los 30 y a los 60 días, con MercadoPago o transferencia.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "tres-cuotas-sin-interes"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "de-una-vez-o-en-cuotas",
+      "tema": "formas-de-pago",
+      "idea": "Todo junto contra repartido: abonás al contado o lo dividís en 3 cuotas sin interés, con la segunda a los 30 y la última a los 60.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "tres-cuotas-sin-interes"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-el-precio-que-crece",
+      "tema": "precio-fijo",
+      "idea": "El precio que crece: presupuesto de palabra, extras que aparecen al final y letra chica. Mejor un precio fijo y por escrito desde el arranque.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "precio-landing",
+        "precio-web-interactiva",
+        "precio-tienda-online"
+      ],
+      "ventana": null,
+      "origen": "hechos"
     }
   ]
 }
