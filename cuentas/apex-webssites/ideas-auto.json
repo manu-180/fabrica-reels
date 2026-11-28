@@ -1,0 +1,370 @@
+{
+  "ideas": [
+    {
+      "id": "ver-la-web-antes-de-pagar",
+      "tema": "pagar-antes",
+      "idea": "A bakery owner asks to see the website before paying a cent. The reply: that's exactly how it works, and if you don't like it you pay nothing.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "cuanto-tarda-la-demo",
+      "tema": "demo-gratis",
+      "idea": "How long until you actually see your website? The free demo is ready in under 24 hours, before you decide anything.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "demo-en-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "cuanto-tarda-una-web",
+      "tema": "plazos",
+      "idea": "How long a website really takes: a landing page in 5 business days, an interactive site in 10, an online store in 15, once your content is in.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "plazos-por-plan"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-webs-que-nunca-terminan",
+      "tema": "plazos",
+      "idea": "Myth: web projects never finish on time. Here the deadline is in writing, and if it's missed you get your money back.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "plazo-por-escrito-o-devolucion"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-despues-del-lanzamiento",
+      "tema": "mantenimiento",
+      "idea": "Mistakes owners make after launch: paying for every small change, paying a monthly fee, letting the site go stale. Changes here are free for life.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "rapida-contra-lenta",
+      "tema": "velocidad",
+      "idea": "A site that loads in under 2 seconds against one that takes more than 3: on mobile, 53% of visits are abandoned on the slow one.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "carga-en-menos-de-2-segundos",
+        "velocidad-tres-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-si-te-vas-perdes-la-web",
+      "tema": "codigo-propio",
+      "idea": "Myth: if you stop working with your web designer, you lose your website. Once it is paid off the code is yours, and your data goes with you.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "codigo-es-tuyo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "peluqueria-que-se-rompe-en-el-celular",
+      "tema": "celular",
+      "idea": "A hair salon site that breaks on a phone, then the same site rebuilt to fit any screen and checked on different devices before delivery.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "de-quien-es-tu-dominio",
+      "tema": "dominio-propio",
+      "idea": "Whose name is your domain in? It should be yours, and with hosting included there is no extra bill just to keep the site online.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "plantilla-contra-a-medida",
+      "tema": "plantilla-gratis",
+      "idea": "The same template half your competitors use against a 100% custom design made for your business: which one do customers remember?",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "whatsapp-caja-vacia",
+      "tema": "whatsapp",
+      "idea": "A customer taps WhatsApp to ask about a cake, stares at the empty message box and gives up. With the message already written, they just hit send.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-del-formulario",
+      "tema": "formularios",
+      "idea": "Contact form mistakes: a hi with no details, no way to know what they want, chasing every lead back. A good form brings each inquiry in complete.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "marketplace-contra-tienda-propia",
+      "tema": "tienda-online",
+      "idea": "Selling where the platform keeps a cut against your own online store with 0% commission, where every sale is 100% yours.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "tienda-sin-comision"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "por-que-unos-salen-en-google",
+      "tema": "google",
+      "idea": "Why some local businesses show up on Google and others don't: fast loading and technical SEO, explained without the jargon.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "seo-tecnico"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-la-gente-espera",
+      "tema": "velocidad",
+      "idea": "Myth: people will wait for your site to load. On mobile, 53% of visits are abandoned when a page takes more than 3 seconds.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "velocidad-tres-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "la-web-atiende-de-noche",
+      "tema": "web-que-vende-de-noche",
+      "idea": "The shop is closed, the owner is asleep, and a customer wants to know what you sell. Your website answers for you, 24 hours a day.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-que-hacen-lenta-la-web",
+      "tema": "velocidad",
+      "idea": "Things that make a site crawl on a phone and push customers away: 53% leave after 3 seconds, so yours should load in under 2.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "velocidad-tres-segundos",
+        "carga-en-menos-de-2-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "plomero-boton-de-whatsapp",
+      "tema": "whatsapp",
+      "idea": "A plumber's site with the number buried at the bottom, then the same site with a WhatsApp button and the message already written.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "boutique-de-mensajes-a-tienda",
+      "tema": "tienda-online",
+      "idea": "A boutique taking every order by DM, one at a time, then its own online store where every sale is 100% theirs, 0% commission.",
+      "angulo": "dato",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "tienda-sin-comision"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "que-es-hosting-y-dominio",
+      "tema": "dominio-propio",
+      "idea": "Hosting and domain in plain words: hosting is the place your site lives, and it comes included. The domain is your address, in your name.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "sobrino-contra-plazo-escrito",
+      "tema": "sobrino-hace-la-web",
+      "idea": "The nephew who has been building your site for months against a landing page in 5 business days, with the deadline in writing.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "plazos-por-plan",
+        "plazo-por-escrito-o-devolucion"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-me-ven-desde-la-compu",
+      "tema": "celular",
+      "idea": "Myth: your customers will check you out from a computer anyway. Your site has to adapt to any screen, tested on different devices before delivery.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "y-si-cambio-el-horario",
+      "tema": "mantenimiento",
+      "idea": "What happens when you change your hours or add a new service? Changes are unlimited and maintenance is free for life, with no monthly fee.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "formulario-que-dice-hola",
+      "tema": "formularios",
+      "idea": "An owner gets a new inquiry from the website and it just says hi. Nothing else. With the right form, every inquiry arrives complete.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "por-que-google-no-te-encuentra",
+      "tema": "google",
+      "idea": "Why Google can't find your business: a slow site, no technical SEO, a page that falls apart on phones.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "seo-tecnico",
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "restaurante-foto-gigante",
+      "tema": "velocidad",
+      "idea": "A restaurant site with a giant photo that takes forever to open, then the same site loading in under 2 seconds.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "carga-en-menos-de-2-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-meses-sin-ver-nada",
+      "tema": "demo-gratis",
+      "idea": "Myth: a custom website takes months before you see anything. The free demo is ready in under 24 hours, and you see it before paying.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "demo-en-24-horas",
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "cuota-mensual-contra-sin-cuota",
+      "tema": "mensualidad",
+      "idea": "Paying a site builder every month forever against a site with hosting included, free maintenance and no monthly fee.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida",
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "quien-atiende-mientras-dormis",
+      "tema": "web-que-vende-de-noche",
+      "idea": "Who answers your customers while you sleep? Your website works as your online salesperson, 24 hours a day.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "que-es-diseno-a-medida",
+      "tema": "diseno",
+      "idea": "What 100% custom design actually means: no template with your logo pasted on, a site built around how your business sells.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    }
+  ]
+}
