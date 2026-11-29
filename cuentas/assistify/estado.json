@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-11-29T15:51:45.166Z",
+  "actualizado": "2026-11-29T15:51:46.511Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -324,24 +324,6 @@
           }
         }
       ]
-    },
-    "2026-11-30-002-mitos-lista-de-espera": {
-      "id": "2026-11-30-002-mitos-lista-de-espera",
-      "clave": "002-mitos-lista-de-espera",
-      "idea": "mitos-lista-de-espera",
-      "tema": "lista-espera",
-      "fecha": "2026-11-30",
-      "titulo": "Tres mitos de la lista de espera",
-      "categoria": "mito",
-      "formato": "mito",
-      "ronda": 0,
-      "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
     }
   }
 }
