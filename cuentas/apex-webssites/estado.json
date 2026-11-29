@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-11-29T07:58:45.572Z",
+  "actualizado": "2026-11-29T12:51:00.903Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-11-29T07:58:44.286Z",
+                "medido_at": "2026-11-29T12:50:59.790Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
