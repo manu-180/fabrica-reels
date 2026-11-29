@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "107-iphone-y-compu",
+  "titulo": "Alumnos con iPhone, vos con la compu",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "dispositivos",
+  "idea": "iphone-y-compu",
+  "hechos": [
+    "plataformas"
+  ],
+  "hooks": [
+    "Tres dudas sobre el celular de tus alumnos",
+    "Android, iOS, web y Windows",
+    "Tus alumnos con iPhone, vos con la compu"
+  ],
+  "voz": "Creer que es solo para Android. También anda en iOS. Pensar que en la compu no se puede. Anda en web y en Windows. Pedirle a todos el mismo celular. Cada uno usa el que ya tiene.",
+  "contenido": {
+    "titulo": "Dudas sobre el celular",
+    "errores": [
+      {
+        "error": "Creer que es solo para Android",
+        "arreglo": "También anda en iOS"
+      },
+      {
+        "error": "Pensar que en la compu no se puede",
+        "arreglo": "Anda en web y en Windows"
+      },
+      {
+        "error": "Pedirle a todos el mismo celular",
+        "arreglo": "Cada uno usa el que ya tiene"
+      }
+    ]
+  },
+  "captions": [
+    "Assistify funciona en Android, iOS, web y Windows. Tus alumnos con su celular y vos desde la compu.",
+    "Antes de descartar una app, fijate si anda en el celular de tus alumnos.",
+    "Compartilo con quien duda por el tipo de celular."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "android",
+    "ios",
+    "windows",
+    "celular",
+    "tecnologia"
+  ]
+}

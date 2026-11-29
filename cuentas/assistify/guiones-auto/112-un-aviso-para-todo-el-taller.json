@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "clave": "112-un-aviso-para-todo-el-taller",
+  "titulo": "Un aviso para todo el taller",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "avisos",
+  "idea": "anuncio-del-taller",
+  "hechos": [
+    "anuncios-del-taller"
+  ],
+  "hooks": [
+    "Avisale a todo el taller de una vez",
+    "Mensaje por mensaje: ya fue",
+    "Un aviso importante, una sola vez"
+  ],
+  "voz": "Tenés que avisar algo importante. Podés escribirle a cada uno. O mandar un anuncio del taller, que les llega a tus alumnos como aviso importante. Avisás una vez y listo.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Mensaje por mensaje",
+      "puntos": [
+        "Escribís uno por uno",
+        "Se pierde en el grupo",
+        "Repetís lo mismo y otra vez"
+      ]
+    },
+    "b": {
+      "etiqueta": "Anuncio del taller",
+      "puntos": [
+        "Un solo aviso",
+        "Les llega como importante",
+        "Tus alumnos lo ven"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Avisás una vez y listo"
+  },
+  "captions": [
+    "Existe una categoría de avisos importantes del taller para tus alumnos. Un cambio de horario, un cierre, una novedad.",
+    "Dejá de escribir mensaje por mensaje cuando hay algo para avisar.",
+    "¿Cuántas veces repetiste lo mismo esta semana?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "avisos",
+    "comunicacion",
+    "organizacion",
+    "humor"
+  ]
+}

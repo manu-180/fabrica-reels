@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "clave": "122-cancelar-por-mensaje-o-en-la-app",
+  "titulo": "Cancelar por mensaje o en la app",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "cancelaciones",
+  "idea": "cancelar-por-mensaje-o-en-la-app",
+  "hechos": [
+    "plazo-ejemplo-24",
+    "aviso-al-profe",
+    "historial-cancelaciones"
+  ],
+  "hooks": [
+    "Cancelar por mensaje o en la app",
+    "Quién decide si vuelve el crédito",
+    "Dónde queda anotada cada cancelación"
+  ],
+  "voz": "Por mensaje, vos decidís si vuelve el crédito y nadie lo anota. En la app, el taller define un plazo, por ejemplo veinticuatro horas. Si es a tiempo, el crédito vuelve solo. Te llega el aviso y el historial dice a tiempo o tardía.",
+  "contenido": {
+    "negocio": {
+      "rubro": "gimnasio",
+      "nombre": "Gimnasio Pulso",
+      "lema": "Clases grupales de lunes a sábado"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Cancelan por mensaje",
+        "Vos decidís el crédito",
+        "No queda anotado"
+      ]
+    },
+    "despues": {
+      "titular": "Cancelás y queda anotado",
+      "boton": "Cancelar clase",
+      "secciones": [
+        "Cancelar",
+        "Historial",
+        "Mis clases"
+      ],
+      "pantallas": [
+        "cancelar",
+        "historial",
+        "misclases"
+      ]
+    }
+  },
+  "captions": [
+    "El taller define un plazo para cancelar sin penalidad, por ejemplo 24 horas. Si cancelan a tiempo, el crédito vuelve solo y el cupo se libera.",
+    "Assistify te avisa cada vez que un alumno cancela, con el detalle de la clase.",
+    "En el historial cada cancelación aparece como a tiempo o tardía."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "cancelaciones",
+    "historial",
+    "creditos",
+    "antesydespues"
+  ]
+}

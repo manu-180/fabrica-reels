@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "clave": "117-chat-probar-sin-dar-datos",
+  "titulo": "Dos miedos antes de probar una app",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "prueba-gratis",
+  "idea": "mitos-de-probar",
+  "hechos": [
+    "prueba-15-dias",
+    "soporte-whatsapp"
+  ],
+  "hooks": [
+    "Antes de probar, preguntó dos cosas",
+    "Probar sin dar datos de pago",
+    "Dos miedos antes de probar una app"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Romi, profe de idiomas",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Quiero probar una app para mis clases, pero me da miedo dar la tarjeta"
+      },
+      {
+        "de": "yo",
+        "texto": "No te piden datos de pago para probar"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y cuánto tiempo puedo probarla?"
+      },
+      {
+        "de": "yo",
+        "texto": "15 días, usando todo sin límites"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y después me dejan sola con la configuración?"
+      },
+      {
+        "de": "yo",
+        "texto": "El soporte es directo por WhatsApp"
+      },
+      {
+        "de": "ellos",
+        "texto": "Bueno, entonces la pruebo hoy"
+      }
+    ],
+    "remate": "Probar sin tarjeta y sin quedarte sola"
+  },
+  "captions": [
+    "Al crear la cuenta hay 15 días para usar todo Assistify sin límites ni datos de pago.",
+    "El soporte es directo por WhatsApp, así que no quedás sola con la configuración.",
+    "Mandáselo a la colega que quiere probar pero duda."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "humor",
+    "prueba",
+    "soporte",
+    "idiomas"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "clave": "115-horario-de-principiantes",
+  "titulo": "El horario de principiantes, para principiantes",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "categorias",
+  "idea": "horario-de-principiantes",
+  "hechos": [
+    "categorias-horario"
+  ],
+  "hooks": [
+    "Principiantes con principiantes, de una",
+    "Cada grupo reserva su horario",
+    "Que nadie caiga en la clase equivocada"
+  ],
+  "voz": "El horario de principiantes lo reservan solo los principiantes. Antes, todos se anotaban a todo y vos aclarabas por mensaje. Con categorías elegís qué grupo de alumnos puede reservar cada horario. Cada uno ve lo suyo.",
+  "contenido": {
+    "negocio": {
+      "rubro": "gimnasio",
+      "nombre": "Box Cumbre",
+      "lema": "Funcional en grupos por nivel"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Todos se anotan a todo",
+        "Principiantes con avanzados",
+        "Aclarar por mensaje"
+      ]
+    },
+    "despues": {
+      "titular": "Cada grupo, su horario",
+      "boton": "Reservar horario",
+      "secciones": [
+        "Reservar",
+        "Mis clases",
+        "Categorías"
+      ],
+      "pantallas": [
+        "calendario",
+        "confirmar",
+        "misclases"
+      ]
+    }
+  },
+  "captions": [
+    "Con categorías definís qué grupo de alumnos puede reservar cada horario.",
+    "El horario de principiantes lo reservan solo los principiantes.",
+    "¿Cómo separás hoy a tus grupos?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "categorias",
+    "niveles",
+    "principiantes",
+    "antesydespues"
+  ]
+}

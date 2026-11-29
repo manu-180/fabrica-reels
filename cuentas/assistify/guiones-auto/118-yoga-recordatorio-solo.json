@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "clave": "118-yoga-recordatorio-solo",
+  "titulo": "El recordatorio que se manda solo",
+  "categoria": "negocio",
+  "formato": "explicador",
+  "tema": "recordatorios",
+  "idea": "yoga-recordatorio-solo",
+  "hechos": [
+    "recordatorio-de-clase",
+    "avisos-por-categoria"
+  ],
+  "hooks": [
+    "El estudio de yoga que dejó de avisar",
+    "Recordatorio automático antes de cada clase",
+    "Cada alumno elige qué aviso recibe"
+  ],
+  "voz": "Antes, cada noche mandabas un recordatorio a mano. Ahora a cada alumno le llega un aviso antes de su próxima clase. Y cada uno elige qué avisos recibe: cancelaciones, inscripciones, lista de espera, créditos y más. Vos no mandás nada.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "mandabas un recordatorio a mano",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "A mano, cada noche"
+        }
+      },
+      {
+        "frase": "aviso antes de su próxima clase",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Aviso antes de la clase"
+        }
+      },
+      {
+        "frase": "elige qué avisos recibe",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Avisos",
+            "items": [
+              "Cancelaciones",
+              "Inscripciones",
+              "Lista de espera"
+            ]
+          },
+          "der": {
+            "titulo": "Y también",
+            "items": [
+              "Créditos",
+              "Recordatorios",
+              "Anuncios del taller"
+            ]
+          }
+        }
+      },
+      {
+        "frase": "Vos no mandás nada",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Vos no mandás nada"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Un estudio de yoga dejó de mandar recordatorios a mano: a cada alumno le llega el aviso antes de su clase.",
+    "Cada usuario elige qué avisos recibe por categoría, desde cancelaciones hasta anuncios del taller.",
+    "Tus noches son tuyas."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "yoga",
+    "recordatorios",
+    "avisos",
+    "estudio"
+  ]
+}

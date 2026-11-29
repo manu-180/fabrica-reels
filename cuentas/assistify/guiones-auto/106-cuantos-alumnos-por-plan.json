@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "clave": "106-cuantos-alumnos-por-plan",
+  "titulo": "¿Cuántos alumnos entran en cada plan?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "planes",
+  "idea": "cuantos-alumnos-entran",
+  "hechos": [
+    "plan-basico-60",
+    "plan-pro-150",
+    "plan-premium-ilimitado"
+  ],
+  "hooks": [
+    "Básico, Pro o Premium: ¿cuál te entra?",
+    "Cuántos alumnos tenés define tu plan",
+    "Del plan Básico al sin tope"
+  ],
+  "voz": "¿Cuántos alumnos entran en cada plan? Depende del plan que elijas. El Básico es para hasta 60 alumnos. El Pro, para hasta 150. Y el Premium tiene alumnos ilimitados.",
+  "contenido": {
+    "pregunta": "¿Cuántos alumnos entran en cada plan?",
+    "respuesta": "Depende del plan que elijas",
+    "claves": [
+      "Básico: hasta 60 alumnos",
+      "Pro: hasta 150 alumnos",
+      "Premium: alumnos ilimitados"
+    ]
+  },
+  "captions": [
+    "Básico hasta 60 alumnos, Pro hasta 150 y Premium sin tope. Elegí el que se parezca a tu taller.",
+    "Contá cuántos alumnos tenés hoy y fijate en qué plan entrás.",
+    "Mandáselo a la colega que está armando su estudio."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "planes",
+    "alumnos",
+    "estudio",
+    "emprender"
+  ]
+}

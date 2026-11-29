@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "clave": "123-clase-que-ya-paso",
+  "titulo": "No se puede reservar una clase que ya pasó",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "recuperos",
+  "idea": "clase-que-ya-paso",
+  "hechos": [
+    "clases-pasadas",
+    "mes-activo"
+  ],
+  "hooks": [
+    "Clase que pasó, clase que no vuelve",
+    "Recuperar: lo que sí y lo que no",
+    "Dos mitos de las clases atrasadas"
+  ],
+  "voz": "Se puede reservar una clase que ya pasó. Falso: no se puede. Las clases del mes pasado se recuperan igual. Tampoco: solo se reserva en clases del mes activo. Mirá el calendario y elegí una que todavía no pasó.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Se puede reservar una clase que ya pasó",
+        "realidad": "No se puede reservar una clase que ya pasó."
+      },
+      {
+        "mito": "Las clases del mes pasado se recuperan igual",
+        "realidad": "Solo se reserva en clases del mes activo."
+      }
+    ]
+  },
+  "captions": [
+    "No se puede reservar una clase que ya pasó. Lo que sí: elegir una que todavía no pasó.",
+    "Solo se puede reservar en clases del mes activo: las del mes anterior ya no se recuperan.",
+    "Compartilo con tus alumnos antes de fin de mes."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "recuperos",
+    "mitos",
+    "calendario",
+    "creditos"
+  ]
+}

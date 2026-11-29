@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "clave": "110-chat-no-es-solo-para-gimnasios",
+  "titulo": "¿Estas apps son solo para gimnasios?",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "rubros",
+  "idea": "mitos-solo-gimnasios",
+  "hechos": [
+    "rubros-que-sirve"
+  ],
+  "hooks": [
+    "No es solo para gimnasios",
+    "¿Una app de turnos para teatro?",
+    "Yoga, cerámica, idiomas: también entran"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Flor, profe de teatro",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Vi que usás una app para los turnos"
+      },
+      {
+        "de": "yo",
+        "texto": "Sí, Assistify, para mi taller de cerámica"
+      },
+      {
+        "de": "ellos",
+        "texto": "Pero esas apps son solo para gimnasios, ¿no?"
+      },
+      {
+        "de": "yo",
+        "texto": "Para nada. Sirve para yoga, idiomas, danza, música"
+      },
+      {
+        "de": "ellos",
+        "texto": "Yo doy teatro los sábados. ¿Me serviría?"
+      },
+      {
+        "de": "yo",
+        "texto": "Sirve para cualquier clase por turnos"
+      },
+      {
+        "de": "ellos",
+        "texto": "Y yo con una planilla de gimnasio, jaja"
+      }
+    ],
+    "remate": "Si das clases por turnos, es para vos"
+  },
+  "captions": [
+    "Assistify sirve para cualquiera que maneje clases por turnos: cerámica, yoga, idiomas, danza, música, arte, pilates, teatro y más.",
+    "No es solo para gimnasios. Si tenés alumnos y horarios, es para vos.",
+    "Mandáselo a la colega que cree que no es para su rubro."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "humor",
+    "teatro",
+    "ceramica",
+    "yoga",
+    "danza"
+  ]
+}

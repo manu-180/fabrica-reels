@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "109-mitos-del-cupo",
+  "titulo": "Tres mitos del cupo de tus clases",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "cupos",
+  "idea": "mitos-del-cupo",
+  "hechos": [
+    "capacidad-por-clase",
+    "cupo-puntual",
+    "espera-sin-tope"
+  ],
+  "hooks": [
+    "Tres mitos del cupo de tus clases",
+    "Cupo: lo que creés y no es así",
+    "¿Cuántos lugares tiene cada clase?"
+  ],
+  "voz": "Todas las clases tienen que tener los mismos lugares. Falso: definís cuántos tiene cada una. No se puede cambiar el cupo de una sola clase. Tampoco: se ajusta sin tocar el resto. La lista de espera tiene tope. No, no tiene.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Todas las clases tienen que tener los mismos lugares",
+        "realidad": "Definís cuántos lugares tiene cada una, con ajuste por horario."
+      },
+      {
+        "mito": "No se puede cambiar el cupo de una sola clase",
+        "realidad": "Se ajusta una clase puntual sin tocar el resto de la agenda."
+      },
+      {
+        "mito": "La lista de espera tiene tope",
+        "realidad": "La lista de espera no tiene un tope de personas."
+      }
+    ]
+  },
+  "captions": [
+    "Definís cuántos lugares tiene cada clase, para todas a la vez, con ajuste por horario.",
+    "Una clase puntual necesita un lugar más: ajustás ese cupo y el resto de la agenda queda igual.",
+    "La lista de espera no tiene tope de personas. ¿Cuál de los tres mitos creías?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "cupos",
+    "listadeespera",
+    "agenda",
+    "mitos"
+  ]
+}

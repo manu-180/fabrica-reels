@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "clave": "121-atajos-para-cargar-horarios",
+  "titulo": "Atajos para cargar tus horarios",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "horarios",
+  "idea": "atajos-de-dias",
+  "hechos": [
+    "atajos-dias",
+    "grupos-de-dias"
+  ],
+  "hooks": [
+    "Lunes a viernes en un solo toque",
+    "Atajos para cargar tus horarios",
+    "¿Cargás los días uno por uno?"
+  ],
+  "voz": "¿Hay atajos para cargar los horarios? Sí, elegís los días de una. Lunes a viernes, fin de semana o todos los días. Y los días que comparten horarios se agrupan, hasta cuatro grupos.",
+  "contenido": {
+    "pregunta": "¿Hay atajos para cargar los horarios?",
+    "respuesta": "Sí, elegís los días de una",
+    "claves": [
+      "Lunes a viernes, fin de semana o todos",
+      "Los días con los mismos horarios se agrupan"
+    ]
+  },
+  "captions": [
+    "Elegís los días de una: lunes a viernes, fin de semana o todos los días.",
+    "Al armar las clases se agrupan los días que comparten horarios, hasta 4 grupos.",
+    "Pasale este atajo a la colega que carga día por día."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "horarios",
+    "atajos",
+    "agenda",
+    "organizacion"
+  ]
+}

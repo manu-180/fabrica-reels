@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "clave": "120-errores-al-arrancar-el-anio",
+  "titulo": "Tres errores al arrancar las clases del año",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "inicio-de-clases",
+  "idea": "errores-al-arrancar-el-anio",
+  "hechos": [
+    "horarios-una-vez",
+    "invitar-link",
+    "capacidad-por-clase"
+  ],
+  "hooks": [
+    "Tres errores antes de arrancar las clases",
+    "Arrancá el año sin cargar día por día",
+    "Antes de marzo, revisá estas tres cosas"
+  ],
+  "voz": "Cargar las clases día por día. Cargá tus horarios fijos una sola vez y el mes se arma solo. Invitar alumno por alumno. Compartí el link del taller y los invitás a todos a la vez. No definir cuántos lugares tiene cada una. Definilo para todas a la vez.",
+  "contenido": {
+    "titulo": "Errores al arrancar",
+    "errores": [
+      {
+        "error": "Cargar las clases día por día",
+        "arreglo": "Cargá los horarios fijos una sola vez"
+      },
+      {
+        "error": "Invitar alumno por alumno",
+        "arreglo": "Compartí el link del taller"
+      },
+      {
+        "error": "No definir cuántos lugares tiene cada una",
+        "arreglo": "Definilo para todas a la vez"
+      }
+    ]
+  },
+  "captions": [
+    "Cargás los horarios fijos una sola vez y Assistify crea todas las clases del mes.",
+    "Compartí el link del taller para invitar a todos a la vez, sin escribirle a cada uno.",
+    "Definí cuántos lugares tiene cada clase, para todas juntas, con ajuste por horario."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "iniciodeclases",
+    "horarios",
+    "invitaciones",
+    "cupos"
+  ]
+}

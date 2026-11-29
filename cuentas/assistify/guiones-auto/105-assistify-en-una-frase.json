@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "clave": "105-assistify-en-una-frase",
+  "titulo": "Assistify en una frase",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "que-es",
+  "idea": "assistify-en-una-frase",
+  "hechos": [
+    "que-es-assistify",
+    "rubros-que-sirve"
+  ],
+  "hooks": [
+    "Assistify en una sola frase",
+    "¿Qué hace Assistify por tu taller?",
+    "Vos enseñás, tus alumnos reservan"
+  ],
+  "voz": "Assistify en una frase. Vos manejás los horarios y los alumnos. Tus alumnos reservan, cancelan y recuperan desde el celular. Sirve para cerámica, yoga, idiomas, danza y más. Vos enseñás, ellos reservan.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Todo por mensaje",
+      "puntos": [
+        "Vos anotás cada reserva",
+        "Cada cambio es un mensaje",
+        "Cada recupero, otro más"
+      ]
+    },
+    "b": {
+      "etiqueta": "Con Assistify",
+      "puntos": [
+        "Vos manejás horarios y alumnos",
+        "Ellos reservan desde el celular",
+        "Cancelan y recuperan solos"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Vos enseñás, ellos reservan"
+  },
+  "captions": [
+    "Assistify es una app para talleres y estudios: vos manejás horarios y alumnos, y ellos reservan, cancelan y recuperan desde el celular.",
+    "Sirve para cerámica, yoga, idiomas, danza, música, arte, pilates, teatro y cualquier clase por turnos.",
+    "Si das clases por turnos, mirá esto."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "queesassistify",
+    "ceramica",
+    "yoga",
+    "danza",
+    "idiomas"
+  ]
+}

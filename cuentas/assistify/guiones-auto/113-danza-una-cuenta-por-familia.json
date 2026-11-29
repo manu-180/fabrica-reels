@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "113-danza-una-cuenta-por-familia",
+  "titulo": "Hermanos en danza, una cuenta por familia",
+  "categoria": "negocio",
+  "formato": "lista-de-errores",
+  "tema": "familias",
+  "idea": "danza-cuenta-por-familia",
+  "hechos": [
+    "familia-una-cuenta",
+    "familias-desde-pro"
+  ],
+  "hooks": [
+    "La escuela de danza llena de hermanos",
+    "Tres errores al anotar hermanos",
+    "Cada chico con su perfil"
+  ],
+  "voz": "Anotar a cada hermano por separado. Una sola cuenta por familia. Mezclar el historial de los hermanos. Cada hijo tiene su perfil y su historial. Llevar un saldo por cada hijo. Los créditos salen del saldo del titular. Agrupar familias está desde el plan Pro.",
+  "contenido": {
+    "titulo": "Hermanos en la escuela",
+    "errores": [
+      {
+        "error": "Anotar a cada hermano por separado",
+        "arreglo": "Una sola cuenta por familia"
+      },
+      {
+        "error": "Mezclar el historial de los hermanos",
+        "arreglo": "Cada hijo tiene su perfil"
+      },
+      {
+        "error": "Llevar un saldo por cada hijo",
+        "arreglo": "Los créditos salen del titular"
+      }
+    ]
+  },
+  "captions": [
+    "Un padre o madre crea una cuenta como titular y agrega a cada hijo. Cada hijo tiene su perfil y su historial.",
+    "Los créditos salen del saldo del titular. Agrupar hermanos o familias en una sola cuenta está desde el plan Pro.",
+    "Pasaselo a la escuela de danza que tiene tres hermanos por clase."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "danza",
+    "familias",
+    "hermanos",
+    "escueladedanza"
+  ]
+}

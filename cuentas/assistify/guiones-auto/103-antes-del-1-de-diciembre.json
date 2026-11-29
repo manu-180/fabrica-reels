@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "clave": "103-antes-del-1-de-diciembre",
+  "titulo": "Antes del 1, decidí cómo va cada alumno",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "cierre-de-anio",
+  "idea": "regresiva-1-de-diciembre",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "packs-de-4",
+    "pagos-al-dia"
+  ],
+  "ventana": {
+    "desde": "11-18",
+    "hasta": "11-30"
+  },
+  "hooks": [
+    "Antes del 1, decidí esto",
+    "Cuatro clases o todo el mes",
+    "El mes nuevo ya casi llega"
+  ],
+  "voz": "Falta poco para el 1. Podés dejar todo para último momento. O decidir ahora: cada alumno va con pack de cuatro clases o con todo el mes. En su ficha ves quién está al día. Y el mes nuevo se prepara solo. El mes nuevo llega ya armado.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Dejarlo para el 1",
+      "puntos": [
+        "Elegís todo con apuro",
+        "Los pagos, al final",
+        "Mes nuevo a último momento"
+      ]
+    },
+    "b": {
+      "etiqueta": "Decidirlo ahora",
+      "puntos": [
+        "Pack de 4 o todo el mes",
+        "Ves quién está al día",
+        "El mes nuevo se prepara solo"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "El mes nuevo llega ya armado"
+  },
+  "captions": [
+    "Pack de cuatro clases o todo el mes: elegís cómo va cada alumno antes de que cambie el mes.",
+    "En la ficha de cada alumno ves si está al día con el mes o si lo debe. Revisalo antes del 1.",
+    "Con el cambio de mes automático, el mes nuevo se prepara solo y se activa el día 1.",
+    "Guardalo para la semana que viene, cuando el calendario se ponga movido."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "cambiodemes",
+    "organizacion",
+    "creditos",
+    "pagos"
+  ]
+}

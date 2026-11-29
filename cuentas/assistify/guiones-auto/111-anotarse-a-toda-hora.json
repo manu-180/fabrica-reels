@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "clave": "111-anotarse-a-toda-hora",
+  "titulo": "Tus alumnos se anotan a toda hora",
+  "categoria": "negocio",
+  "formato": "explicador",
+  "tema": "autogestion",
+  "idea": "anotarse-a-toda-hora",
+  "hechos": [
+    "inscripciones-24-7",
+    "aviso-al-profe"
+  ],
+  "hooks": [
+    "Tus alumnos se anotan mientras dormís",
+    "Inscripciones sin tu celular en la mano",
+    "Vos dormís, ellos se anotan"
+  ],
+  "voz": "Tus alumnos se anotan a cualquier hora. Veinticuatro horas, los siete días. Vos no contestás nada. Y cada vez que alguien se inscribe o cancela, te llega el aviso con el detalle de la clase. Así te enterás de todo sin preguntar.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "se anotan a cualquier hora",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Se anotan solos"
+        }
+      },
+      {
+        "frase": "los siete días",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "24 horas, 7 días"
+        }
+      },
+      {
+        "frase": "se inscribe o cancela",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Tu alumno",
+            "items": [
+              "Se inscribe",
+              "O cancela"
+            ]
+          },
+          "der": {
+            "titulo": "Vos",
+            "items": [
+              "Te llega el aviso",
+              "Con el detalle de la clase"
+            ]
+          }
+        }
+      },
+      {
+        "frase": "te enterás de todo",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Te enterás de todo"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Las inscripciones funcionan las 24 horas, los 7 días: tus alumnos se reservan solos.",
+    "Cada vez que un alumno se inscribe o cancela, Assistify te avisa con el detalle de la clase.",
+    "Menos mensajes a la noche, más descanso."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "inscripciones",
+    "autogestion",
+    "reservas",
+    "organizacion"
+  ]
+}

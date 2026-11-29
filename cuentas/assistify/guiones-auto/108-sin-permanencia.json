@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "clave": "108-sin-permanencia",
+  "titulo": "¿Si empiezo, me quedo atado?",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "suscripcion",
+  "idea": "me-quedo-atado",
+  "hechos": [
+    "sin-permanencia"
+  ],
+  "hooks": [
+    "¿Y si empiezo y quedo atado?",
+    "Sin permanencia: cancelás cuando quieras",
+    "Probarla no te ata a nada"
+  ],
+  "voz": "¿Y si empiezo y me quedo atada? Planilla en la pared, dudas y miedo a cambiar. Con Assistify no hay permanencia: la cancelás en cualquier momento. Tus alumnos reservan desde el celular y vos probás sin presión.",
+  "contenido": {
+    "negocio": {
+      "rubro": "estetica",
+      "nombre": "Estudio Calma",
+      "lema": "Clases de relajación por turnos"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Planilla en la pared",
+        "Dudas antes de cambiar",
+        "Miedo a quedar atado"
+      ]
+    },
+    "despues": {
+      "titular": "Cancelás cuando quieras",
+      "boton": "Reservar clase",
+      "secciones": [
+        "Reservar",
+        "Mis clases",
+        "Historial"
+      ],
+      "pantallas": [
+        "calendario",
+        "misclases",
+        "historial"
+      ]
+    }
+  },
+  "captions": [
+    "No hay permanencia: Assistify se puede cancelar en cualquier momento.",
+    "El miedo a quedar atado frena a muchos profes. Acá no hay letra chica que te sostenga.",
+    "Tus alumnos reservan desde el celular y vos decidís cuánto tiempo seguís."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "sinpermanencia",
+    "suscripcion",
+    "estudio",
+    "antesydespues"
+  ]
+}

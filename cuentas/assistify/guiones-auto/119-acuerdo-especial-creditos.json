@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "119-acuerdo-especial-creditos",
+  "titulo": "Un acuerdo especial, sin dudas después",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "pagos",
+  "idea": "acuerdo-especial",
+  "hechos": [
+    "creditos-a-mano",
+    "historial-creditos"
+  ],
+  "hooks": [
+    "Un acuerdo especial, sin dudas después",
+    "Sumá o descontá créditos a mano",
+    "De palabra o a la vista"
+  ],
+  "voz": "Hiciste un acuerdo especial con una alumna. De palabra, se olvida. En Assistify sumás o descontás créditos a mano. Y cada alumno ve en su app ingresos, descuentos y reintegros. Cada crédito queda a la vista.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Acuerdo de palabra",
+      "puntos": [
+        "Lo anotás de memoria",
+        "Después nadie se acuerda",
+        "El alumno no lo ve"
+      ]
+    },
+    "b": {
+      "etiqueta": "En Assistify",
+      "puntos": [
+        "Sumás o descontás créditos",
+        "Cada alumno ve su registro",
+        "Ingresos, descuentos, reintegros"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Cada crédito queda a la vista"
+  },
+  "captions": [
+    "El profe puede sumar o descontar créditos a mano cuando hay un acuerdo especial.",
+    "Cada alumno ve en su app el registro de ingresos, descuentos y reintegros de créditos.",
+    "Los acuerdos especiales también merecen quedar anotados."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "creditos",
+    "acuerdos",
+    "pagos",
+    "historial"
+  ]
+}

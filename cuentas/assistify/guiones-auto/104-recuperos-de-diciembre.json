@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "clave": "104-recuperos-de-diciembre",
+  "titulo": "Que los recuperos no se amontonen el 28",
+  "categoria": "calendario",
+  "formato": "lista-de-errores",
+  "tema": "cierre-de-anio",
+  "idea": "regresiva-cierre-de-diciembre",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "recupero-dia-28",
+    "recuperos-repartidos",
+    "mes-activo"
+  ],
+  "ventana": {
+    "desde": "12-01",
+    "hasta": "12-20"
+  },
+  "hooks": [
+    "Tres errores antes del cierre de diciembre",
+    "No amontones los recuperos el 28",
+    "Diciembre cierra y los recuperos no vuelven"
+  ],
+  "voz": "Dejar los recuperos para el día 28. Que usen sus créditos repartidos en el mes. Esperar al 1 para recuperar lo viejo. Lo del mes pasado ya no se recupera. Hacer malabares con los horarios. Tus alumnos ven la disponibilidad real en el calendario.",
+  "contenido": {
+    "titulo": "Cierre de diciembre",
+    "errores": [
+      {
+        "error": "Dejar los recuperos para el día 28",
+        "arreglo": "Que usen sus créditos repartidos en el mes"
+      },
+      {
+        "error": "Esperar al 1 para recuperar lo viejo",
+        "arreglo": "Lo del mes pasado ya no se recupera"
+      },
+      {
+        "error": "Hacer malabares con los horarios",
+        "arreglo": "Tus alumnos ven la disponibilidad real"
+      }
+    ]
+  },
+  "captions": [
+    "Sin sistema, todos se acuerdan de recuperar el día 28 y el profe hace malabares con los horarios.",
+    "Cuando el mes cambia, lo del mes pasado ya no se recupera. Avisales a tiempo.",
+    "Tus alumnos ven en el calendario qué clases hay disponibles y reparten la asistencia en todo el mes."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "diciembre",
+    "recuperos",
+    "cierredeanio",
+    "calendario"
+  ]
+}

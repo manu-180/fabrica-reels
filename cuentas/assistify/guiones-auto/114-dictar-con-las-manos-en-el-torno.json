@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "clave": "114-dictar-con-las-manos-en-el-torno",
+  "titulo": "Cancelar una clase con las manos en el torno",
+  "categoria": "comedia",
+  "formato": "pregunta",
+  "tema": "voz",
+  "idea": "dictado-manos-ocupadas",
+  "hechos": [
+    "asistente-voz"
+  ],
+  "hooks": [
+    "Dictale a la app con las manos sucias",
+    "Torno en marcha, clase cancelada",
+    "Hablale a la app, seguí con el barro"
+  ],
+  "voz": "¿Se puede cancelar una clase con las manos en el torno? Sí, con el asistente de voz. Le decís: cancelame la clase del martes. O le preguntás qué clases tengo esta semana. Y seguís con el barro, sin limpiarte las manos.",
+  "contenido": {
+    "pregunta": "¿Se puede cancelar una clase con las manos en el torno?",
+    "respuesta": "Sí, con el asistente de voz",
+    "claves": [
+      "Decile: cancelame la clase del martes",
+      "O preguntale qué clases tengo esta semana"
+    ]
+  },
+  "captions": [
+    "Con el asistente de voz podés decir cancelame la clase del martes o qué clases tengo esta semana.",
+    "Las manos con barro no tocan el celular. La voz sí alcanza.",
+    "Mandáselo a la profe de cerámica que ya no se limpia las manos para contestar."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "clases",
+    "ceramica",
+    "asistentedevoz",
+    "torno",
+    "humor"
+  ]
+}
