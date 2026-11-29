@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-11-29T15:51:01.270Z",
+  "actualizado": "2026-11-29T15:51:29.092Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -314,6 +314,24 @@
           }
         }
       ]
+    },
+    "2026-11-30-114-ley-teletrabajo-2027": {
+      "id": "2026-11-30-114-ley-teletrabajo-2027",
+      "clave": "114-ley-teletrabajo-2027",
+      "idea": "estatutos-teletrabajo-2027",
+      "tema": "estatutos-derogados",
+      "fecha": "2026-11-30",
+      "titulo": "La ley de teletrabajo se deroga en 2027",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
