@@ -1,13 +1,13 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-11-29T19:14:30.153Z",
+  "actualizado": "2026-11-29T20:51:00.476Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
   "insights": {
     "disponible": false,
-    "motivo": "el token no tiene instagram_manage_insights (Meta 10: (#10) Application does not have permission for this action)"
+    "motivo": "Meta 100/33: Unsupported get request. Object with ID '17929316832202828' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API docu"
   },
   "destinos_apagados": {
     "prueba": {
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-11-29T19:14:28.551Z",
+                "medido_at": "2026-11-29T20:50:59.141Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -192,7 +192,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-11-29T19:14:28.551Z",
+                "medido_at": "2026-11-29T20:50:59.141Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
