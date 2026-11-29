@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-11-28T23:51:43.022Z",
+  "actualizado": "2026-11-29T00:40:27.598Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-11-28T23:51:42.126Z",
+                "medido_at": "2026-11-29T00:40:26.800Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -192,7 +192,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-11-28T23:51:42.126Z",
+                "medido_at": "2026-11-29T00:40:26.800Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
