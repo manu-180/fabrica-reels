@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-11-30T15:51:33.501Z",
+  "actualizado": "2026-11-30T15:52:51.567Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-11-30T15:51:03.781Z",
+                "medido_at": "2026-11-30T14:51:05.924Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -210,7 +210,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-11-30T15:51:03.781Z",
+                "medido_at": "2026-11-30T14:51:05.924Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -344,12 +344,79 @@
       "formato": "antes-despues",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-11-30T15:52:51.567Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 284,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "antes-despues",
+            "layout": "web",
+            "motivo": "luz",
+            "paleta": "arcilla",
+            "hook": 0,
+            "musica": "tech-house-1",
+            "cierre": "arcilla-tipografico",
+            "color": "calido",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · web · arcilla · luz · cálido · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-01/2026-12-01-004-panaderia-antes-despues-0-reel-7224b497.mp4",
+          "video_historia_url": null,
+          "duracion_s": 23.6,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "A bakery sells with the eyes. Photos that make people hungry, today's bread front and center and a button to order: that's enough to get picked.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-02T00:28:04.000Z",
+              "vence": "2026-12-02T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-02T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
