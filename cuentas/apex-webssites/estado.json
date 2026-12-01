@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-01T21:51:01.101Z",
+  "actualizado": "2026-12-01T22:51:02.289Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T21:51:00.473Z",
+                "medido_at": "2026-12-01T22:51:01.078Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -210,7 +210,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T21:51:00.473Z",
+                "medido_at": "2026-12-01T22:51:01.078Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -309,7 +309,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T21:51:00.473Z",
+                "medido_at": "2026-12-01T22:51:01.078Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
