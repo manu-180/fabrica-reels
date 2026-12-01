@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-01T20:51:06.913Z",
+  "actualizado": "2026-12-01T21:51:04.514Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T20:51:05.256Z",
+                "medido_at": "2026-12-01T21:51:03.593Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -206,7 +206,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T20:51:05.256Z",
+                "medido_at": "2026-12-01T21:51:03.593Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -319,7 +319,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T20:51:05.256Z",
+                "medido_at": "2026-12-01T21:51:03.593Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -418,7 +418,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T20:51:05.256Z",
+                "medido_at": "2026-12-01T21:51:03.593Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
