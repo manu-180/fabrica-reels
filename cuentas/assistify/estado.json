@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-01T15:51:56.650Z",
+  "actualizado": "2026-12-01T15:53:02.058Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -525,6 +525,91 @@
               "ig_media_id": "18029162813876709",
               "permalink": "https://www.instagram.com/stories/assistify_app/4042640097708007687",
               "publicado_at": "2026-12-01T15:51:51.492Z",
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-02-003-plazo-de-cancelacion": {
+      "id": "2026-12-02-003-plazo-de-cancelacion",
+      "clave": "003-plazo-de-cancelacion",
+      "idea": "plazo-de-cancelacion",
+      "tema": "cancelaciones",
+      "fecha": "2026-12-02",
+      "titulo": "Cómo funciona el plazo para cancelar",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-01T15:53:02.058Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 284,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "hoja",
+            "motivo": "pizarra",
+            "paleta": "papel",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "papel-tipografico",
+            "color": "contraste",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · papel · pizarra · contraste · tech house 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2026-12-02/2026-12-02-003-plazo-de-cancelacion-0-reel-cade54fa.mp4",
+          "video_historia_url": null,
+          "duracion_s": 27.833,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Si cancela tarde, el lugar se libera igual para que otro lo tome, pero el crédito no vuelve. Y la app se lo avisa antes de confirmar, así no hay sorpresas.\n\n#assistify #profesores #docentes #talleres #academias\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2026-12-02T17:23:20.000Z",
+              "vence": "2026-12-03T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-03T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
