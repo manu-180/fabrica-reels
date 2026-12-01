@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-01T15:51:24.843Z",
+  "actualizado": "2026-12-01T15:53:18.380Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T15:51:01.506Z",
+                "medido_at": "2026-12-01T14:51:05.699Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -206,7 +206,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T15:51:01.506Z",
+                "medido_at": "2026-12-01T14:51:05.699Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -305,7 +305,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T15:51:01.506Z",
+                "medido_at": "2026-12-01T14:51:05.699Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -404,7 +404,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T15:51:01.506Z",
+                "medido_at": "2026-12-01T14:51:05.699Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -538,12 +538,79 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-01T15:53:18.380Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 289,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "menta",
+            "hook": 0,
+            "musica": "tech-house-1",
+            "cierre": "menta-tipografico",
+            "color": "contraste",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · menta · cuaderno · contraste",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-02/2026-12-02-117-aguinaldo-plazo-fijo-ganancias-0-reel-13f4bbd9.mp4",
+          "video_historia_url": null,
+          "duracion_s": 28.5,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Desde los ejercicios 2026 la exención ya no distingue moneda: alcanza a los plazos fijos en pesos y en moneda extranjera.\n\n#aguinaldo #plazofijo #ganancias #impuestoalasganancias #ahorro\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-02T17:01:33.000Z",
+              "vence": "2026-12-03T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-03T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
