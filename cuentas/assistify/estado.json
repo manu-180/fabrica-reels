@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-01T00:05:47.768Z",
+  "actualizado": "2026-12-01T00:50:58.323Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T00:05:46.807Z",
+                "medido_at": "2026-12-01T00:50:57.349Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -206,7 +206,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T00:05:46.807Z",
+                "medido_at": "2026-12-01T00:50:57.349Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -301,7 +301,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T00:05:46.807Z",
+                "medido_at": "2026-12-01T00:50:57.349Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -400,7 +400,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-01T00:05:46.807Z",
+                "medido_at": "2026-12-01T00:50:57.349Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
