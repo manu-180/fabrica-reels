@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-01T15:51:10.292Z",
+  "actualizado": "2026-12-01T15:51:23.280Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -431,6 +431,24 @@
           }
         }
       ]
+    },
+    "2026-12-02-005-precio-y-visto": {
+      "id": "2026-12-02-005-precio-y-visto",
+      "clave": "005-precio-y-visto",
+      "idea": null,
+      "tema": "precio",
+      "fecha": "2026-12-02",
+      "titulo": "The one who texts 'price' and vanishes",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
