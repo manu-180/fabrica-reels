@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-01T15:51:51.492Z",
+  "actualizado": "2026-12-01T15:51:53.701Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -536,24 +536,6 @@
           }
         }
       ]
-    },
-    "2026-12-02-003-plazo-de-cancelacion": {
-      "id": "2026-12-02-003-plazo-de-cancelacion",
-      "clave": "003-plazo-de-cancelacion",
-      "idea": "plazo-de-cancelacion",
-      "tema": "cancelaciones",
-      "fecha": "2026-12-02",
-      "titulo": "Cómo funciona el plazo para cancelar",
-      "categoria": "tecnico",
-      "formato": "explicador",
-      "ronda": 0,
-      "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
     }
   }
 }
