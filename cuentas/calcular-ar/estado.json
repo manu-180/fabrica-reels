@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-01T15:51:02.373Z",
+  "actualizado": "2026-12-01T15:51:24.843Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -526,6 +526,24 @@
           }
         }
       ]
+    },
+    "2026-12-02-117-aguinaldo-plazo-fijo-ganancias": {
+      "id": "2026-12-02-117-aguinaldo-plazo-fijo-ganancias",
+      "clave": "117-aguinaldo-plazo-fijo-ganancias",
+      "idea": "ganancias-blog-aguinaldo-plazo-fijo",
+      "tema": "ganancias",
+      "fecha": "2026-12-02",
+      "titulo": "Los intereses del plazo fijo no pagan Ganancias",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
