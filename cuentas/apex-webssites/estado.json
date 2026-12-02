@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-02T15:51:01.173Z",
+  "actualizado": "2026-12-02T15:51:25.429Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -540,6 +540,24 @@
           }
         }
       ]
+    },
+    "2026-12-03-006-mitos-diseno-celular": {
+      "id": "2026-12-03-006-mitos-diseno-celular",
+      "clave": "006-mitos-diseno-celular",
+      "idea": null,
+      "tema": "diseno",
+      "fecha": "2026-12-03",
+      "titulo": "Design myths that cost you customers",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
