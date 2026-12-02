@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-02T21:51:03.442Z",
+  "actualizado": "2026-12-02T22:51:00.764Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -552,7 +552,7 @@
               "caption": "",
               "no_antes_de": "2026-12-02T22:04:17.000Z",
               "vence": "2026-12-03T02:59:59.000Z",
-              "creando_at": null,
+              "creando_at": "2026-12-02T22:51:00.764Z",
               "ig_container_id": null,
               "ig_media_id": null,
               "permalink": null,
