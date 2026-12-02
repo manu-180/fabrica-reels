@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-02T21:51:01.128Z",
+  "actualizado": "2026-12-02T22:51:01.311Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -647,7 +647,7 @@
               "caption": "",
               "no_antes_de": "2026-12-02T22:03:10.000Z",
               "vence": "2026-12-03T02:59:59.000Z",
-              "creando_at": null,
+              "creando_at": "2026-12-02T22:51:01.311Z",
               "ig_container_id": null,
               "ig_media_id": null,
               "permalink": null,
