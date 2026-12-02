@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-02T15:51:02.453Z",
+  "actualizado": "2026-12-02T15:51:24.140Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -639,6 +639,24 @@
           }
         }
       ]
+    },
+    "2026-12-03-123-prescripcion-arca-1-enero": {
+      "id": "2026-12-03-123-prescripcion-arca-1-enero",
+      "clave": "123-prescripcion-arca-1-enero",
+      "idea": "prescripcion-arca-1-enero",
+      "tema": "prescripcion-arca",
+      "fecha": "2026-12-03",
+      "titulo": "Prescripción con ARCA: corre desde el 1 de enero",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
