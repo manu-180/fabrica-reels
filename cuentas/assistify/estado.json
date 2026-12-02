@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-02T22:51:54.523Z",
+  "actualizado": "2026-12-02T23:51:00.630Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-02T22:51:53.768Z",
+                "medido_at": "2026-12-02T23:50:59.317Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -206,7 +206,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-02T22:51:53.768Z",
+                "medido_at": "2026-12-02T23:50:59.317Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -315,7 +315,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-02T22:51:53.768Z",
+                "medido_at": "2026-12-02T23:50:59.317Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -428,7 +428,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-02T22:51:53.768Z",
+                "medido_at": "2026-12-02T23:50:59.317Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -527,7 +527,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-02T22:51:53.768Z",
+                "medido_at": "2026-12-02T23:50:59.317Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -626,7 +626,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-02T22:51:53.768Z",
+                "medido_at": "2026-12-02T23:50:59.317Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
