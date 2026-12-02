@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-02T15:51:01.828Z",
+  "actualizado": "2026-12-02T15:51:29.820Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -649,6 +649,24 @@
           }
         }
       ]
+    },
+    "2026-12-03-004-chat-mama-dos-hijos": {
+      "id": "2026-12-03-004-chat-mama-dos-hijos",
+      "clave": "004-chat-mama-dos-hijos",
+      "idea": "mama-con-dos-hijos",
+      "tema": "familias",
+      "fecha": "2026-12-03",
+      "titulo": "Una cuenta para toda la familia",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
