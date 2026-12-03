@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-03T15:53:27.262Z",
+  "actualizado": "2026-12-03T15:53:28.969Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -752,6 +752,24 @@
           }
         }
       ]
+    },
+    "2026-12-04-002-renuncia-mitos": {
+      "id": "2026-12-04-002-renuncia-mitos",
+      "clave": "002-renuncia-mitos",
+      "idea": null,
+      "tema": "renuncia",
+      "fecha": "2026-12-04",
+      "titulo": "Tres mitos de la renuncia",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-04-126-vacaciones-verano-cada-tres": {
       "id": "2026-12-04-126-vacaciones-verano-cada-tres",
