@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-03T15:51:05.037Z",
+  "actualizado": "2026-12-03T15:51:30.370Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -653,6 +653,24 @@
           }
         }
       ]
+    },
+    "2026-12-04-007-boton-de-whatsapp": {
+      "id": "2026-12-04-007-boton-de-whatsapp",
+      "clave": "007-boton-de-whatsapp",
+      "idea": null,
+      "tema": "whatsapp",
+      "fecha": "2026-12-04",
+      "titulo": "The WhatsApp button that brings you inquiries",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
