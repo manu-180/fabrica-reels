@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-03T15:51:03.649Z",
+  "actualizado": "2026-12-03T15:51:29.130Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -752,6 +752,24 @@
           }
         }
       ]
+    },
+    "2026-12-04-126-vacaciones-verano-cada-tres": {
+      "id": "2026-12-04-126-vacaciones-verano-cada-tres",
+      "clave": "126-vacaciones-verano-cada-tres",
+      "idea": "vacaciones-verano-cada-tres",
+      "tema": "vacaciones",
+      "fecha": "2026-12-04",
+      "titulo": "Vacaciones por turnos: verano cada tres años",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
