@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-03T16:16:10.930Z",
+  "actualizado": "2026-12-03T16:16:12.946Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -843,6 +843,24 @@
           }
         }
       ]
+    },
+    "2026-12-04-006-recuperos-del-28": {
+      "id": "2026-12-04-006-recuperos-del-28",
+      "clave": "006-recuperos-del-28",
+      "idea": "recuperos-del-28",
+      "tema": "recuperos",
+      "fecha": "2026-12-04",
+      "titulo": "Todos quieren recuperar el día 28",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
