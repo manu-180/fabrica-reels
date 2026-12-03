@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-03T15:51:29.130Z",
+  "actualizado": "2026-12-03T15:53:27.262Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-03T15:51:02.339Z",
+                "medido_at": "2026-12-03T14:51:07.062Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -206,7 +206,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-03T15:51:02.339Z",
+                "medido_at": "2026-12-03T14:51:07.062Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -319,7 +319,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-03T15:51:02.339Z",
+                "medido_at": "2026-12-03T14:51:07.062Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -432,7 +432,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-03T15:51:02.339Z",
+                "medido_at": "2026-12-03T14:51:07.062Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -531,7 +531,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-03T15:51:02.339Z",
+                "medido_at": "2026-12-03T14:51:07.062Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -630,7 +630,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-03T15:51:02.339Z",
+                "medido_at": "2026-12-03T14:51:07.062Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -764,12 +764,79 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-03T15:53:27.262Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 301,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "selva",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "selva-buscador",
+            "color": "neutro",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · selva · cuaderno · tech house 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-04/2026-12-04-126-vacaciones-verano-cada-tres-0-reel-a9899f0a.mp4",
+          "video_historia_url": null,
+          "duracion_s": 26.7,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "La regla general es darlas entre el 1 de octubre y el 30 de abril del año siguiente, aunque las partes pueden acordar otra fecha.\n\n#vacaciones #verano #vacacionesdeverano #trabajo #derechoslaborales\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-04T15:46:12.000Z",
+              "vence": "2026-12-05T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-05T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
