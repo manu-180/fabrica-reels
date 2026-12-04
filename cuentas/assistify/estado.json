@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-04T15:51:07.449Z",
+  "actualizado": "2026-12-04T15:57:46.185Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -956,6 +956,24 @@
           }
         }
       ]
+    },
+    "2026-12-05-008-chat-cuantas-me-quedan": {
+      "id": "2026-12-05-008-chat-cuantas-me-quedan",
+      "clave": "008-chat-cuantas-me-quedan",
+      "idea": "cuantas-clases-me-quedan",
+      "tema": "recuperos",
+      "fecha": "2026-12-05",
+      "titulo": "¿Cuántas clases me quedan?",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
