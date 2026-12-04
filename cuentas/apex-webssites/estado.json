@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-04T15:51:06.415Z",
+  "actualizado": "2026-12-04T15:52:27.759Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -766,6 +766,24 @@
           }
         }
       ]
+    },
+    "2026-12-05-008-taller-antes-despues": {
+      "id": "2026-12-05-008-taller-antes-despues",
+      "clave": "008-taller-antes-despues",
+      "idea": null,
+      "tema": "antes-despues",
+      "fecha": "2026-12-05",
+      "titulo": "An auto shop's website, before and after",
+      "categoria": "tecnico",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
