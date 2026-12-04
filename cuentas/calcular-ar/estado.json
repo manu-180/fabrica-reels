@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-04T15:53:19.246Z",
+  "actualizado": "2026-12-04T15:53:20.919Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-04T15:52:22.156Z",
+                "medido_at": "2026-12-04T14:51:01.163Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -206,7 +206,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-04T15:52:22.156Z",
+                "medido_at": "2026-12-04T14:51:01.163Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -319,7 +319,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-04T15:52:22.156Z",
+                "medido_at": "2026-12-04T14:51:01.163Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -432,7 +432,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-04T15:52:22.156Z",
+                "medido_at": "2026-12-04T14:51:01.163Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -545,7 +545,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-04T15:52:22.156Z",
+                "medido_at": "2026-12-04T14:51:01.163Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -644,7 +644,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-04T15:52:22.156Z",
+                "medido_at": "2026-12-04T14:51:01.163Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -743,7 +743,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-04T15:52:22.156Z",
+                "medido_at": "2026-12-04T14:51:01.163Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -919,34 +919,20 @@
               "creando_at": null,
               "ig_container_id": "17995740986886200",
               "ig_media_id": "17921772180539202",
-              "permalink": "https://www.instagram.com/reel/DgiEYM4BuWo/",
+              "permalink": null,
               "publicado_at": "2026-12-04T15:52:18.424Z",
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
               "descartada_at": null,
               "motivo_descarte": null,
-              "metricas": {
-                "medido_at": "2026-12-04T15:52:22.156Z",
-                "vistas": null,
-                "alcance": null,
-                "likes": 0,
-                "comentarios": 0,
-                "compartidos": null,
-                "guardados": null,
-                "comentarios_web": null,
-                "promedio_visto_s": null,
-                "respuestas": null,
-                "avances": null,
-                "salidas": null,
-                "preguntas": []
-              },
+              "metricas": null,
               "metricas_72h": null
             },
             "historia": {
               "destino": "historia",
               "caption": "",
-              "no_antes_de": "2026-12-04T16:38:18.424Z",
+              "no_antes_de": null,
               "vence": "2026-12-05T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
@@ -1049,6 +1035,24 @@
           }
         }
       ]
+    },
+    "2026-12-05-003-chat-jefe-aguinaldo": {
+      "id": "2026-12-05-003-chat-jefe-aguinaldo",
+      "clave": "003-chat-jefe-aguinaldo",
+      "idea": null,
+      "tema": "aguinaldo",
+      "fecha": "2026-12-05",
+      "titulo": "Cuándo vence el aguinaldo",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
