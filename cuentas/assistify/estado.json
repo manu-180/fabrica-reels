@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-04T15:58:44.483Z",
+  "actualizado": "2026-12-04T15:58:46.101Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -956,6 +956,24 @@
           }
         }
       ]
+    },
+    "2026-12-05-007-box-planilla-a-app": {
+      "id": "2026-12-05-007-box-planilla-a-app",
+      "clave": "007-box-planilla-a-app",
+      "idea": "box-planilla-a-app",
+      "tema": "caos-whatsapp",
+      "fecha": "2026-12-05",
+      "titulo": "Un box de funcional, antes y después",
+      "categoria": "negocio",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-05-008-chat-cuantas-me-quedan": {
       "id": "2026-12-05-008-chat-cuantas-me-quedan",
