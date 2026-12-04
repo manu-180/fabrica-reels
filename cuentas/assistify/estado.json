@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-04T15:59:44.427Z",
+  "actualizado": "2026-12-04T16:51:06.137Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9,12 +9,7 @@
     "disponible": false,
     "motivo": "el token no tiene instagram_manage_insights (Meta 10: (#10) Application does not have permission for this action)"
   },
-  "destinos_apagados": {
-    "prueba": {
-      "motivo": "Meta rechaza los reels de prueba en esta cuenta: Meta 10/2207081: Application does not have permission for this action",
-      "at": "2026-11-27T04:19:28.568Z"
-    }
-  },
+  "destinos_apagados": {},
   "rampa": null,
   "saltados": {},
   "creativos": {
