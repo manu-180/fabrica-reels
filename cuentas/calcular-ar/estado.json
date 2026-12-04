@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-04T15:52:23.085Z",
+  "actualizado": "2026-12-04T15:53:19.246Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9,7 +9,12 @@
     "disponible": false,
     "motivo": "el token no tiene instagram_manage_insights (Meta 10: (#10) Application does not have permission for this action)"
   },
-  "destinos_apagados": {},
+  "destinos_apagados": {
+    "prueba": {
+      "motivo": "Meta rechaza los reels de prueba en esta cuenta: Meta 10/2207081: Application does not have permission for this action",
+      "at": "2026-11-27T04:19:35.329Z"
+    }
+  },
   "rampa": null,
   "saltados": {},
   "creativos": {
@@ -943,6 +948,91 @@
               "caption": "",
               "no_antes_de": "2026-12-04T16:38:18.424Z",
               "vence": "2026-12-05T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-05-001-aguinaldo-mejor-sueldo": {
+      "id": "2026-12-05-001-aguinaldo-mejor-sueldo",
+      "clave": "001-aguinaldo-mejor-sueldo",
+      "idea": null,
+      "tema": "aguinaldo",
+      "fecha": "2026-12-05",
+      "titulo": "Cómo se calcula el aguinaldo",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-04T15:53:19.246Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 0,
+        "caracteres_cache": 261
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "papel",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "papel-tipografico",
+            "color": "contraste",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · papel · cuaderno · contraste · acústica 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-05/2026-12-05-001-aguinaldo-mejor-sueldo-0-reel-793f219e.mp4",
+          "video_historia_url": null,
+          "duracion_s": 24.733,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Dos cuotas por año: vencen el 30 de junio y el 18 de diciembre. Si empezaste a trabajar en el medio, igual te toca la parte proporcional.\n\n#aguinaldo #sac #sueldo #medioaguinaldo #trabajo\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-05T15:38:25.000Z",
+              "vence": "2026-12-06T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-06T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
               "ig_media_id": null,
