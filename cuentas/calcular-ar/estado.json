@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-05T15:51:11.044Z",
+  "actualizado": "2026-12-05T15:51:33.435Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1153,6 +1153,24 @@
           }
         }
       ]
+    },
+    "2026-12-06-004-vacaciones-cuantos-dias": {
+      "id": "2026-12-06-004-vacaciones-cuantos-dias",
+      "clave": "004-vacaciones-cuantos-dias",
+      "idea": null,
+      "tema": "vacaciones",
+      "fecha": "2026-12-06",
+      "titulo": "Cuántos días de vacaciones te tocan",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
