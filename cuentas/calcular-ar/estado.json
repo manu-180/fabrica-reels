@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-05T15:52:14.766Z",
+  "actualizado": "2026-12-05T15:54:09.720Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1151,6 +1151,109 @@
               "caption": "",
               "no_antes_de": null,
               "vence": "2026-12-06T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-06-004-vacaciones-cuantos-dias": {
+      "id": "2026-12-06-004-vacaciones-cuantos-dias",
+      "clave": "004-vacaciones-cuantos-dias",
+      "idea": null,
+      "tema": "vacaciones",
+      "fecha": "2026-12-06",
+      "titulo": "Cuántos días de vacaciones te tocan",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-05T15:54:09.720Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 280,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "hoja",
+            "motivo": "cuaderno",
+            "paleta": "papel",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "papel-tipografico",
+            "color": "frio",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · papel · cuaderno · frío · acústica 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-06/2026-12-06-004-vacaciones-cuantos-dias-0-reel-db17b55c.mp4",
+          "video_historia_url": null,
+          "duracion_s": 26.1,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "La ley fija un piso de vacaciones según tu antigüedad: 14, 21, 28 o 35 días corridos. Tu convenio puede darte más, nunca menos.\n\n#vacaciones #diasdevacaciones #antiguedad #trabajo #derechoslaborales\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-06T15:41:39.000Z",
+              "vence": "2026-12-07T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "La antigüedad se mide al 31 de diciembre del año de las vacaciones. Si en diciembre ya pasaste los 5 años, te tocan 21.\n\n#vacaciones #diasdevacaciones #antiguedad #trabajo #derechoslaborales\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2026-12-07T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-07T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
               "ig_media_id": null,
