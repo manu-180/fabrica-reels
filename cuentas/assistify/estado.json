@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-05T22:51:43.856Z",
+  "actualizado": "2026-12-05T22:51:46.509Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -88,7 +88,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -201,7 +201,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -310,7 +310,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -423,7 +423,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -536,7 +536,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -649,7 +649,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -758,7 +758,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -857,7 +857,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -956,7 +956,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1054,7 +1054,21 @@
               "intentos_publicar": 0,
               "descartada_at": null,
               "motivo_descarte": null,
-              "metricas": null,
+              "metricas": {
+                "medido_at": "2026-12-05T22:51:45.739Z",
+                "vistas": null,
+                "alcance": null,
+                "likes": 0,
+                "comentarios": 0,
+                "compartidos": null,
+                "guardados": null,
+                "comentarios_web": null,
+                "promedio_visto_s": null,
+                "respuestas": null,
+                "avances": null,
+                "salidas": null,
+                "preguntas": []
+              },
               "metricas_72h": null
             },
             "historia": {
@@ -1136,7 +1150,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-05T21:50:58.853Z",
+                "medido_at": "2026-12-05T22:51:45.739Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
