@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-05T15:51:22.638Z",
+  "actualizado": "2026-12-05T15:51:34.962Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1159,6 +1159,24 @@
           }
         }
       ]
+    },
+    "2026-12-06-009-lista-de-espera-paso-a-paso": {
+      "id": "2026-12-06-009-lista-de-espera-paso-a-paso",
+      "clave": "009-lista-de-espera-paso-a-paso",
+      "idea": "lista-de-espera-paso-a-paso",
+      "tema": "lista-espera",
+      "fecha": "2026-12-06",
+      "titulo": "La lista de espera, paso a paso",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
