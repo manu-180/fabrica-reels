@@ -412,6 +412,384 @@
       ],
       "ventana": null,
       "origen": "hechos"
+    },
+    {
+      "id": "chat-la-pagina-no-es-tuya",
+      "tema": "propiedad-de-la-pagina",
+      "idea": "Chat del negocio que quiere cambiar de proveedor y le contestan que la página no es suya. Acá el código es tuyo cuando terminás de pagar.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "codigo-es-tuyo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-la-pagina-es-del-que-la-hizo",
+      "tema": "propiedad-de-la-pagina",
+      "idea": "Mito: la página es del que la hizo. El dominio va a tu nombre y, cuando terminás de pagar, el código es tuyo y te lo llevás sin costo.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "codigo-es-tuyo",
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "dominio-a-nombre-de-quien",
+      "tema": "propiedad-de-la-pagina",
+      "idea": "¿A nombre de quién está el dominio de tu página? Si no está al tuyo, el día que te peleás con el proveedor te quedás sin dirección.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "antes-despues-empezar-de-cero",
+      "tema": "propiedad-de-la-pagina",
+      "idea": "Antes: cambiar de proveedor era empezar la página de cero. Después: el código es tuyo y te lo llevás con tus datos, sin costo.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "codigo-es-tuyo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "chat-quiero-comprar-de-madrugada",
+      "tema": "tienda-online",
+      "idea": "Chat de alguien que quiere comprarte de madrugada y le respondés al otro día. En tu tienda propia busca, suma al carrito y paga solo.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "tienda-cobra-con-mercado-pago",
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-al-abrir-tu-tienda",
+      "tema": "tienda-online",
+      "idea": "Errores al abrir tu tienda online: pagar comisión por cada venta, un catálogo sin buscador y mandar el CBU por mensaje para cobrar.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "tienda-cobra-con-mercado-pago",
+        "tienda-sin-comision"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-la-tienda-es-para-empresas-grandes",
+      "tema": "tienda-online",
+      "idea": "Mito: una tienda online es cosa de empresas grandes. La tuya tiene catálogo, buscador, carrito y cobra con tu Mercado Pago, lista en 15 días hábiles.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "tienda-cobra-con-mercado-pago",
+        "plazos-por-plan"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "como-te-compran-en-tu-tienda",
+      "tema": "tienda-online",
+      "idea": "Cómo te compran en tu tienda: el cliente busca el producto, lo suma al carrito y paga con Mercado Pago. La plata va a tu cuenta, no a una plataforma.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "tienda-cobra-con-mercado-pago"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "vender-por-mensaje-contra-tienda",
+      "tema": "tienda-online",
+      "idea": "Vender por mensaje contra tienda propia: uno pasa fotos una por una todo el día; la otra muestra el catálogo y cobra sola las 24 horas.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "tienda-cobra-con-mercado-pago",
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "chat-la-semana-que-viene",
+      "tema": "plazos",
+      "idea": "Chat con el que hace tu página: la semana que viene, después de las fiestas, en marzo. Con el plazo por escrito, si no cumple te devuelve lo pagado.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "plazo-por-escrito-o-devolucion"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "cuanto-tarda-mi-pagina",
+      "tema": "plazos",
+      "idea": "¿Cuánto tarda mi página? Una landing en 5 días hábiles, una web interactiva en 10 y una tienda en 15, contados desde que tenés el contenido.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "plazos-por-plan"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-con-los-plazos",
+      "tema": "plazos",
+      "idea": "Errores con los plazos de tu página: arrancar sin fecha, conformarte con un ya casi está y no saber desde cuándo se cuenta. Pedilo por escrito.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "plazo-por-escrito-o-devolucion",
+        "plazos-por-plan"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "chat-la-demo-al-otro-dia",
+      "tema": "demo-gratis",
+      "idea": "Chat del dueño que pide la demo un martes a la tarde y el miércoles ya está mirando su página armada, gratis y sin haber pagado nada.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "demo-en-24-horas",
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "preguntas-antes-de-contratar",
+      "tema": "contratar-una-web",
+      "idea": "Lo que tenés que preguntar antes de contratar tu página: si el dominio va a tu nombre, si el código es tuyo al terminar y si el plazo queda por escrito.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "codigo-es-tuyo",
+        "plazo-por-escrito-o-devolucion",
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "sobrino-contra-plazo-por-escrito",
+      "tema": "contratar-una-web",
+      "idea": "El sobrino contra el plazo por escrito: uno la termina cuando rinde los parciales; el otro te devuelve lo pagado si no cumple y te hace los cambios de por vida.",
+      "angulo": "comedia",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "plazo-por-escrito-o-devolucion",
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "contratar-paso-a-paso",
+      "tema": "contratar-una-web",
+      "idea": "Cómo es contratar tu página paso a paso: pedís la demo gratis, la ves armada, si te gusta pagás la primera cuota y queda lista en días hábiles.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "demo-gratis-antes-de-pagar",
+        "primera-cuota-tras-ver-la-demo",
+        "plazos-por-plan"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "hosting-y-dominio-sin-jerga",
+      "tema": "hosting-y-dominio",
+      "idea": "Hosting y dominio sin jerga: el dominio es la dirección de tu página y va a tu nombre; el hosting es donde vive y ya viene incluido.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "antes-despues-el-cambio-que-tarda",
+      "tema": "cambios-y-mantenimiento",
+      "idea": "Antes: cambiar el horario de la página era esperar una semana y pagar aparte. Después: lo pedís, se cambia y no pagás nada extra.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "probada-en-cada-pantalla",
+      "tema": "celular",
+      "idea": "Antes de entregarte la página, se prueba en distintos celulares, tablets y compus para que se vea bien en la pantalla que tenga tu cliente.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-del-contacto-por-whatsapp",
+      "tema": "whatsapp",
+      "idea": "Errores del contacto por WhatsApp: el número escondido al pie, ningún botón para tocar desde el celular y el cliente que no sabe qué escribirte.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-los-formularios-no-los-llena-nadie",
+      "tema": "formularios",
+      "idea": "Mito: los formularios no los llena nadie. Uno corto y bien armado te trae qué necesita el cliente y para cuándo, sin ida y vuelta.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "whatsapp-contra-formulario",
+      "tema": "formularios",
+      "idea": "Botón de WhatsApp contra formulario: uno sirve para la consulta rápida, el otro para el pedido que necesita datos. Tu página puede tener los dos.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "whatsapp-con-consulta-escrita",
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-por-los-que-google-no-te-muestra",
+      "tema": "google",
+      "idea": "Errores por los que Google no muestra tu página: tarda en cargar, no dice qué hacés ni en qué zona y está armada de una forma que Google no entiende.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "seo-tecnico",
+        "carga-en-menos-de-2-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-google-es-pagar-publicidad",
+      "tema": "google",
+      "idea": "Mito: para aparecer en Google sí o sí hay que pagar publicidad. Una página rápida y bien armada por dentro le cuenta a Google qué hacés y dónde.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "seo-tecnico"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "chat-la-peluqueria-de-enfrente",
+      "tema": "google",
+      "idea": "Chat de dos amigas: una busca peluquería en el barrio, aparece la de enfrente y saca turno ahí. La tuya estaba abierta, pero no aparecía.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "seo-tecnico"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-de-tener-solo-redes",
+      "tema": "pagina-o-redes",
+      "idea": "Errores de tener sólo redes: el horario perdido en una historia, todo se pregunta por privado y nadie te encuentra cuando busca en Google.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "vendedor-online-24-horas",
+        "seo-tecnico"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "y-si-te-bloquean-la-cuenta",
+      "tema": "pagina-o-redes",
+      "idea": "¿Y si un día te bloquean la cuenta de Instagram? Tu página sigue ahí, con tu dominio a tu nombre, y tus clientes te siguen encontrando.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "codigo-es-tuyo",
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "antes-despues-contestar-desde-la-cama",
+      "tema": "vendedor-24-horas",
+      "idea": "Antes: contestás las mismas preguntas desde la cama. Después: tu página responde horarios y zonas las 24 horas y el resto te llega por WhatsApp ya escrito.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "vendedor-online-24-horas",
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "por-que-te-eligen-a-vos",
+      "tema": "diseno-a-medida",
+      "idea": "¿Tu página dice por qué te tienen que elegir a vos? Hecha a medida muestra tus trabajos, tu forma de atender y lo que te hace distinto.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-hay-que-tener-toda-la-plata",
+      "tema": "formas-de-pago",
+      "idea": "Mito: para hacer tu página necesitás toda la plata junta. Se paga en 3 cuotas sin interés, y la primera recién cuando viste la demo y te gusta.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "tres-cuotas-sin-interes",
+        "primera-cuota-tras-ver-la-demo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
     }
   ]
 }
