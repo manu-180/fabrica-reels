@@ -365,6 +365,394 @@
       ],
       "ventana": null,
       "origen": "hechos"
+    },
+    {
+      "id": "tres-planes-cual-te-sirve",
+      "tema": "que-plan-elegir",
+      "idea": "Landing page, interactive website or online store: what each one is for, which kind of business needs which, and how long each takes to build.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "precio-landing-usd",
+        "precio-web-interactiva-usd",
+        "precio-tienda-online-usd",
+        "plazos-por-plan"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "florista-y-las-tres-cuotas",
+      "tema": "cuotas",
+      "idea": "A florist braces for one giant bill for a new website. The reply: it's split into 3 payments, and nothing is due before seeing the demo.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "precio-landing-usd",
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-todo-por-adelantado",
+      "tema": "cuotas",
+      "idea": "Myth: a custom website means paying it all up front. It's 3 payments, and you pay nothing until you've seen your free demo and love it.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "precio-web-interactiva-usd",
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "comision-eterna-contra-tres-cuotas",
+      "tema": "cuotas",
+      "idea": "Giving a platform a cut of every sale forever against your own store, paid off in 3 payments and then 0% commission on everything you sell.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "precio-tienda-online-usd",
+        "tienda-sin-comision"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-al-contratar-una-web",
+      "tema": "errores-al-contratar",
+      "idea": "Mistakes when hiring someone for your website: paying before seeing anything, no deadline in writing, never asking who owns the code.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "plazo-por-escrito-o-devolucion",
+        "codigo-es-tuyo",
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "y-si-la-demo-no-me-gusta",
+      "tema": "pagar-antes",
+      "idea": "What happens if you see your demo and don't like it? Nothing. You pay nothing, and that's the end of it.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "de-perfil-en-redes-a-web-propia",
+      "tema": "sin-web",
+      "idea": "A landscaping business whose only online presence is a social page buried under old posts, then a site of its own that shows up on Google, day and night.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "vendedor-online-24-horas",
+        "seo-tecnico"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-con-redes-alcanza",
+      "tema": "sin-web",
+      "idea": "Myth: a social media page is all a small business needs. A website is what shows up when people search on Google, and unlike a profile, it's yours.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "seo-tecnico",
+        "codigo-es-tuyo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "food-truck-misma-pregunta",
+      "tema": "preguntas-repetidas",
+      "idea": "A taco truck owner answers \"are you open today?\" again and again before lunch. A website with the hours on it answers that for them, all day long.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "que-es-una-landing-page",
+      "tema": "que-plan-elegir",
+      "idea": "What a landing page actually is: a single page that explains what you do and gets people to reach out, ready in 5 business days.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "precio-landing-usd",
+        "plazos-por-plan"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "tienda-o-solo-web",
+      "tema": "que-plan-elegir",
+      "idea": "Do you need an online store or just a website? If orders keep coming in by DM every week, it's time for your own store, with 0% commission.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "precio-tienda-online-usd",
+        "tienda-sin-comision"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "dentista-web-de-hace-anios",
+      "tema": "diseno",
+      "idea": "A family dentist's site that still looks like it did years ago, then a custom design built for that practice that fits any phone screen.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas",
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-del-boton-de-whatsapp",
+      "tema": "whatsapp",
+      "idea": "WhatsApp button mistakes: a number people have to copy by hand, a link that opens a blank chat, a button hidden at the very bottom of the page.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-cada-cambio-se-cobra",
+      "tema": "mantenimiento",
+      "idea": "Myth: every little change to your website costs extra. New photo, new hours, new service: changes are unlimited for life, with no monthly fee.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "dominio-a-nombre-de-otro",
+      "tema": "dominio-propio",
+      "idea": "An owner tries to move their website and finds out the domain is in the old designer's name. Here the domain is in your name from day one.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "fines-de-semana-en-un-builder",
+      "tema": "hacerla-uno-mismo",
+      "idea": "Spending your weekends dragging blocks around a site builder against a free demo ready in under 24 hours, with every change done for you.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "demo-en-24-horas",
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-hacerla-yo-mismo",
+      "tema": "hacerla-uno-mismo",
+      "idea": "Myth: building the site yourself is just as good. Builder templates look like everyone else's, and showing up on Google takes technical SEO.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas",
+        "seo-tecnico"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "y-si-me-quiero-cambiar",
+      "tema": "codigo-propio",
+      "idea": "What if one day you want to switch to someone else? Once it's paid off the code is yours, and you take your data with you at no cost.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "codigo-es-tuyo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "techista-perdido-en-google",
+      "tema": "google",
+      "idea": "A roofer's site buried where nobody scrolls on Google, then the same business rebuilt with technical SEO and loading in under 2 seconds.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "seo-tecnico",
+        "carga-en-menos-de-2-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-que-espantan-en-el-celular",
+      "tema": "celular",
+      "idea": "Phone mistakes that send customers away: text you have to pinch to read, buttons too small to tap, a menu that covers the whole screen.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "cuanto-cuesta-mantenerla-online",
+      "tema": "mensualidad",
+      "idea": "What does it take to keep a website online every year? Hosting is included, maintenance is free, and the only bill left is your own domain.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "hosting-incluido-dominio-propio",
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "horario-del-local-contra-la-web",
+      "tema": "web-que-vende-de-noche",
+      "idea": "Your shop's hours against your website's: one closes at night, the other takes inquiries 24 hours a day with a WhatsApp message ready to send.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "vendedor-online-24-horas",
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-de-la-primera-web",
+      "tema": "primera-web",
+      "idea": "First website mistakes: a stock template with your logo on it, no easy way to message you, a layout that falls apart on phones.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas",
+        "whatsapp-con-consulta-escrita",
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "sin-web-y-al-dia-siguiente-demo",
+      "tema": "demo-gratis",
+      "idea": "A bakery with no website at all, then less than 24 hours later, a free demo designed just for it, with its own look and its own menu.",
+      "angulo": "dato",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "demo-en-24-horas",
+        "diseno-a-medida-sin-plantillas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "cual-es-la-trampa",
+      "tema": "demo-gratis",
+      "idea": "A mechanic asks what the catch is with a free demo. The reply: no catch. It's ready in under 24 hours, and if you don't love it you pay nothing.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "demo-gratis-antes-de-pagar",
+        "demo-en-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "ya-casi-esta-hace-meses",
+      "tema": "plazos",
+      "idea": "An owner asks when the site will be done and hears \"almost there\" for months. Here the deadline comes in writing, or you get your money back.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "plazo-por-escrito-o-devolucion"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "landing-contra-web-interactiva",
+      "tema": "que-plan-elegir",
+      "idea": "Landing page against interactive website: one page that gets people to call, or a full site with forms that bring each inquiry in complete.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "precio-landing-usd",
+        "precio-web-interactiva-usd",
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-la-tienda-tarda-una-eternidad",
+      "tema": "tienda-online",
+      "idea": "Myth: an online store takes forever to launch. Yours is built in 15 business days once your products are in, and it charges 0% commission.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "plazos-por-plan",
+        "tienda-sin-comision"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "como-funciona-paso-a-paso",
+      "tema": "como-funciona",
+      "idea": "How it works: a free demo in under 24 hours, the first of 3 payments only once you love it, then a deadline in writing for the finished site.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "demo-en-24-horas",
+        "demo-gratis-antes-de-pagar",
+        "precio-landing-usd",
+        "plazo-por-escrito-o-devolucion"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "estudio-de-yoga-formulario",
+      "tema": "formularios",
+      "idea": "A yoga studio's contact page with nothing but an email address, then a form that brings every inquiry in complete: class, schedule and level.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
     }
   ]
 }
