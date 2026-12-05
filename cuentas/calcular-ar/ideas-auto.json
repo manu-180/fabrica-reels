@@ -1,0 +1,203 @@
+{
+  "ideas": [
+    {
+      "id": "vacaciones-escala-cuantos-dias",
+      "tema": "vacaciones",
+      "idea": "¿Cuántos días de vacaciones te tocan? 14, 21, 28 o 35 corridos: lo decide tu antigüedad, no tu jefe",
+      "angulo": "dato",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "legado-vacaciones-escala"
+      ],
+      "ventana": null,
+      "origen": "hechos",
+      "pagina": "https://calcular.ar/vacaciones",
+      "dato": "Días corridos de vacaciones: 14 hasta 5 años de antigüedad, 21 hasta 10, 28 hasta 20 y 35 con más de 20",
+      "origen_repo": "src/data/vacaciones.ts:22",
+      "fuente_oficial": {
+        "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+      }
+    },
+    {
+      "id": "vacaciones-dia-vale-mas",
+      "tema": "vacaciones",
+      "idea": "Un día de vacaciones vale más que un día de trabajo: para pagarlo, tu sueldo se divide por 25 y no por 30",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "legado-vacaciones-divisor"
+      ],
+      "ventana": null,
+      "origen": "hechos",
+      "pagina": "https://calcular.ar/vacaciones",
+      "dato": "Cada día de vacaciones se paga el sueldo mensual dividido 25; un día común es el sueldo dividido 30",
+      "origen_repo": "src/data/vacaciones.ts:29",
+      "fuente_oficial": {
+        "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+      }
+    },
+    {
+      "id": "horas-extras-sabado-despues-13",
+      "tema": "horas-extras",
+      "idea": "Mito: la hora extra del sábado siempre va al 100 %. Solo desde las 13; a la mañana es un día común y va al 50 %",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "legado-horas-extras-recargo"
+      ],
+      "ventana": null,
+      "origen": "hechos",
+      "pagina": "https://calcular.ar/horas-extras",
+      "dato": "Recargo del 50 % en días comunes y del 100 % los sábados después de las 13, domingos y feriados",
+      "origen_repo": "src/data/horas-extras.ts:90",
+      "fuente_oficial": {
+        "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+      }
+    },
+    {
+      "id": "periodo-de-prueba-preaviso-antes-ahora",
+      "tema": "periodo-de-prueba",
+      "idea": "Antes de la reforma, si te echaban en prueba te debían 15 días de preaviso; hoy no te deben ninguno",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "legado-preaviso-prueba"
+      ],
+      "ventana": null,
+      "origen": "hechos",
+      "pagina": "https://calcular.ar/periodo-de-prueba",
+      "dato": "Preaviso en período de prueba: 15 días antes de la reforma laboral; con el texto actual no se requiere",
+      "origen_repo": "src/data/periodo-prueba.ts:42",
+      "fuente_oficial": {
+        "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+      }
+    },
+    {
+      "id": "enfermedad-cuanto-dura-licencia",
+      "tema": "enfermedad",
+      "idea": "Tu licencia paga por enfermedad dura 3 o 6 meses según tu antigüedad, y con cargas de familia llega a 6 o 12",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "legado-enfermedad-plazos"
+      ],
+      "ventana": null,
+      "origen": "hechos",
+      "pagina": "https://calcular.ar/licencia-por-enfermedad",
+      "dato": "Licencia paga de 3 meses con hasta 5 años de antigüedad y de 6 con más; con cargas de familia, 6 o 12 meses",
+      "origen_repo": "src/data/enfermedad.ts:36",
+      "fuente_oficial": {
+        "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+      }
+    },
+    {
+      "id": "periodo-de-prueba-cuanto-dura",
+      "tema": "periodo-de-prueba",
+      "idea": "¿Cuánto dura el período de prueba en tu trabajo nuevo? Por ley, 6 meses, y solo un convenio lo puede estirar",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "legado-prueba-6-meses",
+        "legado-prueba-8-meses"
+      ],
+      "ventana": null,
+      "origen": "hechos",
+      "pagina": "https://calcular.ar/periodo-de-prueba",
+      "dato": "El período de prueba dura 6 meses; un convenio colectivo puede llevarlo a 8 según el tamaño de la empresa",
+      "origen_repo": "src/data/periodo-prueba.ts:49",
+      "fuente_oficial": {
+        "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+      }
+    },
+    {
+      "id": "periodo-de-prueba-chat-ocho-meses",
+      "tema": "periodo-de-prueba",
+      "idea": "Tu jefe te dice que la prueba dura 8 meses y no 6: puede ser, pero solo si lo dice el convenio y la empresa tiene de 6 a 100 empleados",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "legado-prueba-8-meses",
+        "legado-prueba-hasta-100",
+        "legado-prueba-6-meses"
+      ],
+      "ventana": null,
+      "origen": "hechos",
+      "pagina": "https://calcular.ar/periodo-de-prueba",
+      "dato": "Un convenio colectivo puede llevar la prueba de 6 a 8 meses en empresas de 6 y hasta 100 trabajadores",
+      "origen_repo": "src/data/periodo-prueba.ts:52",
+      "fuente_oficial": {
+        "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+      }
+    },
+    {
+      "id": "periodo-de-prueba-un-anio-pymes-chicas",
+      "tema": "periodo-de-prueba",
+      "idea": "Mito: en un negocio chico el dueño decide cuánto dura tu prueba. Con hasta 5 empleados puede ser un año, pero solo si lo dice el convenio",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "legado-prueba-hasta-5"
+      ],
+      "ventana": null,
+      "origen": "hechos",
+      "pagina": "https://calcular.ar/periodo-de-prueba",
+      "dato": "La ampliación del período de prueba a un año vale en empresas de hasta 5 trabajadores y solo por convenio",
+      "origen_repo": "src/data/periodo-prueba.ts:58",
+      "fuente_oficial": {
+        "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+      }
+    },
+    {
+      "id": "indemnizacion-errores-preaviso",
+      "tema": "indemnizacion",
+      "idea": "Tres errores con el preaviso del despido: creer que siempre es un mes, que en la prueba te deben 15 días y que no lleva aguinaldo",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "legado-preaviso-empleador",
+        "legado-preaviso-prueba",
+        "indemnizacion-preaviso-con-aguinaldo"
+      ],
+      "ventana": null,
+      "origen": "hechos",
+      "pagina": "https://calcular.ar/indemnizacion",
+      "dato": "Preaviso del empleador de 1 mes hasta 5 años de antigüedad y de 2 meses con más; en prueba ya no hay preaviso y el omitido lleva su aguinaldo",
+      "origen_repo": "src/data/indemnizacion.ts:48",
+      "fuente_oficial": {
+        "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm"
+      }
+    },
+    {
+      "id": "monotributo-recategorizacion-cierra-5-febrero",
+      "tema": "monotributo",
+      "idea": "La recategorización del monotributo cierra el 5 de febrero: la categoría que declares te dura de febrero a julio",
+      "angulo": "calendario",
+      "formato_sugerido": "cuenta-regresiva",
+      "hechos": [
+        "legado-recategorizacion-dia-5",
+        "monotributo-recategorizacion-agosto-rige-enero"
+      ],
+      "ventana": {
+        "desde": "01-20",
+        "hasta": "02-05"
+      },
+      "origen": "temporada",
+      "pagina": "https://calcular.ar/monotributo/recategorizacion",
+      "dato": "La recategorización se hace hasta el 5 de febrero, y la categoría de febrero rige de febrero a julio",
+      "origen_repo": "src/data/monotributo.ts:112",
+      "fuente_oficial": {
+        "nombre": "ARCA: ayuda sobre recategorización del monotributo",
+        "url": "https://www.afip.gob.ar/monotributo/ayuda/recategorizacion.asp"
+      }
+    }
+  ]
+}
