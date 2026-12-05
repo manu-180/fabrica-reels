@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-05T15:51:05.147Z",
+  "actualizado": "2026-12-05T15:51:29.871Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -941,6 +941,24 @@
           }
         }
       ]
+    },
+    "2026-12-06-009-pasame-el-link": {
+      "id": "2026-12-06-009-pasame-el-link",
+      "clave": "009-pasame-el-link",
+      "idea": null,
+      "tema": "clientes-que-se-van",
+      "fecha": "2026-12-06",
+      "titulo": "They asked for my website and I sent my Instagram",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
