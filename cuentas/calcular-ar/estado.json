@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-06T15:51:50.196Z",
+  "actualizado": "2026-12-06T15:53:32.352Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9,12 +9,7 @@
     "disponible": false,
     "motivo": "el token no tiene instagram_manage_insights (Meta 10: (#10) Application does not have permission for this action)"
   },
-  "destinos_apagados": {
-    "prueba": {
-      "motivo": "Meta rechaza los reels de prueba en esta cuenta: Meta 10/2207081: Application does not have permission for this action",
-      "at": "2026-12-06T15:51:09.313Z"
-    }
-  },
+  "destinos_apagados": {},
   "rampa": null,
   "saltados": {},
   "creativos": {
@@ -93,7 +88,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -206,7 +201,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -319,7 +314,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -432,7 +427,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -545,7 +540,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -658,7 +653,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -771,7 +766,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -870,7 +865,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -969,7 +964,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1068,7 +1063,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1163,7 +1158,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:51:10.994Z",
+                "medido_at": "2026-12-06T14:51:00.560Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1256,8 +1251,8 @@
               "ig_media_id": null,
               "permalink": null,
               "publicado_at": null,
-              "error_publicar": "Meta 10/2207081: Application does not have permission for this action",
-              "clase_error": "permiso-trial",
+              "error_publicar": null,
+              "clase_error": null,
               "intentos_publicar": 0,
               "descartada_at": null,
               "motivo_descarte": null,
@@ -1418,12 +1413,97 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-06T15:53:32.352Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 266,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "selva",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "selva-buscador",
+            "color": "mate",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · selva · cuaderno · mate · tech house 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-07/2026-12-07-006-indemnizacion-cuenta-0-reel-99afdaa6.mp4",
+          "video_historia_url": null,
+          "duracion_s": 24.9,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "Tres años y cuatro meses de antigüedad son cuatro sueldos de indemnización: la fracción de más de tres meses cuenta como un año entero.\n\n#indemnizacion #despido #despidosincausa #liquidacionfinal #trabajo\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-07T14:42:06.000Z",
+              "vence": "2026-12-08T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "La base es la mejor remuneración mensual, normal y habitual del último año. El aguinaldo, las vacaciones y los premios que no son mensuales quedan afuera.\n\n#indemnizacion #despido #despidosincausa #liquidacionfinal #trabajo\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2026-12-08T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-08T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
