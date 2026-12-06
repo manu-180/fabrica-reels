@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-06T15:53:18.016Z",
+  "actualizado": "2026-12-06T15:53:19.426Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1506,6 +1506,24 @@
           }
         }
       ]
+    },
+    "2026-12-07-012-horarios-una-sola-vez": {
+      "id": "2026-12-07-012-horarios-una-sola-vez",
+      "clave": "012-horarios-una-sola-vez",
+      "idea": "horarios-una-sola-vez",
+      "tema": "horarios",
+      "fecha": "2026-12-07",
+      "titulo": "Cargar los horarios una sola vez",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
