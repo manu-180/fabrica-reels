@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-06T15:51:16.622Z",
+  "actualizado": "2026-12-06T15:54:00.031Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -88,7 +88,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:50:57.283Z",
+                "medido_at": "2026-12-06T14:51:00.547Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -219,7 +219,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:50:57.283Z",
+                "medido_at": "2026-12-06T14:51:00.547Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -332,7 +332,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:50:57.283Z",
+                "medido_at": "2026-12-06T14:51:00.547Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -445,7 +445,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:50:57.283Z",
+                "medido_at": "2026-12-06T14:51:00.547Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -554,7 +554,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:50:57.283Z",
+                "medido_at": "2026-12-06T14:51:00.547Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -667,7 +667,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:50:57.283Z",
+                "medido_at": "2026-12-06T14:51:00.547Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -766,7 +766,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:50:57.283Z",
+                "medido_at": "2026-12-06T14:51:00.547Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -865,7 +865,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:50:57.283Z",
+                "medido_at": "2026-12-06T14:51:00.547Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -941,7 +941,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-06T15:50:57.283Z",
+                "medido_at": "2026-12-06T14:51:00.547Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1133,12 +1133,177 @@
       "formato": "mito",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-06T15:54:00.031Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 327,
+        "caracteres_cache": 256
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "hoja",
+            "motivo": "grilla",
+            "paleta": "bosque",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "bosque-tipografico",
+            "color": "mate",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · bosque · grilla · mate · acústica 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-07/2026-12-07-010-mitos-de-google-0-reel-6437ffd7.mp4",
+          "video_historia_url": null,
+          "duracion_s": 26.733,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "Having a website is step one to showing up on Google. Then comes copy that says what you do and where, a site that loads fast, and a little patience.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-07T17:17:29.000Z",
+              "vence": "2026-12-08T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "Google looks at way more than keywords: whether your site loads fast, whether it looks good on a phone, and whether it answers what people are searching for.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": null,
+              "vence": "2026-12-08T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-08T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        },
+        {
+          "indice": 1,
+          "hook": 1,
+          "firma": {
+            "formato": "mito",
+            "layout": "panel",
+            "motivo": "luz",
+            "paleta": "tinta",
+            "hook": 1,
+            "musica": "acustica-2",
+            "cierre": "tinta-tipografico",
+            "color": "frio",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 2 · panel · tinta · luz · frío · acústica 2 · viñeta",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-07/2026-12-07-010-mitos-de-google-1-reel-ec4c4189.mp4",
+          "video_historia_url": null,
+          "duracion_s": 26.5,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "A Google Maps listing is free and it's often the first thing someone sees when they search for your kind of business nearby. If you don't have one, start there.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-08T00:04:02.000Z",
+              "vence": "2026-12-08T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "Having a website is step one to showing up on Google. Then comes copy that says what you do and where, a site that loads fast, and a little patience.\n\n#website #smallbusiness #smallbusinessowner #entrepreneur #digitalmarketing\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": null,
+              "vence": "2026-12-08T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-08T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
