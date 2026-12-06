@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-06T14:51:01.695Z",
+  "actualizado": "2026-12-06T15:51:09.314Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9,7 +9,12 @@
     "disponible": false,
     "motivo": "el token no tiene instagram_manage_insights (Meta 10: (#10) Application does not have permission for this action)"
   },
-  "destinos_apagados": {},
+  "destinos_apagados": {
+    "prueba": {
+      "motivo": "Meta rechaza los reels de prueba en esta cuenta: Meta 10/2207081: Application does not have permission for this action",
+      "at": "2026-12-06T15:51:09.313Z"
+    }
+  },
   "rampa": null,
   "saltados": {},
   "creativos": {
@@ -1251,8 +1256,8 @@
               "ig_media_id": null,
               "permalink": null,
               "publicado_at": null,
-              "error_publicar": null,
-              "clase_error": null,
+              "error_publicar": "Meta 10/2207081: Application does not have permission for this action",
+              "clase_error": "permiso-trial",
               "intentos_publicar": 0,
               "descartada_at": null,
               "motivo_descarte": null,
