@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-06T15:51:00.627Z",
+  "actualizado": "2026-12-06T15:51:59.137Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1407,6 +1407,24 @@
           }
         }
       ]
+    },
+    "2026-12-07-011-chat-feriado-en-el-grupo": {
+      "id": "2026-12-07-011-chat-feriado-en-el-grupo",
+      "clave": "011-chat-feriado-en-el-grupo",
+      "idea": "feriado-en-el-grupo",
+      "tema": "horarios",
+      "fecha": "2026-12-07",
+      "titulo": "El grupo del taller antes de un feriado",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
