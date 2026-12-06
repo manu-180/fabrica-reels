@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-06T15:51:11.950Z",
+  "actualizado": "2026-12-06T15:51:50.196Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1406,6 +1406,24 @@
           }
         }
       ]
+    },
+    "2026-12-07-006-indemnizacion-cuenta": {
+      "id": "2026-12-07-006-indemnizacion-cuenta",
+      "clave": "006-indemnizacion-cuenta",
+      "idea": null,
+      "tema": "indemnizacion",
+      "fecha": "2026-12-07",
+      "titulo": "Cómo se calcula la indemnización",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
