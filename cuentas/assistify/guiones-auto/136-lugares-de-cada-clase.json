@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "clave": "136-lugares-de-cada-clase",
+  "titulo": "Los lugares de cada clase, una sola vez",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "cupos",
+  "idea": "lugares-de-cada-clase",
+  "hechos": [
+    "capacidad-por-clase",
+    "cupo-puntual"
+  ],
+  "hooks": [
+    "Cuántos lugares tiene cada clase",
+    "Cambiás un cupo y nada más",
+    "Los lugares, definidos de una vez"
+  ],
+  "voz": "Los lugares de cada clase, anotados a mano. Un cambio y revisás toda la agenda. Ahora definís cuántos lugares tiene cada clase una sola vez, para todas a la vez. Después ajustás por horario. Y si una clase puntual cambia, el resto de la agenda queda igual.",
+  "contenido": {
+    "negocio": {
+      "rubro": "gimnasio",
+      "nombre": "Box Pista Norte",
+      "lema": "Funcional para todos los niveles"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Lugares clase por clase",
+        "Cupos anotados a mano",
+        "Un cambio y revisás todo"
+      ]
+    },
+    "despues": {
+      "titular": "Los lugares, una sola vez",
+      "boton": "Definir lugares",
+      "secciones": [
+        "Lugares",
+        "Horarios",
+        "Calendario"
+      ],
+      "pantallas": [
+        "calendario",
+        "confirmar"
+      ]
+    }
+  },
+  "captions": [
+    "Los lugares de cada clase se definen una sola vez, para todas a la vez, con ajuste por horario.",
+    "Si una clase puntual cambia, el cupo se ajusta sin tocar el resto de la agenda.",
+    "Menos cuentas a mano, más tiempo para dar clases."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "cupos",
+    "lugares",
+    "funcional",
+    "box",
+    "agenda",
+    "antesydespues",
+    "organizacion"
+  ]
+}

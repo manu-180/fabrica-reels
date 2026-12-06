@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "clave": "127-tres-lios-de-diciembre",
+  "titulo": "Tres líos de diciembre en el taller",
+  "categoria": "errores",
+  "formato": "explicador",
+  "tema": "cierre-de-anio",
+  "idea": "errores-de-diciembre",
+  "hechos": [
+    "anuncios-del-taller",
+    "pagos-al-dia",
+    "recupero-dia-28"
+  ],
+  "ventana": {
+    "desde": "12-01",
+    "hasta": "12-20"
+  },
+  "hooks": [
+    "Tres líos que trae diciembre al taller",
+    "Diciembre: lo que se te escapa",
+    "Antes de cerrar el año, mirá esto"
+  ],
+  "voz": "Diciembre trae tres líos. Primero, dejar los recuperos para el 28. Todos quieren el mismo día. Segundo, no avisar qué días no hay clase. Existe un aviso importante del taller para tus alumnos. Tercero, no mirar quién debe el mes. La ficha de pagos te muestra quién está al día.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "dejar los recuperos para el 28",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Todos el mismo día"
+        }
+      },
+      {
+        "frase": "no avisar qué días",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Avisá qué días no hay clase"
+        }
+      },
+      {
+        "frase": "no mirar quién debe el mes",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "¿Quién debe el mes?"
+        }
+      },
+      {
+        "frase": "ficha de pagos",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Al día",
+            "items": [
+              "Pagó el mes",
+              "Sin deuda"
+            ]
+          },
+          "der": {
+            "titulo": "Debe el mes",
+            "items": [
+              "Falta el pago",
+              "Lo ves en la ficha"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Tres líos de diciembre en un taller: los recuperos amontonados, los días sin clase sin avisar y el mes que nadie sabe quién debe.",
+    "Existe un aviso importante del taller para tus alumnos. Usalo antes de las fiestas.",
+    "La ficha de pagos muestra si cada alumno está al día con el mes. Guardalo para el cierre."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "diciembre",
+    "cierredeanio",
+    "recuperos",
+    "avisos",
+    "pagos",
+    "organizacion",
+    "clases"
+  ]
+}

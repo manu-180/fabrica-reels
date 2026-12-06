@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "clave": "124-cuaderno-contra-calendario",
+  "titulo": "Recuperos: cuaderno o calendario",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "cierre-de-anio",
+  "idea": "ceramica-diciembre-sin-cuaderno",
+  "hechos": [
+    "recupero-dia-28",
+    "recuperos-repartidos",
+    "un-credito-una-clase"
+  ],
+  "ventana": {
+    "desde": "12-01",
+    "hasta": "12-20"
+  },
+  "hooks": [
+    "Cuaderno de recuperos o calendario",
+    "Todas quieren recuperar el mismo día",
+    "Diciembre sin malabares con los horarios"
+  ],
+  "voz": "En el cuaderno, todas recuperan el día 28 y vos hacés malabares con los horarios. Con el calendario, cada alumna ve los días libres. Usa un crédito, que es una clase, cuando le conviene. La asistencia se reparte en todo el mes. Cada una elige su día.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Cuaderno",
+      "puntos": [
+        "Todas recuperan el día 28",
+        "Vos hacés malabares con horarios",
+        "Nadie ve qué días hay lugar"
+      ]
+    },
+    "b": {
+      "etiqueta": "Calendario",
+      "puntos": [
+        "Cada alumna ve los días libres",
+        "Usa su crédito cuando conviene",
+        "La asistencia se reparte"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Cada una elige su día"
+  },
+  "captions": [
+    "En un taller de cerámica, diciembre es el mes de los recuperos: todas el día 28 y vos con el cuaderno en la mano.",
+    "Con el calendario, cada alumna ve los días libres y usa su crédito cuando le conviene. La asistencia se reparte en todo el mes.",
+    "Un crédito es una clase. Cada una elige el día que mejor le queda."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "ceramica",
+    "recuperos",
+    "diciembre",
+    "cierredeanio",
+    "creditos",
+    "calendario",
+    "clases",
+    "organizacion"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "clave": "138-chicos-y-adultos-en-arte",
+  "titulo": "Chicos y adultos, cada grupo en su horario",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "categorias",
+  "idea": "arte-chicos-y-adultos",
+  "hechos": [
+    "categorias-horario"
+  ],
+  "hooks": [
+    "¿Este horario es de chicos o de adultos?",
+    "Cada grupo reserva solo lo suyo",
+    "El taller de arte y sus mensajes"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Taller de arte",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Profe, ¿el sábado a la mañana es de chicos o de adultos?"
+      },
+      {
+        "de": "yo",
+        "texto": "De chicos. Ya te lo expliqué por mensaje ayer"
+      },
+      {
+        "de": "ellos",
+        "texto": "Perdón. ¿Y el de adultos cuál era?"
+      },
+      {
+        "de": "yo",
+        "texto": "Ahora lo resuelve la app con categorías"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y eso qué cambia?"
+      },
+      {
+        "de": "yo",
+        "texto": "Cada grupo puede reservar solo sus horarios"
+      },
+      {
+        "de": "ellos",
+        "texto": "O sea que ya no te escribo para preguntar"
+      }
+    ],
+    "remate": "Cada grupo reserva solo lo suyo"
+  },
+  "captions": [
+    "Un taller de arte pasa de explicar por mensaje qué horario es de chicos y cuál de adultos a que cada grupo reserve solo los suyos.",
+    "Con categorías se define qué grupo de alumnos puede reservar cada horario.",
+    "Compartilo con el taller que tiene grupos de edades distintas."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "arte",
+    "taller",
+    "categorias",
+    "chicos",
+    "adultos",
+    "humor",
+    "horarios",
+    "clases"
+  ]
+}

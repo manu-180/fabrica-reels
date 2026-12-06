@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "clave": "129-de-diciembre-a-enero",
+  "titulo": "¿Lo de diciembre se recupera en enero?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "cierre-de-anio",
+  "idea": "recuperar-diciembre-en-enero",
+  "hechos": [
+    "mes-activo"
+  ],
+  "ventana": {
+    "desde": "12-01",
+    "hasta": "12-31"
+  },
+  "hooks": [
+    "¿Se recupera en enero lo de diciembre?",
+    "La pregunta de fin de año",
+    "Recuperá antes de que cambie el mes"
+  ],
+  "voz": "¿Una clase de diciembre se recupera en enero? No, lo de diciembre se recupera en diciembre. Solo se puede reservar en clases del mes activo. Las del mes anterior ya no se recuperan. Por eso, recuperá antes de que cambie el mes.",
+  "contenido": {
+    "pregunta": "¿Una clase de diciembre se recupera en enero?",
+    "respuesta": "No, lo de diciembre se recupera en diciembre",
+    "claves": [
+      "Solo se reserva en el mes activo",
+      "Las del mes anterior ya no se recuperan",
+      "Recuperá antes de que cambie el mes"
+    ]
+  },
+  "captions": [
+    "Una pregunta que llega todos los diciembres: ¿lo que falté se recupera en enero? No.",
+    "Solo se puede reservar en clases del mes activo. Las del mes anterior ya no se recuperan.",
+    "Mandáselo a tus alumnos antes de que termine el mes."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "diciembre",
+    "enero",
+    "recuperos",
+    "mesactivo",
+    "creditos",
+    "clases",
+    "cierredeanio"
+  ]
+}

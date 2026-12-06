@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "clave": "131-antes-del-1-de-febrero",
+  "titulo": "Tres errores antes del 1 de febrero",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "inicio-de-clases",
+  "idea": "regresiva-1-de-febrero",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "capacidad-por-clase",
+    "categorias-horario"
+  ],
+  "ventana": {
+    "desde": "01-15",
+    "hasta": "01-31"
+  },
+  "hooks": [
+    "Tres errores antes del 1 de febrero",
+    "Que marzo te encuentre con todo listo",
+    "Lugares y grupos: definilos ahora"
+  ],
+  "voz": "Definir los lugares clase por clase. Definilos para todas las clases a la vez y ajustá por horario. Dejar los horarios abiertos a todos. Con categorías, cada grupo reserva los suyos. Esperar al día 1 para definir todo. Definilo antes y el mes nuevo se activa solo ese día.",
+  "contenido": {
+    "titulo": "Antes del 1 de febrero",
+    "errores": [
+      {
+        "error": "Definir los lugares clase por clase",
+        "arreglo": "Todas a la vez, con ajuste por horario"
+      },
+      {
+        "error": "Dejar los horarios abiertos a todos",
+        "arreglo": "Con categorías cada grupo reserva los suyos"
+      },
+      {
+        "error": "Esperar al día 1 para definir todo",
+        "arreglo": "Definilo antes y el mes nuevo se activa solo"
+      }
+    ]
+  },
+  "captions": [
+    "Falta poco para el 1 de febrero. Tres errores que conviene evitar para que marzo te encuentre con todo listo.",
+    "Los lugares de cada clase se definen para todas a la vez, con ajuste por horario. Y con categorías, cada grupo reserva solo sus horarios.",
+    "Guardalo para cuando te pongas a ordenar el mes."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "febrero",
+    "iniciodeclases",
+    "cupos",
+    "categorias",
+    "horarios",
+    "cambiodemes",
+    "organizacion"
+  ]
+}

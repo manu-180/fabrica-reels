@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "clave": "134-como-se-cobra",
+  "titulo": "¿Cómo se cobra Assistify?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "suscripcion",
+  "idea": "como-se-cobra-la-suscripcion",
+  "hechos": [
+    "cobro-en-pesos",
+    "sin-permanencia"
+  ],
+  "hooks": [
+    "¿Cómo se cobra Assistify?",
+    "El cobro, explicado sin vueltas",
+    "Cobro en pesos y sin permanencia"
+  ],
+  "voz": "¿Cómo se cobra Assistify? En pesos, por MercadoPago, al tipo de cambio del día. El cobro se procesa en pesos argentinos. Y podés cancelar en cualquier momento, sin permanencia. Así no te quedás atado a nada.",
+  "contenido": {
+    "pregunta": "¿Cómo se cobra Assistify?",
+    "respuesta": "En pesos, por MercadoPago, al tipo de cambio del día",
+    "claves": [
+      "Cobro en pesos argentinos",
+      "Se procesa por MercadoPago",
+      "Cancelás cuando quieras"
+    ]
+  },
+  "captions": [
+    "Una duda que nos llega seguido: cómo se cobra. En pesos argentinos, por MercadoPago, al tipo de cambio del día.",
+    "Se puede cancelar en cualquier momento, sin permanencia.",
+    "Guardalo por si alguien del taller te pregunta."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "cobro",
+    "mercadopago",
+    "sinpermanencia",
+    "suscripcion",
+    "pesos",
+    "preguntas",
+    "academias"
+  ]
+}

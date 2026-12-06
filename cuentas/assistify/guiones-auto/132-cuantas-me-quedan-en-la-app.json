@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "clave": "132-cuantas-me-quedan-en-la-app",
+  "titulo": "Cuántas clases me quedan, a la vista",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "cierre-de-anio",
+  "idea": "diciembre-cuantas-me-quedan",
+  "hechos": [
+    "mes-activo",
+    "un-credito-una-clase"
+  ],
+  "ventana": {
+    "desde": "11-15",
+    "hasta": "12-20"
+  },
+  "hooks": [
+    "Ese mensaje de diciembre ya no llega",
+    "Cada crédito es una clase, y se ve",
+    "Nadie te pregunta cuántas le quedan"
+  ],
+  "voz": "En diciembre, todas las alumnas preguntan lo mismo. Antes, las contabas a mano y contestabas una por una. Ahora cada crédito es una clase, y en la app aparece como clases disponibles. Eso sí: solo se reserva en el mes activo.",
+  "contenido": {
+    "negocio": {
+      "rubro": "gimnasio",
+      "nombre": "Box Fuerza Sur",
+      "lema": "Funcional en grupos chicos"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Preguntas en el grupo",
+        "Respuestas una por una",
+        "Clases anotadas a mano"
+      ]
+    },
+    "despues": {
+      "titular": "Ves tus clases disponibles",
+      "boton": "Ver mis clases",
+      "secciones": [
+        "Mis clases",
+        "Calendario",
+        "Historial"
+      ],
+      "pantallas": [
+        "misclases",
+        "calendario"
+      ]
+    }
+  },
+  "captions": [
+    "En diciembre todos preguntan cuántas clases les quedan. Antes, las contabas a mano. Ahora cada alumno lo ve en la app.",
+    "Un crédito es una clase: cada inscripción consume uno y en la app aparece como clases disponibles.",
+    "Recordales que solo se reserva en el mes activo."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "funcional",
+    "box",
+    "diciembre",
+    "creditos",
+    "clasesdisponibles",
+    "antesydespues",
+    "organizacion"
+  ]
+}

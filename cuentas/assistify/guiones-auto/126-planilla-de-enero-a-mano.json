@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "clave": "126-planilla-de-enero-a-mano",
+  "titulo": "La planilla de enero, a mano",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "cierre-de-anio",
+  "idea": "diciembre-planilla-de-enero",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "reinscripcion-fijas"
+  ],
+  "ventana": {
+    "desde": "12-01",
+    "hasta": "12-31"
+  },
+  "hooks": [
+    "Rearmando la planilla de enero a mano",
+    "Dos profes, un diciembre muy distinto",
+    "La planilla que ya no hace falta"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Vero · Pilates",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Sigo rearmando la planilla de enero a mano. Llevo tres hojas"
+      },
+      {
+        "de": "yo",
+        "texto": "¿Todavía con eso? Yo ya lo dejé"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Cómo que lo dejaste?"
+      },
+      {
+        "de": "yo",
+        "texto": "El mes nuevo se prepara solo y se activa el día 1"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y cada alumna en su horario?"
+      },
+      {
+        "de": "yo",
+        "texto": "Las reinscribe en sus clases fijas solita"
+      },
+      {
+        "de": "ellos",
+        "texto": "Voy a tirar las tres hojas"
+      }
+    ],
+    "remate": "El 1 arranca solo"
+  },
+  "captions": [
+    "Dos profes en diciembre: una rearma la planilla de enero a mano y la otra se lo cuenta con calma.",
+    "Con el cambio de mes automático, el próximo mes se prepara solo y se activa el día 1. Cada alumna queda en sus clases fijas.",
+    "Mandale este chat a la colega que todavía arma la planilla."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "humor",
+    "pilates",
+    "diciembre",
+    "enero",
+    "cambiodemes",
+    "horariosfijos",
+    "organizacion",
+    "clases"
+  ]
+}

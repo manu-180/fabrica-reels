@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "clave": "141-como-leer-el-historial",
+  "titulo": "Cómo se lee el historial de un alumno",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "historial",
+  "idea": "como-leer-el-historial",
+  "hechos": [
+    "historial-cancelaciones",
+    "historial-creditos"
+  ],
+  "hooks": [
+    "Cómo leer el historial de un alumno",
+    "Créditos y cancelaciones, a la vista",
+    "Qué dice el historial de tu alumno"
+  ],
+  "voz": "Así se lee el historial de un alumno. En créditos ves los que entraron, los que se descontaron y los que volvieron. En cancelaciones ves cada una marcada a tiempo o tardía. El historial lo deja a la vista.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Créditos",
+      "puntos": [
+        "Los que entraron",
+        "Los que se descontaron",
+        "Los que volvieron"
+      ]
+    },
+    "b": {
+      "etiqueta": "Cancelaciones",
+      "puntos": [
+        "Cada una queda registrada",
+        "Marcada a tiempo",
+        "O marcada tardía"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "El historial lo deja a la vista"
+  },
+  "captions": [
+    "En el historial de cada alumno ves los créditos que entraron, se descontaron o volvieron.",
+    "Y cada cancelación aparece como cancelación a tiempo o cancelación tardía.",
+    "Guardalo para la próxima vez que alguien discuta una clase."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "historial",
+    "creditos",
+    "cancelaciones",
+    "atiempo",
+    "tardia",
+    "profes",
+    "clases"
+  ]
+}

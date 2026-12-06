@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "clave": "143-errores-con-los-hermanos",
+  "titulo": "Hermanos en el taller: una cuenta familiar",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "familias",
+  "idea": "errores-con-los-hermanos",
+  "hechos": [
+    "familia-credito-vuelve",
+    "familia-una-cuenta"
+  ],
+  "hooks": [
+    "Tres líos con los hermanos del taller",
+    "Hijos en la misma clase, una cuenta",
+    "A qué saldo vuelve la clase"
+  ],
+  "voz": "Una cuenta suelta por chico y créditos separados. Y no sabés a qué saldo vuelve la clase. Ahora un padre o madre crea una cuenta y suma a cada hijo. Cada hijo tiene su perfil y su historial. Los créditos salen del saldo del titular. Si cancela a tiempo, vuelve ahí.",
+  "contenido": {
+    "negocio": {
+      "rubro": "estetica",
+      "nombre": "Estudio Calma",
+      "lema": "Yoga y pilates para toda la familia"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Una cuenta suelta por chico",
+        "Créditos separados por hijo",
+        "¿A qué saldo vuelve?"
+      ]
+    },
+    "despues": {
+      "titular": "Una cuenta para toda la familia",
+      "boton": "Agregar a mi hijo",
+      "secciones": [
+        "Mis hijos",
+        "Historial",
+        "Saldo"
+      ],
+      "pantallas": [
+        "inicio",
+        "reembolso"
+      ]
+    }
+  },
+  "captions": [
+    "Con hermanos en el taller, cada chico tenía su cuenta y su saldo. Ahora una cuenta de titular agrega a cada hijo.",
+    "Cada hijo tiene su perfil y su historial, pero los créditos salen del saldo del titular.",
+    "Cuando un hijo cancela a tiempo, el crédito vuelve al saldo del padre o la madre."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "familias",
+    "hermanos",
+    "hijos",
+    "creditos",
+    "yoga",
+    "antesydespues",
+    "clases"
+  ]
+}

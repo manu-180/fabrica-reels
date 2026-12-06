@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "clave": "140-cada-uno-su-color",
+  "titulo": "¿Cada alumno elige el color de su app?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "autogestion",
+  "idea": "cada-uno-su-color",
+  "hechos": [
+    "color-y-modo-oscuro"
+  ],
+  "hooks": [
+    "¿Tus alumnos eligen el color?",
+    "Modo oscuro para tus alumnos",
+    "Su app, con su color"
+  ],
+  "voz": "¿Cada alumno puede elegir el color de su app? Sí, y hay modo claro y oscuro. Cada alumno elige su color dentro de la app. Y si de noche le molesta la luz, pasa al modo oscuro. Un detalle chico que se nota.",
+  "contenido": {
+    "pregunta": "¿Cada alumno puede elegir el color de su app?",
+    "respuesta": "Sí, y hay modo claro y oscuro",
+    "claves": [
+      "Cada alumno elige su color",
+      "Hay modo claro",
+      "Y también modo oscuro"
+    ]
+  },
+  "captions": [
+    "Cada alumno elige su color dentro de la app, y hay modo claro y oscuro.",
+    "Un detalle chico que hace que la app se sienta suya.",
+    "Contale a tus alumnos que pueden cambiarlo."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "modooscuro",
+    "colores",
+    "alumnos",
+    "app",
+    "personalizar",
+    "preguntas",
+    "clases"
+  ]
+}

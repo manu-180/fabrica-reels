@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "144-hablarle-a-la-app",
+  "titulo": "¿Tus alumnos le pueden hablar a la app?",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "voz",
+  "idea": "le-pueden-hablar-a-la-app",
+  "hechos": [
+    "asistente-voz",
+    "voz-premium"
+  ],
+  "hooks": [
+    "¿Tus alumnos le pueden hablar a la app?",
+    "Hablarle a la app: mito o realidad",
+    "Cancelame la clase del martes"
+  ],
+  "voz": "Hay que escribirle todo a la app. Mentira: con el asistente de voz le hablás y podés decirle cancelame la clase del martes. Para ver mis clases hay que buscarlas. No: preguntás qué clases tengo esta semana. El asistente de voz viene en todos los planes. Tampoco: es exclusivo del plan Premium.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Hay que escribirle todo a la app",
+        "realidad": "Con el asistente de voz le hablás."
+      },
+      {
+        "mito": "Para ver mis clases hay que buscarlas",
+        "realidad": "Preguntás qué clases tengo esta semana."
+      },
+      {
+        "mito": "El asistente de voz viene en todos los planes",
+        "realidad": "Es exclusivo del plan Premium."
+      }
+    ]
+  },
+  "captions": [
+    "Con el asistente de voz se pueden decir cosas como cancelame la clase del martes o qué clases tengo esta semana.",
+    "El asistente de voz es exclusivo del plan Premium.",
+    "Mandáselo a un alumno que odia escribir."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "asistentedevoz",
+    "premium",
+    "voz",
+    "alumnos",
+    "mitos",
+    "clases",
+    "app"
+  ]
+}

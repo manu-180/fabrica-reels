@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "clave": "133-celular-y-calendario-web",
+  "titulo": "Celular para ellos, calendario web para vos",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "dispositivos",
+  "idea": "celular-o-compu",
+  "hechos": [
+    "panel-web-calendario",
+    "plataformas",
+    "que-es-assistify"
+  ],
+  "hooks": [
+    "Tu alumno, el celular; vos, la compu",
+    "Celular contra compu en tu taller",
+    "Cada uno mira desde su pantalla"
+  ],
+  "voz": "Tu alumno reserva, cancela y recupera sus clases desde el celular. Vos mirás la semana en el calendario del panel web. Funciona en Android, iOS, web y Windows. Cada uno desde su pantalla.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Tu alumno",
+      "puntos": [
+        "Reserva desde el celular",
+        "Cancela desde el celular",
+        "Recupera sus clases"
+      ]
+    },
+    "b": {
+      "etiqueta": "Vos",
+      "puntos": [
+        "Calendario web para la semana",
+        "Administrás horarios y alumnos",
+        "Panel web desde la compu"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Cada uno desde su pantalla"
+  },
+  "captions": [
+    "Tu alumno reserva, cancela y recupera desde el celular. Vos mirás la semana en el calendario web.",
+    "Funciona en Android, iOS, web y Windows.",
+    "Cada uno en la pantalla que le queda cómoda."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "celular",
+    "calendarioweb",
+    "android",
+    "ios",
+    "windows",
+    "reservas",
+    "clases",
+    "organizacion"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "clave": "142-errores-al-probar",
+  "titulo": "Tres errores al probar una app para tu taller",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "prueba-gratis",
+  "idea": "errores-al-probar",
+  "hechos": [
+    "codigo-invitacion",
+    "horarios-una-vez",
+    "soporte-whatsapp"
+  ],
+  "hooks": [
+    "Tres errores al probar una app",
+    "Probala bien: lo que casi nadie hace",
+    "Antes de decidir, evitá estos errores"
+  ],
+  "voz": "No cargar tus horarios reales. Cargalos una sola vez y Assistify crea todas las clases del mes. Probarla sin tus alumnos. Pasales el código de invitación y se unen al taller. Quedarte trabado sin escribir al soporte. El soporte es directo por WhatsApp.",
+  "contenido": {
+    "titulo": "Errores al probar una app",
+    "errores": [
+      {
+        "error": "No cargar tus horarios reales",
+        "arreglo": "Cargalos una vez y se arman las clases del mes"
+      },
+      {
+        "error": "Probarla sin tus alumnos",
+        "arreglo": "Pasales el código de invitación del taller"
+      },
+      {
+        "error": "Quedarte trabado sin escribir al soporte",
+        "arreglo": "El soporte es directo por WhatsApp"
+      }
+    ]
+  },
+  "captions": [
+    "Tres errores al probar una app para tu taller, y cómo evitarlos.",
+    "Cargás los horarios fijos una sola vez y Assistify crea todas las clases del mes. El alumno se une con el código de invitación.",
+    "Si te trabás, el soporte es directo por WhatsApp."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "probar",
+    "horarios",
+    "codigodeinvitacion",
+    "soporte",
+    "organizacion",
+    "clases",
+    "academias"
+  ]
+}

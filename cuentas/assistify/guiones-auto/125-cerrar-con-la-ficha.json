@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "clave": "125-cerrar-con-la-ficha",
+  "titulo": "Cerrar diciembre con la ficha de cada alumno",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "cierre-de-anio",
+  "idea": "cerrar-con-cuaderno-o-con-ficha",
+  "hechos": [
+    "ficha-alumno",
+    "historial-creditos",
+    "pagos-al-dia"
+  ],
+  "ventana": {
+    "desde": "12-01",
+    "hasta": "12-20"
+  },
+  "hooks": [
+    "¿Cómo cerrás diciembre en tu taller?",
+    "Cuaderno o ficha: ¿con cuál cerrás?",
+    "Quién debe el mes, a la vista"
+  ],
+  "voz": "¿Cómo cerrás diciembre, con el cuaderno o con la ficha? Con la ficha de cada alumno. Ahí ves los créditos disponibles y las clases tomadas. Cada alumno ve lo que entró, lo que se descontó y lo que volvió. Y vos ves quién está al día con el mes.",
+  "contenido": {
+    "pregunta": "¿Cómo cerrás diciembre, con el cuaderno o con la ficha?",
+    "respuesta": "Con la ficha de cada alumno",
+    "claves": [
+      "Créditos disponibles y clases tomadas",
+      "Ingresos, descuentos y reintegros",
+      "Quién está al día con el mes"
+    ]
+  },
+  "captions": [
+    "Cerrar el año con el cuaderno es adivinar. Con la ficha de cada alumno, lo ves: créditos disponibles, clases tomadas e historial.",
+    "La ficha de pagos te muestra si cada alumno está al día con el mes o si lo debe.",
+    "Cada alumno ve en su app lo que entró, lo que se descontó y lo que volvió. Guardalo para el cierre."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "diciembre",
+    "cierredeanio",
+    "creditos",
+    "pagos",
+    "organizacion",
+    "clases",
+    "academias"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "135-dos-sedes-una-app",
+  "titulo": "¿Dos sedes, dos cuentas? No",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "planes",
+  "idea": "dos-sedes-dos-cuentas",
+  "hechos": [
+    "multitaller-premium"
+  ],
+  "hooks": [
+    "¿Das clases en dos lugares?",
+    "Dos sedes y una sola app",
+    "Tres errores si tenés más de una sede"
+  ],
+  "voz": "Abrir una cuenta por cada sede. En Premium manejás todas tus sedes en una sola app. Llevar un cuaderno por cada taller. Todos tus talleres, en un solo lugar. Creer que dos lugares piden dos apps. En Premium alcanza con una.",
+  "contenido": {
+    "titulo": "Si das clases en dos lugares",
+    "errores": [
+      {
+        "error": "Abrir una cuenta por cada sede",
+        "arreglo": "En Premium, todas tus sedes en una app"
+      },
+      {
+        "error": "Llevar un cuaderno por cada taller",
+        "arreglo": "Todos tus talleres, en un solo lugar"
+      },
+      {
+        "error": "Creer que dos lugares piden dos apps",
+        "arreglo": "En Premium alcanza con una"
+      }
+    ]
+  },
+  "captions": [
+    "¿Das clases en dos lugares y pensás que necesitás dos cuentas? No.",
+    "En Premium se manejan todos los talleres o sedes en una sola app.",
+    "Mandáselo a la colega que da clases en más de un lugar."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "premium",
+    "sedes",
+    "multitaller",
+    "planes",
+    "unasolaapp",
+    "organizacion",
+    "clases"
+  ]
+}

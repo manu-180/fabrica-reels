@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "clave": "139-aviso-de-cada-cancelacion",
+  "titulo": "Te enterás de cada cancelación",
+  "categoria": "negocio",
+  "formato": "explicador",
+  "tema": "avisos",
+  "idea": "aviso-con-detalle",
+  "hechos": [
+    "aviso-al-profe"
+  ],
+  "hooks": [
+    "Una alumna cancela y vos ya sabés",
+    "El aviso llega con el detalle",
+    "Cancelaciones sin enterarte tarde"
+  ],
+  "voz": "Una alumna cancela a la noche. Antes, te enterabas tarde. Assistify te avisa cada vez que un alumno cancela o se inscribe. El aviso trae el detalle de la clase. Así sabés qué clase cambió. Y no tenés que preguntarle a nadie.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "cancela a la noche",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Cancela a la noche"
+        }
+      },
+      {
+        "frase": "cancela o se inscribe",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Tu alumno",
+            "items": [
+              "Cancela",
+              "O se inscribe"
+            ]
+          },
+          "der": {
+            "titulo": "Vos",
+            "items": [
+              "Te llega el aviso",
+              "Sin preguntar"
+            ]
+          }
+        }
+      },
+      {
+        "frase": "el detalle de la clase",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Con el detalle de la clase"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Una alumna cancela y vos te enterás en el momento. Assistify avisa cada cancelación y cada inscripción.",
+    "El aviso trae el detalle de la clase. No hace falta preguntar.",
+    "Guardalo para cuando contestes mensajes a la noche."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "avisos",
+    "cancelaciones",
+    "inscripciones",
+    "profes",
+    "clases",
+    "organizacion",
+    "humor"
+  ]
+}

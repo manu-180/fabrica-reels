@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "137-sirve-para-piano",
+  "titulo": "¿Sirve para clases de piano?",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "rubros",
+  "idea": "sirve-para-piano",
+  "hechos": [
+    "rubros-que-sirve"
+  ],
+  "hooks": [
+    "¿Sirve para clases de música?",
+    "Piano, yoga o teatro: sirve igual",
+    "Tres mitos sobre qué rubro sirve"
+  ],
+  "voz": "Una app de turnos no sirve para clases de música. Mentira: sirve para cualquier clase por turnos. Esto es solo para yoga. Tampoco: sirve para idiomas, danza, arte, pilates y teatro. Mi rubro es muy distinto. No: si manejás clases por turnos, te sirve.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Una app de turnos no sirve para clases de música",
+        "realidad": "Sirve para cualquier clase por turnos."
+      },
+      {
+        "mito": "Esto es solo para yoga",
+        "realidad": "También para idiomas, danza, arte, pilates y teatro."
+      },
+      {
+        "mito": "Mi rubro es muy distinto",
+        "realidad": "Si manejás clases por turnos, te sirve."
+      }
+    ]
+  },
+  "captions": [
+    "Una profe de piano pregunta si sirve para música. Sí, y para cerámica, yoga, idiomas, danza, arte, pilates, teatro y más.",
+    "Sirve para cualquiera que maneje clases por turnos.",
+    "Mandáselo a esa colega que dice que su rubro es distinto."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "piano",
+    "musica",
+    "yoga",
+    "danza",
+    "teatro",
+    "rubros",
+    "clases",
+    "mitos"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "clave": "128-mitos-de-diciembre-en-el-taller",
+  "titulo": "Tres mitos de diciembre en el taller",
+  "categoria": "mito",
+  "formato": "lista-de-errores",
+  "tema": "cierre-de-anio",
+  "idea": "mitos-de-diciembre",
+  "hechos": [
+    "feriados",
+    "pagos-al-dia",
+    "recuperos-repartidos"
+  ],
+  "ventana": {
+    "desde": "11-20",
+    "hasta": "12-20"
+  },
+  "hooks": [
+    "Tres mitos de diciembre en tu taller",
+    "Esto de diciembre no es así",
+    "Diciembre: lo que se cree y no es"
+  ],
+  "voz": "Dejar que reserven un día sin clase. Marcalo y queda bloqueado. Creer que los recuperos se amontonan. Cada uno usa sus créditos cuando le conviene. Suponer que nadie sabe quién debe. La ficha de pagos te dice quién está al día con el mes.",
+  "contenido": {
+    "titulo": "Mitos de diciembre",
+    "errores": [
+      {
+        "error": "Dejar que reserven un día sin clase",
+        "arreglo": "Marcalo y queda bloqueado para reservas"
+      },
+      {
+        "error": "Creer que los recuperos se amontonan",
+        "arreglo": "Cada uno usa sus créditos cuando le conviene"
+      },
+      {
+        "error": "Suponer que nadie sabe quién debe",
+        "arreglo": "La ficha de pagos dice quién está al día"
+      }
+    ]
+  },
+  "captions": [
+    "Tres mitos de diciembre en el taller, y cómo se resuelve cada uno.",
+    "Los días que no se trabaja se marcan y quedan bloqueados para nuevas reservas. Nadie anota una clase que no existe.",
+    "Los alumnos ven la disponibilidad real y reparten la asistencia en todo el mes. Y la ficha de pagos dice quién debe."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "diciembre",
+    "mitos",
+    "cierredeanio",
+    "feriados",
+    "recuperos",
+    "pagos",
+    "clases",
+    "organizacion"
+  ]
+}

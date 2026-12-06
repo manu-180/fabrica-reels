@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "clave": "130-marcar-dias-sin-clase",
+  "titulo": "Marcá los días sin clase antes del 1",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "cierre-de-anio",
+  "idea": "regresiva-1-de-enero",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "feriados"
+  ],
+  "ventana": {
+    "desde": "12-10",
+    "hasta": "12-31"
+  },
+  "hooks": [
+    "Antes del 1 de enero, marcá esto",
+    "Días sin clase: marcados o no",
+    "El verano del taller, listo a tiempo"
+  ],
+  "voz": "Se acerca el 1 de enero. Sin marcar el verano, alguien reserva un día sin clase. Con los días marcados, quedan bloqueados para reservar. El mes nuevo se prepara solo y se activa el día 1. Marcá los días sin clase antes del 1.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Sin marcar",
+      "puntos": [
+        "Alguien reserva un día sin clase",
+        "El mes nuevo se activa igual",
+        "Lo arreglás sobre la marcha"
+      ]
+    },
+    "b": {
+      "etiqueta": "Marcados antes",
+      "puntos": [
+        "Los días sin clase, marcados",
+        "Quedan bloqueados para reservar",
+        "El mes nuevo se prepara solo"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Marcá los días sin clase antes del 1"
+  },
+  "captions": [
+    "Se viene el 1 de enero. Marcá los días sin clase del verano antes de que el mes nuevo se active.",
+    "Los días que no se trabaja quedan bloqueados para nuevas reservas. Nadie se anota en una clase que no hay.",
+    "El mes nuevo se prepara solo. Vos dejá listos los días libres."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "enero",
+    "verano",
+    "feriados",
+    "cambiodemes",
+    "calendario",
+    "diciembre",
+    "clases",
+    "organizacion"
+  ]
+}
