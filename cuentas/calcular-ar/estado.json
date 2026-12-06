@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-06T15:53:32.352Z",
+  "actualizado": "2026-12-06T15:53:33.953Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1504,6 +1504,24 @@
           }
         }
       ]
+    },
+    "2026-12-07-007-chat-amiga-vacaciones": {
+      "id": "2026-12-07-007-chat-amiga-vacaciones",
+      "clave": "007-chat-amiga-vacaciones",
+      "idea": null,
+      "tema": "vacaciones",
+      "fecha": "2026-12-07",
+      "titulo": "Siete años y 14 días de vacaciones",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
