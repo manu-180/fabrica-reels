@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-07T17:51:05.911Z",
+  "actualizado": "2026-12-07T18:13:59.177Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1683,9 +1683,9 @@
       "ronda": 0,
       "slot": 0,
       "producido_at": null,
-      "error": "Gemini gemini-2.5-flash-preview-tts: HTTP 401 {   \"error\": {     \"code\": 401,",
-      "falla": "general",
-      "intentos": 2,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 3,
       "voz": null,
       "variantes": []
     },
