@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-07T16:51:07.096Z",
+  "actualizado": "2026-12-07T16:53:16.428Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1691,9 +1691,9 @@
       "ronda": 0,
       "slot": 0,
       "producido_at": null,
-      "error": "Gemini gemini-2.5-flash-preview-tts: HTTP 401 {   \"error\": {     \"code\": 401,",
-      "falla": "general",
-      "intentos": 1,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 2,
       "voz": null,
       "variantes": []
     },
