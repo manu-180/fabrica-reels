@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-07T17:51:11.783Z",
+  "actualizado": "2026-12-07T17:51:28.344Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1364,9 +1364,9 @@
       "ronda": 0,
       "slot": 0,
       "producido_at": null,
-      "error": "ElevenLabs no alcanza: faltan 77 caracteres y quedan 13",
-      "falla": "general",
-      "intentos": 2,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 3,
       "voz": null,
       "variantes": []
     }
