@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-07T15:51:58.910Z",
+  "actualizado": "2026-12-07T15:54:05.443Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1656,6 +1656,24 @@
           }
         }
       ]
+    },
+    "2026-12-08-124-cuaderno-contra-calendario": {
+      "id": "2026-12-08-124-cuaderno-contra-calendario",
+      "clave": "124-cuaderno-contra-calendario",
+      "idea": "ceramica-diciembre-sin-cuaderno",
+      "tema": "cierre-de-anio",
+      "fecha": "2026-12-08",
+      "titulo": "Recuperos: cuaderno o calendario",
+      "categoria": "comparacion",
+      "formato": "comparador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
