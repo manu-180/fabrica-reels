@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-07T02:52:11.354Z",
+  "actualizado": "2026-12-07T10:33:10.316Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1273,8 +1273,8 @@
               "error_publicar": "Meta 10/2207081: Application does not have permission for this action",
               "clase_error": "permiso-trial",
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-07T10:33:10.314Z",
+              "motivo_descarte": "no salió el 2026-12-06",
               "metricas": null,
               "metricas_72h": null
             },
@@ -1390,8 +1390,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-07T10:33:10.314Z",
+              "motivo_descarte": "no salió el 2026-12-06",
               "metricas": null,
               "metricas_72h": null
             },
