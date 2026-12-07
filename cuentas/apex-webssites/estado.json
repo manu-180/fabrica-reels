@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-07T17:51:28.344Z",
+  "actualizado": "2026-12-07T17:51:32.330Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9,12 +9,7 @@
     "disponible": false,
     "motivo": "el token no tiene instagram_manage_insights (Meta 10: (#10) Application does not have permission for this action)"
   },
-  "destinos_apagados": {
-    "prueba": {
-      "motivo": "Meta rechaza los reels de prueba en esta cuenta: Meta 10/2207081: Application does not have permission for this action",
-      "at": "2026-12-07T17:51:07.554Z"
-    }
-  },
+  "destinos_apagados": {},
   "rampa": null,
   "saltados": {},
   "creativos": {
@@ -93,7 +88,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -224,7 +219,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -337,7 +332,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -450,7 +445,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -559,7 +554,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -672,7 +667,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -785,7 +780,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -884,7 +879,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -960,7 +955,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1055,7 +1050,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1131,7 +1126,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-07T17:51:11.123Z",
+                "medido_at": "2026-12-07T14:51:01.474Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1224,8 +1219,8 @@
               "ig_media_id": null,
               "permalink": null,
               "publicado_at": null,
-              "error_publicar": "Meta 10/2207081: Application does not have permission for this action",
-              "clase_error": "permiso-trial",
+              "error_publicar": null,
+              "clase_error": null,
               "intentos_publicar": 0,
               "descartada_at": null,
               "motivo_descarte": null,
@@ -1364,8 +1359,8 @@
       "ronda": 0,
       "slot": 0,
       "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
+      "error": "ElevenLabs no alcanza: faltan 77 caracteres y quedan 13",
+      "falla": "general",
       "intentos": 3,
       "voz": null,
       "variantes": []
