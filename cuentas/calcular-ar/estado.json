@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-07T15:52:37.773Z",
+  "actualizado": "2026-12-07T15:54:15.524Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1678,6 +1678,24 @@
           }
         }
       ]
+    },
+    "2026-12-08-008-horas-extras-recargo": {
+      "id": "2026-12-08-008-horas-extras-recargo",
+      "clave": "008-horas-extras-recargo",
+      "idea": null,
+      "tema": "horas-extras",
+      "fecha": "2026-12-08",
+      "titulo": "Cuánto se paga una hora extra",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
