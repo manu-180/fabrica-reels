@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-07T16:51:08.825Z",
+  "actualizado": "2026-12-07T16:51:28.302Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1359,9 +1359,9 @@
       "ronda": 0,
       "slot": 0,
       "producido_at": null,
-      "error": "ElevenLabs HTTP 401 quota_exceeded",
-      "falla": "general",
-      "intentos": 1,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 2,
       "voz": null,
       "variantes": []
     }
