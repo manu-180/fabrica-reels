@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-07T15:54:09.384Z",
+  "actualizado": "2026-12-07T15:54:11.057Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1671,6 +1671,24 @@
       "producido_at": null,
       "error": "Gemini gemini-2.5-flash-preview-tts: HTTP 401 {   \"error\": {     \"code\": 401,",
       "falla": "general",
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
+    },
+    "2026-12-08-125-cerrar-con-la-ficha": {
+      "id": "2026-12-08-125-cerrar-con-la-ficha",
+      "clave": "125-cerrar-con-la-ficha",
+      "idea": "cerrar-con-cuaderno-o-con-ficha",
+      "tema": "cierre-de-anio",
+      "fecha": "2026-12-08",
+      "titulo": "Cerrar diciembre con la ficha de cada alumno",
+      "categoria": "pregunta",
+      "formato": "pregunta",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
       "intentos": 1,
       "voz": null,
       "variantes": []
