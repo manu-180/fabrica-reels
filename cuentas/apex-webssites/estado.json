@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-07T16:51:31.909Z",
+  "actualizado": "2026-12-07T17:51:07.554Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9,7 +9,12 @@
     "disponible": false,
     "motivo": "el token no tiene instagram_manage_insights (Meta 10: (#10) Application does not have permission for this action)"
   },
-  "destinos_apagados": {},
+  "destinos_apagados": {
+    "prueba": {
+      "motivo": "Meta rechaza los reels de prueba en esta cuenta: Meta 10/2207081: Application does not have permission for this action",
+      "at": "2026-12-07T17:51:07.554Z"
+    }
+  },
   "rampa": null,
   "saltados": {},
   "creativos": {
@@ -1219,8 +1224,8 @@
               "ig_media_id": null,
               "permalink": null,
               "publicado_at": null,
-              "error_publicar": null,
-              "clase_error": null,
+              "error_publicar": "Meta 10/2207081: Application does not have permission for this action",
+              "clase_error": "permiso-trial",
               "intentos_publicar": 0,
               "descartada_at": null,
               "motivo_descarte": null,
