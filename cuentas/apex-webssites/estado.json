@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-08T15:51:35.080Z",
+  "actualizado": "2026-12-08T15:53:00.391Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -224,7 +224,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -337,7 +337,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -450,7 +450,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -559,7 +559,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -672,7 +672,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -785,7 +785,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -898,7 +898,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -974,7 +974,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1069,7 +1069,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1145,7 +1145,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1262,7 +1262,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1356,7 +1356,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:14.986Z",
+                "medido_at": "2026-12-08T14:51:05.406Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1423,12 +1423,141 @@
       "formato": "antes-despues",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-08T15:53:00.391Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 114,
+        "caracteres_cache": 456
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "antes-despues",
+            "layout": "web",
+            "motivo": "grilla",
+            "paleta": "crema",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "crema-tipografico",
+            "color": "neutro",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · web · crema · grilla · acústica 1 · viñeta",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-09/2026-12-09-011-peluqueria-antes-despues-0-reel-85955331.mp4",
+          "video_historia_url": null,
+          "duracion_s": 23,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Photos of your work sell better than any description. Put them right at the top, nice and big, and keep the booking button one tap away.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-09T22:44:03.000Z",
+              "vence": "2026-12-10T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-10T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        },
+        {
+          "indice": 1,
+          "hook": 1,
+          "firma": {
+            "formato": "antes-despues",
+            "layout": "web",
+            "motivo": "grilla",
+            "paleta": "crema",
+            "hook": 1,
+            "musica": "tech-house-1",
+            "cierre": "crema-tipografico",
+            "color": "mate",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 2 · web · crema · grilla · mate · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-09/2026-12-09-011-peluqueria-antes-despues-1-reel-4008169a.mp4",
+          "video_historia_url": null,
+          "duracion_s": 22.933,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Your clients remember to book at night, phone in hand. If you only take appointments by phone during business hours, that booking is gone.\n\n#website #smallbusiness #smallbusinessowner #entrepreneur #digitalmarketing\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-09T23:03:37.000Z",
+              "vence": "2026-12-10T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-10T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
