@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-08T02:51:11.060Z",
+  "actualizado": "2026-12-08T11:18:42.010Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1523,8 +1523,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-08T11:18:42.008Z",
+              "motivo_descarte": "no salió el 2026-12-07",
               "metricas": null,
               "metricas_72h": null
             },
@@ -1640,8 +1640,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-08T11:18:42.008Z",
+              "motivo_descarte": "no salió el 2026-12-07",
               "metricas": null,
               "metricas_72h": null
             },
