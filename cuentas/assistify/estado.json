@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-08T15:51:18.369Z",
+  "actualizado": "2026-12-08T15:53:01.820Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1746,6 +1746,24 @@
       "error": "Gemini gemini-2.5-flash-preview-tts: HTTP 401 {   \"error\": {     \"code\": 401,",
       "falla": "general",
       "intentos": 3,
+      "voz": null,
+      "variantes": []
+    },
+    "2026-12-09-124-cuaderno-contra-calendario": {
+      "id": "2026-12-09-124-cuaderno-contra-calendario",
+      "clave": "124-cuaderno-contra-calendario",
+      "idea": "ceramica-diciembre-sin-cuaderno",
+      "tema": "cierre-de-anio",
+      "fecha": "2026-12-09",
+      "titulo": "Recuperos: cuaderno o calendario",
+      "categoria": "comparacion",
+      "formato": "comparador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
       "voz": null,
       "variantes": []
     }
