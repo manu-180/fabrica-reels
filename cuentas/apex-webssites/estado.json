@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-08T15:51:16.056Z",
+  "actualizado": "2026-12-08T15:51:35.080Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1409,6 +1409,24 @@
       "error": "ElevenLabs no alcanza: faltan 77 caracteres y quedan 13",
       "falla": "general",
       "intentos": 3,
+      "voz": null,
+      "variantes": []
+    },
+    "2026-12-09-011-peluqueria-antes-despues": {
+      "id": "2026-12-09-011-peluqueria-antes-despues",
+      "clave": "011-peluqueria-antes-despues",
+      "idea": null,
+      "tema": "antes-despues",
+      "fecha": "2026-12-09",
+      "titulo": "A hair salon's website, before and after",
+      "categoria": "negocio",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
       "voz": null,
       "variantes": []
     }
