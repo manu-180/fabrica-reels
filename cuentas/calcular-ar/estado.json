@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-08T15:51:27.285Z",
+  "actualizado": "2026-12-08T16:01:06.822Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1740,6 +1740,24 @@
       "error": "Gemini gemini-2.5-flash-preview-tts: HTTP 401 {   \"error\": {     \"code\": 401,",
       "falla": "general",
       "intentos": 3,
+      "voz": null,
+      "variantes": []
+    },
+    "2026-12-09-008-horas-extras-recargo": {
+      "id": "2026-12-09-008-horas-extras-recargo",
+      "clave": "008-horas-extras-recargo",
+      "idea": null,
+      "tema": "horas-extras",
+      "fecha": "2026-12-09",
+      "titulo": "Cuánto se paga una hora extra",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
       "voz": null,
       "variantes": []
     }
