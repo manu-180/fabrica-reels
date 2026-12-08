@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-08T16:01:06.822Z",
+  "actualizado": "2026-12-08T16:03:35.436Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -206,7 +206,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -319,7 +319,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -432,7 +432,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -545,7 +545,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -658,7 +658,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -771,7 +771,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -884,7 +884,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -997,7 +997,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1110,7 +1110,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1205,7 +1205,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1322,7 +1322,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -1439,7 +1439,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -1556,7 +1556,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 3,
@@ -1669,7 +1669,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-08T15:51:26.070Z",
+                "medido_at": "2026-12-08T14:51:10.877Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1754,12 +1754,79 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-08T16:03:35.436Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 298,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "hoja",
+            "motivo": "cuaderno",
+            "paleta": "noche",
+            "hook": 0,
+            "musica": "tech-house-1",
+            "cierre": "noche-tipografico",
+            "color": "frio",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · noche · cuaderno · frío · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-09/2026-12-09-008-horas-extras-recargo-0-reel-c485c96c.mp4",
+          "video_historia_url": null,
+          "duracion_s": 27.5,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Desde la reforma laboral de 2026, las horas extra se pueden compensar con francos o banco de horas, pero tiene que estar acordado por escrito.\n\n#horasextras #sueldo #recibodesueldo #reformalaboral #trabajo\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-09T17:13:27.000Z",
+              "vence": "2026-12-10T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-10T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
