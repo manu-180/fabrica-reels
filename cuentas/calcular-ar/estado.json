@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-08T16:03:35.436Z",
+  "actualizado": "2026-12-08T16:03:36.971Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1827,6 +1827,24 @@
           }
         }
       ]
+    },
+    "2026-12-09-009-aguinaldo-mitos": {
+      "id": "2026-12-09-009-aguinaldo-mitos",
+      "clave": "009-aguinaldo-mitos",
+      "idea": null,
+      "tema": "aguinaldo",
+      "fecha": "2026-12-09",
+      "titulo": "Tres mitos del aguinaldo",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
