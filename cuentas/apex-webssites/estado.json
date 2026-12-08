@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-08T02:51:12.955Z",
+  "actualizado": "2026-12-08T02:51:49.986Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1347,9 +1347,9 @@
               "vence": "2026-12-08T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": "17924350539263079",
-              "ig_media_id": null,
-              "permalink": null,
-              "publicado_at": null,
+              "ig_media_id": "18158123623539843",
+              "permalink": "https://www.instagram.com/reel/Dgq-PQ0hRRn/",
+              "publicado_at": "2026-12-08T02:51:49.985Z",
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
@@ -1371,8 +1371,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-08T02:51:49.985Z",
+              "motivo_descarte": "la anterior salió después de las 23: una historia a esa hora no la ve nadie",
               "metricas": null,
               "metricas_72h": null
             }
