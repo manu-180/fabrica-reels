@@ -286,7 +286,7 @@ export async function publicarCuenta({ cuenta, estado: inicial, ahora = new Date
     if (ref.destino === 'historia') return contenedorHistoria(ref, video, historias)
     /** @type {Record<string, string>} */
     const como = ref.destino === 'normal' ? { share_to_feed: String(cuenta.destinos.normal.share_to_feed) } : { trial_params: JSON.stringify({ graduation_strategy: cuenta.destinos.prueba.trial }) }
-    const c = await graph.llamar('POST', `/${igUser}/media`, { media_type: 'REELS', video_url: video, caption: pub.caption, ...como })
+    const c = await graph.llamar('POST', `/${igUser}/media`, { media_type: 'REELS', video_url: video, caption: pub.caption, ...como, is_ai_generated: 'true' })
     tocar(ref, { ig_container_id: String(c.id) })
     await guardarYa()
     return String(c.id)
@@ -318,7 +318,7 @@ export async function publicarCuenta({ cuenta, estado: inicial, ahora = new Date
     /** @type {any} */
     let c
     try {
-      c = await graph.llamar('POST', `/${igUser}/media`, { media_type: 'STORIES', video_url: video })
+      c = await graph.llamar('POST', `/${igUser}/media`, { media_type: 'STORIES', video_url: video, is_ai_generated: 'true' })
     } catch (e) {
       if (!(e instanceof ErrorGraph && e.transitorio)) tocar(ref, { creando_at: pub.creando_at ?? null })
       throw e

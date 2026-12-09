@@ -11,3 +11,5 @@ Antes de tocar nada: `docs/decisiones/fabrica.md` (el diseño) y `docs/CONTRATO.
 - Toda cifra de un guion sale de `cuentas/<id>/hechos.json` (o de las ideas con su `archivo:línea`);
   el revisor estricto descarta el resto.
 - Tests: `node --test "nucleo/**/*.test.mjs" "formatos/**/*.test.mjs"`.
+
+- **Todo lo que se publica lleva `is_ai_generated: true`** (2026-12-09): voz y fotos hechas con IA; desde el 2026-12-02 Instagram deja de recomendar lo que no viene etiquetado y puede frenar la cuenta entera. Un publicador nuevo también la manda.

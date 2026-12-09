@@ -130,7 +130,7 @@ export async function espejar({ cuenta, config, estado: inicial, igUser, token, 
     await tocar(reel.id, { creando_at: ahora.toISOString(), ig_container_id: null, publicado_at: null, historia_id: null, de_feed: reel.feed, descartada_at: null, error: null })
     try {
       // Meta no acepta la media_url de su propio CDN como video_url (2207076): se sube el archivo.
-      const c = await graph.llamar('POST', `/${igUser}/media`, { media_type: 'STORIES', upload_type: 'resumable' })
+      const c = await graph.llamar('POST', `/${igUser}/media`, { media_type: 'STORIES', upload_type: 'resumable', is_ai_generated: 'true' })
       await tocar(reel.id, { ig_container_id: String(c.id) })
       const subida = await f(String(c.uri), { method: 'POST', headers: { authorization: `OAuth ${token}`, offset: '0', file_size: String(video.length) }, body: video, signal: AbortSignal.timeout(300_000) })
       if (!subida.ok) throw new ErrorGraph(`la subida respondió HTTP ${subida.status}`, { http: subida.status })

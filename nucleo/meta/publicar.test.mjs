@@ -200,7 +200,7 @@ test('historia: el mp4 de historia como STORIES, sin caption; el contenedor se p
   const r = await publicarCuenta({ cuenta: cuentaWeb(), estado: estadoCon('prueba-web', [c]), ahora: AHORA, env: ENV_WEB, fetch: g.fetch, espera: sinEspera, reloj: () => AHORA, guardar: (/** @type {any} */ x) => guardados.push(structuredClone(x)) })
   assert.deepEqual(r.publicadas, [`${ID}/0/historia`])
   const [creado] = g.llamadas.filter((l) => l.metodo === 'POST' && l.ruta === '/178/media')
-  assert.deepEqual(creado?.params, { media_type: 'STORIES', video_url: 'https://x.public.blob.vercel-storage.com/videos/h.mp4' })
+  assert.deepEqual(creado?.params, { media_type: 'STORIES', video_url: 'https://x.public.blob.vercel-storage.com/videos/h.mp4', is_ai_generated: 'true' })
   const antesDePedir = guardados.find((x) => pub(x, 'historia').creando_at && !pub(x, 'historia').ig_container_id)
   assert.ok(antesDePedir, 'creando_at guardado antes del POST')
 })
