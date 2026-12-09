@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-09T15:51:06.813Z",
+  "actualizado": "2026-12-09T15:51:36.800Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1586,6 +1586,24 @@
           }
         }
       ]
+    },
+    "2026-12-10-012-candadito-https": {
+      "id": "2026-12-10-012-candadito-https",
+      "clave": "012-candadito-https",
+      "idea": null,
+      "tema": "seguridad",
+      "fecha": "2026-12-10",
+      "titulo": "The little padlock on your website and why it matters",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
