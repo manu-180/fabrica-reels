@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-09T15:51:36.800Z",
+  "actualizado": "2026-12-09T15:55:22.739Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -224,7 +224,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -337,7 +337,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -450,7 +450,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -559,7 +559,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -672,7 +672,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -785,7 +785,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -898,7 +898,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -988,7 +988,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1097,7 +1097,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1173,7 +1173,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1290,7 +1290,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1384,7 +1384,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-09T15:51:05.861Z",
+                "medido_at": "2026-12-09T14:51:13.933Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1598,12 +1598,141 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-09T15:55:22.739Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 347,
+        "caracteres_cache": 264
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "pantallas",
+            "motivo": "luz",
+            "paleta": "crema",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "crema-tipografico",
+            "color": "calido",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · pantallas · crema · luz · cálido · acústica 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-10/2026-12-10-012-candadito-https-0-reel-d56d68ff.mp4",
+          "video_historia_url": null,
+          "duracion_s": 24.633,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Since 2018, Chrome has flagged websites without HTTPS as not secure. If yours still doesn't have it, your customers see the warning before they see your products.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-10T18:46:08.000Z",
+              "vence": "2026-12-11T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-11T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        },
+        {
+          "indice": 1,
+          "hook": 1,
+          "firma": {
+            "formato": "explicador",
+            "layout": "pantallas",
+            "motivo": "grilla",
+            "paleta": "crema",
+            "hook": 1,
+            "musica": "acustica-2",
+            "cierre": "crema-tipografico",
+            "color": "neutro",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 2 · pantallas · crema · grilla · acústica 2 · grano",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-10/2026-12-10-012-candadito-https-1-reel-0444ff37.mp4",
+          "video_historia_url": null,
+          "duracion_s": 24.833,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "The little padlock next to the address means your website uses HTTPS: whatever your customers type, like their phone number or email, travels encrypted. Without it, the browser warns them your site isn't secure.\n\n#website #smallbusiness #smallbusinessowner #entrepreneur #digitalmarketing\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-10T23:43:56.000Z",
+              "vence": "2026-12-11T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-11T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
