@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-09T15:51:07.689Z",
+  "actualizado": "2026-12-09T15:51:27.188Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1940,6 +1940,24 @@
           }
         }
       ]
+    },
+    "2026-12-10-010-monotributo-recategorizacion": {
+      "id": "2026-12-10-010-monotributo-recategorizacion",
+      "clave": "010-monotributo-recategorizacion",
+      "idea": null,
+      "tema": "monotributo",
+      "fecha": "2026-12-10",
+      "titulo": "Monotributo: cuándo recategorizarte",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
