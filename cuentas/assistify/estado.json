@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-10T00:51:03.103Z",
+  "actualizado": "2026-12-10T00:51:43.223Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1928,9 +1928,9 @@
               "vence": "2026-12-10T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": "17925359316462147",
-              "ig_media_id": null,
-              "permalink": null,
-              "publicado_at": null,
+              "ig_media_id": "18030154022923642",
+              "permalink": "https://www.instagram.com/reel/Dgv6FguNH5H/",
+              "publicado_at": "2026-12-10T00:51:43.223Z",
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
@@ -1952,8 +1952,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-10T00:51:43.223Z",
+              "motivo_descarte": "sin franja",
               "metricas": null,
               "metricas_72h": null
             }
