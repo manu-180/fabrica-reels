@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-10T15:53:48.927Z",
+  "actualizado": "2026-12-10T15:55:03.753Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2279,12 +2279,79 @@
       "formato": "pregunta",
       "ronda": 0,
       "slot": 1,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-10T15:55:03.753Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 261,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "pregunta",
+            "layout": "comentario",
+            "motivo": "pizarra",
+            "paleta": "cielo",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "cielo-tipografico",
+            "color": "contraste",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · comentario · cielo · pizarra · contraste",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2026-12-11/2026-12-11-129-de-diciembre-a-enero-0-reel-71bf072b.mp4",
+          "video_historia_url": null,
+          "duracion_s": 24.8,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Solo se puede reservar en clases del mes activo. Las del mes anterior ya no se recuperan.\n\n#assistify #profesores #docentes #talleres #diciembre\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2026-12-11T16:43:51.000Z",
+              "vence": "2026-12-12T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-12T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
