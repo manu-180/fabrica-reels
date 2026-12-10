@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-10T15:51:43.884Z",
+  "actualizado": "2026-12-10T15:55:25.207Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -224,7 +224,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -337,7 +337,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -450,7 +450,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -559,7 +559,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -672,7 +672,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -785,7 +785,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -898,7 +898,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -988,7 +988,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1097,7 +1097,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1187,7 +1187,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1318,7 +1318,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1412,7 +1412,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1529,7 +1529,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1605,7 +1605,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.462Z",
+                "medido_at": "2026-12-10T14:51:09.015Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1801,12 +1801,137 @@
       "formato": "chat",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-10T15:55:25.207Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
+      "intentos": 0,
       "voz": null,
-      "variantes": []
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "chat",
+            "layout": "hoja",
+            "motivo": "grilla",
+            "paleta": "tinta",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "tinta-tipografico",
+            "color": "neutro",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · tinta · grilla · acústica 1 · viñeta",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-11/2026-12-11-013-web-2009-contador-0-reel-e7ad551b.mp4",
+          "video_historia_url": null,
+          "duracion_s": 28.433,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "If the person visiting your website the most is you, something's off. A website that looks good on a phone and shows up on Google brings in people who don't know you yet.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-11T19:26:51.000Z",
+              "vence": "2026-12-12T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-12T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        },
+        {
+          "indice": 1,
+          "hook": 1,
+          "firma": {
+            "formato": "chat",
+            "layout": "hoja",
+            "motivo": "grilla",
+            "paleta": "noche",
+            "hook": 1,
+            "musica": "acustica-1",
+            "cierre": "noche-tipografico",
+            "color": "calido",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 2 · hoja · noche · grilla · cálido · acústica 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-11/2026-12-11-013-web-2009-contador-1-reel-35926b39.mp4",
+          "video_historia_url": null,
+          "duracion_s": 28.433,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "A visitor counter, music that autoplays and a blinking 'Welcome to our website.' If your site has any of these, it's earned its retirement with full honors.\n\n#website #smallbusiness #smallbusinessowner #entrepreneur #digitalmarketing\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-11T23:34:48.000Z",
+              "vence": "2026-12-12T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-12T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
