@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-10T02:52:04.799Z",
+  "actualizado": "2026-12-10T12:51:02.860Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -1634,8 +1634,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-10T12:51:02.858Z",
+              "motivo_descarte": "no salió el 2026-12-09",
               "metricas": null,
               "metricas_72h": null
             }
