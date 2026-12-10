@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-10T15:51:38.972Z",
+  "actualizado": "2026-12-10T15:53:50.156Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -206,7 +206,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -319,7 +319,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -432,7 +432,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -545,7 +545,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -658,7 +658,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -771,7 +771,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -884,7 +884,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -997,7 +997,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1110,7 +1110,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1219,7 +1219,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1350,7 +1350,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -1481,7 +1481,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 2,
@@ -1612,7 +1612,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 3,
@@ -1626,21 +1626,7 @@
                 "salidas": null,
                 "preguntas": []
               },
-              "metricas_72h": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
-                "vistas": null,
-                "alcance": null,
-                "likes": 3,
-                "comentarios": 0,
-                "compartidos": null,
-                "guardados": null,
-                "comentarios_web": null,
-                "promedio_visto_s": null,
-                "respuestas": null,
-                "avances": null,
-                "salidas": null,
-                "preguntas": []
-              }
+              "metricas_72h": null
             },
             "historia": {
               "destino": "historia",
@@ -1739,7 +1725,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1874,7 +1860,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -1973,7 +1959,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-10T15:51:03.645Z",
+                "medido_at": "2026-12-10T14:51:12.760Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 1,
@@ -2188,12 +2174,79 @@
       "formato": "mito",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-10T15:53:50.156Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 328,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "hoja",
+            "motivo": "cuaderno",
+            "paleta": "selva",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "selva-tipografico",
+            "color": "mate",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · selva · cuaderno · mate · acústica 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-11/2026-12-11-012-enfermedad-mitos-0-reel-b0a8727d.mp4",
+          "video_historia_url": null,
+          "duracion_s": 31,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Cuando se terminan los meses pagos, el empleador te tiene que conservar el puesto un año más, sin goce de sueldo.\n\n#licenciamedica #enfermedad #certificadomedico #trabajo #derechoslaborales\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-11T16:07:26.000Z",
+              "vence": "2026-12-12T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-12T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
