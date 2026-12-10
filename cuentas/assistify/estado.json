@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-10T15:53:47.277Z",
+  "actualizado": "2026-12-10T15:53:48.927Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2267,6 +2267,24 @@
           }
         }
       ]
+    },
+    "2026-12-11-129-de-diciembre-a-enero": {
+      "id": "2026-12-11-129-de-diciembre-a-enero",
+      "clave": "129-de-diciembre-a-enero",
+      "idea": "recuperar-diciembre-en-enero",
+      "tema": "cierre-de-anio",
+      "fecha": "2026-12-11",
+      "titulo": "¿Lo de diciembre se recupera en enero?",
+      "categoria": "pregunta",
+      "formato": "pregunta",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
