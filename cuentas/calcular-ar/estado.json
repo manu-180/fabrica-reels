@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-10T15:53:50.156Z",
+  "actualizado": "2026-12-10T15:53:53.721Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2247,6 +2247,24 @@
           }
         }
       ]
+    },
+    "2026-12-11-013-licencias-especiales": {
+      "id": "2026-12-11-013-licencias-especiales",
+      "clave": "013-licencias-especiales",
+      "idea": null,
+      "tema": "licencias-especiales",
+      "fecha": "2026-12-11",
+      "titulo": "Licencias que casi nadie conoce",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
