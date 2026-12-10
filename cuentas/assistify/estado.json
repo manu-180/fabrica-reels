@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-10T15:55:03.753Z",
+  "actualizado": "2026-12-10T15:55:05.577Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2352,6 +2352,24 @@
           }
         }
       ]
+    },
+    "2026-12-11-130-marcar-dias-sin-clase": {
+      "id": "2026-12-11-130-marcar-dias-sin-clase",
+      "clave": "130-marcar-dias-sin-clase",
+      "idea": "regresiva-1-de-enero",
+      "tema": "cierre-de-anio",
+      "fecha": "2026-12-11",
+      "titulo": "Marcá los días sin clase antes del 1",
+      "categoria": "comparacion",
+      "formato": "comparador",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
