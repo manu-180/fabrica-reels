@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-11T15:51:01.336Z",
+  "actualizado": "2026-12-11T15:53:03.431Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2469,6 +2469,24 @@
           }
         }
       ]
+    },
+    "2026-12-12-015-despido-mitos": {
+      "id": "2026-12-12-015-despido-mitos",
+      "clave": "015-despido-mitos",
+      "idea": null,
+      "tema": "indemnizacion",
+      "fecha": "2026-12-12",
+      "titulo": "Tres mitos del despido",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
