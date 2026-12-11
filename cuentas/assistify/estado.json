@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-11T15:54:07.576Z",
+  "actualizado": "2026-12-11T15:54:09.089Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2560,6 +2560,24 @@
           }
         }
       ]
+    },
+    "2026-12-12-014-mitos-mis-alumnos-no-usan-apps": {
+      "id": "2026-12-12-014-mitos-mis-alumnos-no-usan-apps",
+      "clave": "014-mitos-mis-alumnos-no-usan-apps",
+      "idea": "mitos-mis-alumnos-no-usan-apps",
+      "tema": "invitacion",
+      "fecha": "2026-12-12",
+      "titulo": "Mis alumnos no van a usar una app",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-12-132-cuantas-me-quedan-en-la-app": {
       "id": "2026-12-12-132-cuantas-me-quedan-en-la-app",
