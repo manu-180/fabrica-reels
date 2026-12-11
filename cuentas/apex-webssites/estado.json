@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-11T15:51:22.883Z",
+  "actualizado": "2026-12-11T15:55:00.912Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -93,7 +93,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -224,7 +224,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -337,7 +337,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -450,7 +450,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -559,7 +559,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -672,7 +672,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -785,7 +785,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -898,7 +898,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -988,7 +988,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1097,7 +1097,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1187,7 +1187,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1318,7 +1318,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1426,7 +1426,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1557,7 +1557,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1633,7 +1633,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1732,7 +1732,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -1808,7 +1808,7 @@
               "descartada_at": null,
               "motivo_descarte": null,
               "metricas": {
-                "medido_at": "2026-12-11T15:51:10.788Z",
+                "medido_at": "2026-12-11T14:50:59.358Z",
                 "vistas": null,
                 "alcance": null,
                 "likes": 0,
@@ -2000,12 +2000,141 @@
       "formato": "mito",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-11T15:55:00.912Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 366,
+        "caracteres_cache": 293
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "hoja",
+            "motivo": "grilla",
+            "paleta": "arcilla",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "arcilla-tipografico",
+            "color": "neutro",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · arcilla · grilla · acústica 2 · viñeta",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-12/2026-12-12-014-mitos-pagar-antes-0-reel-be23b8a4.mp4",
+          "video_historia_url": null,
+          "duracion_s": 26.2,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "A website needs a server to live on, backups and someone to update it when your hours or your menu change. If nobody's on it, one day it stops working and you hear about it from a customer.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-12T17:13:16.000Z",
+              "vence": "2026-12-13T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-13T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        },
+        {
+          "indice": 1,
+          "hook": 1,
+          "firma": {
+            "formato": "mito",
+            "layout": "hoja",
+            "motivo": "luz",
+            "paleta": "tinta",
+            "hook": 1,
+            "musica": "acustica-1",
+            "cierre": "tinta-tipografico",
+            "color": "neutro",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 2 · hoja · tinta · luz · acústica 1 · grano",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-12/2026-12-12-014-mitos-pagar-antes-1-reel-8ace5723.mp4",
+          "video_historia_url": null,
+          "duracion_s": 26.333,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Paying for a website without knowing how it'll turn out is scary, and for good reason. That's why we show you a demo built for your business first. If you like it, we keep going.\n\n#website #smallbusiness #smallbusinessowner #entrepreneur #digitalmarketing\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-12T23:23:30.000Z",
+              "vence": "2026-12-13T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-13T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
