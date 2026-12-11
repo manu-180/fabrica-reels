@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-11T15:55:07.603Z",
+  "actualizado": "2026-12-11T15:55:09.078Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2554,6 +2554,24 @@
           }
         }
       ]
+    },
+    "2026-12-12-016-vacaciones-dividido-25": {
+      "id": "2026-12-12-016-vacaciones-dividido-25",
+      "clave": "016-vacaciones-dividido-25",
+      "idea": null,
+      "tema": "vacaciones",
+      "fecha": "2026-12-12",
+      "titulo": "Por qué las vacaciones rinden más",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
