@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-11T15:51:43.409Z",
+  "actualizado": "2026-12-11T15:51:44.967Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2479,24 +2479,6 @@
           }
         }
       ]
-    },
-    "2026-12-12-132-cuantas-me-quedan-en-la-app": {
-      "id": "2026-12-12-132-cuantas-me-quedan-en-la-app",
-      "clave": "132-cuantas-me-quedan-en-la-app",
-      "idea": "diciembre-cuantas-me-quedan",
-      "tema": "cierre-de-anio",
-      "fecha": "2026-12-12",
-      "titulo": "Cuántas clases me quedan, a la vista",
-      "categoria": "negocio",
-      "formato": "antes-despues",
-      "ronda": 0,
-      "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
     }
   }
 }
