@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-11T15:52:47.702Z",
+  "actualizado": "2026-12-11T15:54:07.576Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2491,12 +2491,75 @@
       "formato": "chat",
       "ronda": 0,
       "slot": 1,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-11T15:54:07.576Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
+      "intentos": 0,
       "voz": null,
-      "variantes": []
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "chat",
+            "layout": "hoja",
+            "motivo": "pizarra",
+            "paleta": "cielo",
+            "hook": 0,
+            "musica": "tech-house-1",
+            "cierre": "cielo-tipografico",
+            "color": "frio",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · cielo · pizarra · frío · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2026-12-12/2026-12-12-013-chat-alumna-sin-smartphone-0-reel-6a7cb853.mp4",
+          "video_historia_url": null,
+          "duracion_s": 27.6,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "La app es para todo el taller, también para los que no se llevan bien con la tecnología.\n\n#assistify #profesores #docentes #talleres #academias\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2026-12-12T16:59:59.000Z",
+              "vence": "2026-12-13T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-13T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     },
     "2026-12-12-132-cuantas-me-quedan-en-la-app": {
       "id": "2026-12-12-132-cuantas-me-quedan-en-la-app",
