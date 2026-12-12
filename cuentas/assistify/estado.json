@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-12T15:51:13.887Z",
+  "actualizado": "2026-12-12T15:51:50.763Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2772,6 +2772,24 @@
           }
         }
       ]
+    },
+    "2026-12-13-016-chat-me-guardas-el-credito": {
+      "id": "2026-12-13-016-chat-me-guardas-el-credito",
+      "clave": "016-chat-me-guardas-el-credito",
+      "idea": "me-guardas-el-credito",
+      "tema": "cancelaciones",
+      "fecha": "2026-12-13",
+      "titulo": "¿Me guardás el crédito igual?",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
