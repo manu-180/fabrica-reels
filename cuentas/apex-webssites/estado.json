@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-12T15:51:02.358Z",
+  "actualizado": "2026-12-12T15:51:24.000Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2163,6 +2163,24 @@
           }
         }
       ]
+    },
+    "2026-12-13-015-turnos-online": {
+      "id": "2026-12-13-015-turnos-online",
+      "clave": "015-turnos-online",
+      "idea": null,
+      "tema": "turnos-online",
+      "fecha": "2026-12-13",
+      "titulo": "Online booking: no more back-and-forth texts",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
