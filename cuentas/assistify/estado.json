@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-12T15:54:35.261Z",
+  "actualizado": "2026-12-12T15:54:36.569Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2938,6 +2938,24 @@
           }
         }
       ]
+    },
+    "2026-12-13-018-mitos-es-muy-tecnologico": {
+      "id": "2026-12-13-018-mitos-es-muy-tecnologico",
+      "clave": "018-mitos-es-muy-tecnologico",
+      "idea": "mitos-es-muy-tecnologico",
+      "tema": "autogestion",
+      "fecha": "2026-12-13",
+      "titulo": "La app no es complicada para tus alumnos",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
