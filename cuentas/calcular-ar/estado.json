@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-12T15:55:35.714Z",
+  "actualizado": "2026-12-12T15:55:37.640Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2932,6 +2932,24 @@
           }
         }
       ]
+    },
+    "2026-12-13-020-chat-tia-indemnizacion": {
+      "id": "2026-12-13-020-chat-tia-indemnizacion",
+      "clave": "020-chat-tia-indemnizacion",
+      "idea": null,
+      "tema": "indemnizacion",
+      "fecha": "2026-12-13",
+      "titulo": "Tres años y cuatro meses",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
