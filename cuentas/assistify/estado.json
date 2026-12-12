@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-12T15:51:57.118Z",
+  "actualizado": "2026-12-12T15:53:03.863Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2761,6 +2761,87 @@
               "ig_media_id": "17942400042408600",
               "permalink": "https://www.instagram.com/stories/assistify_app/4050612643267052223",
               "publicado_at": "2026-12-12T15:51:53.003Z",
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-13-016-chat-me-guardas-el-credito": {
+      "id": "2026-12-13-016-chat-me-guardas-el-credito",
+      "clave": "016-chat-me-guardas-el-credito",
+      "idea": "me-guardas-el-credito",
+      "tema": "cancelaciones",
+      "fecha": "2026-12-13",
+      "titulo": "¿Me guardás el crédito igual?",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-12T15:53:03.863Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": null,
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "chat",
+            "layout": "hoja",
+            "motivo": "pizarra",
+            "paleta": "indigo",
+            "hook": 0,
+            "musica": "tech-house-1",
+            "cierre": "indigo-tipografico",
+            "color": "mate",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · indigo · pizarra · mate · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2026-12-13/2026-12-13-016-chat-me-guardas-el-credito-0-reel-e15e1846.mp4",
+          "video_historia_url": null,
+          "duracion_s": 27.6,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Se terminan los favores que hacés para no quedar mal.\n\n#assistify #profesores #docentes #talleres #academias\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2026-12-13T12:03:35.000Z",
+              "vence": "2026-12-14T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-14T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
