@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-13T15:54:54.429Z",
+  "actualizado": "2026-12-13T15:54:56.193Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3273,6 +3273,24 @@
           }
         }
       ]
+    },
+    "2026-12-14-021-mitos-pagos": {
+      "id": "2026-12-14-021-mitos-pagos",
+      "clave": "021-mitos-pagos",
+      "idea": "mitos-pagos",
+      "tema": "pagos",
+      "fecha": "2026-12-14",
+      "titulo": "Tres mitos de llevar los pagos",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
