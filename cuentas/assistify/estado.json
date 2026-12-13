@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-13T15:50:59.924Z",
+  "actualizado": "2026-12-13T15:51:21.850Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3107,6 +3107,24 @@
           }
         }
       ]
+    },
+    "2026-12-14-019-chat-me-olvide-de-la-clase": {
+      "id": "2026-12-14-019-chat-me-olvide-de-la-clase",
+      "clave": "019-chat-me-olvide-de-la-clase",
+      "idea": "me-olvide-de-la-clase",
+      "tema": "recordatorios",
+      "fecha": "2026-12-14",
+      "titulo": "El alumno que se olvida de la clase",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
