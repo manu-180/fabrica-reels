@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-13T15:50:57.699Z",
+  "actualizado": "2026-12-13T15:51:27.684Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2366,6 +2366,24 @@
           }
         }
       ]
+    },
+    "2026-12-14-016-socio-moderno-clasico": {
+      "id": "2026-12-14-016-socio-moderno-clasico",
+      "clave": "016-socio-moderno-clasico",
+      "idea": null,
+      "tema": "web-vieja",
+      "fecha": "2026-12-14",
+      "titulo": "Something modern, but classic",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
