@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-13T15:55:42.344Z",
+  "actualizado": "2026-12-13T15:55:43.940Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3267,6 +3267,24 @@
           }
         }
       ]
+    },
+    "2026-12-14-024-chat-compa-sabado": {
+      "id": "2026-12-14-024-chat-compa-sabado",
+      "clave": "024-chat-compa-sabado",
+      "idea": null,
+      "tema": "horas-extras",
+      "fecha": "2026-12-14",
+      "titulo": "El sábado a la tarde vale doble",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
