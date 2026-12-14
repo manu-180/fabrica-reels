@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-14T15:53:23.171Z",
+  "actualizado": "2026-12-14T15:55:19.308Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3411,12 +3411,97 @@
       "formato": "mito",
       "ronda": 0,
       "slot": 1,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-14T15:55:19.308Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 278,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "panel",
+            "motivo": "cuaderno",
+            "paleta": "pizarra",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "pizarra-buscador",
+            "color": "mate",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · panel · pizarra · cuaderno · mate · acústica 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-15/2026-12-15-103-despido-en-negro-mitos-0-reel-159584b6.mp4",
+          "video_historia_url": null,
+          "duracion_s": 30.833,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "La Ley 27.742, de julio de 2024, derogó las multas por empleo no registrado de la Ley 24.013 y las indemnizaciones agravadas de las Leyes 25.323 y 25.345.\n\n#indemnizacion #despido #trabajoennegro #trabajonoregistrado #derechoslaborales\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-15T19:58:14.000Z",
+              "vence": "2026-12-16T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "Trabajar sin registrar no te deja sin nada: te corresponde la indemnización común por antigüedad y podés reclamar los aportes que no te hicieron.\n\n#indemnizacion #despido #trabajoennegro #trabajonoregistrado #derechoslaborales\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2026-12-16T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-16T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     },
     "2026-12-15-120-casas-particulares-aguinaldo-extras": {
       "id": "2026-12-15-120-casas-particulares-aguinaldo-extras",
