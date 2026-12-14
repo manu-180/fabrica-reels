@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-14T02:29:43.682Z",
+  "actualizado": "2026-12-14T12:51:10.652Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -2338,8 +2338,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-14T12:51:10.651Z",
+              "motivo_descarte": "no salió el 2026-12-13",
               "metricas": null,
               "metricas_72h": null
             }
@@ -2414,8 +2414,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-14T12:51:10.651Z",
+              "motivo_descarte": "no salió el 2026-12-13",
               "metricas": null,
               "metricas_72h": null
             }
