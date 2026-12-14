@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-14T15:51:07.363Z",
+  "actualizado": "2026-12-14T15:51:23.443Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3423,6 +3423,24 @@
           }
         }
       ]
+    },
+    "2026-12-15-022-chat-colega-ya-no-contesta": {
+      "id": "2026-12-15-022-chat-colega-ya-no-contesta",
+      "clave": "022-chat-colega-ya-no-contesta",
+      "idea": "colega-ya-no-contesta",
+      "tema": "caos-whatsapp",
+      "fecha": "2026-12-15",
+      "titulo": "La colega que dejó de contestar a la noche",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
