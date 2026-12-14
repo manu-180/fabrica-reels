@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-14T15:52:20.975Z",
+  "actualizado": "2026-12-14T15:53:21.269Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3397,6 +3397,109 @@
               "caption": "",
               "no_antes_de": null,
               "vence": "2026-12-15T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-15-120-casas-particulares-aguinaldo-extras": {
+      "id": "2026-12-15-120-casas-particulares-aguinaldo-extras",
+      "clave": "120-casas-particulares-aguinaldo-extras",
+      "idea": "planilla-casas-particulares-aguinaldo-extras",
+      "tema": "planilla-casas-particulares",
+      "fecha": "2026-12-15",
+      "titulo": "Aguinaldo en casas particulares: el mes de horas extras",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-14T15:53:21.269Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 296,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "noche",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "noche-tipografico",
+            "color": "contraste",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · noche · cuaderno · contraste",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-15/2026-12-15-120-casas-particulares-aguinaldo-extras-0-reel-0c741278.mp4",
+          "video_historia_url": null,
+          "duracion_s": 28.633,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "En casas particulares el aguinaldo es el 50 % de la mayor remuneración mensual devengada, por todo concepto, dentro del semestre (Ley 26.844, art. 26).\n\n#casasparticulares #empleadadomestica #aguinaldo #sac #horasextras\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-15T12:27:37.000Z",
+              "vence": "2026-12-16T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "Las horas extras se pagan con 50 % de recargo, y con 100 % los sábados después de las 13, los domingos y los feriados. Ese mes puede ser el más alto.\n\n#casasparticulares #empleadadomestica #aguinaldo #sac #horasextras\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2026-12-16T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-16T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
               "ig_media_id": null,
