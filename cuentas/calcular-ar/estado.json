@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-15T15:53:35.548Z",
+  "actualizado": "2026-12-15T15:53:37.473Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3811,6 +3811,24 @@
           }
         }
       ]
+    },
+    "2026-12-16-100-descuentos-de-ley-iguales": {
+      "id": "2026-12-16-100-descuentos-de-ley-iguales",
+      "clave": "100-descuentos-de-ley-iguales",
+      "idea": "sueldo-descuentos-iguales-convenios",
+      "tema": "sueldo",
+      "fecha": "2026-12-16",
+      "titulo": "Los descuentos de ley son iguales en todo convenio",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-16-104-cuota-sindical-mitos": {
       "id": "2026-12-16-104-cuota-sindical-mitos",
