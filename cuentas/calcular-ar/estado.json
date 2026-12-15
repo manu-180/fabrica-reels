@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-15T15:51:02.438Z",
+  "actualizado": "2026-12-15T15:51:39.167Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3811,6 +3811,24 @@
           }
         }
       ]
+    },
+    "2026-12-16-104-cuota-sindical-mitos": {
+      "id": "2026-12-16-104-cuota-sindical-mitos",
+      "clave": "104-cuota-sindical-mitos",
+      "idea": "sueldo-cuota-sindical-opcional",
+      "tema": "sueldo",
+      "fecha": "2026-12-16",
+      "titulo": "Mitos de la cuota sindical",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
