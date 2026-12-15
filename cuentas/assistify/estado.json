@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-15T15:53:08.393Z",
+  "actualizado": "2026-12-15T15:53:10.167Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3898,6 +3898,24 @@
           }
         }
       ]
+    },
+    "2026-12-16-026-manos-con-barro": {
+      "id": "2026-12-16-026-manos-con-barro",
+      "clave": "026-manos-con-barro",
+      "idea": "manos-con-barro",
+      "tema": "voz",
+      "fecha": "2026-12-16",
+      "titulo": "El asistente de voz con las manos ocupadas",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
