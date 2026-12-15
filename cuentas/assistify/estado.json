@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-15T15:51:00.933Z",
+  "actualizado": "2026-12-15T15:51:42.428Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3817,6 +3817,24 @@
           }
         }
       ]
+    },
+    "2026-12-16-025-chat-entre-de-la-espera": {
+      "id": "2026-12-16-025-chat-entre-de-la-espera",
+      "clave": "025-chat-entre-de-la-espera",
+      "idea": "entre-de-la-espera",
+      "tema": "lista-espera",
+      "fecha": "2026-12-16",
+      "titulo": "Entré desde la lista de espera",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
