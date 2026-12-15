@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-15T15:54:51.053Z",
+  "actualizado": "2026-12-15T15:54:53.826Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3983,6 +3983,24 @@
           }
         }
       ]
+    },
+    "2026-12-16-027-estudio-cuaderno-a-app": {
+      "id": "2026-12-16-027-estudio-cuaderno-a-app",
+      "clave": "027-estudio-cuaderno-a-app",
+      "idea": "estudio-cuaderno-a-app",
+      "tema": "pagos",
+      "fecha": "2026-12-16",
+      "titulo": "Un estudio de funcional deja el cuaderno",
+      "categoria": "negocio",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
