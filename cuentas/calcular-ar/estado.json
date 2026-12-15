@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-15T15:55:35.062Z",
+  "actualizado": "2026-12-15T15:57:15.878Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3993,12 +3993,75 @@
       "formato": "chat",
       "ronda": 0,
       "slot": 2,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-15T15:57:15.878Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
+      "intentos": 0,
       "voz": null,
-      "variantes": []
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "chat",
+            "layout": "telefono",
+            "motivo": "cuaderno",
+            "paleta": "noche",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "noche-buscador",
+            "color": "contraste",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · telefono · noche · cuaderno · contraste",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-16/2026-12-16-106-chat-jefa-aguinaldo-dias-libres-0-reel-57ed5bda.mp4",
+          "video_historia_url": null,
+          "duracion_s": 27.833,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "La segunda cuota vence el 18 de diciembre, y la ley da 4 días hábiles de margen para pagarla.\n\n#aguinaldo #humorlaboral #jefa #diciembre #sueldo\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-16T23:38:27.000Z",
+              "vence": "2026-12-17T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-17T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
