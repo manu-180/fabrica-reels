@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-15T15:55:33.403Z",
+  "actualizado": "2026-12-15T15:55:35.062Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3981,6 +3981,24 @@
           }
         }
       ]
+    },
+    "2026-12-16-106-chat-jefa-aguinaldo-dias-libres": {
+      "id": "2026-12-16-106-chat-jefa-aguinaldo-dias-libres",
+      "clave": "106-chat-jefa-aguinaldo-dias-libres",
+      "idea": "aguinaldo-irrenunciable-chat",
+      "tema": "aguinaldo",
+      "fecha": "2026-12-16",
+      "titulo": "El aguinaldo no se cambia por días libres",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
