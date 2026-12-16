@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-16T15:51:04.384Z",
+  "actualizado": "2026-12-16T15:51:52.919Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4146,6 +4146,24 @@
           }
         }
       ]
+    },
+    "2026-12-17-101-descuentos-del-recibo": {
+      "id": "2026-12-17-101-descuentos-del-recibo",
+      "clave": "101-descuentos-del-recibo",
+      "idea": "sueldo-aportes-no-impuestos",
+      "tema": "sueldo",
+      "fecha": "2026-12-17",
+      "titulo": "Lo que te descuentan del sueldo",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
