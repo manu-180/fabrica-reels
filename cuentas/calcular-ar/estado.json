@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-16T15:53:58.204Z",
+  "actualizado": "2026-12-16T15:55:11.378Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4243,12 +4243,75 @@
       "formato": "chat",
       "ronda": 0,
       "slot": 1,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-16T15:55:11.378Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
+      "intentos": 0,
       "voz": null,
-      "variantes": []
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "chat",
+            "layout": "hoja",
+            "motivo": "cuaderno",
+            "paleta": "menta",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "menta-buscador",
+            "color": "mate",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · menta · cuaderno · mate · tech house 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-17/2026-12-17-110-chat-dueno-alquiler-0-reel-c35f4d46.mp4",
+          "video_historia_url": null,
+          "duracion_s": 29.6,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Tres meses de 2 % no son 6 %: son 6,12 %, porque los porcentajes se multiplican. Si alguien los sumó, el número da distinto.\n\n#alquiler #aumentoalquiler #inquilinos #ipc #inflacion\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-17T17:57:04.000Z",
+              "vence": "2026-12-18T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-18T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
