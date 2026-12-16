@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-16T02:51:16.201Z",
+  "actualizado": "2026-12-16T06:58:54.172Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3581,8 +3581,8 @@
               "error_publicar": "Meta 10/2207081: Application does not have permission for this action",
               "clase_error": "permiso-trial",
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-16T06:58:54.169Z",
+              "motivo_descarte": "no salió el 2026-12-15",
               "metricas": null,
               "metricas_72h": null
             },
@@ -3698,8 +3698,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-16T06:58:54.169Z",
+              "motivo_descarte": "no salió el 2026-12-15",
               "metricas": null,
               "metricas_72h": null
             },
@@ -3815,8 +3815,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-16T06:58:54.169Z",
+              "motivo_descarte": "no salió el 2026-12-15",
               "metricas": null,
               "metricas_72h": null
             },
