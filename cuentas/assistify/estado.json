@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-16T15:54:29.249Z",
+  "actualizado": "2026-12-16T15:54:31.087Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4322,6 +4322,24 @@
           }
         }
       ]
+    },
+    "2026-12-17-031-chat-probar-sin-tarjeta": {
+      "id": "2026-12-17-031-chat-probar-sin-tarjeta",
+      "clave": "031-chat-probar-sin-tarjeta",
+      "idea": "probar-sin-tarjeta",
+      "tema": "prueba-gratis",
+      "fecha": "2026-12-17",
+      "titulo": "Probar sin poner la tarjeta",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
