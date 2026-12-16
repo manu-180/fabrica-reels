@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-16T15:52:29.920Z",
+  "actualizado": "2026-12-16T15:53:56.087Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4144,6 +4144,91 @@
               "caption": "",
               "no_antes_de": null,
               "vence": "2026-12-17T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-17-101-descuentos-del-recibo": {
+      "id": "2026-12-17-101-descuentos-del-recibo",
+      "clave": "101-descuentos-del-recibo",
+      "idea": "sueldo-aportes-no-impuestos",
+      "tema": "sueldo",
+      "fecha": "2026-12-17",
+      "titulo": "Lo que te descuentan del sueldo",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-16T15:53:56.087Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 284,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "hoja",
+            "motivo": "cuaderno",
+            "paleta": "noche",
+            "hook": 0,
+            "musica": "tech-house-1",
+            "cierre": "noche-tipografico",
+            "color": "calido",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · noche · cuaderno · cálido · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-17/2026-12-17-101-descuentos-del-recibo-0-reel-d96f94b0.mp4",
+          "video_historia_url": null,
+          "duracion_s": 27.133,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "La cuota sindical solo se descuenta si estás afiliado, y la retención de Ganancias recién aparece con sueldos altos. Lo demás de tu recibo son aportes.\n\n#sueldoneto #recibodesueldo #aportes #jubilacion #obrasocial\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-17T14:21:51.000Z",
+              "vence": "2026-12-18T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-18T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
               "ig_media_id": null,
