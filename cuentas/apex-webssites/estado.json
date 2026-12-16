@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-16T15:51:02.782Z",
+  "actualizado": "2026-12-16T15:51:31.167Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3002,6 +3002,24 @@
           }
         }
       ]
+    },
+    "2026-12-17-019-veterinaria-antes-despues": {
+      "id": "2026-12-17-019-veterinaria-antes-despues",
+      "clave": "019-veterinaria-antes-despues",
+      "idea": null,
+      "tema": "antes-despues",
+      "fecha": "2026-12-17",
+      "titulo": "A vet clinic's website, before and after",
+      "categoria": "negocio",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
