@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-16T15:53:00.246Z",
+  "actualizado": "2026-12-16T15:53:02.112Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4237,6 +4237,24 @@
           }
         }
       ]
+    },
+    "2026-12-17-030-lugar-vacio": {
+      "id": "2026-12-17-030-lugar-vacio",
+      "clave": "030-lugar-vacio",
+      "idea": "lugar-vacio",
+      "tema": "lista-espera",
+      "fecha": "2026-12-17",
+      "titulo": "El lugar vacío que nadie vio",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
