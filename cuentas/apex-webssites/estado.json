@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-17T14:51:02.909Z",
+  "actualizado": "2026-12-17T15:01:45.990Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3246,6 +3246,24 @@
           }
         }
       ]
+    },
+    "2026-12-18-020-las-mismas-preguntas": {
+      "id": "2026-12-18-020-las-mismas-preguntas",
+      "clave": "020-las-mismas-preguntas",
+      "idea": null,
+      "tema": "consultas-repetidas",
+      "fecha": "2026-12-18",
+      "titulo": "The same questions, all day long",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
