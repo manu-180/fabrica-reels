@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-17T15:05:01.740Z",
+  "actualizado": "2026-12-17T15:05:03.700Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4481,6 +4481,24 @@
           }
         }
       ]
+    },
+    "2026-12-18-109-aguinaldo-por-todo-concepto": {
+      "id": "2026-12-18-109-aguinaldo-por-todo-concepto",
+      "clave": "109-aguinaldo-por-todo-concepto",
+      "idea": "aguinaldo-por-todo-concepto",
+      "tema": "aguinaldo",
+      "fecha": "2026-12-18",
+      "titulo": "Horas extra y comisiones suman al aguinaldo",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-18-112-vacaciones-primer-anio-mitos": {
       "id": "2026-12-18-112-vacaciones-primer-anio-mitos",
