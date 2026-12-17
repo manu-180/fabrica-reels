@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-17T14:51:04.762Z",
+  "actualizado": "2026-12-17T15:01:51.164Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4487,6 +4487,24 @@
           }
         }
       ]
+    },
+    "2026-12-18-032-mitos-armar-el-mes": {
+      "id": "2026-12-18-032-mitos-armar-el-mes",
+      "clave": "032-mitos-armar-el-mes",
+      "idea": "mitos-armar-el-mes",
+      "tema": "horarios",
+      "fecha": "2026-12-18",
+      "titulo": "Tres mitos de armar la agenda del mes",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
