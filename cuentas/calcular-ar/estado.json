@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-17T15:08:03.252Z",
+  "actualizado": "2026-12-17T15:08:10.299Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4651,6 +4651,24 @@
           }
         }
       ]
+    },
+    "2026-12-18-113-indemnizacion-poca-antiguedad-mitos": {
+      "id": "2026-12-18-113-indemnizacion-poca-antiguedad-mitos",
+      "clave": "113-indemnizacion-poca-antiguedad-mitos",
+      "idea": "indemnizacion-minimo-un-sueldo",
+      "tema": "indemnizacion",
+      "fecha": "2026-12-18",
+      "titulo": "Indemnización con menos de un año",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
