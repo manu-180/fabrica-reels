@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-17T15:03:44.422Z",
+  "actualizado": "2026-12-17T15:03:45.940Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4572,6 +4572,24 @@
           }
         }
       ]
+    },
+    "2026-12-18-033-tres-formas-de-invitar": {
+      "id": "2026-12-18-033-tres-formas-de-invitar",
+      "clave": "033-tres-formas-de-invitar",
+      "idea": "tres-formas-de-invitar",
+      "tema": "invitacion",
+      "fecha": "2026-12-18",
+      "titulo": "Tres formas de sumar alumnos",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
