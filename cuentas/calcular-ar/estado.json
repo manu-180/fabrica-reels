@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-17T15:10:42.056Z",
+  "actualizado": "2026-12-17T15:10:43.774Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4736,6 +4736,24 @@
           }
         }
       ]
+    },
+    "2026-12-18-115-despido-ganancias-lista-cerrada": {
+      "id": "2026-12-18-115-despido-ganancias-lista-cerrada",
+      "clave": "115-despido-ganancias-lista-cerrada",
+      "idea": "indemnizacion-ganancias-lista-cerrada",
+      "tema": "indemnizacion",
+      "fecha": "2026-12-18",
+      "titulo": "Qué parte del despido puede pagar Ganancias",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
