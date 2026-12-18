@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-18T15:58:49.704Z",
+  "actualizado": "2026-12-18T16:00:41.497Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5168,12 +5168,79 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 3,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-18T16:00:41.497Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 245,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "hoja",
+            "motivo": "cuaderno",
+            "paleta": "papel",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "papel-tipografico",
+            "color": "neutro",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · papel · cuaderno · acústica 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-19/2026-12-19-122-preaviso-lleva-aguinaldo-0-reel-49197da7.mp4",
+          "video_historia_url": null,
+          "duracion_s": 25,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Ese preaviso no va solo: lleva su aguinaldo, la doceava parte. Es uno de los renglones que más se olvidan en una liquidación.\n\n#preaviso #despido #indemnizacion #liquidacionfinal #aguinaldo\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-19T23:51:15.000Z",
+              "vence": "2026-12-20T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-20T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
