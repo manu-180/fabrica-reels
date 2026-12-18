@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-18T15:52:17.856Z",
+  "actualizado": "2026-12-18T15:53:29.392Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4810,6 +4810,91 @@
               "caption": "",
               "no_antes_de": null,
               "vence": "2026-12-19T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-19-105-assistify-en-una-frase": {
+      "id": "2026-12-19-105-assistify-en-una-frase",
+      "clave": "105-assistify-en-una-frase",
+      "idea": "assistify-en-una-frase",
+      "tema": "que-es",
+      "fecha": "2026-12-19",
+      "titulo": "Assistify en una frase",
+      "categoria": "comparacion",
+      "formato": "comparador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-18T15:53:29.392Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 223,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "comparador",
+            "layout": "columnas",
+            "motivo": "papel",
+            "paleta": "teal",
+            "hook": 0,
+            "musica": "tech-house-1",
+            "cierre": "teal-buscador",
+            "color": "frio",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · columnas · teal · papel · frío · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2026-12-19/2026-12-19-105-assistify-en-una-frase-0-reel-504f3879.mp4",
+          "video_historia_url": null,
+          "duracion_s": 25.2,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Sirve para cerámica, yoga, idiomas, danza, música, arte, pilates, teatro y cualquier clase por turnos.\n\n#assistify #profesores #docentes #talleres #academias\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2026-12-19T11:21:36.000Z",
+              "vence": "2026-12-20T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-20T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
               "ig_media_id": null,
