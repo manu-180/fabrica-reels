@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-18T15:51:50.467Z",
+  "actualizado": "2026-12-18T15:51:54.596Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4905,24 +4905,6 @@
           }
         }
       ]
-    },
-    "2026-12-19-118-chat-rrhh-mutuo-acuerdo": {
-      "id": "2026-12-19-118-chat-rrhh-mutuo-acuerdo",
-      "clave": "118-chat-rrhh-mutuo-acuerdo",
-      "idea": "renuncia-chat-mutuo-acuerdo",
-      "tema": "renuncia",
-      "fecha": "2026-12-19",
-      "titulo": "Renuncia o mutuo acuerdo: cuál te deja desempleo",
-      "categoria": "comedia",
-      "formato": "chat",
-      "ronda": 0,
-      "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
     }
   }
 }
