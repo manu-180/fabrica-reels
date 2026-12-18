@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-18T15:58:48.142Z",
+  "actualizado": "2026-12-18T15:58:49.704Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5156,6 +5156,24 @@
           }
         }
       ]
+    },
+    "2026-12-19-122-preaviso-lleva-aguinaldo": {
+      "id": "2026-12-19-122-preaviso-lleva-aguinaldo",
+      "clave": "122-preaviso-lleva-aguinaldo",
+      "idea": "indemnizacion-preaviso-con-aguinaldo",
+      "tema": "indemnizacion",
+      "fecha": "2026-12-19",
+      "titulo": "El preaviso también lleva aguinaldo",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
