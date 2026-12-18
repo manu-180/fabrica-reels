@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-18T15:52:14.123Z",
+  "actualizado": "2026-12-18T15:52:15.606Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4826,24 +4826,6 @@
           }
         }
       ]
-    },
-    "2026-12-19-105-assistify-en-una-frase": {
-      "id": "2026-12-19-105-assistify-en-una-frase",
-      "clave": "105-assistify-en-una-frase",
-      "idea": "assistify-en-una-frase",
-      "tema": "que-es",
-      "fecha": "2026-12-19",
-      "titulo": "Assistify en una frase",
-      "categoria": "comparacion",
-      "formato": "comparador",
-      "ronda": 0,
-      "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
     }
   }
 }
