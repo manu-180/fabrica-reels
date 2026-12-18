@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-18T15:55:13.185Z",
+  "actualizado": "2026-12-18T15:55:14.736Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4996,6 +4996,24 @@
           }
         }
       ]
+    },
+    "2026-12-19-107-iphone-y-compu": {
+      "id": "2026-12-19-107-iphone-y-compu",
+      "clave": "107-iphone-y-compu",
+      "idea": "iphone-y-compu",
+      "tema": "dispositivos",
+      "fecha": "2026-12-19",
+      "titulo": "Alumnos con iPhone, vos con la compu",
+      "categoria": "errores",
+      "formato": "lista-de-errores",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
