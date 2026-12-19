@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-19T15:51:15.178Z",
+  "actualizado": "2026-12-19T15:51:26.055Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5325,6 +5325,24 @@
           }
         }
       ]
+    },
+    "2026-12-20-121-ganancias-sueldo-reforma-mitos": {
+      "id": "2026-12-20-121-ganancias-sueldo-reforma-mitos",
+      "clave": "121-ganancias-sueldo-reforma-mitos",
+      "idea": "ganancias-reforma-no-toco-sueldo",
+      "tema": "ganancias",
+      "fecha": "2026-12-20",
+      "titulo": "Ganancias del sueldo: lo que la reforma no tocó",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
