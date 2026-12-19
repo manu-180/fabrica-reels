@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-19T15:52:59.624Z",
+  "actualizado": "2026-12-19T15:53:01.112Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5250,6 +5250,24 @@
           }
         }
       ]
+    },
+    "2026-12-20-109-mitos-del-cupo": {
+      "id": "2026-12-20-109-mitos-del-cupo",
+      "clave": "109-mitos-del-cupo",
+      "idea": "mitos-del-cupo",
+      "tema": "cupos",
+      "fecha": "2026-12-20",
+      "titulo": "Tres mitos del cupo de tus clases",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
