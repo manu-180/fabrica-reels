@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-19T02:51:07.893Z",
+  "actualizado": "2026-12-19T05:45:57.734Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4783,8 +4783,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-19T05:45:57.732Z",
+              "motivo_descarte": "no salió el 2026-12-18",
               "metricas": null,
               "metricas_72h": null
             }
