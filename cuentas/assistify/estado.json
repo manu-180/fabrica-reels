@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-19T15:51:13.179Z",
+  "actualizado": "2026-12-19T15:51:33.132Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5165,6 +5165,24 @@
           }
         }
       ]
+    },
+    "2026-12-20-108-sin-permanencia": {
+      "id": "2026-12-20-108-sin-permanencia",
+      "clave": "108-sin-permanencia",
+      "idea": "me-quedo-atado",
+      "tema": "suscripcion",
+      "fecha": "2026-12-20",
+      "titulo": "¿Si empiezo, me quedo atado?",
+      "categoria": "negocio",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
