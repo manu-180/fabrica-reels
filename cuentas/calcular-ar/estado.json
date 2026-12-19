@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-19T15:52:31.042Z",
+  "actualizado": "2026-12-19T15:52:47.102Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5337,6 +5337,91 @@
               "caption": "",
               "no_antes_de": null,
               "vence": "2026-12-20T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-20-121-ganancias-sueldo-reforma-mitos": {
+      "id": "2026-12-20-121-ganancias-sueldo-reforma-mitos",
+      "clave": "121-ganancias-sueldo-reforma-mitos",
+      "idea": "ganancias-reforma-no-toco-sueldo",
+      "tema": "ganancias",
+      "fecha": "2026-12-20",
+      "titulo": "Ganancias del sueldo: lo que la reforma no tocó",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-19T15:52:47.102Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 301,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "hoja",
+            "motivo": "cuaderno",
+            "paleta": "noche",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "noche-tipografico",
+            "color": "neutro",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · noche · cuaderno · tech house 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-20/2026-12-20-121-ganancias-sueldo-reforma-mitos-0-reel-dc171c96.mp4",
+          "video_historia_url": null,
+          "duracion_s": 31.2,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Deducciones personales y escala de Ganancias se actualizan dos veces por año, en enero y en julio, con el IPC del INDEC del semestre anterior.\n\n#ganancias #impuestoalasganancias #sueldo #reformalaboral #impuestos\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-20T14:47:27.000Z",
+              "vence": "2026-12-21T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-21T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
               "ig_media_id": null,
