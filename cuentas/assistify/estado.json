@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-19T15:53:01.112Z",
+  "actualizado": "2026-12-19T15:54:44.613Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5263,8 +5263,8 @@
       "ronda": 0,
       "slot": 1,
       "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
+      "error": "final-reel: pico verdadero de -1.2 dBTP (tope -1.5)",
+      "falla": "general",
       "intentos": 1,
       "voz": null,
       "variantes": []
