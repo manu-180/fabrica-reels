@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-19T15:54:30.300Z",
+  "actualizado": "2026-12-19T15:54:31.946Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5495,6 +5495,24 @@
           }
         }
       ]
+    },
+    "2026-12-20-125-chat-encargado-turno": {
+      "id": "2026-12-20-125-chat-encargado-turno",
+      "clave": "125-chat-encargado-turno",
+      "idea": "horas-extras-12-horas-chat",
+      "tema": "horas-extras",
+      "fecha": "2026-12-20",
+      "titulo": "Cerrar a las 23 y abrir a las 7",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
