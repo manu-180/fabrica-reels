@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "clave": "164-lo-que-comparten-los-talleres",
+  "titulo": "Cerámica, pilates e idiomas: el mismo lío",
+  "categoria": "negocio",
+  "formato": "chat",
+  "tema": "rubros",
+  "idea": "lo-que-comparten-los-talleres",
+  "hechos": [
+    "rubros-que-sirve",
+    "tres-dolores"
+  ],
+  "hooks": [
+    "Cerámica, pilates o idiomas: mismo lío",
+    "Tres talleres distintos, un mismo dolor",
+    "Cambia el material, no el problema"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Colega de pilates",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Mi estudio de pilates no se parece a tu taller"
+      },
+      {
+        "de": "yo",
+        "texto": "¿Tus alumnos saben cuántas clases les quedan?"
+      },
+      {
+        "de": "ellos",
+        "texto": "No. Me preguntan siempre"
+      },
+      {
+        "de": "yo",
+        "texto": "Los míos también. Y cancelan por WhatsApp"
+      },
+      {
+        "de": "ellos",
+        "texto": "Ah, igual. ¿Y cuando se llena una clase?"
+      },
+      {
+        "de": "yo",
+        "texto": "Cero forma justa de manejarlo. En idiomas, igual"
+      },
+      {
+        "de": "ellos",
+        "texto": "Entonces nos pasa lo mismo"
+      }
+    ],
+    "remate": "Cambia el material, el lío es el mismo"
+  },
+  "captions": [
+    "Cerámica, yoga, idiomas, danza, música, arte, pilates o teatro: si das clases por turnos, los dolores se parecen.",
+    "El alumno no sabe cuántas clases le quedan, cancelar por WhatsApp es un caos y no hay forma justa de manejar los cupos llenos.",
+    "¿Cuál es el tuyo?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "ceramica",
+    "pilates",
+    "idiomas",
+    "clases"
+  ]
+}

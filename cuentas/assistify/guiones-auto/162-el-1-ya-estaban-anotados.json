@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "clave": "162-el-1-ya-estaban-anotados",
+  "titulo": "El día 1, ya estaban anotados",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "cambio-de-mes",
+  "idea": "el-1-ya-estaban-anotados",
+  "hechos": [
+    "reinscripcion-fijas",
+    "cambio-de-mes-dia-1"
+  ],
+  "hooks": [
+    "El día 1 ya estaban anotados",
+    "Despertarte el 1 sin el lío de siempre",
+    "Mes nuevo: sin reinscribir a nadie"
+  ],
+  "voz": "El día 1 hay que reinscribir a todos. Falso: al pasar de mes, Assistify reinscribe a cada alumno en sus clases fijas. El mes nuevo se arma a mano. Tampoco: se prepara solo y se activa el día 1. Levantate y ya están anotados.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "El día 1 hay que reinscribir a todos",
+        "realidad": "Assistify reinscribe a cada alumno en sus clases fijas."
+      },
+      {
+        "mito": "El mes nuevo se arma a mano",
+        "realidad": "Se prepara solo y se activa el día 1."
+      }
+    ]
+  },
+  "captions": [
+    "El día 1 te levantás esperando el lío de siempre y cada alumno ya está anotado en sus clases fijas.",
+    "Al pasar de mes, Assistify reinscribe a cada alumno en sus clases fijas. El mes nuevo se prepara solo.",
+    "¿Cuánto tiempo te llevaba antes el día 1?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "cambiodemes",
+    "mitos",
+    "clasesfijas",
+    "organizacion"
+  ]
+}

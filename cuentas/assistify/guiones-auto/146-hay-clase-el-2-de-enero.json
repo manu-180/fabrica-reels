@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "clave": "146-hay-clase-el-2-de-enero",
+  "titulo": "¿Hay clase el 2 de enero?",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "cierre-de-anio",
+  "idea": "hay-clase-el-2-de-enero",
+  "hechos": [
+    "feriados"
+  ],
+  "ventana": {
+    "desde": "12-10",
+    "hasta": "12-31"
+  },
+  "hooks": [
+    "¿Hay clase el 2 de enero?",
+    "Última semana del año en el grupo",
+    "Nadie sabe si hay clase en enero"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Grupo del taller",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Profe, ¿hay clase el 2 de enero?"
+      },
+      {
+        "de": "ellos",
+        "texto": "Pregunto por las dudas"
+      },
+      {
+        "de": "ellos",
+        "texto": "Mi hermana dice que sí y mi marido que no"
+      },
+      {
+        "de": "yo",
+        "texto": "Abrí el calendario de la app"
+      },
+      {
+        "de": "yo",
+        "texto": "Ese día lo marqué como día sin clase"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Por eso no me deja reservar?"
+      },
+      {
+        "de": "yo",
+        "texto": "Justo. Los días marcados quedan bloqueados"
+      }
+    ],
+    "remate": "El 2 de enero ya estaba marcado"
+  },
+  "captions": [
+    "La última semana del año, el grupo del taller pregunta lo mismo. La respuesta ya estaba en el calendario.",
+    "Marcás los días sin clase y quedan bloqueados para nuevas reservas. Ya no hace falta contestar uno por uno.",
+    "Etiquetá a la profe que contesta lo mismo todos los diciembres."
+  ],
+  "hashtags": [
+    "assistify",
+    "humor",
+    "profesores",
+    "docentes",
+    "talleres",
+    "diciembre",
+    "findeaño",
+    "clases",
+    "enero",
+    "calendario"
+  ]
+}

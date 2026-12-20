@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "clave": "151-vacaciones-sin-audios",
+  "titulo": "Volver de vacaciones sin audios",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "caos-whatsapp",
+  "idea": "vacaciones-sin-audios",
+  "hechos": [
+    "inscripciones-24-7",
+    "aviso-al-profe"
+  ],
+  "ventana": {
+    "desde": "12-26",
+    "hasta": "01-31"
+  },
+  "hooks": [
+    "Volver de vacaciones: audios o avisos",
+    "Dos profes vuelven del descanso",
+    "Tu celular después de las vacaciones"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Profe Marina",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Volví y tengo el celular lleno de audios"
+      },
+      {
+        "de": "ellos",
+        "texto": "Todos preguntando si hay lugar"
+      },
+      {
+        "de": "yo",
+        "texto": "Yo volví y tengo avisos nomás"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Qué avisos?"
+      },
+      {
+        "de": "yo",
+        "texto": "Quién se anotó y en qué clase"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y no te escriben para reservar?"
+      },
+      {
+        "de": "yo",
+        "texto": "Se anotan solos, a cualquier hora"
+      }
+    ],
+    "remate": "Vacaciones con avisos, no con audios"
+  },
+  "captions": [
+    "Dos profes vuelven de vacaciones. Una tiene el celular lleno de audios. La otra, solo avisos de quién se anotó.",
+    "Las inscripciones funcionan a toda hora y Assistify te avisa cada vez que alguien se anota o cancela, con el detalle de la clase.",
+    "¿Con cuál de las dos profes te identificás?"
+  ],
+  "hashtags": [
+    "assistify",
+    "humor",
+    "profesores",
+    "docentes",
+    "talleres",
+    "vacaciones",
+    "whatsapp",
+    "enero",
+    "clases"
+  ]
+}

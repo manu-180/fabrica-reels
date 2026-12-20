@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "clave": "154-esperar-a-marzo-para-armar-el-anio",
+  "titulo": "¿Hay que esperar a marzo para armar el año?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "inicio-de-clases",
+  "idea": "mitos-de-preparar-el-anio",
+  "hechos": [
+    "horarios-una-vez",
+    "cambio-de-mes-dia-1",
+    "feriados"
+  ],
+  "ventana": {
+    "desde": "01-02",
+    "hasta": "02-20"
+  },
+  "hooks": [
+    "¿Esperás a marzo para arrancar?",
+    "Armá el año antes de marzo",
+    "Marzo llega y ya está todo listo"
+  ],
+  "voz": "¿Hay que esperar a marzo para armar el año? No, conviene hacerlo antes. Cargás los horarios fijos una sola vez. Cada mes se prepara solo y se activa el día 1. Y los días sin clase quedan marcados y bloqueados.",
+  "contenido": {
+    "pregunta": "¿Hay que esperar a marzo para armar el año?",
+    "respuesta": "No, conviene hacerlo antes",
+    "claves": [
+      "Horarios fijos: una sola vez",
+      "Cada mes se prepara solo el día 1",
+      "Días sin clase marcados y bloqueados"
+    ]
+  },
+  "captions": [
+    "No hace falta esperar a marzo. Los horarios se cargan una sola vez y desde ahí cada mes se prepara solo.",
+    "Los días sin clase se marcan y quedan bloqueados para nuevas reservas.",
+    "¿Vos cuándo armás tu año?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "marzo",
+    "horarios",
+    "inicioclases",
+    "agenda"
+  ]
+}

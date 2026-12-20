@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "clave": "149-pagos-de-diciembre-antes-del-1",
+  "titulo": "Tres errores con los pagos de diciembre",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "pagos",
+  "idea": "regresiva-pagos-de-diciembre",
+  "hechos": [
+    "pagos-al-dia",
+    "cambio-de-mes-dia-1"
+  ],
+  "ventana": {
+    "desde": "12-15",
+    "hasta": "12-31"
+  },
+  "hooks": [
+    "Antes del 1, mirá quién debe diciembre",
+    "Tres errores con pagos de fin de año",
+    "Que enero no te encuentre con deudas"
+  ],
+  "voz": "Esperar al 1 para ver quién pagó. Abrí la ficha de pagos antes de que cambie el mes. Anotar lo que falta de memoria. Mirá en la ficha quién está al día y quién lo debe. Dejar diciembre para enero. Cerralo hoy y arrancá el mes nuevo ordenado.",
+  "contenido": {
+    "titulo": "Pagos de diciembre",
+    "errores": [
+      {
+        "error": "Esperar al 1 para ver quién pagó",
+        "arreglo": "Abrí la ficha de pagos antes de que cambie el mes"
+      },
+      {
+        "error": "Anotar lo que falta de memoria",
+        "arreglo": "La ficha muestra quién está al día y quién no"
+      },
+      {
+        "error": "Dejar diciembre para enero",
+        "arreglo": "Cerralo hoy y arrancá el mes nuevo ordenado"
+      }
+    ]
+  },
+  "captions": [
+    "Antes de que arranque el mes nuevo, conviene saber quién está al día con diciembre.",
+    "La ficha de pagos muestra si cada alumno está al día con el mes o si lo debe. No hace falta el cuaderno.",
+    "Tres errores muy comunes al cerrar el año, y cómo se arreglan en un rato."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "pagos",
+    "diciembre",
+    "cierredeaño",
+    "organizacion",
+    "cuentasclaras"
+  ]
+}

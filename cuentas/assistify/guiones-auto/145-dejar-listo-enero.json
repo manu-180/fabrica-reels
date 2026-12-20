@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "clave": "145-dejar-listo-enero",
+  "titulo": "Dejá enero listo antes de irte",
+  "categoria": "calendario",
+  "formato": "explicador",
+  "tema": "cierre-de-anio",
+  "idea": "dejar-listo-enero",
+  "hechos": [
+    "feriados",
+    "horarios-una-vez",
+    "cambio-de-mes-dia-1"
+  ],
+  "ventana": {
+    "desde": "12-10",
+    "hasta": "12-31"
+  },
+  "hooks": [
+    "Dejá enero armado antes de irte",
+    "Vacaciones sin mensajes: prepará esto hoy",
+    "Enero arranca solo si lo dejás listo"
+  ],
+  "voz": "Antes de irte de vacaciones, dejá enero listo. Marcá los días sin clase y quedan bloqueados para nuevas reservas. Cargá tus horarios fijos una sola vez y Assistify crea todas las clases del mes. El mes nuevo se prepara solo y se activa el día 1.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "irte de vacaciones",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Enero, listo antes de irte"
+        }
+      },
+      {
+        "frase": "días sin clase",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Días sin clase, bloqueados"
+        }
+      },
+      {
+        "frase": "horarios fijos una sola vez",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Horarios fijos, una sola vez"
+        }
+      },
+      {
+        "frase": "se prepara solo",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "El mes nuevo arranca el día 1"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Antes de irte de vacaciones, dejá enero resuelto: los días sin clase marcados, los horarios fijos cargados y el mes nuevo preparado.",
+    "Los días sin clase quedan bloqueados para nuevas reservas. Nadie se anota a una clase que no vas a dar.",
+    "Cargás los horarios fijos una sola vez y Assistify crea todas las clases del mes. Vos descansás.",
+    "Con el cambio de mes automático, el mes nuevo se activa el día 1 sin que tengas que hacer nada. ¿Ya lo dejaste armado?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "vacaciones",
+    "enero",
+    "cierredeaño",
+    "horarios",
+    "organizacion",
+    "clases"
+  ]
+}

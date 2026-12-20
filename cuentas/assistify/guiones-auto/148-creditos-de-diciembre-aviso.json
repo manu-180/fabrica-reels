@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "clave": "148-creditos-de-diciembre-aviso",
+  "titulo": "Avisá a tiempo: diciembre se acaba",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "cierre-de-anio",
+  "idea": "regresiva-creditos-de-diciembre",
+  "hechos": [
+    "anuncios-del-taller",
+    "mes-activo",
+    "cambio-de-mes-dia-1"
+  ],
+  "ventana": {
+    "desde": "12-10",
+    "hasta": "12-31"
+  },
+  "hooks": [
+    "Las clases de diciembre no vuelven",
+    "Avisales antes del 1 de enero",
+    "Diciembre cierra y nadie se enteró"
+  ],
+  "voz": "Diciembre se termina y puede que tus alumnos no sepan que las clases que les quedan no se recuperan en enero. Porque solo se reserva en el mes activo. Mandá un aviso importante a todo el taller. Que usen sus clases antes del 1.",
+  "contenido": {
+    "negocio": {
+      "rubro": "estetica",
+      "nombre": "Estudio Calma",
+      "lema": "Masajes y clases de relajación"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Un aviso por persona",
+        "Nadie sabe cuándo cierra",
+        "Clases sin usar"
+      ]
+    },
+    "despues": {
+      "titular": "Un aviso para todo el taller",
+      "boton": "Enviar aviso",
+      "secciones": [
+        "Avisos",
+        "Mis clases",
+        "Calendario"
+      ],
+      "pantallas": [
+        "misclases",
+        "calendario"
+      ]
+    }
+  },
+  "captions": [
+    "Al pasar de mes, las clases del mes anterior ya no se recuperan. Mejor que tus alumnos lo sepan antes del 1.",
+    "Hay una categoría de avisos importantes del taller: un solo mensaje y le llega a todos tus alumnos.",
+    "Diciembre cierra rápido. Un aviso a tiempo evita clases perdidas y discusiones en enero."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "diciembre",
+    "cierredeaño",
+    "avisos",
+    "recuperos",
+    "clases"
+  ]
+}

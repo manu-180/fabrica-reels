@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "clave": "152-cargar-los-horarios-antes-de-marzo",
+  "titulo": "Cargá los horarios antes de marzo",
+  "categoria": "calendario",
+  "formato": "explicador",
+  "tema": "inicio-de-clases",
+  "idea": "cuando-cargar-los-horarios-del-anio",
+  "hechos": [
+    "horarios-una-vez",
+    "cambio-de-mes-dia-1"
+  ],
+  "ventana": {
+    "desde": "01-02",
+    "hasta": "02-28"
+  },
+  "hooks": [
+    "Cargalos en febrero y olvidate",
+    "El año entero con un solo paso",
+    "Horarios cargados, marzo sin apuro"
+  ],
+  "voz": "Antes de marzo, hacé esto una vez. Cargá los horarios fijos de tu taller. Assistify crea todas las clases del mes. Desde ahí, cada mes nuevo se prepara solo. Y se activa el día 1, sin que toques nada.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "Antes de marzo",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Antes de marzo, una sola vez"
+        }
+      },
+      {
+        "frase": "horarios fijos de tu taller",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Los horarios fijos de tu taller"
+        }
+      },
+      {
+        "frase": "todas las clases del mes",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Las clases del mes, creadas"
+        }
+      },
+      {
+        "frase": "cada mes nuevo",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Cada mes se prepara solo"
+        }
+      },
+      {
+        "frase": "se activa el día 1",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Arranca el día 1"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Si cargás los horarios antes de marzo, el año arranca sin apuro.",
+    "Cargás los horarios fijos una sola vez y Assistify crea todas las clases del mes.",
+    "Desde ahí, cada mes nuevo se prepara solo y se activa el día 1."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "horarios",
+    "marzo",
+    "inicioclases",
+    "organizacion"
+  ]
+}

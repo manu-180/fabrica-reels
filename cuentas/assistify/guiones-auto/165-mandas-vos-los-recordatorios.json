@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "clave": "165-mandas-vos-los-recordatorios",
+  "titulo": "¿Mandás vos los recordatorios de clase?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "recordatorios",
+  "idea": "mitos-de-los-recordatorios",
+  "hechos": [
+    "avisos-por-categoria",
+    "recordatorio-de-clase"
+  ],
+  "hooks": [
+    "¿Mandás vos los recordatorios de clase?",
+    "No mandes el recordatorio cada noche",
+    "Recordatorios: lo que se cree y no es"
+  ],
+  "voz": "¿Tenés que mandar vos los recordatorios de clase? No, a cada alumno le llega un aviso antes de su próxima clase. Y cada uno elige qué avisos recibe, por categoría: créditos, anuncios y más.",
+  "contenido": {
+    "pregunta": "¿Tenés que mandar vos los recordatorios de clase?",
+    "respuesta": "No, a cada alumno le llega un aviso antes",
+    "claves": [
+      "Aviso antes de la próxima clase",
+      "Cada uno elige qué avisos recibe",
+      "Por categoría: créditos, anuncios y más"
+    ]
+  },
+  "captions": [
+    "Hay recordatorios de clase: un aviso antes de la próxima clase del alumno. Vos no mandás nada.",
+    "Cada usuario elige qué avisos recibe por categoría: cancelaciones, inscripciones, lista de espera, créditos, recordatorios y anuncios del taller.",
+    "¿Seguís mandando el recordatorio a mano?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "recordatorios",
+    "avisos",
+    "clases",
+    "organizacion"
+  ]
+}

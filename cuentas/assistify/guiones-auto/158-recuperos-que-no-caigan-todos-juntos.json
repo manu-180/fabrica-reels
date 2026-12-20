@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "clave": "158-recuperos-que-no-caigan-todos-juntos",
+  "titulo": "Cómo evitar que todos recuperen el mismo día",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "recuperos",
+  "idea": "recuperos-del-28",
+  "hechos": [
+    "recupero-dia-28",
+    "recuperos-repartidos"
+  ],
+  "hooks": [
+    "Recuperos: que no caigan todos el 28",
+    "Lugares libres a la vista, todo el mes",
+    "¿Todos recuperan el mismo día?"
+  ],
+  "voz": "¿Cómo evitás que todos recuperen el mismo día? Que vean los lugares libres. Cada alumno mira la disponibilidad real en el calendario. Usa su crédito cuando le conviene. Y la asistencia se reparte en todo el mes.",
+  "contenido": {
+    "pregunta": "¿Cómo evitás que todos recuperen el mismo día?",
+    "respuesta": "Que vean los lugares libres",
+    "claves": [
+      "Disponibilidad real en el calendario",
+      "Usan su crédito cuando les conviene",
+      "La asistencia se reparte en el mes"
+    ]
+  },
+  "captions": [
+    "Sin sistema, todos se acuerdan de recuperar el día 28 y vos hacés malabares con los horarios.",
+    "Si cada alumno ve la disponibilidad real en el calendario, la asistencia se reparte en todo el mes.",
+    "¿Cuántos recuperos te caen siempre a fin de mes?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "recuperos",
+    "calendario",
+    "creditos",
+    "organizacion"
+  ]
+}

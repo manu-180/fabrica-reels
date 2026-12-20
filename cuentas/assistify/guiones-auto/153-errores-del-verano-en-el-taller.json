@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "153-errores-del-verano-en-el-taller",
+  "titulo": "Tres cosas que no hay que dejar para marzo",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "inicio-de-clases",
+  "idea": "errores-del-verano-en-el-taller",
+  "hechos": [
+    "feriados",
+    "horarios-una-vez",
+    "codigo-invitacion"
+  ],
+  "ventana": {
+    "desde": "01-02",
+    "hasta": "02-20"
+  },
+  "hooks": [
+    "Lo que no conviene dejar para marzo",
+    "Tres excusas del verano en el taller",
+    "Enero es para dejar todo andando"
+  ],
+  "voz": "No hace falta marcar los días sin clase. Falso: marcados, quedan bloqueados para nuevas reservas. Los horarios de marzo se cargan a último momento. Tampoco: se cargan una sola vez y se crean las clases del mes. Los nuevos se las arreglan solos. No: entran con el código de invitación.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "No hace falta marcar los días sin clase",
+        "realidad": "Marcados, quedan bloqueados para nuevas reservas."
+      },
+      {
+        "mito": "Los horarios de marzo se cargan a último momento",
+        "realidad": "Se cargan una sola vez y se crean las clases del mes."
+      },
+      {
+        "mito": "Los nuevos se las arreglan solos",
+        "realidad": "Entran con el código de invitación que les pasás."
+      }
+    ]
+  },
+  "captions": [
+    "Tres cosas que se dejan para último momento en el verano y después se complican en marzo.",
+    "Los días sin clase se marcan y quedan bloqueados. Los horarios se cargan una sola vez. A los nuevos les pasás el código de invitación.",
+    "Aprovechá enero y febrero para llegar a marzo con todo andando."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "verano",
+    "marzo",
+    "inicioclases",
+    "organizacion"
+  ]
+}

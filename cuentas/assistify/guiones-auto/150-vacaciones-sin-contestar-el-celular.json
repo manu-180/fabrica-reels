@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "clave": "150-vacaciones-sin-contestar-el-celular",
+  "titulo": "Vacaciones sin contestar el celular",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "cierre-de-anio",
+  "idea": "vacaciones-de-celular-o-dias-marcados",
+  "hechos": [
+    "feriados",
+    "anuncios-del-taller"
+  ],
+  "ventana": {
+    "desde": "12-10",
+    "hasta": "01-31"
+  },
+  "hooks": [
+    "Vacaciones sin el celular en la mano",
+    "Tres mitos de irte de vacaciones",
+    "Descansá sin contestar a nadie"
+  ],
+  "voz": "Si me voy, tengo que contestar el celular. Mentira: marcá los días sin clase y quedan bloqueados para reservar. Hay que avisar a cada alumno por separado. No: un aviso importante llega a todo el taller. Igual van a reservar un día sin clase. Tampoco: un día marcado no se puede reservar.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Si me voy, tengo que contestar el celular",
+        "realidad": "Marcá los días sin clase y quedan bloqueados para reservar."
+      },
+      {
+        "mito": "Hay que avisar a cada alumno por separado",
+        "realidad": "Un aviso importante llega a todo el taller."
+      },
+      {
+        "mito": "Igual van a reservar un día sin clase",
+        "realidad": "Un día marcado no se puede reservar."
+      }
+    ]
+  },
+  "captions": [
+    "Irte de vacaciones no tiene por qué ser contestar mensajes desde la playa. Los días sin clase se marcan y quedan bloqueados.",
+    "Un aviso importante del taller le llega a todos tus alumnos a la vez. No hace falta escribirles uno por uno.",
+    "Tres cosas que se creen antes de las vacaciones y no son así. ¿Cuál creías vos?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "vacaciones",
+    "mitos",
+    "enero",
+    "diciembre"
+  ]
+}

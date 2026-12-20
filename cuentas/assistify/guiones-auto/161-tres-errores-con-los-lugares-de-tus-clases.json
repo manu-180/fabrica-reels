@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "clave": "161-tres-errores-con-los-lugares-de-tus-clases",
+  "titulo": "Tres errores con los lugares de tus clases",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "cupos",
+  "idea": "cupo-fijo-o-por-horario",
+  "hechos": [
+    "capacidad-por-clase",
+    "cupo-puntual"
+  ],
+  "hooks": [
+    "Tres errores con los lugares de tus clases",
+    "El turno que siempre se llena",
+    "Una clase se achica: no toques todo"
+  ],
+  "voz": "Cargar los lugares clase por clase. Definí cuántos lugares tiene cada una, para todas a la vez. Dejar igual el turno que se llena. Ajustá los lugares de ese horario. Tocar toda la agenda por un día. Cambiá una clase puntual sin tocar el resto.",
+  "contenido": {
+    "titulo": "Lugares de cada clase",
+    "errores": [
+      {
+        "error": "Cargar los lugares clase por clase",
+        "arreglo": "Definí los lugares de todas a la vez"
+      },
+      {
+        "error": "Dejar igual el turno que se llena",
+        "arreglo": "Ajustá los lugares de ese horario"
+      },
+      {
+        "error": "Tocar toda la agenda por un día",
+        "arreglo": "Cambiá una clase puntual sin tocar el resto"
+      }
+    ]
+  },
+  "captions": [
+    "Se define cuántos lugares tiene cada clase, para todas a la vez, con ajuste por horario.",
+    "Y si un día una clase se achica, el cupo de esa clase puntual se cambia sin tocar el resto de la agenda.",
+    "¿Cuál de los tres errores cometiste?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "cupos",
+    "horarios",
+    "agenda",
+    "organizacion"
+  ]
+}

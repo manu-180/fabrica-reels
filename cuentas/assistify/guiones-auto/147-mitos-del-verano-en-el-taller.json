@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "clave": "147-mitos-del-verano-en-el-taller",
+  "titulo": "Tres mitos de enero en el taller",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "cierre-de-anio",
+  "idea": "mitos-del-verano-en-el-taller",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "mes-activo",
+    "feriados"
+  ],
+  "ventana": {
+    "desde": "12-15",
+    "hasta": "12-31"
+  },
+  "hooks": [
+    "Tres mitos de enero en tu taller",
+    "El verano en el taller: mitos",
+    "Enero: lo que creés y lo que pasa"
+  ],
+  "voz": "Mito uno: en enero hay que rearmar todo. Falso: el mes nuevo se prepara solo y se activa el día 1. Mito dos: diciembre se recupera en enero. Tampoco: las clases del mes anterior ya no se recuperan. Mito tres: nadie respeta los días libres. Los días marcados quedan bloqueados. Enero arranca ordenado.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Lo que se cree",
+      "puntos": [
+        "Enero hay que rearmarlo",
+        "Diciembre se recupera en enero",
+        "Nadie respeta los días libres"
+      ]
+    },
+    "b": {
+      "etiqueta": "Lo que pasa",
+      "puntos": [
+        "Enero se activa solo el día 1",
+        "Las de diciembre no se recuperan",
+        "Los días marcados se bloquean"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Enero arranca ordenado"
+  },
+  "captions": [
+    "Tres cosas que se escuchan en todos los talleres antes de las vacaciones. Ninguna es cierta.",
+    "El mes nuevo se prepara solo y se activa el día 1. No hay que rearmar nada en enero.",
+    "Las clases del mes anterior ya no se recuperan, y los días sin clase marcados quedan bloqueados para reservar.",
+    "¿Cuál de los tres mitos creías vos?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "mitos",
+    "enero",
+    "verano",
+    "cambiodemes",
+    "clases"
+  ]
+}

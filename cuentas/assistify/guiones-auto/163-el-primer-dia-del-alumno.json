@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "clave": "163-el-primer-dia-del-alumno",
+  "titulo": "El primer día de tu alumno en la app",
+  "categoria": "tecnico",
+  "formato": "explicador",
+  "tema": "dispositivos",
+  "idea": "el-primer-dia-del-alumno",
+  "hechos": [
+    "plataformas",
+    "codigo-invitacion",
+    "entrar-con-google"
+  ],
+  "hooks": [
+    "Así es el primer día de tu alumno",
+    "Código, Google y listo: así se entra",
+    "Sin contraseña nueva para tus alumnos"
+  ],
+  "voz": "El primer día de tu alumno es simple. Abre la app en su Android o su iPhone. Pone el código que le pasaste. Entra con Google, sin otra contraseña. Y ya puede ver tu taller.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "primer día de tu alumno",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "El primer día del alumno"
+        }
+      },
+      {
+        "frase": "Android o su iPhone",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "En su Android o su iPhone"
+        }
+      },
+      {
+        "frase": "código que le pasaste",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Entra con el código del taller"
+        }
+      },
+      {
+        "frase": "sin otra contraseña",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Con Google, sin contraseña"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Tu alumno abre la app en su Android o su iPhone, pone el código del taller y entra con Google.",
+    "El alumno se une con el código de invitación que le pasa el profe. Sin contraseñas nuevas.",
+    "Así de simple es el primer día."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "alumnos",
+    "android",
+    "iphone",
+    "codigodeltaller"
+  ]
+}

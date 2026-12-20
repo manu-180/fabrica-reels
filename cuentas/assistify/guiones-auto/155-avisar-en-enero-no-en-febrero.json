@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "clave": "155-avisar-en-enero-no-en-febrero",
+  "titulo": "Avisá en enero, no en febrero",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "recuperos",
+  "idea": "regresiva-recuperos-de-enero",
+  "hechos": [
+    "mes-activo",
+    "anuncios-del-taller",
+    "cambio-de-mes-dia-1"
+  ],
+  "ventana": {
+    "desde": "01-20",
+    "hasta": "01-31"
+  },
+  "hooks": [
+    "Recuperos de enero: avisá ahora",
+    "Con aviso o sin aviso",
+    "Antes de febrero, mandá este mensaje"
+  ],
+  "voz": "Sin aviso, febrero llega y quedan clases sin recuperar. Las clases de enero ya no se recuperan, porque solo se reserva el mes activo. Con un aviso importante a todo el taller, recuperan en enero. Y desde el 1 solo se reserva el mes nuevo. Avisá en enero, no en febrero.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Sin aviso",
+      "puntos": [
+        "Quedan clases sin recuperar",
+        "Las de enero ya no se recuperan",
+        "Alumnos que se enteran tarde"
+      ]
+    },
+    "b": {
+      "etiqueta": "Con aviso a todos",
+      "puntos": [
+        "Un solo aviso importante",
+        "Recuperan en enero",
+        "Desde el 1, solo el mes nuevo"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Avisá en enero, no en febrero"
+  },
+  "captions": [
+    "Desde el 1 de febrero solo se reserva el mes nuevo. Si tus alumnos tienen clases por recuperar, es ahora.",
+    "Un aviso importante del taller llega a todos de una vez. Más fácil que escribirle a cada uno.",
+    "Las clases del mes anterior ya no se recuperan: mejor que lo sepan a tiempo."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "recuperos",
+    "enero",
+    "febrero",
+    "avisos"
+  ]
+}

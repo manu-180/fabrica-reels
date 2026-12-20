@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "159-assistify-en-tres-pantallas",
+  "titulo": "Assistify en tres pantallas",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "que-es",
+  "idea": "assistify-en-tres-pantallas",
+  "hechos": [
+    "que-es-assistify",
+    "panel-web-calendario",
+    "lista-espera-automatica"
+  ],
+  "hooks": [
+    "Assistify en tres pantallas",
+    "Qué ve el profe y qué el alumno",
+    "Tres pantallas, un taller ordenado"
+  ],
+  "voz": "Assistify tiene tres pantallas. En la tuya, administrás horarios y alumnos, y tenés un panel web con calendario. En la de ellos, reservan, cancelan y recuperan desde el celular. Y si la clase está llena, esperan: cuando alguien cancela, entra el primero con crédito. Cada uno, con su pantalla.",
+  "contenido": {
+    "a": {
+      "etiqueta": "La tuya",
+      "puntos": [
+        "Administrás horarios y alumnos",
+        "Calendario en el panel web",
+        "La lista de espera se mueve sola"
+      ]
+    },
+    "b": {
+      "etiqueta": "La de ellos",
+      "puntos": [
+        "Reservan desde el celular",
+        "Cancelan y recuperan solos",
+        "Si no hay lugar, esperan"
+      ]
+    },
+    "ganador": "a",
+    "veredicto": "Cada uno, con su pantalla"
+  },
+  "captions": [
+    "Assistify es una app para talleres y estudios: vos administrás horarios y alumnos, y ellos reservan, cancelan y recuperan desde el celular.",
+    "Además tenés un panel web con calendario.",
+    "Cuando una clase está llena, el alumno se anota en lista de espera y, si alguien cancela, entra el primero con crédito."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "queesassistify",
+    "calendario",
+    "listadeespera",
+    "clases"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "clave": "160-basico-o-pro",
+  "titulo": "Plan Básico contra plan Pro",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "planes",
+  "idea": "basico-o-pro",
+  "hechos": [
+    "plan-basico-60",
+    "plan-pro-150",
+    "familias-desde-pro"
+  ],
+  "hooks": [
+    "Básico contra Pro: la diferencia real",
+    "Hasta 60 alumnos o hasta 150",
+    "Hermanos en una sola cuenta: desde Pro"
+  ],
+  "voz": "El plan Básico es para hasta 60 alumnos. El Pro llega a hasta 150. Y la cuenta por familia, para agrupar a los hermanos, viene recién desde Pro. Si tu taller crece, o tenés chicos que vienen de a dos, mirá cuál te queda mejor.",
+  "contenido": {
+    "negocio": {
+      "rubro": "gimnasio",
+      "nombre": "Box Familiar",
+      "lema": "Entrenamiento en grupo"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Plan Básico: hasta 60",
+        "Hermanos, cuentas sueltas",
+        "Sin cuenta por familia"
+      ]
+    },
+    "despues": {
+      "titular": "Plan Pro: hasta 150 alumnos",
+      "boton": "Agrupar hermanos",
+      "secciones": [
+        "Plan Pro",
+        "Familias",
+        "Mis clases"
+      ],
+      "pantallas": [
+        "misclases",
+        "historial"
+      ]
+    }
+  },
+  "captions": [
+    "El plan Básico es para hasta 60 alumnos y el Pro para hasta 150.",
+    "Agrupar hermanos o familias en una sola cuenta está desde el plan Pro.",
+    "Si tu taller está creciendo, conviene mirar los dos con calma."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "planes",
+    "familias",
+    "hermanos",
+    "alumnos"
+  ]
+}

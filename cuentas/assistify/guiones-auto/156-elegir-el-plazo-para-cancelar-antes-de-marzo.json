@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "clave": "156-elegir-el-plazo-para-cancelar-antes-de-marzo",
+  "titulo": "Elegí el plazo para cancelar antes de marzo",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "cancelaciones",
+  "idea": "regresiva-marzo-plazo-para-cancelar",
+  "hechos": [
+    "plazo-lo-define-el-taller",
+    "cambio-de-mes-dia-1"
+  ],
+  "ventana": {
+    "desde": "02-01",
+    "hasta": "03-01"
+  },
+  "hooks": [
+    "Elegí el plazo antes de marzo",
+    "¿Cuántas horas para cancelar? Decidilo vos",
+    "Cancelar con crédito: tus reglas"
+  ],
+  "voz": "Antes de marzo, definí las reglas. Hoy el plazo para cancelar se arregla de palabra y nadie lo recuerda igual. En Configuración elegís cuántas horas antes se cancela con crédito. Lo definís vos, para todo tu taller. Y marzo se activa el día 1.",
+  "contenido": {
+    "negocio": {
+      "rubro": "gimnasio",
+      "nombre": "Box Roble",
+      "lema": "Entrenamiento en grupo"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Plazo de palabra",
+        "Cada alumno, su versión",
+        "Reglas que nadie recuerda"
+      ]
+    },
+    "despues": {
+      "titular": "El plazo lo definís vos",
+      "boton": "Elegir las horas",
+      "secciones": [
+        "Configuración",
+        "Cancelaciones",
+        "Mis clases"
+      ],
+      "pantallas": [
+        "cancelar",
+        "misclases"
+      ]
+    }
+  },
+  "captions": [
+    "Las horas mínimas para cancelar con crédito las define cada taller en Configuración. Conviene elegirlas antes de que arranque el mes.",
+    "Un plazo claro evita discusiones: todos saben hasta cuándo se puede cancelar con crédito.",
+    "Marzo arranca el día 1. ¿Ya elegiste tu plazo?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "cancelaciones",
+    "marzo",
+    "configuracion",
+    "creditos"
+  ]
+}

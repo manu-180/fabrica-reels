@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "157-errores-con-las-clases-de-diciembre",
+  "titulo": "Tres errores con las clases de diciembre",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "cierre-de-anio",
+  "idea": "diciembre-cuantas-me-quedan",
+  "hechos": [
+    "mes-activo",
+    "un-credito-una-clase"
+  ],
+  "ventana": {
+    "desde": "11-15",
+    "hasta": "12-20"
+  },
+  "hooks": [
+    "Tres errores con las clases de diciembre",
+    "Antes del 1, revisá las clases que quedan",
+    "Clases sin usar: cuidado con el 1"
+  ],
+  "voz": "Dejar las clases para el último día. Las de diciembre no se recuperan en enero. Responder cuántas clases le quedan. Cada alumno las ve como clases disponibles. Olvidar que anotarse consume un crédito. Un crédito es una clase, y cada inscripción consume uno.",
+  "contenido": {
+    "titulo": "Clases de diciembre",
+    "errores": [
+      {
+        "error": "Dejar las clases para el último día",
+        "arreglo": "Las de diciembre no se recuperan en enero"
+      },
+      {
+        "error": "Responder cuántas clases le quedan",
+        "arreglo": "Cada alumno las ve como clases disponibles"
+      },
+      {
+        "error": "Olvidar que anotarse consume un crédito",
+        "arreglo": "Un crédito es una clase y se descuenta al anotarse"
+      }
+    ]
+  },
+  "captions": [
+    "Diciembre se acaba y las clases del mes anterior ya no se recuperan. Tres errores para evitar.",
+    "En la app, cada alumno ve sus clases disponibles. No hace falta que le contestes cuántas le quedan.",
+    "Un crédito es una clase: cada inscripción consume uno."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "academias",
+    "diciembre",
+    "creditos",
+    "recuperos",
+    "cierredeaño"
+  ]
+}
