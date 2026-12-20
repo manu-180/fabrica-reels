@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-20T15:55:48.707Z",
+  "actualizado": "2026-12-20T15:55:50.228Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5536,6 +5536,24 @@
           }
         }
       ]
+    },
+    "2026-12-21-112-un-aviso-para-todo-el-taller": {
+      "id": "2026-12-21-112-un-aviso-para-todo-el-taller",
+      "clave": "112-un-aviso-para-todo-el-taller",
+      "idea": "anuncio-del-taller",
+      "tema": "avisos",
+      "fecha": "2026-12-21",
+      "titulo": "Un aviso para todo el taller",
+      "categoria": "comparacion",
+      "formato": "comparador",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
