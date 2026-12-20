@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-20T15:51:40.187Z",
+  "actualizado": "2026-12-20T15:52:07.475Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5759,6 +5759,24 @@
           }
         }
       ]
+    },
+    "2026-12-21-130-deduccion-alquiler-sin-ganancias": {
+      "id": "2026-12-21-130-deduccion-alquiler-sin-ganancias",
+      "clave": "130-deduccion-alquiler-sin-ganancias",
+      "idea": "deduccion-alquiler-sin-ganancias-no-sirve",
+      "tema": "deduccion-alquiler",
+      "fecha": "2026-12-21",
+      "titulo": "Deducir el alquiler si no pagás Ganancias",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
