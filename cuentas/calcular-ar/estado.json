@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-20T15:55:50.081Z",
+  "actualizado": "2026-12-20T15:55:51.529Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5929,6 +5929,24 @@
           }
         }
       ]
+    },
+    "2026-12-21-131-ganancias-trece-sueldos": {
+      "id": "2026-12-21-131-ganancias-trece-sueldos",
+      "clave": "131-ganancias-trece-sueldos",
+      "idea": "ganancias-trece-sueldos",
+      "tema": "ganancias",
+      "fecha": "2026-12-21",
+      "titulo": "Ganancias cuenta trece sueldos",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
