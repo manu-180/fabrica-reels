@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-20T15:57:34.893Z",
+  "actualizado": "2026-12-20T15:57:36.294Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6014,6 +6014,24 @@
           }
         }
       ]
+    },
+    "2026-12-21-133-chat-encargado-multa": {
+      "id": "2026-12-21-133-chat-encargado-multa",
+      "clave": "133-chat-encargado-multa",
+      "idea": "descuentos-multas-chat",
+      "tema": "descuentos",
+      "fecha": "2026-12-21",
+      "titulo": "Multas descontadas del sueldo: prohibidas",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
