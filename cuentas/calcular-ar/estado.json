@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-20T15:52:30.255Z",
+  "actualizado": "2026-12-20T15:53:53.340Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5771,6 +5771,91 @@
               "caption": "",
               "no_antes_de": null,
               "vence": "2026-12-21T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-21-130-deduccion-alquiler-sin-ganancias": {
+      "id": "2026-12-21-130-deduccion-alquiler-sin-ganancias",
+      "clave": "130-deduccion-alquiler-sin-ganancias",
+      "idea": "deduccion-alquiler-sin-ganancias-no-sirve",
+      "tema": "deduccion-alquiler",
+      "fecha": "2026-12-21",
+      "titulo": "Deducir el alquiler si no pagás Ganancias",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-20T15:53:53.340Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 325,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "papel",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "papel-tipografico",
+            "color": "mate",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · papel · cuaderno · mate · acústica 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-21/2026-12-21-130-deduccion-alquiler-sin-ganancias-0-reel-c9bb9486.mp4",
+          "video_historia_url": null,
+          "duracion_s": 28.8,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Si no pagás Ganancias, restar más deducciones no genera saldo a favor, no es un reintegro y no pasa al año siguiente.\n\n#ganancias #deducciones #alquiler #siradig #inquilinos\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-21T15:11:40.000Z",
+              "vence": "2026-12-22T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-22T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
               "ig_media_id": null,
