@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-20T15:51:32.038Z",
+  "actualizado": "2026-12-20T15:51:51.336Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -3851,6 +3851,24 @@
           }
         }
       ]
+    },
+    "2026-12-21-023-cliente-que-perdes": {
+      "id": "2026-12-21-023-cliente-que-perdes",
+      "clave": "023-cliente-que-perdes",
+      "idea": null,
+      "tema": "clientes-que-se-van",
+      "fecha": "2026-12-21",
+      "titulo": "The customer you lose without knowing it",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
