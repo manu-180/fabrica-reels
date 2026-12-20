@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "100-boutique-orders-by-dm",
+  "titulo": "Every order by DM, or a store of your own",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "tienda-online",
+  "idea": "boutique-de-mensajes-a-tienda",
+  "hechos": [
+    "tienda-sin-comision"
+  ],
+  "hooks": [
+    "Still taking orders one DM at a time?",
+    "Your boutique shouldn't live in the DMs",
+    "Three habits that cost your shop sales"
+  ],
+  "voz": "Taking every order by DM. Put a store on your own site. Typing out every size and color. Let the store show them all. Giving a cut of every sale. With your own store it's 0% commission, and every sale is 100% yours.",
+  "contenido": {
+    "titulo": "Boutique habits that cost sales",
+    "errores": [
+      {
+        "error": "Taking every order by DM",
+        "arreglo": "Put a store on your own site"
+      },
+      {
+        "error": "Typing out every size and color",
+        "arreglo": "Let the store show them all"
+      },
+      {
+        "error": "Giving a cut of every sale",
+        "arreglo": "Your own store: 0% commission"
+      }
+    ]
+  },
+  "captions": [
+    "Picture a boutique that takes every order by DM, one at a time. Sizes, colors, addresses, all typed by hand. It works until the day it doesn't.",
+    "A store on your own site shows every item and takes the order for you. And with your own store, every sale is 100% yours, with 0% commission.",
+    "Which of the three do you still do? Be honest."
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "onlinestore",
+    "ecommerce",
+    "boutique",
+    "shopsmall"
+  ]
+}

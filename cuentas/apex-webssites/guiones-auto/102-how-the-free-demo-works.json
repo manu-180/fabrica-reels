@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "clave": "102-how-the-free-demo-works",
+  "titulo": "How a free demo actually works",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "como-funciona",
+  "idea": "como-funciona-paso-a-paso",
+  "hechos": [
+    "demo-en-24-horas",
+    "demo-gratis-antes-de-pagar",
+    "precio-landing-usd",
+    "plazo-por-escrito-o-devolucion"
+  ],
+  "hooks": [
+    "Free demo first. Pay later. Here's how.",
+    "What happens after you say yes?",
+    "Here's exactly how we work with you"
+  ],
+  "voz": "How does a free demo actually work? You see it before you pay. It's ready in under 24 hours. Love it? Then you make the first of 3 payments. The deadline is in writing, and if it's missed, you get your money back.",
+  "contenido": {
+    "pregunta": "How does a free demo actually work?",
+    "respuesta": "You see it before you pay",
+    "claves": [
+      "Ready in under 24 hours",
+      "First of 3 payments once you love it",
+      "Deadline in writing, or money back"
+    ]
+  },
+  "captions": [
+    "The question we get the most: how does the free demo work? You see your website first, and you only pay once you love it.",
+    "The demo is ready in under 24 hours. If you do not like it, you pay nothing.",
+    "Then the deadline goes in writing. If it is missed, you get your money back."
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "webdemo",
+    "howitworks"
+  ]
+}

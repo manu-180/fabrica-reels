@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "clave": "105-how-long-a-website-takes",
+  "titulo": "How long a website really takes",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "plazos",
+  "idea": "cuanto-tarda-una-web",
+  "hechos": [
+    "plazos-por-plan"
+  ],
+  "hooks": [
+    "How long does a website really take?",
+    "Your cousin says soon. We give days.",
+    "Landing page, site or store: how long?"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Dana · Flower shop",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "How long does a website take? My cousin keeps saying \"soon\""
+      },
+      {
+        "de": "yo",
+        "texto": "A landing page is 5 business days"
+      },
+      {
+        "de": "ellos",
+        "texto": "And one with more pages and a form?"
+      },
+      {
+        "de": "yo",
+        "texto": "Interactive site, 10. Online store, 15"
+      },
+      {
+        "de": "ellos",
+        "texto": "Counting from when?"
+      },
+      {
+        "de": "yo",
+        "texto": "From when your content is in"
+      }
+    ],
+    "remate": "A real timeline beats \"almost done\""
+  },
+  "captions": [
+    "A landing page takes 5 business days, an interactive site 10 and an online store 15, once your content is in.",
+    "\"Soon\" is not a deadline. Days are.",
+    "Send this to whoever has been building your website since spring."
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "timeline",
+    "webdevelopment",
+    "humor"
+  ]
+}

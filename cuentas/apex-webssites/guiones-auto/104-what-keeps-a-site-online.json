@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "clave": "104-what-keeps-a-site-online",
+  "titulo": "What it costs to keep a website online",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "mensualidad",
+  "idea": "cuanto-cuesta-mantenerla-online",
+  "hechos": [
+    "hosting-incluido-dominio-propio",
+    "cambios-ilimitados-de-por-vida"
+  ],
+  "hooks": [
+    "What does keeping a website online take?",
+    "The only bill left is your domain",
+    "Think a website means monthly bills?"
+  ],
+  "voz": "A website means a monthly bill. Not here: hosting is included, with no monthly fee. Every little change costs extra. Nope, changes are unlimited and maintenance is free for life. The domain belongs to the agency. It's in your name, and it's the only yearly bill.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "A website means a monthly bill",
+        "realidad": "Hosting is included, with no monthly fee"
+      },
+      {
+        "mito": "Every little change costs extra",
+        "realidad": "Changes are unlimited and maintenance is free for life"
+      },
+      {
+        "mito": "The domain belongs to the agency",
+        "realidad": "It is in your name, and it is the only yearly bill"
+      }
+    ]
+  },
+  "captions": [
+    "What does it take to keep a website online? Hosting is included, maintenance is free and there is no monthly fee.",
+    "Changes are unlimited for life. The only bill left is your own domain, which is in your name.",
+    "Which of these did you believe?"
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "hosting",
+    "domainname"
+  ]
+}

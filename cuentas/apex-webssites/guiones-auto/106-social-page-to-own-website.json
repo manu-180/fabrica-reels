@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "clave": "106-social-page-to-own-website",
+  "titulo": "From a buried social page to your own site",
+  "categoria": "comparacion",
+  "formato": "explicador",
+  "tema": "sin-web",
+  "idea": "de-perfil-en-redes-a-web-propia",
+  "hechos": [
+    "vendedor-online-24-horas",
+    "seo-tecnico"
+  ],
+  "hooks": [
+    "Your business lives under old posts",
+    "Can people find your landscaping online?",
+    "A page that works day and night"
+  ],
+  "voz": "Your landscaping business lives on a social page, buried under old posts. So when someone is searching for a landscaper nearby won't scroll that far. A website of your own shows up on Google. It loads fast, and it's your online salesperson, twenty-four hours a day.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "buried under old posts",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Buried under old posts"
+        }
+      },
+      {
+        "frase": "searching for a landscaper nearby",
+        "visual": {
+          "tipo": "busqueda",
+          "consulta": "landscaper near me",
+          "resultados": [
+            "Green Row Landscaping",
+            "Maple Lawn Care",
+            "Oakline Gardens"
+          ],
+          "destacado": 0
+        }
+      },
+      {
+        "frase": "It loads fast",
+        "visual": {
+          "tipo": "navegador",
+          "url": "yourlandscaping.com",
+          "estado": "rapido"
+        }
+      },
+      {
+        "frase": "online salesperson",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Open 24 hours a day"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "A landscaping business with only a social page is easy to miss. The work is there, buried under old posts.",
+    "A website of your own loads fast, shows up on Google and sells for you day and night.",
+    "Search your trade and your town. Who shows up?"
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "landscaping",
+    "seo",
+    "localbusiness"
+  ]
+}

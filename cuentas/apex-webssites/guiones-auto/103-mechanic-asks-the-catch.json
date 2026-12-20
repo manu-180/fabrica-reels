@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "clave": "103-mechanic-asks-the-catch",
+  "titulo": "What's the catch with a free demo?",
+  "categoria": "comedia",
+  "formato": "antes-despues",
+  "tema": "demo-gratis",
+  "idea": "cual-es-la-trampa",
+  "hechos": [
+    "demo-gratis-antes-de-pagar",
+    "demo-en-24-horas"
+  ],
+  "hooks": [
+    "What's the catch with a free demo?",
+    "Mechanics ask us: what's the catch?",
+    "A website you can see before paying"
+  ],
+  "voz": "Every mechanic asks the same thing: what's the catch with a free demo? Honestly, there isn't one. It's ready in under 24 hours, and you see it before paying. If you don't love it, you pay nothing.",
+  "contenido": {
+    "negocio": {
+      "rubro": "taller-mecanico",
+      "nombre": "Corner Gear Auto",
+      "lema": "Brakes, oil changes and honest repairs"
+    },
+    "antes": {
+      "defectos": [
+        "Pay first, hope it's good",
+        "No look until it's finished",
+        "No way out if you hate it"
+      ]
+    },
+    "despues": {
+      "titular": "See it first, pay once you love it",
+      "boton": "See my free demo",
+      "secciones": [
+        "Services",
+        "Appointments",
+        "Find us"
+      ]
+    }
+  },
+  "captions": [
+    "A mechanic asked us what the catch was. There is none: the demo is free, ready in under 24 hours, and you see it before paying.",
+    "If you do not love it, you pay nothing. That is the whole deal.",
+    "Paying for a website you have never seen is the real risk. Look first."
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "autorepair",
+    "mechanic",
+    "webdemo"
+  ]
+}

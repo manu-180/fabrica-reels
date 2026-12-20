@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "101-platform-cut-vs-own-store",
+  "titulo": "A platform's cut against your own store",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "cuotas",
+  "idea": "comision-eterna-contra-tres-cuotas",
+  "hechos": [
+    "precio-tienda-online-usd",
+    "tienda-sin-comision"
+  ],
+  "hooks": [
+    "Pay a cut forever, or own the store?",
+    "Your sales shouldn't come with a cut",
+    "Platform fees against your own store"
+  ],
+  "voz": "A platform takes a cut of every sale, forever. Fees grow as you sell more, and you never finish paying. Your own store is paid off in 3 payments. After that, it's 0% commission, and every sale is 100% yours. Pay it off once, keep every sale.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Platform cut",
+      "puntos": [
+        "A slice of every sale, forever",
+        "Fees grow as you sell more",
+        "You never finish paying"
+      ]
+    },
+    "b": {
+      "etiqueta": "Your own store",
+      "puntos": [
+        "Paid off in 3 payments",
+        "Then 0% commission on sales",
+        "Every sale is 100% yours"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Pay it off once, keep every sale"
+  },
+  "captions": [
+    "One way, you give a platform a slice of every sale for as long as you sell. The other, you pay your store off in 3 payments and keep what comes in.",
+    "After the payments, it is 0% commission on everything you sell. Every sale is 100% yours.",
+    "Do the math on your next hundred orders. Which side would you rather be on?"
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "onlinestore",
+    "ecommerce",
+    "commissionfree"
+  ]
+}
