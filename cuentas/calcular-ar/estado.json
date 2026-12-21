@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-21T15:57:54.080Z",
+  "actualizado": "2026-12-21T15:57:55.545Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6444,6 +6444,24 @@
           }
         }
       ]
+    },
+    "2026-12-22-139-monotributo-con-empleo": {
+      "id": "2026-12-22-139-monotributo-con-empleo",
+      "clave": "139-monotributo-con-empleo",
+      "idea": "monotributo-dependencia-solo-impuesto",
+      "tema": "monotributo",
+      "fecha": "2026-12-22",
+      "titulo": "Monotributo con empleo en blanco: pagás menos",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
