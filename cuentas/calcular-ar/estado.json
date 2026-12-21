@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-21T15:56:13.272Z",
+  "actualizado": "2026-12-21T15:56:14.751Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6278,6 +6278,24 @@
           }
         }
       ]
+    },
+    "2026-12-22-136-inflacion-aumento-mitos": {
+      "id": "2026-12-22-136-inflacion-aumento-mitos",
+      "clave": "136-inflacion-aumento-mitos",
+      "idea": "inflacion-aumento-no-es-ganarle",
+      "tema": "inflacion",
+      "fecha": "2026-12-22",
+      "titulo": "Un aumento no es ganarle a la inflación",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-22-137-chat-amiga-monotributo": {
       "id": "2026-12-22-137-chat-amiga-monotributo",
