@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-21T15:51:38.191Z",
+  "actualizado": "2026-12-21T15:51:52.582Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4054,6 +4054,24 @@
           }
         }
       ]
+    },
+    "2026-12-22-024-estudio-juridico-antes-despues": {
+      "id": "2026-12-22-024-estudio-juridico-antes-despues",
+      "clave": "024-estudio-juridico-antes-despues",
+      "idea": null,
+      "tema": "antes-despues",
+      "fecha": "2026-12-22",
+      "titulo": "A law firm's website, before and after",
+      "categoria": "tecnico",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
