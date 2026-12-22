@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-22T15:47:09.208Z",
+  "actualizado": "2026-12-22T15:49:06.610Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6662,12 +6662,97 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 1,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-22T15:49:06.610Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 287,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "menta",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "menta-tipografico",
+            "color": "frio",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · menta · cuaderno · frío · tech house 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-23/2026-12-23-140-salario-minimo-piso-0-reel-d22f9e84.mp4",
+          "video_historia_url": null,
+          "duracion_s": 27,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "El salario mínimo, vital y móvil es el piso absoluto. Si trabajás con convenio colectivo, tu piso real es la escala de tu categoría.\n\n#salariominimo #smvm #convenio #sueldo #mediajornada\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-23T17:01:12.000Z",
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "El mínimo mensual es para la jornada legal completa. Con media jornada te corresponde la mitad, en proporción.\n\n#salariominimo #smvm #convenio #sueldo #mediajornada\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     },
     "2026-12-23-142-quedarse-despues-de-hora-mitos": {
       "id": "2026-12-23-142-quedarse-despues-de-hora-mitos",
