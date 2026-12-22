@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-22T14:51:28.363Z",
+  "actualizado": "2026-12-22T15:58:44.123Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6012,6 +6012,24 @@
           }
         }
       ]
+    },
+    "2026-12-23-148-creditos-de-diciembre-aviso": {
+      "id": "2026-12-23-148-creditos-de-diciembre-aviso",
+      "clave": "148-creditos-de-diciembre-aviso",
+      "idea": "regresiva-creditos-de-diciembre",
+      "tema": "cierre-de-anio",
+      "fecha": "2026-12-23",
+      "titulo": "Avisá a tiempo: diciembre se acaba",
+      "categoria": "negocio",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
