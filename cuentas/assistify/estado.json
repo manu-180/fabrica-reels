@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-22T16:02:13.288Z",
+  "actualizado": "2026-12-22T16:04:00.456Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6194,12 +6194,79 @@
       "formato": "mito",
       "ronda": 0,
       "slot": 2,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-22T16:04:00.456Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 317,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "panel",
+            "motivo": "pizarra",
+            "paleta": "noche",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "noche-buscador",
+            "color": "contraste",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · panel · noche · pizarra · contraste",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2026-12-23/2026-12-23-150-vacaciones-sin-contestar-el-celular-0-reel-41e315c0.mp4",
+          "video_historia_url": null,
+          "duracion_s": 30.6,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Un aviso importante del taller le llega a todos tus alumnos a la vez. No hace falta escribirles uno por uno.\n\n#assistify #profesores #docentes #talleres #academias\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2026-12-23T23:07:40.000Z",
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
