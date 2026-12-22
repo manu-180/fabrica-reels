@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-22T16:00:26.999Z",
+  "actualizado": "2026-12-22T16:00:29.191Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6097,6 +6097,24 @@
           }
         }
       ]
+    },
+    "2026-12-23-149-pagos-de-diciembre-antes-del-1": {
+      "id": "2026-12-23-149-pagos-de-diciembre-antes-del-1",
+      "clave": "149-pagos-de-diciembre-antes-del-1",
+      "idea": "regresiva-pagos-de-diciembre",
+      "tema": "pagos",
+      "fecha": "2026-12-23",
+      "titulo": "Tres errores con los pagos de diciembre",
+      "categoria": "errores",
+      "formato": "lista-de-errores",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
