@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-22T15:44:40.969Z",
+  "actualizado": "2026-12-22T15:47:07.133Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6662,12 +6662,97 @@
       "formato": "mito",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-22T15:47:07.133Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 335,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "panel",
+            "motivo": "cuaderno",
+            "paleta": "papel",
+            "hook": 0,
+            "musica": "tech-house-1",
+            "cierre": "papel-buscador",
+            "color": "calido",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · panel · papel · cuaderno · cálido · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-23/2026-12-23-142-quedarse-despues-de-hora-mitos-0-reel-6ce33455.mp4",
+          "video_historia_url": null,
+          "duracion_s": 34,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "El art. 203 de la Ley de Contrato de Trabajo dice que no estás obligado a hacer horas extra, salvo peligro o accidente, fuerza mayor o exigencias excepcionales de la economía nacional o de la empresa.\n\n#horasextra #horasextras #jornadalaboral #trabajo #derechoslaborales\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-23T12:14:30.000Z",
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "Entre el fin de una jornada y el comienzo de la siguiente tiene que haber una pausa no inferior a 12 horas.\n\n#horasextra #horasextras #jornadalaboral #trabajo #derechoslaborales\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
