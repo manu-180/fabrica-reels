@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-22T15:49:09.045Z",
+  "actualizado": "2026-12-22T15:50:36.855Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6868,12 +6868,97 @@
       "formato": "mito",
       "ronda": 0,
       "slot": 2,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-22T15:50:36.855Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 289,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "panel",
+            "motivo": "cuaderno",
+            "paleta": "pizarra",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "pizarra-tipografico",
+            "color": "contraste",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · panel · pizarra · cuaderno · contraste · viñeta",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-23/2026-12-23-143-deducciones-ganancias-mitos-0-reel-d742b1d1.mp4",
+          "video_historia_url": null,
+          "duracion_s": 27.5,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "Cargar una deducción no te reintegra lo que gastaste: baja la ganancia sobre la que se calcula el impuesto, y te vuelve lo que te ahorrás.\n\n#ganancias #deducciones #siradig #impuestoalasganancias #arca\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-23T20:03:18.000Z",
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "Multiplicar la deducción por tu alícuota da mal cuando estás en el borde de un tramo. La cuenta exacta compara el impuesto del año con y sin la deducción.\n\n#ganancias #deducciones #siradig #impuestoalasganancias #arca\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-24T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
