@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-23T15:44:30.506Z",
+  "actualizado": "2026-12-23T15:44:32.281Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7426,6 +7426,24 @@
           }
         }
       ]
+    },
+    "2026-12-24-151-casas-particulares-prueba-mitos": {
+      "id": "2026-12-24-151-casas-particulares-prueba-mitos",
+      "clave": "151-casas-particulares-prueba-mitos",
+      "idea": "despido-empleada-domestica-prueba-6-meses",
+      "tema": "despido-empleada-domestica",
+      "fecha": "2026-12-24",
+      "titulo": "Período de prueba en casas particulares",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
