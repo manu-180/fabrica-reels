@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-23T14:52:04.547Z",
+  "actualizado": "2026-12-23T15:40:03.190Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7179,6 +7179,24 @@
           }
         }
       ]
+    },
+    "2026-12-24-148-chat-amigo-prueba-rotacion": {
+      "id": "2026-12-24-148-chat-amigo-prueba-rotacion",
+      "clave": "148-chat-amigo-prueba-rotacion",
+      "idea": "periodo-de-prueba-chat-rotacion",
+      "tema": "periodo-de-prueba",
+      "fecha": "2026-12-24",
+      "titulo": "Rotar empleados en la prueba es abuso",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
