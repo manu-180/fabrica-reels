@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-23T15:53:57.104Z",
+  "actualizado": "2026-12-23T15:53:58.492Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6552,6 +6552,24 @@
           }
         }
       ]
+    },
+    "2026-12-24-115-horario-de-principiantes": {
+      "id": "2026-12-24-115-horario-de-principiantes",
+      "clave": "115-horario-de-principiantes",
+      "idea": "horario-de-principiantes",
+      "tema": "categorias",
+      "fecha": "2026-12-24",
+      "titulo": "El horario de principiantes, para principiantes",
+      "categoria": "negocio",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
