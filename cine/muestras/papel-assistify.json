@@ -9,18 +9,18 @@
  },
  "personas": [
   {
-   "quien": "anime/vita",
+   "quien": "anime/chaleco",
    "giro": 8,
    "hace": [
     [
      0,
-     "f_cell_phone_textmessage",
+     "m_cell_phone_textmessage",
      1.6
     ],
     [
      2.131,
-     "f_gestic_talk_excited_01",
-     0.6,
+     "m_gestic_talk_excited_01",
+     4.3,
      1.0,
      0.35
     ]
@@ -55,7 +55,7 @@
    ],
    "dedos": {
     "d": [
-     "f_cell_phone_textmessage",
+     "m_cell_phone_textmessage",
      1.6,
      0.3
     ]
@@ -114,7 +114,7 @@
    },
    "habla": true,
    "tintes": {
-    "TOPS": "acento"
+    "ACCESSORYNECK": "acento"
    }
   }
  ],
@@ -200,6 +200,28 @@
    "texto": "solo.",
    "inicio_s": 3.399,
    "fin_s": 4.037
+  }
+ ],
+ "efectos": [
+  {
+   "t": 0.18,
+   "sfx": "aviso",
+   "vol": 0.32
+  },
+  {
+   "t": 2.02,
+   "sfx": "papel",
+   "vol": 0.55
+  },
+  {
+   "t": 2.24,
+   "sfx": "papel",
+   "vol": 0.45
+  },
+  {
+   "t": 2.55,
+   "sfx": "logro",
+   "vol": 0.22
   }
  ]
 }

@@ -19,8 +19,8 @@
     ],
     [
      2.186,
-     "m_gestic_presentation_left_01",
-     0.4,
+     "m_gestic_talk_excited_01",
+     3.2,
      1.0,
      0.5
     ]
@@ -75,7 +75,7 @@
      ]
     ],
     "agarre": {
-     "alto": 0.04
+     "alto": 0.06
     }
    },
    "habla": false
@@ -129,5 +129,32 @@
    ]
   ]
  },
- "palabras": []
+ "palabras": [],
+ "efectos": [
+  {
+   "t": 0.1,
+   "sfx": "lapiz",
+   "vol": 0.55
+  },
+  {
+   "t": 0.62,
+   "sfx": "lapiz",
+   "vol": 0.4
+  },
+  {
+   "t": 1.35,
+   "sfx": "lapiz",
+   "vol": 0.45
+  },
+  {
+   "t": 2.2,
+   "sfx": "aparece",
+   "vol": 0.5
+  },
+  {
+   "t": 2.5,
+   "sfx": "campanita",
+   "vol": 0.26
+  }
+ ]
 }

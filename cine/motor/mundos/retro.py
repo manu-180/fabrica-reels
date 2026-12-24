@@ -103,7 +103,11 @@ class Mundo(Escenario):
     def vestir(self, p, a):
         Q.consola(p, self.ctx, a.get('caras', 1500), a.get('px', 128))
 
+    CORTE = None
+
     def titular(self, e):
+        for u, _ in e.get('cursor', [])[1:]:
+            self.ctx.sonido(u, 'menu', 0.5)
         self.ctx.medidas.append({'t': round(e['t0'] + 0.9, 2), 'que': e['texto'], 'uv': [0.06, 0.12, 0.94, 0.32]})
         for i, _ in enumerate(e.get('opciones', [])):
             self.ctx.sonido(e['t0'] + 0.5 + i * 0.12, 'menu', 0.3)

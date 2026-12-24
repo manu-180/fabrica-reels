@@ -38,7 +38,11 @@ class Mundo(Escenario):
         self.escenografia = A.a_paleta(a, A.paleta_de(a, 22), 7.0)[0] * d.get('brillo', 0.86)
         self.acento = A.bgr(C.legible(self.ac, (0.03, 0.02, 0.05), 7.0))
 
+    CORTE = None
+
     def titular(self, e):
+        for i in range(0, len(e.get('dice', '')), 2):
+            self.ctx.sonido(e['t0'] + 0.15 + i / 26, 'tipea', 0.22)
         self.ctx.medidas.append({'t': round(e['t0'] + 0.9, 2), 'que': e['texto'], 'uv': [0.06, 0.12, 0.94, 0.34]})
 
     def vestir(self, p, a):

@@ -72,7 +72,7 @@
     [
      1.976,
      "f_gestic_talk_excited_01",
-     0.6,
+     7.2,
      1.0,
      0.35
     ]
@@ -192,6 +192,23 @@
    "texto": "solas!",
    "inicio_s": 3.577,
    "fin_s": 4.483
+  }
+ ],
+ "efectos": [
+  {
+   "t": 0.0,
+   "sfx": "desliza",
+   "vol": 0.25
+  },
+  {
+   "t": 2.1,
+   "sfx": "encaja",
+   "vol": 0.45
+  },
+  {
+   "t": 2.3,
+   "sfx": "campanita",
+   "vol": 0.26
   }
  ]
 }

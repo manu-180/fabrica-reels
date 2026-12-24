@@ -22,7 +22,7 @@
     [
      2.262,
      "m_gestic_talk_excited_01",
-     0.8,
+     4.2,
      1.0,
      0.2
     ]
@@ -145,6 +145,18 @@
    "texto": "baja!",
    "inicio_s": 3.587,
    "fin_s": 4.353
+  }
+ ],
+ "efectos": [
+  {
+   "t": 2.3,
+   "sfx": "impacto",
+   "vol": 0.42
+  },
+  {
+   "t": 3.21,
+   "sfx": "campanita",
+   "vol": 0.22
   }
  ]
 }

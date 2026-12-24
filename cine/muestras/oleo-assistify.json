@@ -24,8 +24,8 @@
     ],
     [
      2.621,
-     "f_gestic_presentation_right_01",
-     0.5,
+     "f_gestic_talk_excited_01",
+     1.0,
      1.0,
      0.5
     ]
@@ -133,6 +133,18 @@
    "texto": "sola.",
    "inicio_s": 3.805,
    "fin_s": 4.409
+  }
+ ],
+ "efectos": [
+  {
+   "t": 2.62,
+   "sfx": "aparece",
+   "vol": 0.35
+  },
+  {
+   "t": 2.8,
+   "sfx": "campanita",
+   "vol": 0.26
   }
  ]
 }

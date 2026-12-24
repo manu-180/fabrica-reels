@@ -24,7 +24,7 @@ jobs:
     name: ${{ matrix.id }} ${{ matrix.i }}
     strategy:
       fail-fast: false
-      max-parallel: 9
+      max-parallel: 14
       matrix:
         include: ${{ fromJson(needs.plan.outputs.tramos) }}
     runs-on: ubuntu-24.04
@@ -71,7 +71,7 @@ jobs:
           /usr/bin/python3 cine/sonido.py "cine/${{ matrix.escena }}.json" "$RUNNER_TEMP/v/${{ matrix.id }}.mp4" --videos $(ls "$RUNNER_TEMP"/t/[0-9]*.mp4 | sort) --informe "$RUNNER_TEMP/t/00.json"
           cp "$RUNNER_TEMP"/t/foto-*.jpg "$RUNNER_TEMP/v/" || true
           cp "$RUNNER_TEMP/t/00.json" "$RUNNER_TEMP/v/informe.json"
-          ffmpeg -hide_banner -i "$RUNNER_TEMP/v/${{ matrix.id }}.mp4" 2>&1 | grep -E 'Duration|Stream'
+          ffmpeg -hide_banner -i "$RUNNER_TEMP/v/${{ matrix.id }}.mp4" 2>&1 | grep -E 'Duration|Stream' || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'v-${{ matrix.id }}', path: '${{ runner.temp }}/v', retention-days: 5, if-no-files-found: ignore }

@@ -16,7 +16,6 @@ class Mundo(Escenario):
     vista = dict(vista='AgX', contraste='AgX - High Contrast', movimiento=0.4, muestras=20, rebotes=2)
     post = dict(resplandor=0.24, umbral=0.62, vineta=0.42, grano=0.034)
     titulo = dict(sombra=0.45)
-    HONDO, TAPA = 0.42, -0.004
 
     def ambiente(self):
         c = self.ctx

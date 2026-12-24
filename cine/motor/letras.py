@@ -120,6 +120,8 @@ def partir(ctx, texto, ancho, alto, rol='titulo', ratio=1.9, aire=0.2, tracking=
         for a, b in lineas[:-1]:
             if normal(ps[b - 1]) in CONECTORES:
                 area *= 0.86
+            if ps[b] == '%':
+                area *= 0.2
         for a, b in lineas:
             if len(''.join(ps[a:b])) <= 2:
                 area *= 0.7
@@ -131,18 +133,18 @@ def partir(ctx, texto, ancho, alto, rol='titulo', ratio=1.9, aire=0.2, tracking=
     return [(' '.join(ps[a:b]), t) for (a, b), t in zip(lineas, tam)]
 
 
-def destacada(texto, pedida=None):
-    """La palabra que va en color: la pedida, o la más larga con contenido (la última si empatan)."""
-    ps = texto.split()
-    if pedida:
-        for p in ps:
-            if normal(p) == normal(pedida):
-                return normal(p)
-    con = [p for p in ps if normal(p) not in CONECTORES and len(normal(p)) >= 3]
+def destacadas(texto, pedida=None):
+    """Qué palabras van en color: las pedidas (una o varias seguidas) o la más larga con contenido (la última si empatan)."""
+    ps = [normal(p) for p in texto.split()]
+    q = [normal(p) for p in (pedida or '').split()]
+    for i in range(len(ps) - len(q) + 1 if q else 0):
+        if ps[i:i + len(q)] == q:
+            return set(range(i, i + len(q)))
+    con = [i for i, p in enumerate(ps) if p not in CONECTORES and len(p) >= 3]
     if not con or len(ps) < 2:
-        return None
-    m = max(len(normal(p)) for p in con)
-    return normal([p for p in con if len(normal(p)) >= m - 1][-1])
+        return set()
+    m = max(len(ps[i]) for i in con)
+    return {[i for i in con if len(ps[i]) >= m - 1][-1]}
 
 
 class Letra:
@@ -167,8 +169,8 @@ def bloque(ctx, texto, ancho, alto, mat, mat_acento=None, rol='titulo', mayus=Fa
     b = Bloque()
     b.raiz = ctx.vacio('titulo', padre)
     lineas = partir(ctx, texto, ancho, alto, rol, ratio, aire, tracking, max_lineas)
-    fuerte = destacada(texto, destacar) if mat_acento is not None else None
-    z, filas = 0.0, []
+    fuertes = destacadas(texto, destacar) if mat_acento is not None else set()
+    z, filas, van = 0.0, [], 0
     for k in range(len(lineas) - 1, -1, -1):
         s, tam = lineas[k]
         filas.append((k, s, tam, z))
@@ -181,14 +183,17 @@ def bloque(ctx, texto, ancho, alto, mat, mat_acento=None, rol='titulo', mayus=Fa
         b.ancho = max(b.ancho, w)
         x0 = -w / 2 if alinear == 'centro' else -ancho / 2
         b.lineas.append({'texto': s, 'tam': tam, 'z': z, 'ancho': w})
-        palabra, p = 0, s.split(' ')
+        p = s.split(' ')
+        # El signo pegado a la palabra fuerte no es parte de ella: una coma en color parece un error.
+        nucleo = [[j for j, ch in enumerate(q) if ch.isalnum() or ch == '%'] or [0] for q in p]
+        palabra, desde = 0, 0
         for j, (ch, x) in enumerate(pos):
             if ch == ' ':
-                palabra += 1
+                palabra, desde = palabra + 1, j + 1
                 continue
             e = (extr_abs / tam) if extr_abs else extr
             m = tp.malla(ch, e, min(bisel, e * 0.9), seg)
-            es = fuerte is not None and normal(p[palabra]) == fuerte
+            es = van + palabra in fuertes and nucleo[palabra][0] <= j - desde <= nucleo[palabra][-1]
             o = ctx.objeto(f'l{k}-{j}', m, None, b.raiz)
             if len(m.materials) == 0:
                 m.materials.append(None)
@@ -202,4 +207,5 @@ def bloque(ctx, texto, ancho, alto, mat, mat_acento=None, rol='titulo', mayus=Fa
             l.i = len(b.letras)
             o.location = (l.x, 0, l.z)
             b.letras.append(l)
+        van += len(p)
     return b

@@ -50,6 +50,7 @@ class Mundo(Escenario):
         t0 = pinta[0]['t0'] if pinta else 1e9
         p = suave5(tramo(t, t0 - 0.05, t0 + 1.15))
         u, v = self.cara_en(t)
+        q['mirada'] = self.mirada(t, h, w)
         # Líneas de encaje: el óvalo y los ejes que quedan debajo de todo dibujo hecho a mano.
         y, x = np.mgrid[0:h, 0:w].astype(np.float32)
         r = q_r = w * self.ancla(t, 0.0)[2] * 0.150
@@ -71,7 +72,7 @@ class Mundo(Escenario):
             d = np.hypot(x - cx, y - cy - h * 0.05) / w
             m = A.paso(p * 1.75 - d - n * 0.30, 0.0, 0.035)
             filo = A.paso(p * 1.75 - d - n * 0.30, 0.0, 0.020) * (1 - A.paso(p * 1.75 - d - n * 0.30, 0.020, 0.075))
-            man = A.pincelada(h, w, w * 0.5, h * 0.60, w * 0.86, h * 0.60, 3) * (0.72 + 0.28 * A.nube(h, w, w * 0.2, 19, 4))
+            man = A.pincelada(h, w, w * 0.5, h * 0.645, w * 0.86, h * 0.58, 3) * (0.72 + 0.28 * A.nube(h, w, w * 0.2, 19, 4))
             f2 = fondo * (1 - (man * m * 0.92)[..., None] * (1 - ac))
             fondo = f2 * (1 - (filo * man * 0.18)[..., None])
             ag = A.acuarela(q, k)

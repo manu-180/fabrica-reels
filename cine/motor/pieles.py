@@ -366,9 +366,26 @@ def consola(p, ctx, caras=1500, px=128, colores=26):
     return hechos
 
 
+def sin_mechones(p):
+    """Saca las láminas de pelo que caen al costado de la cara y las pestañas: en piedra parecen rajaduras. Las de arriba quedan."""
+    import bmesh
+    ojo = next(b for b in p.arm.data.bones if b.name == 'Bip01 LEye').head_local.z
+    for o in p.mallas:
+        ix = {i for i, m in enumerate(o.data.materials) if m and m.name.split('.')[0] == 'opacity'}
+        if not ix:
+            continue
+        b = bmesh.new()
+        b.from_mesh(o.data)
+        fuera = [f for f in b.faces if f.material_index in ix and (o.matrix_basis @ f.calc_center_median()).z < ojo + 0.035]
+        bmesh.ops.delete(b, geom=fuera, context='FACES')
+        b.to_mesh(o.data)
+        b.free()
+
+
 def marmol(p, ctx, color=(0.86, 0.84, 0.80), veta=(0.30, 0.29, 0.30), escala=1.0):
     """Estatua: todo el cuerpo en la misma piedra, con vetas que lo cruzan entero y luz que entra apenas."""
     d = p.dir
+    sin_mechones(p)
     hechos = {}
     for cual in ('body', 'head', 'opacity'):
         ruta = os.path.join(d, cual + '_normal.jpg')

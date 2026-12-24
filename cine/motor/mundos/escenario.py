@@ -34,6 +34,7 @@ class Escenario(Base):
     # Lo que la cabeza suma por arriba del cuerpo (sombrero, pelo parado, cubo) y la altura de lo que pisa.
     SOMBRERO, PISO = 0.0, 0.0
     AIRE = 0.300
+    CORTE = 'corte'
 
     def armar(self):
         c = self.ctx
@@ -49,6 +50,10 @@ class Escenario(Base):
         alto = a.get('alto') or json.load(open(os.path.join(PERSONAJES, a['quien'], 'persona.json'), encoding='utf8'))['alto']
         self.coronilla = alto + a.get('z', 0.0) + self.PISO + self.SOMBRERO
         self.f_camara, cortes = self.trazar()
+        if self.CORTE:
+            for t in cortes:
+                # El golpe del efecto cae 17 centésimas después de que arranca el soplido.
+                c.sonido(t - 0.17, self.CORTE, 0.5)
         self.ambiente()
         self.gente = [self.actor(k, a) for k, a in enumerate(c.conf['personas'])]
         for e in es:
@@ -281,6 +286,25 @@ class Escenario(Base):
     def cara_en(self, t, i=0):
         p = self.gente[i]
         return self.donde(self.f_camara(t), p.punto('cabeza', t, (0, 0, 0.10)))
+
+    def zona(self, t, h, w, puntos, rx, ry, i=0, hueso='cabeza'):
+        """Una mancha suave sobre un lugar del cuerpo, del tamaño que tiene en el cuadro. `rx` y `ry` van en metros."""
+        p, pose = self.gente[i], self.f_camara(t)
+        eje = (Vector(pose['mira']) - Vector(pose['pos'])).normalized()
+        y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+        m = np.zeros((h, w), np.float32)
+        for q in puntos:
+            c = p.punto(q[1], t, q[0]) if isinstance(q[1], str) else p.punto(hueso, t, q)
+            u, v = self.donde(pose, c)
+            e = pose['lente'] / 36.0 * h / max(0.05, (Vector(c) - Vector(pose['pos'])).dot(eje))
+            m = np.maximum(m, np.exp(-((((x - u * w) / (rx * e)) ** 2 + ((y - v * h) / (ry * e)) ** 2) ** 2)))
+        return m
+
+    def mirada(self, t, h, w, i=0):
+        """Los dos ojos de una persona realista. En los de anime no hace falta: ya vienen dibujados."""
+        if self.gente[i].grupos is not None:
+            return None
+        return self.zona(t, h, w, [((0, 0, 0), 'Bip01 LEye'), ((0, 0, 0), 'Bip01 REye')], 0.021, 0.0105, i)
 
     def estacion(self, t):
         return next((e for e in reversed(self.es) if t >= e['t0'] - 1e-6), self.es[0])

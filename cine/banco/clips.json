@@ -1,20 +1,144 @@
 [
  {
-  "id": "retro-apex",
-  "escena": "muestras/retro-apex",
+  "id": "anime-apex",
+  "escena": "muestras/anime-apex",
+  "tramos": 5,
+  "fotos": [
+   32,
+   90,
+   124
+  ]
+ },
+ {
+  "id": "bloques-calcular",
+  "escena": "muestras/bloques-calcular",
+  "tramos": 6,
+  "fotos": [
+   40,
+   110,
+   150
+  ]
+ },
+ {
+  "id": "comic-apex",
+  "escena": "muestras/comic-apex",
   "tramos": 3,
   "fotos": [
-   84,
-   150
+   38,
+   106,
+   146
+  ]
+ },
+ {
+  "id": "figura-assistify",
+  "escena": "muestras/figura-assistify",
+  "tramos": 9,
+  "fotos": [
+   32,
+   96,
+   136
+  ]
+ },
+ {
+  "id": "lapiz-apex",
+  "escena": "muestras/lapiz-apex",
+  "tramos": 3,
+  "fotos": [
+   34,
+   98,
+   136
+  ]
+ },
+ {
+  "id": "lowpoly-apex",
+  "escena": "muestras/lowpoly-apex",
+  "tramos": 5,
+  "fotos": [
+   44,
+   114,
+   154
+  ]
+ },
+ {
+  "id": "manga-calcular",
+  "escena": "muestras/manga-calcular",
+  "tramos": 4,
+  "fotos": [
+   34,
+   96,
+   132
+  ]
+ },
+ {
+  "id": "marmol-calcular",
+  "escena": "muestras/marmol-calcular",
+  "tramos": 12,
+  "fotos": [
+   44,
+   114,
+   156
+  ]
+ },
+ {
+  "id": "noir-calcular",
+  "escena": "muestras/noir-calcular",
+  "tramos": 10,
+  "fotos": [
+   40,
+   90,
+   112,
+   160,
+   196
+  ]
+ },
+ {
+  "id": "oleo-assistify",
+  "escena": "muestras/oleo-assistify",
+  "tramos": 3,
+  "fotos": [
+   40,
+   106,
+   142
+  ]
+ },
+ {
+  "id": "papel-assistify",
+  "escena": "muestras/papel-assistify",
+  "tramos": 3,
+  "fotos": [
+   32,
+   94,
+   132
   ]
  },
  {
   "id": "pixel-calcular",
   "escena": "muestras/pixel-calcular",
+  "tramos": 1,
+  "fotos": [
+   78,
+   160,
+   192
+  ]
+ },
+ {
+  "id": "realista-apex",
+  "escena": "muestras/realista-apex",
+  "tramos": 5,
+  "fotos": [
+   36,
+   100,
+   138
+  ]
+ },
+ {
+  "id": "retro-apex",
+  "escena": "muestras/retro-apex",
   "tramos": 2,
   "fotos": [
-   80,
-   160
+   70,
+   148,
+   180
   ]
  }
 ]

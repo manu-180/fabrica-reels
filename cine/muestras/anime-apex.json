@@ -31,7 +31,7 @@
     [
      2.03,
      "m_gestic_talk_excited_01",
-     0.8,
+     4.3,
      1.0,
      0.25
     ]
@@ -185,6 +185,23 @@
    "texto": "demo!",
    "inicio_s": 2.879,
    "fin_s": 3.494
+  }
+ ],
+ "efectos": [
+  {
+   "t": 1.46,
+   "sfx": "aviso",
+   "vol": 0.34
+  },
+  {
+   "t": 2.1,
+   "sfx": "impacto",
+   "vol": 0.32
+  },
+  {
+   "t": 2.22,
+   "sfx": "logro",
+   "vol": 0.22
   }
  ]
 }

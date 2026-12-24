@@ -1,4 +1,5 @@
 import math
+import re
 
 import cv2
 import numpy as np
@@ -204,7 +205,11 @@ def luz_de(q, blanco=None):
     s = lum(q['rgb']) / (lum(q['color']) + 0.035)
     s = s * (q['alfa'] > 0.02)
     b = blanco or max(1e-3, float(np.percentile(s[q['alfa'] > 0.9][::11], 96))) if (q['alfa'] > 0.9).any() else 1.0
-    return np.clip(s / b, 0, 1.6).astype(np.float32)
+    s = np.clip(s / b, 0, 1.6).astype(np.float32)
+    if q.get('mirada') is not None:
+        # Bajo la ceja la luz real no llega y el ojo se vuelve una mancha: quien dibuja siempre lo deja claro.
+        s = s + np.maximum(0, 0.96 - s) * q['mirada']
+    return s
 
 
 def pantallas(q):
@@ -217,8 +222,10 @@ def pantallas(q):
 
 def local(q, r, viveza=1.35, gama=0.82):
     """El color propio de cada cosa, aplanado a manchas de pincel."""
-    a = srgb(q['color'])
-    a = kuwahara(kuwahara(a, r), max(2, r - 2))
+    crudo = srgb(q['color'])
+    a = kuwahara(kuwahara(crudo, r), max(2, r - 2))
+    if q.get('mirada') is not None:
+        a = mezcla(a, np.clip(crudo, 0, 1), q['mirada'])
     lab = cv2.cvtColor(np.clip(a, 0, 1), cv2.COLOR_BGR2LAB)
     lab[..., 0] = 100 * (lab[..., 0] / 100) ** gama
     lab[..., 1:] *= viveza
@@ -426,7 +433,7 @@ def imprenta(a, k, corre=1.6, grano=0.035):
     return np.clip(b * np.array([0.955, 0.985, 1.0], np.float32), 0, 1)
 
 
-def manga(a, al, k, lado=None, tinta=0.055, ojos=None):
+def manga(a, al, k, lado=None, tinta=0.055, ojos=None, boca=None):
     """Blanco, negro y tramas grises. Sale del dibujo animado ya entintado."""
     h, w = al.shape
     lado = lado or w / 150
@@ -443,6 +450,10 @@ def manga(a, al, k, lado=None, tinta=0.055, ojos=None):
         m = m * (1 - ojos) + np.clip(os_ * 1.05, 0, 1) * ojos
     # Líneas finas y pupilas: el negro del dibujo manda sobre la trama.
     m = np.maximum(m, paso(os_, 0.80, 0.90))
+    if boca is not None:
+        # La boca abierta se entinta maciza y los dientes quedan en papel: con trama parece un parche.
+        roja = paso(borroso(a[..., 2] - a[..., 1], 0.8), 0.15, 0.24) * boca
+        m = np.maximum(m * (1 - roja), roja)
     return 1 - m * (1 - tinta), al
 
 
@@ -538,7 +549,9 @@ def pincelada(h, w, cx, cy, ancho, alto, k=0, filo=0.24):
 
 def _renglones(txt, f, ancho_max):
     filas, fila = [], ''
-    for p in txt.split():
+    # El número y su signo no se separan nunca.
+    for p in re.sub(r'(\d) %', '\\1~%', txt).split():
+        p = p.replace('~', ' ')
         x = (fila + ' ' + p).strip()
         if f.getlength(x) > ancho_max and fila:
             filas.append(fila)

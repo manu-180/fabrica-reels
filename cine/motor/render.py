@@ -291,7 +291,8 @@ def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
             a = time.time()
             im = leer(fin(k))
             if letras:
-                titulos.frame_set(k)
+                # Al renderizar otra escena, Blender le copia el cuadro de la activa: si no se mueven las dos, sale siempre el último cartel.
+                e.frame_current = titulos.frame_current = k
                 capa = os.path.join(dir_, f'_l{k:05d}.png')
                 titulos.render.filepath = capa
                 bpy.ops.render.render(write_still=True, scene=titulos.name)

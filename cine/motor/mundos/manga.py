@@ -14,7 +14,7 @@ class Mundo(Anime):
     ancho, alto, salida = 1080, 1920, 'recorte'
     vista = dict(vista='Standard', contraste='None', movimiento=0.0, muestras=14, rebotes=0, dibujo=True)
     post = {}
-    TAPA = -0.002
+    TAPA = -0.022
     PAPEL = np.array([0.935, 0.965, 0.975], np.float32)
     SOMBRA = (0.42, 0.42, 0.42)
     LINEA = (0.0, 0.0, 0.0)
@@ -65,7 +65,7 @@ class Mundo(Anime):
         else:
             m = A.foco(h, w, u * w, v * h, k, 170, 0.40, 0.74, 0.013)
             f = f * (1 - m[..., None] * 0.95)
-        fig, al = A.manga(q['img'], q['alfa'], k, ojos=q.get('ojos'))
+        fig, al = A.manga(q['img'], q['alfa'], k, ojos=q.get('ojos'), boca=self.zona(t, h, w, [(0, -0.085, -0.014)], 0.042, 0.032))
         halo = A.silueta(al, w * 0.0085)
         f = A.mezcla(f, np.ones(3, np.float32) * (0.0 if modo == 'negro' else 1.0), halo * (1.0 if modo != 'negro' else 0.0))
         r = A.mezcla(f, np.repeat(fig[..., None], 3, 2), al)

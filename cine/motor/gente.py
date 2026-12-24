@@ -487,10 +487,12 @@ class Persona:
     EXPRESION = 1.45
     BOCA = {v: {f'AA_VI_{n}_{v}': k} for v, n, k in (('PP', '01', 0.9), ('FF', '02', 0.8), ('SS', '07', 0.7), ('aa', '10', 0.95), ('E', '11', 0.85), ('I', '12', 0.8), ('O', '13', 0.95), ('U', '14', 0.95))}
 
-    GESTOS_VRM = {'neutra': {}, 'sonrisa': {'Fun': 1.0}, 'alegria': {'A': 0.42, 'E': 0.55, 'ceja-alegre': 0.6}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
+    GESTOS_VRM = {'neutra': {'ojo-abierto': 0.3}, 'sonrisa': {'Fun': 1.0, 'ojo-abierto': 0.4}, 'alegria': {'risa': 0.9, 'ceja-alegre': 0.55, 'ojo-abierto': 0.55}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
     # Los gestos armados del modelo cierran los ojos al reírse: para mirar a cámara contento van sólo la boca y las cejas.
-    PIEZAS_VRM = {'ceja-alegre': [(9, 1.0)]}
-    CALLA = {'AK_25_JawOpen': 1.0, 'AA_VI_12_I': 1.0, 'AK_44_MouthSmileLeft': 0.35, 'AK_45_MouthSmileRight': 0.35, 'A': 0.95, 'E': 0.95, 'Fun': 0.4, 'Surprised': 0.6}
+    # El orden de las formas cambia entre el cuerpo de varón y el de mujer: se reconocen por el número del parpadeo.
+    PIEZAS_VRM = {10: {'ceja-alegre': [(9, 1.0)], 'ojo-abierto': [(18, 1.0)], 'risa': [(26, 1.0)]},
+                  12: {'ceja-alegre': [(7, 1.0)], 'ojo-abierto': [(19, 1.0)], 'risa': [(26, 1.0)]}}
+    CALLA = {'AK_25_JawOpen': 1.0, 'AA_VI_12_I': 1.0, 'AK_44_MouthSmileLeft': 0.35, 'AK_45_MouthSmileRight': 0.35, 'A': 0.95, 'E': 0.95, 'risa': 0.9, 'Fun': 0.4, 'Surprised': 0.6}
     BOCA_VRM = {'PP': {}, 'FF': {'I': 0.35}, 'SS': {'I': 0.45}, 'aa': {'A': 0.85}, 'E': {'E': 0.8}, 'I': {'I': 0.8}, 'O': {'O': 0.85}, 'U': {'U': 0.85}}
 
     def _parpadeo(self, t):
@@ -544,8 +546,9 @@ class Persona:
             V['Blink'] = V['Blink'] * (1 - np.clip(V.get('Joy', 0), 0, 1))
             sk = next(k for _, k in ks if len(k.key_blocks) > 20)
             G, V = V, {}
+            piezas = self.PIEZAS_VRM[self.grupos['Blink'][0][0]]
             for g, v in G.items():
-                for idx, peso in self.PIEZAS_VRM.get(g) or ([(int(g[1:]), 1.0)] if g[0] == '#' else self.grupos.get(g, [])):
+                for idx, peso in piezas.get(g) or ([(int(g[1:]), 1.0)] if g[0] == '#' else self.grupos.get(g, [])):
                     n = sk.key_blocks[idx + 1].name
                     V[n] = V.get(n, 0) + v * peso
         for o, sk in ks:

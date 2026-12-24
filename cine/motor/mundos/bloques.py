@@ -21,7 +21,7 @@ class Mundo(Escenario):
     post = dict(resplandor=0.12, umbral=0.82, vineta=0.12)
     HONDO = 0.9
     AIRE = 0.36
-    SOMBRERO = 0.19
+    SOMBRERO, TAPA = 0.19, -0.024
     CUBO = 0.5
     titulo = dict(sombra=0.18)
 
@@ -170,7 +170,8 @@ class Mundo(Escenario):
         bl = self.pixeles('nube', np.full((4, 4, 3), 250.0))
         g = c.vacio('nube')
         for j in range(5):
-            c.objeto('nube', self.cubo(1.6, 1.3, 0.5, bl), None, g, (r.randint(-2, 2) * 0.8, r.randint(-1, 1) * 0.7, r.choice((0, 0, 0.45))))
+            # Cada cubo un poco más grande que el anterior: dos caras en el mismo plano se tapan la luz y salen negras.
+            c.objeto('nube', self.cubo(1.6 + 0.021 * j, 1.3 + 0.027 * j, 0.5 + 0.034 * j, bl), None, g, (r.randint(-2, 2) * 0.8, r.randint(-1, 1) * 0.7, r.choice((0, 0, 0.45))))
         x, y, z = (-7.5, 6.0, -2.0, 10.0, -12.0, 2.5)[i], (15, 18, 24, 26, 28, 32)[i], (5.8, 7.6, 9.4, 5.2, 10.2, 12.8)[i]
         v = r.uniform(0.10, 0.2)
         c.mover(g, loc=lambda t: (x + v * t, y, z))
@@ -223,6 +224,22 @@ class Mundo(Escenario):
             im[7, 3:5] = boca * 0.72
         return im
 
+    def armar(self):
+        if self.ctx.conf['personas'][0].get('paja'):
+            self.SOMBRERO = 0.33
+        super().armar()
+
+    def floreada(self, hexa, n=12):
+        """Camisa de vacaciones: flores de cinco píxeles y hojas sobre la tela."""
+        im = self.jaspe(hexa, n, n, 0.05)
+        cre, ama, hoja = np.array([255, 246, 226.0]), np.array([255, 196, 72.0]), np.array(C.rgb8(hexa), np.float32) * 0.62
+        for x, y in ((2, 2), (8, 4), (4, 8), (10, 10)):
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                im[(y + dy) % n, (x + dx) % n] = cre
+            im[y % n, x % n] = ama
+            im[(y + 1) % n, (x + 1) % n] = im[(y - 1) % n, (x - 1) % n] = hoja
+        return im
+
     def vestir(self, p, a):
         """El cuerpo de carne se esconde y sobre los mismos huesos van las cajas."""
         c = self.ctx
@@ -233,7 +250,8 @@ class Mundo(Escenario):
         esc = 1.0
         piel = self.pixeles('piel', self.jaspe(a.get('piel', self.PIEL), 8, 8, 0.05))
         pelo = self.pixeles('pelo', self.jaspe(a.get('pelo', self.PELO), 8, 8, 0.12))
-        rem = self.jaspe(self.hexa(self.ac) if a.get('remera', 'acento') == 'acento' else a['remera'], 12, 12, 0.07)
+        tela = self.hexa(self.ac) if a.get('remera', 'acento') == 'acento' else a['remera']
+        rem = self.floreada(tela) if a.get('flores') else self.jaspe(tela, 12, 12, 0.07)
         remera = self.pixeles('remera', rem)
         pant = self.pixeles('pantalon', self.jaspe(a.get('pantalon', '#3B4A78'), 12, 12, 0.08))
         zap = self.pixeles('zapatilla', self.jaspe('#F2EEE6', 8, 8, 0.05))
@@ -258,6 +276,13 @@ class Mundo(Escenario):
             self.lam[g] = caja('cabeza', (lado, lado, lado), [frente, pelo, pelo, pelo, pelo, piel], (0, cab.y - 0.02, cz), 'cabeza-' + g)
         tope = cz + lado * (0.57 if a.get('gorra') else 0.5)
         p._arriba = np.array([(x * lado / 2, cab.y - 0.02 + y * lado / 2, tope) for x in (-1, 1) for y in (-1, 1)]) - np.array(tuple(cab))
+        if a.get('paja'):
+            paja, cinta = self.pixeles('paja', self.jaspe('#E9C878', 12, 12, 0.10)), self.pixeles('cinta', self.jaspe(self.hexa(self.ac), 8, 8, 0.05))
+            y0, z0 = cab.y - 0.02, cz + lado * 0.36
+            caja('cabeza', (lado * 1.58, lado * 1.58, lado * 0.09), paja, (0, y0, z0 + lado * 0.045), 'ala')
+            caja('cabeza', (lado * 1.10, lado * 1.10, lado * 0.13), cinta, (0, y0, z0 + lado * 0.150), 'cinta')
+            caja('cabeza', (lado * 1.06, lado * 1.06, lado * 0.42), paja, (0, y0, z0 + lado * 0.295), 'copa')
+            p._arriba = np.array([(x * lado * 0.53, y0 + y * lado * 0.53, z0 + lado * 0.505) for x in (-1, 1) for y in (-1, 1)] + [(x * lado * 0.79, y0 + y * lado * 0.79, z0 + lado * 0.09) for x in (-1, 1) for y in (-1, 1)]) - np.array(tuple(cab))
         if a.get('gorra'):
             caja('cabeza', (lado * 1.06, lado * 1.06, lado * 0.22), remera, (0, cab.y - 0.02, cz + lado * 0.45), 'gorra')
             caja('cabeza', (lado * 0.9, lado * 0.42, lado * 0.07), remera, (0, cab.y - 0.02 - lado * 0.72, cz + lado * 0.36), 'visera')
@@ -269,9 +294,10 @@ class Mundo(Escenario):
             ca, ro, to = H(f'muslo_{s}'), H(f'pant_{s}'), H(f'pie_{s}')
             # Un cubo en cada articulación: sin él, al doblarse queda un hueco entre las dos cajas.
             caja(f'ante_{s}', (caja_ * 0.985,) * 3, remera, co, 'codo')
-            caja(f'pant_{s}', (0.200,) * 3, pant, ro, 'rodilla')
+            pierna = piel if a.get('corto') else pant
+            caja(f'pant_{s}', (0.200,) * 3, pierna, ro, 'rodilla')
             self.miembro(p, f'muslo_{s}', ca, ro, 0.205, pant, 0.0, 0.02)
-            self.miembro(p, f'pant_{s}', ro, to, 0.200, pant, 0.0, 0.02)
+            self.miembro(p, f'pant_{s}', ro, to, 0.196 if a.get('corto') else 0.200, pierna, 0.0, 0.02)
             caja(f'pie_{s}', (0.21, 0.31, 0.11), zap, (to.x, to.y - 0.05, max(0.055, to.z - 0.03)), 'zapatilla')
         self.a_ = a
         self.programar(a)

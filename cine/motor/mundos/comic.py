@@ -18,7 +18,7 @@ class Mundo(Escenario):
     ancho, alto, salida = 1080, 1920, 'capas'
     vista = dict(vista='Standard', contraste='None', movimiento=0.0, muestras=10, rebotes=1)
     post = {}
-    TAPA = 0.004
+    TAPA = -0.028
     titulo = dict(borde=((0.055, 0.045, 0.075), 0.0095), dura=((0.055, 0.045, 0.075), 0.011, 0.014))
 
     def ambiente(self):
@@ -41,6 +41,7 @@ class Mundo(Escenario):
         e = self.estacion(t)
         base = self.fondos[e['i'] % len(self.fondos)]
         u, v = self.cara_en(t)
+        q['mirada'] = self.mirada(t, h, w)
         ry, d = A.rayos(h, w, u * w, v * h, 17, e['i'])
         claro = np.clip(base * 0.62 + 0.40, 0, 1)
         f = A.mezcla(np.ones((h, w, 3), np.float32) * base, claro, ry)

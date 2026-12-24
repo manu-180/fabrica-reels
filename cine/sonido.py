@@ -157,6 +157,34 @@ def _sala(x, s, cuanto):
     return x + r * cuanto
 
 
+def _ataques(x):
+    """Cuánto golpe hay en cada centésima de segundo: lo que sube el espectro de un instante al siguiente."""
+    m, n = SR // 100, 2048
+    y = x.mean(axis=1).astype(np.float32)
+    i = np.arange(0, len(y) - n, m)
+    X = np.log1p(40 * np.abs(np.fft.rfft(y[i[:, None] + np.arange(n)] * np.hanning(n).astype(np.float32), axis=1)))
+    f = np.maximum(0, np.diff(X, axis=0)).mean(axis=1)
+    e = np.sqrt((y[i[:, None] + np.arange(n)] ** 2).mean(axis=1))
+    return f / (np.percentile(f, 98) + 1e-9), e / (np.median(e) + 1e-9)
+
+
+def entrada(x, dur, cambios):
+    """Desde qué segundo del tema conviene arrancar para que sus golpes más fuertes caigan justo en los cambios de escena."""
+    f, e = _ataques(x)
+    # Un ataque se ve en el espectro cuando entra a la ventana: medio ancho antes de su centro.
+    c = 0.028
+    g = np.maximum(f, np.maximum(np.roll(f, 1), np.roll(f, -1)) * 0.8)
+    mejor = (-1.0, 0.0)
+    for s in np.arange(0.0, len(f) / 100 - dur - 0.3, 0.01):
+        toca = lambda t: g[min(len(g) - 1, max(0, int(round((s + t - c) * 100))))]
+        i = int(s * 100)
+        lleno = e[i:i + int(dur * 100)]
+        k = sum(toca(t) for t in cambios) / max(1, len(cambios)) + 0.35 * toca(0.0) + 0.5 * min(1.0, lleno.mean()) + 0.35 * min(1.0, lleno[:60].mean())
+        if k > mejor[0]:
+            mejor = (k, float(s))
+    return mejor[1]
+
+
 def banda(pieza, eventos, dur, base, musica=None):
     """`pieza['voz']`: {archivo, frases: [[desde, hasta, cuando entra]]}. Devuelve la mezcla en estéreo."""
     n = int(dur * SR)
@@ -194,8 +222,11 @@ def banda(pieza, eventos, dur, base, musica=None):
     r = voz + fx
     if musica:
         x = leer(musica)
-        a = int(son.get('musica_desde', 0.0) * SR)
-        x = x[a:]
+        desde = son.get('musica_desde')
+        if desde is None:
+            desde = entrada(x, dur, [e['t0'] for e in pieza.get('estaciones', []) if e.get('t0')] or [dur / 2])
+        print(f'musica desde {desde:.2f} s')
+        x = x[int(desde * SR):]
         while len(x) < n:
             x = np.concatenate([x, x])
         x = x[:n] / _rms(x[:n]) * 0.30 * 10 ** (son['musica_db'] / 20) * 2.2

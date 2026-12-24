@@ -17,8 +17,8 @@
     [
      0,
      "m_gestic_thoughtful_01",
-     1.6,
-     0.12
+     5.0,
+     0.0
     ]
    ],
    "mira": [
@@ -96,5 +96,22 @@
    ]
   ]
  },
- "palabras": []
+ "palabras": [],
+ "efectos": [
+  {
+   "t": 0.33,
+   "sfx": "interruptor",
+   "vol": 0.55
+  },
+  {
+   "t": 2.92,
+   "sfx": "piedra",
+   "vol": 0.4
+  },
+  {
+   "t": 4.05,
+   "sfx": "piedra",
+   "vol": 0.22
+  }
+ ]
 }
