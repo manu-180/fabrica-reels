@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-24T15:38:33.477Z",
+  "actualizado": "2026-12-24T15:38:35.023Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6801,6 +6801,24 @@
           }
         }
       ]
+    },
+    "2026-12-25-117-chat-probar-sin-dar-datos": {
+      "id": "2026-12-25-117-chat-probar-sin-dar-datos",
+      "clave": "117-chat-probar-sin-dar-datos",
+      "idea": "mitos-de-probar",
+      "tema": "prueba-gratis",
+      "fecha": "2026-12-25",
+      "titulo": "Dos miedos antes de probar una app",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
