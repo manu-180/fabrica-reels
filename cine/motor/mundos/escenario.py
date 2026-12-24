@@ -112,11 +112,11 @@ class Escenario(Base):
             p.cara(*g)
         if a.get('habla'):
             p.habla(self.ctx.conf.get('palabras', []))
-        if a.get('objeto'):
-            self.objeto_en_mano(p, a)
         if a.get('dedos'):
             for lado, q in a['dedos'].items():
                 p.cierra(lado, *q)
+        if a.get('objeto'):
+            self.objeto_en_mano(p, a)
         for m in a.get('muestra', []):
             u, v = m['en']
             # El punto se da en el cuadro (0 a 1): lo que importa es dónde lo ve el espectador, no los metros.
@@ -166,7 +166,8 @@ class Escenario(Base):
             esc = o.get('alto', 0.158) / 2.9
             tel.raiz.scale = (esc,) * 3
             tel.raiz.location = (0, 0, -o.get('alto', 0.158) / 2)
-            p.sostiene(eje, o.get('mano', 'd'), **o.get('agarre', {}))
+            libre = (o.get('alto', 0.158) * 0.486, o.get('alto', 0.158)) if p.grupos is not None else None
+            p.sostiene(eje, o.get('mano', 'd'), **{'libre': libre, **o.get('agarre', {})})
             for i, t in enumerate(o.get('cambia', [])):
                 self.pasar(tel.p['pantalla'], i + 1, t, o.get('dur', 0.3))
             if o.get('luz'):

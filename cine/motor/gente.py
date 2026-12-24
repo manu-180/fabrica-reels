@@ -587,8 +587,37 @@ class Persona:
         obj.matrix_basis = (b.matrix_local @ Matrix.Translation(Vector((0, b.length, 0)))).inverted() @ m
         return obj
 
-    def sostiene(self, obj, lado='d', palma=0.085, alto=0.028, inclina=0.45, vuelco=0.0, corre=0.0):
-        """Apoya un objeto parado (de pie en +Z, mirando a -Y, con el origen en su centro) en la palma. Medidas en metros del cuerpo."""
+    def _sobresalen(self, lado, m, w, h, piel=0.007):
+        """Cuánto pasan los cuatro dedos por delante de un objeto de `w` por `h` puesto en `m` (mano en reposo)."""
+        clip, seg, cuanto, _ = self.punos[lado]
+        q = clip.en(np.array([seg]))[0][0]
+        n = clip.nombres
+        palma = qi(q[n[f'mano_{lado}']])
+        uno = np.array([1.0, 0, 0, 0])
+
+        def ajuste(k):
+            v = self._direccion(k)
+            return qentre(v, clip.dirs[n[k]]) if v is not None and k in n else uno
+        mano = qi(ajuste(f'mano_{lado}'))
+        inv, pasa = m.inverted(), 0.0
+        for f in range(1, 5):
+            ks = [f'd{f}{j}_{lado}' for j in range(3)]
+            if any(k not in self.huesos for k in ks):
+                continue
+            p = self.H[self.huesos[ks[0]]].copy()
+            tramos = [self.H[self.huesos[ks[j + 1]]] - self.H[self.huesos[ks[j]]] for j in range(2)]
+            tramos.append(tramos[1] * 0.95)
+            for j, v in enumerate(tramos):
+                a = ajuste(ks[min(j, 1)])
+                p = p + qv(qm(mano, qm(qmez(uno, qm(palma, q[n[ks[j]]]), cuanto), a)), v)
+                x, y, z = inv @ Vector(p)
+                if abs(x) < w / 2 and abs(z) < h / 2:
+                    pasa = max(pasa, piel - y)
+        return pasa
+
+    def sostiene(self, obj, lado='d', palma=0.085, alto=0.028, inclina=0.45, vuelco=0.0, corre=0.0, libre=None):
+        """Apoya un objeto parado (de pie en +Z, mirando a -Y, con el origen en su centro) en la palma. Medidas en metros del cuerpo.
+        Con `libre=(ancho, alto)` se adelanta lo que haga falta para que los dedos queden atrás y no crucen la pantalla."""
         self._reposo()
         h = lambda k: Vector(self.H[self.huesos[f'{k}_{lado}']])
         mu = h('mano')
@@ -605,6 +634,8 @@ class Persona:
         x = y.cross(arriba)
         m = Matrix((x, y, arriba)).transposed().to_4x4()
         m.translation = mu + a * palma + n * alto + s * corre
+        if libre and lado in self.punos:
+            m.translation += n * (self._sobresalen(lado, m, *libre) / self.k)
         self.agarres[lado] = (m.to_quaternion(), m.translation - mu)
         hu = self.arm.data.bones[self.huesos[f'mano_{lado}']]
         obj.parent = self.arm
