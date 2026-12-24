@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-24T14:51:53.160Z",
+  "actualizado": "2026-12-24T15:38:46.619Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7623,6 +7623,24 @@
           }
         }
       ]
+    },
+    "2026-12-25-154-empleada-sin-retiro-vacaciones": {
+      "id": "2026-12-25-154-empleada-sin-retiro-vacaciones",
+      "clave": "154-empleada-sin-retiro-vacaciones",
+      "idea": "empleada-domestica-vacaciones-sin-retiro",
+      "tema": "empleada-domestica",
+      "fecha": "2026-12-25",
+      "titulo": "Vacaciones de la empleada sin retiro",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
