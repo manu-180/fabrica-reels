@@ -1,0 +1,9 @@
+<!doctype html><body><pre id="o">...</pre><canvas id="c" width="1080" height="1920"></canvas><script>
+const gl=document.getElementById('c').getContext('webgl2',{preserveDrawingBuffer:true});const o=document.getElementById('o');
+if(!gl){o.textContent='SIN WEBGL2'}else{const e=gl.getExtension('WEBGL_debug_renderer_info');const r=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):'?';
+const vs='#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}';
+const fs='#version 300 es\nprecision highp float;out vec4 c;uniform float t;float m(vec3 p){vec3 q=mod(p,2.)-1.;return min(length(q)-.45,p.y+1.);}void main(){vec2 u=(gl_FragCoord.xy-vec2(540,960))/960.;vec3 o=vec3(0,.3,t),d=normalize(vec3(u,1.4));float k=0.;for(int i=0;i<90;i++){float h=m(o+d*k);k+=h;if(h<.001)break;}vec3 p=o+d*k;vec2 z=vec2(.001,0);vec3 n=normalize(vec3(m(p+z.xyy)-m(p-z.xyy),m(p+z.yxy)-m(p-z.yxy),m(p+z.yyx)-m(p-z.yyx)));float s=1.;vec3 l=normalize(vec3(.5,.8,-.4));float g=.02;for(int i=0;i<40;i++){float h=m(p+l*g);s=min(s,12.*h/g);g+=h;}c=vec4(vec3(max(dot(n,l),0.)*clamp(s,0.,1.)+.1)*exp(-k*.05),1);}';
+const S=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x};const p=gl.createProgram();gl.attachShader(p,S(gl.VERTEX_SHADER,vs));gl.attachShader(p,S(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);gl.useProgram(p);const u=gl.getUniformLocation(p,'t');const px=new Uint8Array(4);const ts=[];
+for(let i=0;i<8;i++){const a=performance.now();gl.uniform1f(u,i*.1);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);ts.push((performance.now()-a).toFixed(0))}
+o.textContent='WEBGL '+r+' ms/cuadro='+ts.join(',')}
+</script></body>
