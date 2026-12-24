@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-24T15:40:45.406Z",
+  "actualizado": "2026-12-24T15:40:46.897Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7623,6 +7623,24 @@
           }
         }
       ]
+    },
+    "2026-12-25-152-contrato-plazo-fijo-mitos": {
+      "id": "2026-12-25-152-contrato-plazo-fijo-mitos",
+      "clave": "152-contrato-plazo-fijo-mitos",
+      "idea": "despido-plazo-fijo-sin-prueba",
+      "tema": "despido-plazo-fijo",
+      "fecha": "2026-12-25",
+      "titulo": "Despido en un contrato a plazo fijo",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-25-154-empleada-sin-retiro-vacaciones": {
       "id": "2026-12-25-154-empleada-sin-retiro-vacaciones",
