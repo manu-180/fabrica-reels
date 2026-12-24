@@ -3,7 +3,7 @@
  "mundo": "marmol",
  "marca": "calcular-ar",
  "paleta": "selva",
- "duracion": 7.4,
+ "duracion": 7.1,
  "ambiente": {
   "lado": 1,
   "chapa": "Derecho irrenunciable",
@@ -29,7 +29,7 @@
      0.1
     ],
     [
-     4.6,
+     4.005,
      "camara",
      0.7,
      0.9
@@ -42,7 +42,8 @@
      0.6,
      0.1
     ]
-   ]
+   ],
+   "habla": false
   }
  ],
  "planos": [
@@ -53,13 +54,13 @@
    "aire": 0.26
   },
   {
-   "t": 3.5,
+   "t": 2.819,
    "alto": 2.35,
    "vuelta": -9,
    "aire": 0.28
   },
   {
-   "t": 7.4,
+   "t": 7.1,
    "alto": 1.45,
    "vuelta": 11,
    "aire": 0.31
@@ -68,15 +69,32 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 3.6,
+   "t1": 2.9,
    "texto": "Esto está tallado en piedra",
    "destacar": "piedra"
   },
   {
-   "t0": 3.6,
-   "t1": 7.4,
+   "t0": 2.9,
+   "t1": 7.1,
    "texto": "El aguinaldo no se negocia",
    "destacar": "aguinaldo"
   }
- ]
+ ],
+ "voz": {
+  "archivo": "voces/marmol-calcular.mp3",
+  "texto": "Esto está tallado en piedra. El aguinaldo no se negocia.",
+  "frases": [
+   [
+    0,
+    1.544,
+    0.7
+   ],
+   [
+    1.823,
+    3.669,
+    3.1
+   ]
+  ]
+ },
+ "palabras": []
 }

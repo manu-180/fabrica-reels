@@ -1,37 +1,30 @@
 [
  {
-  "id": "figura-assistify",
-  "escena": "muestras/figura-assistify",
-  "args": "--segundos 1.5,3.9,6.2 --calidad final",
-  "columnas": 3,
-  "sueltos": 1
- },
- {
-  "id": "marmol-calcular",
-  "escena": "muestras/marmol-calcular",
-  "args": "--segundos 1.6,3.3,5.9 --calidad final",
-  "columnas": 3,
-  "sueltos": 1
- },
- {
-  "id": "lowpoly-apex",
-  "escena": "muestras/lowpoly-apex",
-  "args": "--segundos 1.2,2.6,5.6 --calidad final",
-  "columnas": 3,
+  "id": "anime-apex",
+  "escena": "muestras/anime-apex",
+  "args": "--segundos 1.6,3.4,5.0 --calidad final",
+  "columnas": 2,
   "sueltos": 1
  },
  {
   "id": "bloques-calcular",
   "escena": "muestras/bloques-calcular",
   "args": "--segundos 1.2,2.4,5.0 --calidad final",
-  "columnas": 3,
+  "columnas": 2,
   "sueltos": 1
  },
  {
-  "id": "retro-apex",
-  "escena": "muestras/retro-apex",
-  "args": "--segundos 1.6,3.6,5.8 --calidad final",
-  "columnas": 3,
+  "id": "comic-apex",
+  "escena": "muestras/comic-apex",
+  "args": "--segundos 1.5,4.6 --calidad final",
+  "columnas": 2,
+  "sueltos": 1
+ },
+ {
+  "id": "figura-assistify",
+  "escena": "muestras/figura-assistify",
+  "args": "--segundos 1.5,3.9,6.2 --calidad final",
+  "columnas": 2,
   "sueltos": 1
  },
  {
@@ -42,17 +35,10 @@
   "sueltos": 1
  },
  {
-  "id": "papel-assistify",
-  "escena": "muestras/papel-assistify",
-  "args": "--segundos 1.6,5.0 --calidad final",
+  "id": "lowpoly-apex",
+  "escena": "muestras/lowpoly-apex",
+  "args": "--segundos 1.2,2.6,5.6 --calidad final",
   "columnas": 2,
-  "sueltos": 1
- },
- {
-  "id": "anime-apex",
-  "escena": "muestras/anime-apex",
-  "args": "--segundos 1.6,3.4,5.0 --calidad final",
-  "columnas": 3,
   "sueltos": 1
  },
  {
@@ -63,16 +49,9 @@
   "sueltos": 1
  },
  {
-  "id": "pixel-calcular",
-  "escena": "muestras/pixel-calcular",
-  "args": "--segundos 1.8,5.5 --calidad final",
-  "columnas": 2,
-  "sueltos": 1
- },
- {
-  "id": "oleo-assistify",
-  "escena": "muestras/oleo-assistify",
-  "args": "--segundos 1.6,5.2 --calidad final",
+  "id": "marmol-calcular",
+  "escena": "muestras/marmol-calcular",
+  "args": "--segundos 1.6,3.3,5.9 --calidad final",
   "columnas": 2,
   "sueltos": 1
  },
@@ -84,23 +63,38 @@
   "sueltos": 1
  },
  {
-  "id": "realista-apex",
-  "escena": "muestras/realista-apex",
-  "args": "--segundos 0.4,2.6,5.5 --calidad final",
-  "columnas": 3,
-  "sueltos": 1
- },
- {
-  "id": "comic-apex",
-  "escena": "muestras/comic-apex",
-  "args": "--segundos 1.5,4.6 --calidad final",
+  "id": "oleo-assistify",
+  "escena": "muestras/oleo-assistify",
+  "args": "--segundos 1.6,5.2 --calidad final",
   "columnas": 2,
   "sueltos": 1
  },
  {
-  "id": "morfos",
-  "escena": "banco/escenas/morfos",
-  "args": "--segundos 0.6,1.6,2.6,3.6,4.6,5.6,6.6,7.6,8.6,9.6,10.6,11.6,12.6,13.6,14.6,15.6,16.6,17.6,18.6,19.6,20.6,21.6,22.6,23.6 --calidad boceto",
-  "columnas": 8
+  "id": "papel-assistify",
+  "escena": "muestras/papel-assistify",
+  "args": "--segundos 1.6,5.0 --calidad final",
+  "columnas": 2,
+  "sueltos": 1
+ },
+ {
+  "id": "pixel-calcular",
+  "escena": "muestras/pixel-calcular",
+  "args": "--segundos 1.8,5.5 --calidad final",
+  "columnas": 2,
+  "sueltos": 1
+ },
+ {
+  "id": "realista-apex",
+  "escena": "muestras/realista-apex",
+  "args": "--segundos 0.4,2.6,5.5 --calidad final",
+  "columnas": 2,
+  "sueltos": 1
+ },
+ {
+  "id": "retro-apex",
+  "escena": "muestras/retro-apex",
+  "args": "--segundos 1.6,3.6,5.8 --calidad final",
+  "columnas": 2,
+  "sueltos": 1
  }
 ]

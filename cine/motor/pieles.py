@@ -374,12 +374,12 @@ def marmol(p, ctx, color=(0.86, 0.84, 0.80), veta=(0.30, 0.29, 0.30), escala=1.0
         ruta = os.path.join(d, cual + '_normal.jpg')
         m = M.Mat(ctx, 'marmol-' + cual)
         v = m.coord('Object', escala)
-        gr = m.ruido(v, 1.7, 7, 0.60, 1.5)
-        fina = m.ruido(v, 5.2, 8, 0.66, 2.4)
+        gr = m.ruido(v, 1.7, 4, 0.60, 1.5)
+        fina = m.ruido(v, 5.2, 4, 0.66, 2.4)
         a = m.sube('POWER', m.sube('SUBTRACT', 1.0, m.sube('ABSOLUTE', m.sube('MULTIPLY', m.sube('SUBTRACT', gr, 0.5), 5.0)), tope=True), 7.0)
         b = m.sube('POWER', m.sube('SUBTRACT', 1.0, m.sube('ABSOLUTE', m.sube('MULTIPLY', m.sube('SUBTRACT', fina, 0.5), 7.0)), tope=True), 9.0)
         k = m.sube('ADD', m.sube('MULTIPLY', a, 0.62), m.sube('MULTIPLY', b, 0.26), tope=True)
-        nub = m.rampa(m.ruido(v, 0.9, 4, 0.5), [(0.35, 0.0), (0.7, 1.0)])
+        nub = m.rampa(m.ruido(v, 0.9, 2, 0.5), [(0.35, 0.0), (0.7, 1.0)])
         col = m.mix(k, m.mix(nub, color, C.por(color, 0.86)), veta)
         nm = None
         if os.path.exists(ruta):
@@ -388,10 +388,10 @@ def marmol(p, ctx, color=(0.86, 0.84, 0.80), veta=(0.30, 0.29, 0.30), escala=1.0
             m.une(textura(m, ruta, False).outputs[0], x.inputs['Color'])
             nm = x.outputs[0]
         # En los pliegues se junta polvo: sin esa mugre el mármol parece plástico.
-        oc = m.n('AmbientOcclusion', samples=4)
+        oc = m.n('AmbientOcclusion', samples=2, only_local=True)
         oc.inputs['Distance'].default_value = 0.05
         col = m.mix(m.sube('POWER', oc.outputs['AO'], 1.6), C.por(color, 0.34), col)
-        s = m.cuerpo(col, rug=0.30, normal=nm, espec=0.5, sss=0.10, sss_escala=0.02)
+        s = m.cuerpo(col, rug=0.30, normal=nm, espec=0.5)
         if cual == 'opacity' and os.path.exists(os.path.join(d, 'opacity_color.webp')):
             t = textura(m, os.path.join(d, 'opacity_color.webp'))
             x = m.n('MixShader')
@@ -406,6 +406,39 @@ def marmol(p, ctx, color=(0.86, 0.84, 0.80), veta=(0.30, 0.29, 0.30), escala=1.0
             o.data.materials[i] = hechos.get(c, hechos['head'])
         for f in o.data.polygons:
             f.use_smooth = True
+    return hechos
+
+
+def lisa(p, ctx, tintes=None):
+    """El personaje de anime con su color y nada más: la luz y el material los pone el revelado. Cada parte lleva su número:
+    1 cuerpo, 2 cara, 3 pelo, 4 ojos, cejas y boca, 5 ropa."""
+    d, tintes = p.dir, {k.upper(): v for k, v in (tintes or {}).items()}
+    hechos = {}
+    for o in p.mallas:
+        for i, m0 in enumerate(o.data.materials):
+            nombre = m0.name.split('.')[0]
+            if nombre not in hechos:
+                q, up = p.info['mats'][nombre], nombre.upper()
+                m = M.Mat(ctx, nombre)
+                t = textura(m, os.path.join(d, f"img{q['img']}.webp"))
+                col = m.mix(1.0, t.outputs[0], q['color'][:3], 'MULTIPLY')
+                parte = next((k for k in tintes if k in up), None)
+                if parte:
+                    col = m.mix(1.0, col, tintes[parte], 'MULTIPLY')
+                s = m.cuerpo(col, rug=1.0, espec=0.0)
+                if q['modo']:
+                    x = m.n('MixShader')
+                    m.une(t.outputs[1], x.inputs[0])
+                    m.une(m.n('BsdfTransparent').outputs[0], x.inputs[1])
+                    m.une(s, x.inputs[2])
+                    s = x.outputs[0]
+                hechos[nombre] = m.cerrar(s)
+                hechos[nombre].pass_index = 4 if any(k in up for k in ('EYE', 'BROW', 'MOUTH')) else 3 if 'HAIR' in up else (2 if 'FACE' in up else 1) if 'SKIN' in up else 5
+            o.data.materials[i] = hechos[nombre]
+        for f in o.data.polygons:
+            f.use_smooth = True
+        if o.name.startswith('Face'):
+            alisar_normales(o, tuple(p.arm.data.bones[p.huesos['cabeza']].head_local + Vector((0, 0.03, 0.07))), 0.88)
     return hechos
 
 

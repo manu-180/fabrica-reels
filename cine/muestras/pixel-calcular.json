@@ -3,7 +3,7 @@
  "mundo": "pixel",
  "marca": "calcular-ar",
  "paleta": "selva",
- "duracion": 7.6,
+ "duracion": 8.5,
  "ambiente": {
   "fondo": "dib-calle",
   "lado": 1
@@ -19,7 +19,7 @@
      0.3
     ],
     [
-     3.8,
+     5.2,
      "m_cheer_01",
      0.5,
      1.0,
@@ -42,12 +42,13 @@
      0.1
     ],
     [
-     3.8,
+     5.2,
      "alegria",
      1.0,
      0.2
     ]
-   ]
+   ],
+   "habla": true
   }
  ],
  "planos": [
@@ -58,20 +59,20 @@
    "aire": 0.345
   },
   {
-   "t": 3.7,
+   "t": 5.063,
    "alto": 1.78,
    "vuelta": 5,
    "aire": 0.345
   },
   {
-   "t": 3.8,
+   "t": 5.2,
    "alto": 2.0,
    "vuelta": -5,
    "corte": true,
    "aire": 0.345
   },
   {
-   "t": 7.6,
+   "t": 8.5,
    "alto": 1.92,
    "vuelta": -8,
    "aire": 0.345
@@ -80,19 +81,67 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 3.8,
+   "t1": 5.2,
    "texto": "¿Y mi sueldo?",
    "destacar": "sueldo",
    "dice": "Jubilación, obra social y PAMI: 17 % del bruto.",
    "vida": 2
   },
   {
-   "t0": 3.8,
-   "t1": 7.6,
+   "t0": 5.2,
+   "t1": 8.5,
    "texto": "¡Nivel superado!",
    "destacar": "superado",
    "dice": "Ahora sabés qué mirar en tu recibo.",
    "vida": 3
+  }
+ ],
+ "voz": {
+  "archivo": "voces/pixel-calcular.mp3",
+  "texto": "¿Y mi sueldo? Jubilación, obra social y PAMI: diecisiete por ciento. ¡Nivel superado!",
+  "frases": [
+   [
+    0,
+    0.813,
+    0.4
+   ],
+   [
+    0.894,
+    4.354,
+    1.45
+   ],
+   [
+    4.377,
+    5.666,
+    5.35
+   ]
+  ]
+ },
+ "palabras": [
+  {
+   "texto": "¿Y",
+   "inicio_s": 0.4,
+   "fin_s": 0.586
+  },
+  {
+   "texto": "mi",
+   "inicio_s": 0.667,
+   "fin_s": 0.748
+  },
+  {
+   "texto": "sueldo?",
+   "inicio_s": 0.783,
+   "fin_s": 1.213
+  },
+  {
+   "texto": "¡Nivel",
+   "inicio_s": 5.35,
+   "fin_s": 5.663
+  },
+  {
+   "texto": "superado!",
+   "inicio_s": 5.721,
+   "fin_s": 6.639
   }
  ]
 }

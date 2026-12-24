@@ -29,8 +29,8 @@ class Escenario(Base):
     vista = dict(vista='AgX', contraste='AgX - Medium High Contrast', movimiento=0.45)
     post = dict(resplandor=0.10, umbral=0.8, vineta=0.18)
     LENTE = 50
-    # Cuánto más atrás del personaje está el título, y cuánto se deja tapar por la cabeza.
-    HONDO, TAPA = 0.42, 0.022
+    # Cuánto más atrás del personaje está el título, y cuánto se deja tapar por la cabeza: en negativo es el aire que le queda.
+    HONDO, TAPA = 0.42, -0.014
     # Lo que la cabeza suma por arriba del cuerpo (sombrero, pelo parado, cubo) y la altura de lo que pisa.
     SOMBRERO, PISO = 0.0, 0.0
     AIRE = 0.300
@@ -43,6 +43,7 @@ class Escenario(Base):
         self.letras_aparte = []
         self.planos = sorted(c.conf['planos'], key=lambda p: p['t'])
         a = c.conf['personas'][0]
+        self.GORRO = 0.05 if a.get('sombrero') else 0.0
         if a.get('sombrero'):
             self.SOMBRERO = 0.05
         alto = a.get('alto') or json.load(open(os.path.join(PERSONAJES, a['quien'], 'persona.json'), encoding='utf8'))['alto']
@@ -164,8 +165,9 @@ class Escenario(Base):
             for i, t in enumerate(o.get('cambia', [])):
                 self.pasar(tel.p['pantalla'], i + 1, t, o.get('dur', 0.3))
             if o.get('luz'):
-                l = M.lampara(self.ctx, 'AREA', (0, -0.03, 0), (0, -1, 0.0), watts=o['luz'], color=o.get('tono_luz', (0.78, 0.88, 1.0)), tam=0.07, tam_y=0.14, padre=eje)
-                l.rotation_euler = (math.radians(90), 0, 0)
+                # Va diez centímetros adelante y de espaldas a la pantalla: pegada al vidrio lo blanquea y quema los dedos.
+                l = M.lampara(self.ctx, 'AREA', (0, -0.10, 0), None, watts=o['luz'], color=o.get('tono_luz', (0.78, 0.88, 1.0)), tam=0.07, tam_y=0.14, padre=eje)
+                l.rotation_euler = (math.radians(-90), 0, 0)
             p.telefono = tel
 
     def lamina(self, x):
@@ -192,13 +194,8 @@ class Escenario(Base):
         return m.cerrar(x.outputs[0], niebla=False)
 
     def estorbos(self, t):
-        """Lo que el título no puede pisar en ese momento. La coronilla se mide hacia arriba desde el centro de la cabeza:
-        así vale igual mirando al frente que agachado sobre el teléfono."""
-        r = []
-        for p in self.gente:
-            x, y, z = p.punto('cabeza', t, (0, 0, 0.10))
-            r.append((x, y, z + (p.info['alto'] - p.H[p.huesos['cabeza']][2] - 0.10) * p.k + self.SOMBRERO))
-        return r
+        """Lo que el título no puede pisar en ese momento: el contorno de arriba de cada cabeza, como esté inclinada."""
+        return [(x, y, z + self.GORRO) for p in self.gente for x, y, z in (p.punto('cabeza', t, c) for c in p.contorno_cabeza())]
 
     TIPO = dict(mayus=False, extr_abs=0.004, bisel=0.0, seg=1, ratio=1.75, aire=0.26, max_lineas=4)
 

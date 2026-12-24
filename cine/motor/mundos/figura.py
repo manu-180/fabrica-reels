@@ -5,6 +5,7 @@ from .. import formas as F
 from .. import letras as L
 from .. import materiales as M
 from .. import pieles as Q
+from .. import utileria as U
 from .escenario import Escenario
 
 """Figura de colección: el personaje de anime en PVC, sobre su base con nombre, fotografiado como producto."""
@@ -33,6 +34,35 @@ class Mundo(Escenario):
         M.lampara(c, 'AREA', (2.3 * s, -1.2, 1.7), (0, 0, 1.2), watts=30, tam=1.6, color=(0.88, 0.93, 1.0))
         M.lampara(c, 'AREA', (1.5 * s, 1.6, 2.6), (0, 0, 1.4), watts=95, tam=0.9)
         self.peana()
+        if d.get('caja'):
+            self.empaque(d)
+
+    def empaque(self, d):
+        """La caja en la que vendría: cartón impreso atrás, laterales bajos y los accesorios del oficio en su bandeja."""
+        c = self.ctx
+        W, H, Y, E = 1.52, 2.44, 0.72, 0.030
+        cart = self.ac if d['caja'] == 'acento' else C.lineal(d['caja'])
+        imp = M.simple(c, 'carton', cart, rug=0.40, capa=0.30, capa_rug=0.12)
+        ban = M.simple(c, 'bandeja', C.fundir(cart, (1, 1, 1), 0.20), rug=0.55)
+        canto = M.simple(c, 'canto', (0.88, 0.86, 0.82), rug=0.7)
+        P = (math.pi / 2, 0, 0)
+        c.objeto('tarjeta', F.placa(F.rect_redondo(W, H, 0.09, 12), E, 0.006, 2), imp, None, (0, Y, H / 2), P)
+        c.objeto('canto', F.placa(F.rect_redondo(W + 0.034, H + 0.034, 0.107, 12), E * 0.8, 0.004, 2), canto, None, (0, Y + E * 0.7, H / 2), P)
+        c.objeto('solapa', F.placa(F.rect_redondo(0.52, 0.24, 0.08, 12), E, 0.006, 2), imp, None, (0, Y, H + 0.03), P)
+        c.objeto('ojal', F.placa(F.rect_redondo(0.24, 0.055, 0.027, 10), E * 0.3, 0.001, 1), M.simple(c, 'ojal', C.por(cart, 0.25), rug=0.8), None, (0, Y - E / 2, H + 0.055), P)
+        for s in (-1, 1):
+            c.objeto('lateral', F.caja(E, 0.60, 0.62, 0.008), imp, None, (s * (W / 2 - E / 2), Y - 0.30, 0))
+        c.objeto('frente', F.caja(W, E, 0.10, 0.008), imp, None, (0, Y - 0.60 - E / 2, 0))
+        for a in d.get('accesorios', []):
+            x, z = a['x'], a['z']
+            c.objeto('hueco', F.placa(F.rect_redondo(a.get('w', 0.34), a.get('h', 0.40), 0.05, 10), 0.016, 0.005, 2), ban, None, (x, Y - E / 2 - 0.006, z), P)
+            eje = c.vacio('accesorio')
+            eje.location, eje.rotation_euler = (x, Y - 0.10, z), (0, 0, math.radians(a.get('giro', 0)))
+            cosa = U.telefono(self, [self.lamina(y) for y in a['pantallas']], 2.9, eje) if a['que'] == 'telefono' else getattr(U, a['que'])(self, *a.get('arg', []), padre=eje)
+            k = a.get('alto', 0.3) / (getattr(cosa, 'alto', None) or 1.0)
+            cosa.raiz.scale = (k,) * 3
+            cosa.raiz.location = (0, 0, -a.get('alto', 0.3) / 2)
+        self.fondo_c = cart
 
     def peana(self):
         c = self.ctx

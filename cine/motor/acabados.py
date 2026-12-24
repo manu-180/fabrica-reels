@@ -524,11 +524,13 @@ def acuarela(q, k, viveza=1.45):
     return np.clip(1 - (1 - c) * (0.74 + 0.36 * m)[..., None], 0, 1)
 
 
-def pincelada(h, w, cx, cy, ancho, alto, k=0, filo=0.35):
+def pincelada(h, w, cx, cy, ancho, alto, k=0, filo=0.24):
     """La forma de una mancha hecha con pincel ancho: bordes secos a los costados y chorreados arriba y abajo."""
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    c, s = math.cos(-0.075), math.sin(-0.075)
+    x, y = cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c
     n = (nube(h, w, w * 0.05, k + 5, 4) - 0.5)
-    seco = cv2.resize(azar(k, 77).random((h // 3, max(2, w // 90)), np.float32), (w, h), interpolation=cv2.INTER_CUBIC) - 0.5
+    seco = cv2.resize(azar(k, 77).random((h // 9, max(2, w // 60)), np.float32), (w, h), interpolation=cv2.INTER_CUBIC) - 0.5
     dx = np.abs(x - cx) / (ancho / 2) - 1 + n * 0.10 + seco * filo * 0.5
     dy = np.abs(y - cy) / (alto / 2) - 1 + n * 0.16
     return np.clip(-np.maximum(dx * ancho, dy * alto) * 0.05, 0, 1)

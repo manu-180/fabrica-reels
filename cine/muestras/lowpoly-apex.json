@@ -3,10 +3,11 @@
  "mundo": "lowpoly",
  "marca": "apex-stack",
  "paleta": "crema",
- "duracion": 7.2,
+ "duracion": 7.0,
  "ambiente": {
   "lado": 1,
-  "arma": 1.1
+  "arma": 0.55,
+  "claro": true
  },
  "personas": [
   {
@@ -21,7 +22,7 @@
      0.5
     ],
     [
-     3.4,
+     2.9,
      "m_cheer_01",
      0.5,
      1.0,
@@ -41,7 +42,8 @@
      "#A02020",
      "acento"
     ]
-   ]
+   ],
+   "habla": true
   }
  ],
  "planos": [
@@ -53,14 +55,14 @@
    "aire": 0.44
   },
   {
-   "t": 3.3,
+   "t": 2.815,
    "alto": 2.9,
    "vuelta": 10,
    "picado": 6,
    "aire": 0.43
   },
   {
-   "t": 7.2,
+   "t": 7.0,
    "alto": 2.45,
    "vuelta": -10,
    "picado": 4,
@@ -70,15 +72,68 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 3.4,
+   "t1": 2.9,
    "texto": "Armamos tu página",
    "destacar": "página"
   },
   {
-   "t0": 3.4,
-   "t1": 7.2,
+   "t0": 2.9,
+   "t1": 7.0,
    "texto": "Online en 5 días hábiles",
    "destacar": "5 días"
+  }
+ ],
+ "voz": {
+  "archivo": "voces/lowpoly-apex.mp3",
+  "texto": "Armamos tu página, y en cinco días hábiles está online.",
+  "frases": [
+   [
+    0,
+    1.149,
+    0.4
+   ],
+   [
+    1.393,
+    3.529,
+    3.05
+   ]
+  ]
+ },
+ "palabras": [
+  {
+   "texto": "y",
+   "inicio_s": 3.05,
+   "fin_s": 3.131
+  },
+  {
+   "texto": "en",
+   "inicio_s": 3.213,
+   "fin_s": 3.282
+  },
+  {
+   "texto": "cinco",
+   "inicio_s": 3.34,
+   "fin_s": 3.712
+  },
+  {
+   "texto": "días",
+   "inicio_s": 3.747,
+   "fin_s": 3.933
+  },
+  {
+   "texto": "hábiles",
+   "inicio_s": 3.991,
+   "fin_s": 4.281
+  },
+  {
+   "texto": "está",
+   "inicio_s": 4.339,
+   "fin_s": 4.467
+  },
+  {
+   "texto": "online.",
+   "inicio_s": 4.49,
+   "fin_s": 5.186
   }
  ]
 }

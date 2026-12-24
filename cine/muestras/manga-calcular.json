@@ -3,7 +3,7 @@
  "mundo": "manga",
  "marca": "calcular-ar",
  "paleta": "papel",
- "duracion": 6.6,
+ "duracion": 6.1,
  "ambiente": {
   "fondo": "dib-muelle",
   "lado": 1,
@@ -20,7 +20,7 @@
      0.8
     ],
     [
-     3.0,
+     2.262,
      "m_gestic_talk_excited_01",
      0.8,
      1.0,
@@ -39,7 +39,7 @@
      0.1
     ],
     [
-     3.0,
+     2.262,
      "camara",
      1.0,
      0.15
@@ -53,18 +53,19 @@
      0.1
     ],
     [
-     3.0,
+     2.262,
      "sorpresa",
      1.0,
      0.12
     ],
     [
-     3.9,
+     3.21,
      "alegria",
      1.0,
      0.2
     ]
-   ]
+   ],
+   "habla": true
   }
  ],
  "planos": [
@@ -74,19 +75,19 @@
    "vuelta": 14
   },
   {
-   "t": 3.0,
+   "t": 2.262,
    "alto": 1.32,
    "vuelta": 9
   },
   {
-   "t": 3.05,
+   "t": 2.3,
    "alto": 0.98,
    "vuelta": -6,
    "giro": -5,
    "corte": true
   },
   {
-   "t": 6.6,
+   "t": 6.1,
    "alto": 0.9,
    "vuelta": -8,
    "giro": -6
@@ -95,17 +96,55 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 3.05,
+   "t1": 2.3,
    "texto": "¿Faltaste por enfermedad?",
    "destacar": "Faltaste",
    "fondo": "lugar"
   },
   {
-   "t0": 3.05,
-   "t1": 6.6,
+   "t0": 2.3,
+   "t1": 6.1,
    "texto": "El aguinaldo no baja",
    "destacar": "no baja",
    "fondo": "foco"
+  }
+ ],
+ "voz": {
+  "archivo": "voces/manga-calcular.mp3",
+  "texto": "¿Faltaste por enfermedad? ¡El aguinaldo no baja!",
+  "frases": [
+   [
+    0,
+    1.207,
+    0.4
+   ],
+   [
+    1.358,
+    3.251,
+    2.46
+   ]
+  ]
+ },
+ "palabras": [
+  {
+   "texto": "¡El",
+   "inicio_s": 2.46,
+   "fin_s": 2.762
+  },
+  {
+   "texto": "aguinaldo",
+   "inicio_s": 2.832,
+   "fin_s": 3.354
+  },
+  {
+   "texto": "no",
+   "inicio_s": 3.424,
+   "fin_s": 3.54
+  },
+  {
+   "texto": "baja!",
+   "inicio_s": 3.587,
+   "fin_s": 4.353
   }
  ]
 }

@@ -3,13 +3,13 @@
  "mundo": "papel",
  "marca": "assistify",
  "paleta": "teal",
- "duracion": 6.8,
+ "duracion": 6.1,
  "ambiente": {
   "lado": 1
  },
  "personas": [
   {
-   "quien": "realista/docente",
+   "quien": "anime/vita",
    "giro": 8,
    "hace": [
     [
@@ -18,7 +18,7 @@
      1.6
     ],
     [
-     3.1,
+     2.131,
      "f_gestic_talk_excited_01",
      0.6,
      1.0,
@@ -33,7 +33,7 @@
      0.1
     ],
     [
-     3.1,
+     2.131,
      "camara",
      1.0,
      0.4
@@ -47,7 +47,7 @@
      0.1
     ],
     [
-     3.2,
+     2.2,
      "alegria",
      1.0,
      0.3
@@ -62,7 +62,7 @@
    },
    "muestra": [
     {
-     "de": 3.1,
+     "de": 2.131,
      "en": [
       0.27,
       0.63
@@ -105,12 +105,16 @@
      ]
     ],
     "cambia": [
-     3.0
+     2.062
     ],
     "dur": 0,
     "agarre": {
      "alto": 0.04
     }
+   },
+   "habla": true,
+   "tintes": {
+    "TOPS": "acento"
    }
   }
  ],
@@ -121,17 +125,17 @@
    "vuelta": 9
   },
   {
-   "t": 3.0,
+   "t": 2.062,
    "alto": 1.48,
    "vuelta": 4
   },
   {
-   "t": 3.7,
+   "t": 2.742,
    "alto": 1.3,
    "vuelta": -3
   },
   {
-   "t": 6.8,
+   "t": 6.1,
    "alto": 1.24,
    "vuelta": -6
   }
@@ -139,15 +143,63 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 3.2,
+   "t1": 2.2,
    "texto": "Alguien canceló",
    "destacar": "canceló"
   },
   {
-   "t0": 3.2,
-   "t1": 6.8,
+   "t0": 2.2,
+   "t1": 6.1,
    "texto": "El lugar ya se ocupó solo",
    "destacar": "solo"
+  }
+ ],
+ "voz": {
+  "archivo": "voces/papel-assistify.mp3",
+  "texto": "Alguien canceló. El lugar ya se ocupó solo.",
+  "frases": [
+   [
+    0,
+    0.894,
+    0.5
+   ],
+   [
+    1.01,
+    2.647,
+    2.4
+   ]
+  ]
+ },
+ "palabras": [
+  {
+   "texto": "El",
+   "inicio_s": 2.4,
+   "fin_s": 2.528
+  },
+  {
+   "texto": "lugar",
+   "inicio_s": 2.551,
+   "fin_s": 2.795
+  },
+  {
+   "texto": "ya",
+   "inicio_s": 2.864,
+   "fin_s": 2.934
+  },
+  {
+   "texto": "se",
+   "inicio_s": 2.981,
+   "fin_s": 3.039
+  },
+  {
+   "texto": "ocupó",
+   "inicio_s": 3.062,
+   "fin_s": 3.34
+  },
+  {
+   "texto": "solo.",
+   "inicio_s": 3.399,
+   "fin_s": 4.037
   }
  ]
 }

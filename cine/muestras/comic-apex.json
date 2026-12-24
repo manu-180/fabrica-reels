@@ -3,7 +3,7 @@
  "mundo": "comic",
  "marca": "apex-stack",
  "paleta": "crema",
- "duracion": 6.8,
+ "duracion": 6.7,
  "ambiente": {
   "lado": 1,
   "colores": [
@@ -23,7 +23,7 @@
      0.3
     ],
     [
-     3.0,
+     2.516,
      "f_cheer_01",
      0.5,
      1.0,
@@ -46,12 +46,13 @@
      0.1
     ],
     [
-     3.0,
+     2.516,
      "alegria",
      1.0,
      0.2
     ]
-   ]
+   ],
+   "habla": true
   }
  ],
  "planos": [
@@ -61,19 +62,19 @@
    "vuelta": 10
   },
   {
-   "t": 3.0,
+   "t": 2.516,
    "alto": 1.42,
    "vuelta": 5
   },
   {
-   "t": 3.1,
+   "t": 2.6,
    "alto": 1.7,
    "vuelta": -9,
    "giro": 3,
    "corte": true
   },
   {
-   "t": 6.8,
+   "t": 6.7,
    "alto": 1.52,
    "vuelta": -12,
    "giro": 4
@@ -82,15 +83,93 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 3.1,
+   "t1": 2.6,
    "texto": "¿Comisión por cada venta?",
    "destacar": "Comisión"
   },
   {
-   "t0": 3.1,
-   "t1": 6.8,
+   "t0": 2.6,
+   "t1": 6.7,
    "texto": "En tu tienda, 0 %",
    "destacar": "0 %"
+  }
+ ],
+ "voz": {
+  "archivo": "voces/comic-apex.mp3",
+  "texto": "¿Comisión por cada venta? En tu tienda propia, ¡cero por ciento!",
+  "frases": [
+   [
+    0,
+    1.567,
+    0.35
+   ],
+   [
+    1.892,
+    3.088,
+    2.75
+   ],
+   [
+    3.135,
+    4.69,
+    4.02
+   ]
+  ]
+ },
+ "palabras": [
+  {
+   "texto": "¿Comisión",
+   "inicio_s": 0.35,
+   "fin_s": 0.838
+  },
+  {
+   "texto": "por",
+   "inicio_s": 0.884,
+   "fin_s": 1.012
+  },
+  {
+   "texto": "cada",
+   "inicio_s": 1.07,
+   "fin_s": 1.325
+  },
+  {
+   "texto": "venta?",
+   "inicio_s": 1.36,
+   "fin_s": 1.917
+  },
+  {
+   "texto": "En",
+   "inicio_s": 2.75,
+   "fin_s": 2.89
+  },
+  {
+   "texto": "tu",
+   "inicio_s": 2.936,
+   "fin_s": 3.041
+  },
+  {
+   "texto": "tienda",
+   "inicio_s": 3.087,
+   "fin_s": 3.354
+  },
+  {
+   "texto": "propia,",
+   "inicio_s": 3.412,
+   "fin_s": 3.946
+  },
+  {
+   "texto": "¡cero",
+   "inicio_s": 4.02,
+   "fin_s": 4.484
+  },
+  {
+   "texto": "por",
+   "inicio_s": 4.531,
+   "fin_s": 4.658
+  },
+  {
+   "texto": "ciento!",
+   "inicio_s": 4.728,
+   "fin_s": 5.575
   }
  ]
 }

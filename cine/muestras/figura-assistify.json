@@ -3,7 +3,7 @@
  "mundo": "figura",
  "marca": "assistify",
  "paleta": "papel",
- "duracion": 7.0,
+ "duracion": 6.3,
  "ambiente": {
   "lado": 1,
   "pared": "#F2B98F",
@@ -11,6 +11,52 @@
   "gira": [
    -10,
    8
+  ],
+  "caja": "acento",
+  "accesorios": [
+   {
+    "que": "telefono",
+    "pantallas": [
+     [
+      "agenda",
+      [
+       [
+        "16 h",
+        "Julia",
+        "ocupado"
+       ],
+       [
+        "18 h",
+        "Martín",
+        "ocupado"
+       ],
+       [
+        "20 h",
+        "Sofía",
+        "ocupado"
+       ]
+      ],
+      "Jueves",
+      1
+     ]
+    ],
+    "x": -0.52,
+    "z": 0.62,
+    "alto": 0.36,
+    "w": 0.3,
+    "h": 0.46,
+    "giro": 14
+   },
+   {
+    "que": "campana",
+    "arg": [],
+    "x": 0.52,
+    "z": 0.62,
+    "alto": 0.28,
+    "w": 0.36,
+    "h": 0.4,
+    "giro": -10
+   }
   ]
  },
  "personas": [
@@ -24,7 +70,7 @@
      0.6
     ],
     [
-     3.2,
+     1.976,
      "f_gestic_talk_excited_01",
      0.6,
      1.0,
@@ -47,12 +93,13 @@
      0.1
     ],
     [
-     3.3,
+     2.038,
      "alegria",
      0.9,
      0.3
     ]
-   ]
+   ],
+   "habla": true
   }
  ],
  "planos": [
@@ -63,13 +110,13 @@
    "aire": 0.27
   },
   {
-   "t": 3.2,
+   "t": 1.976,
    "alto": 2.05,
    "vuelta": 7,
    "aire": 0.28
   },
   {
-   "t": 7.0,
+   "t": 6.3,
    "alto": 1.45,
    "vuelta": -9,
    "aire": 0.3
@@ -78,15 +125,73 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 3.4,
+   "t1": 2.1,
    "texto": "Vos dás clase",
    "destacar": "clase"
   },
   {
-   "t0": 3.4,
-   "t1": 7.0,
+   "t0": 2.1,
+   "t1": 6.3,
    "texto": "Las reservas se anotan solas",
    "destacar": "solas"
+  }
+ ],
+ "voz": {
+  "archivo": "voces/figura-assistify.mp3",
+  "texto": "Vos dás clase. ¡Las reservas se anotan solas!",
+  "frases": [
+   [
+    0,
+    0.859,
+    0.5
+   ],
+   [
+    0.882,
+    3.065,
+    2.3
+   ]
+  ]
+ },
+ "palabras": [
+  {
+   "texto": "Vos",
+   "inicio_s": 0.5,
+   "fin_s": 0.744
+  },
+  {
+   "texto": "dás",
+   "inicio_s": 0.779,
+   "fin_s": 0.906
+  },
+  {
+   "texto": "clase.",
+   "inicio_s": 0.976,
+   "fin_s": 1.359
+  },
+  {
+   "texto": "¡Las",
+   "inicio_s": 2.3,
+   "fin_s": 2.44
+  },
+  {
+   "texto": "reservas",
+   "inicio_s": 2.475,
+   "fin_s": 2.869
+  },
+  {
+   "texto": "se",
+   "inicio_s": 2.892,
+   "fin_s": 2.974
+  },
+  {
+   "texto": "anotan",
+   "inicio_s": 3.009,
+   "fin_s": 3.508
+  },
+  {
+   "texto": "solas!",
+   "inicio_s": 3.577,
+   "fin_s": 4.483
   }
  ]
 }

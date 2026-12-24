@@ -68,7 +68,7 @@ class Mundo(Escenario):
         if p > 0:
             ac = A.bgr(self.ac)
             n = A.nube(h, w, w * 0.10, 17, 4)
-            d = np.hypot(x - w * 0.5, y - h * 0.62) / w
+            d = np.hypot(x - cx, y - cy - h * 0.05) / w
             m = A.paso(p * 1.75 - d - n * 0.30, 0.0, 0.035)
             filo = A.paso(p * 1.75 - d - n * 0.30, 0.0, 0.020) * (1 - A.paso(p * 1.75 - d - n * 0.30, 0.020, 0.075))
             man = A.pincelada(h, w, w * 0.5, h * 0.60, w * 0.86, h * 0.60, 3) * (0.72 + 0.28 * A.nube(h, w, w * 0.2, 19, 4))

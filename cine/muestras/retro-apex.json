@@ -3,7 +3,7 @@
  "mundo": "retro",
  "marca": "apex-stack",
  "paleta": "noche",
- "duracion": 7.0,
+ "duracion": 8.0,
  "ambiente": {
   "lado": 1
  },
@@ -18,7 +18,7 @@
      0.4
     ],
     [
-     4.4,
+     4.7,
      "m_cheer_01",
      0.6,
      1.0,
@@ -32,7 +32,8 @@
      0.4,
      0.1
     ]
-   ]
+   ],
+   "habla": false
   }
  ],
  "planos": [
@@ -43,20 +44,20 @@
    "aire": 0.33
   },
   {
-   "t": 4.3,
+   "t": 4.593,
    "alto": 2.1,
    "vuelta": 4,
    "aire": 0.33
   },
   {
-   "t": 4.4,
+   "t": 4.7,
    "alto": 1.75,
    "vuelta": -10,
    "aire": 0.33,
    "corte": true
   },
   {
-   "t": 7.0,
+   "t": 8.0,
    "alto": 1.65,
    "vuelta": -13,
    "aire": 0.33
@@ -65,7 +66,7 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 4.4,
+   "t1": 4.7,
    "texto": "Tu negocio no tiene página",
    "destacar": "página",
    "opciones": [
@@ -78,18 +79,45 @@
      1
     ],
     [
-     2.4,
+     2.95,
      0
     ]
    ],
-   "elige": 3.3
+   "elige": 3.5
   },
   {
-   "t0": 4.4,
-   "t1": 7.0,
+   "t0": 4.7,
+   "t1": 8.0,
    "texto": "Demo en 24 horas",
    "destacar": "24",
    "tam": 30
   }
- ]
+ ],
+ "voz": {
+  "archivo": "voces/retro-apex.mp3",
+  "texto": "Tu negocio no tiene página. ¿Qué hacés? ¡Buena elección! Demo gratis, en veinticuatro horas.",
+  "frases": [
+   [
+    0,
+    1.533,
+    0.4
+   ],
+   [
+    1.649,
+    2.392,
+    2.15
+   ],
+   [
+    2.45,
+    3.367,
+    3.66
+   ],
+   [
+    3.576,
+    5.759,
+    4.9
+   ]
+  ]
+ },
+ "palabras": []
 }

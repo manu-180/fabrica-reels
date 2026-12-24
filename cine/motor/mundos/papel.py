@@ -17,7 +17,6 @@ class Mundo(Escenario):
     ancho, alto, salida = 1080, 1920, 'capas'
     vista = dict(vista='Standard', contraste='None', movimiento=0.0, muestras=10, rebotes=1)
     post = dict(resplandor=0.0, vineta=0.12)
-    TAPA = -0.004
     COLORES = 9
 
     def ambiente(self):
@@ -34,24 +33,50 @@ class Mundo(Escenario):
         return [(C.lineal('#FFF9EE'), 1.0), (C.legible(self.ac, C.lineal('#12303A'), 4.5), 1.0)]
 
     def vestir(self, p, a):
-        Q.realista(p, self.ctx, sss=0.0)
+        if p.grupos is None:
+            Q.realista(p, self.ctx, sss=0.0)
+        else:
+            Q.lisa(p, self.ctx, {k: self.tinte(v) for k, v in a.get('tintes', {}).items()})
         p.laminas = self.laminas(p, a)
+
+    def tinte(self, v):
+        return self.ac if v == 'acento' else C.lineal(v)
+
+    def texturas(self, p, a):
+        """Los colores propios de la persona, en BGR de 0 a 1 y sin los huecos de la textura."""
+        import cv2
+        if p.grupos is None:
+            for n in ('body', 'head'):
+                im = cv2.imread(os.path.join(p.dir, n + '_color.jpg')).astype(np.float32) / 255
+                yield A.kuwahara(cv2.resize(im, (384, 384), interpolation=cv2.INTER_AREA), 5).reshape(-1, 1, 3)
+            return
+        ts = {k.upper(): self.tinte(v) for k, v in a.get('tintes', {}).items()}
+        for nombre, q in sorted(p.info['mats'].items()):
+            up = nombre.upper()
+            if any(k in up for k in ('EYE', 'BROW', 'MOUTH')):
+                continue
+            im = cv2.imread(os.path.join(p.dir, f"img{q['img']}.webp"), cv2.IMREAD_UNCHANGED).astype(np.float32) / 255
+            im = cv2.resize(im, (224, 224), interpolation=cv2.INTER_AREA)
+            c = im[..., :3]
+            f = np.array(q['color'][:3], np.float32)[::-1]
+            parte = next((k for k in ts if k in up), None)
+            if parte:
+                f = f * np.array(ts[parte][:3], np.float32)[::-1]
+            c = A.srgb(np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4) * f)
+            yield c[im[..., 3] > 0.6].reshape(-1, 1, 3) if im.shape[2] > 3 else c.reshape(-1, 1, 3)
 
     def laminas(self, p, a):
         """Los colores de papel de cada persona salen de sus texturas: son los mismos en todos los cuadros y en todas las máquinas."""
         import cv2
-        xs = []
-        for n in ('body', 'head'):
-            im = cv2.imread(os.path.join(p.dir, n + '_color.jpg')).astype(np.float32) / 255
-            im = cv2.resize(im, (384, 384), interpolation=cv2.INTER_AREA)
-            im = A.kuwahara(im, 5)
-            xs.append(im.reshape(-1, 1, 3))
-        x = np.concatenate(xs)
+        x = np.concatenate(list(self.texturas(p, a)))
         x = x[x.sum(-1)[:, 0] > 0.04]
-        cen = self.juntar(A.paleta_de(x, self.COLORES), cv2.cvtColor(x.reshape(-1, 1, 3), cv2.COLOR_BGR2LAB)[:, 0])
+        cen = self.juntar(A.paleta_de(x, self.COLORES + (0 if p.grupos is None else 4)), cv2.cvtColor(x.reshape(-1, 1, 3), cv2.COLOR_BGR2LAB)[:, 0])
         ver = cen.copy()
-        ver[:, 0] = 100 * (ver[:, 0] / 100) ** 0.66
-        ver[:, 1:] *= 1.40
+        if p.grupos is None:
+            ver[:, 0] = 100 * (ver[:, 0] / 100) ** 0.66
+            ver[:, 1:] *= 1.40
+        else:
+            ver[:, 1:] *= 1.15
         for de, a_ in a.get('cambia', []):
             # Una prenda pasa al color de la marca buscando la lámina más parecida al color que traía.
             q = cv2.cvtColor(A.bgr(C.lineal(de))[None, None].astype(np.float32), cv2.COLOR_BGR2LAB)[0, 0]
@@ -98,9 +123,10 @@ class Mundo(Escenario):
             r = A.pegar(r, c, self.hondo[i], fibra, 1.5, 0.40)
         return r
 
-    def figura(self, q, r, fibra, lam):
+    def figura(self, q, r, fibra, p):
         import cv2
-        cen, cols = lam
+        cen, cols = p.laminas
+        dibujo = p.grupos is not None
         al = q['alfa']
         h, w = al.shape
         e = w / 1080
@@ -108,6 +134,12 @@ class Mundo(Escenario):
         # El tejido de la ropa no existe en papel: cada prenda se aplana antes de elegirle la lámina. La cara, menos.
         cara = np.abs(q['mat'] - 2) < 0.6
         c0 = np.clip(A.srgb(q['color']), 0, 1)
+        if dibujo:
+            # Los ojos vienen dibujados: se sacan antes de elegir láminas y se pegan enteros al final.
+            ojos, crudo = np.abs(q['mat'] - 4) < 0.5, c0.copy()
+            pi = c0[cara & (al > 0.9)]
+            if len(pi):
+                c0 = np.where(cv2.dilate(ojos.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=max(1, int(2 * e)))[..., None] > 0, np.median(pi, 0), c0)
         ch = cv2.resize(c0, (w // 4, h // 4), interpolation=cv2.INTER_AREA)
         ch = A.kuwahara(A.kuwahara(ch, 6), 5)
         c = np.where(cara[..., None], A.kuwahara(c0, max(3, int(6 * e))), cv2.resize(ch, (w, h), interpolation=cv2.INTER_LINEAR))
@@ -128,6 +160,8 @@ class Mundo(Escenario):
             osc = cols[j] * np.array([0.84, 0.78, 0.80], np.float32)
             r = A.pegar(r, m, osc, fibra, 0.55, 0.34)
             r = A.pegar(r, som, cols[j], fibra, 0.42, 0.28)
+        if dibujo:
+            return A.mezcla(r, crudo * (0.965 + 0.05 * fibra)[..., None], A.borroso(ojos.astype(np.float32), 0.8 * e) * cuerpo)
         # Ojos, cejas y boca: tiritas finas de papel oscuro.
         tz = 1 - A.trazo(A.lum(A.srgb(q['color'])) * 0.8 + 0.2, 1.7 * e, 15, 0.50, 8)
         tz = A.recortar((tz > 0.42) & (np.abs(q['mat'] - 2) < 1.6), 1.1 * e) * cuerpo
@@ -137,7 +171,7 @@ class Mundo(Escenario):
         h, w = q['alfa'].shape
         fibra = A.nube(h, w, 2.8 * w / 1080, 11, 2) * 0.55 + A.nube(h, w, 14 * w / 1080, 12, 3) * 0.45
         r = self.fondo(t, h, w, fibra)
-        r = self.figura(q, r, fibra, self.gente[0].laminas)
+        r = self.figura(q, r, fibra, self.gente[0])
         s = A.pantallas(q)
         if s is not None:
             r = A.mezcla(r, s[0], s[1])

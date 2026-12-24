@@ -1,0 +1,20 @@
+[
+ {
+  "id": "retro-apex",
+  "escena": "muestras/retro-apex",
+  "tramos": 3,
+  "fotos": [
+   84,
+   150
+  ]
+ },
+ {
+  "id": "pixel-calcular",
+  "escena": "muestras/pixel-calcular",
+  "tramos": 2,
+  "fotos": [
+   80,
+   160
+  ]
+ }
+]

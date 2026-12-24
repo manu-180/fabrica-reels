@@ -33,6 +33,8 @@ class Mundo(Escenario):
             self.nube(i)
         if d.get('arma'):
             self.pagina(d['arma'])
+        if d.get('claro'):
+            self.titulo = dict(sombra=0.0)
 
     def plano(self, nombre, color, **k):
         return M.simple(self.ctx, nombre, color, rug=k.pop('rug', 0.75), **k)
@@ -113,7 +115,7 @@ class Mundo(Escenario):
 
     def estorbos(self, t):
         t0 = self.ctx.conf.get('ambiente', {}).get('arma')
-        return super().estorbos(t) + ([(0.0, 0.85, 1.93)] if t0 and t >= t0 else [])
+        return super().estorbos(t) + ([(-0.81, 0.83, 1.88), (0.81, 0.83, 1.88)] if t0 else [])
 
     def pagina(self, t0):
         """La página se levanta con bloques que llegan volando y encajan: encabezado, foto, textos y botón."""

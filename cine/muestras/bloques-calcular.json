@@ -3,7 +3,7 @@
  "mundo": "bloques",
  "marca": "calcular-ar",
  "paleta": "menta",
- "duracion": 7.0,
+ "duracion": 6.9,
  "ambiente": {
   "lado": 1,
   "lugar": "playa"
@@ -22,7 +22,7 @@
      0.2
     ],
     [
-     3.4,
+     2.7,
      "m_cheer_03",
      0.4,
      1.0,
@@ -45,18 +45,19 @@
      0
     ],
     [
-     1.4,
+     1.112,
      "sonrisa",
      1,
      0
     ],
     [
-     3.4,
+     2.7,
      "alegria",
      1,
      0
     ]
-   ]
+   ],
+   "habla": true
   }
  ],
  "planos": [
@@ -68,14 +69,14 @@
    "aire": 0.38
   },
   {
-   "t": 3.3,
+   "t": 2.621,
    "alto": 2.5,
    "vuelta": 8,
    "picado": 4,
    "aire": 0.37
   },
   {
-   "t": 7.0,
+   "t": 6.9,
    "alto": 2.1,
    "vuelta": -9,
    "picado": 3,
@@ -85,15 +86,98 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 3.4,
+   "t1": 2.7,
    "texto": "En vacaciones, el día vale más",
    "destacar": "vale más"
   },
   {
-   "t0": 3.4,
-   "t1": 7.0,
+   "t0": 2.7,
+   "t1": 6.9,
    "texto": "Sueldo dividido 25, no 30",
    "destacar": "25"
+  }
+ ],
+ "voz": {
+  "archivo": "voces/bloques-calcular.mp3",
+  "texto": "En vacaciones, el día vale más. Se divide por veinticinco, no por treinta.",
+  "frases": [
+   [
+    0,
+    1.614,
+    0.4
+   ],
+   [
+    1.823,
+    4.18,
+    2.9
+   ]
+  ]
+ },
+ "palabras": [
+  {
+   "texto": "En",
+   "inicio_s": 0.4,
+   "fin_s": 0.539
+  },
+  {
+   "texto": "vacaciones,",
+   "inicio_s": 0.586,
+   "fin_s": 1.155
+  },
+  {
+   "texto": "el",
+   "inicio_s": 1.178,
+   "fin_s": 1.236
+  },
+  {
+   "texto": "día",
+   "inicio_s": 1.271,
+   "fin_s": 1.41
+  },
+  {
+   "texto": "vale",
+   "inicio_s": 1.433,
+   "fin_s": 1.619
+  },
+  {
+   "texto": "más.",
+   "inicio_s": 1.665,
+   "fin_s": 2.014
+  },
+  {
+   "texto": "Se",
+   "inicio_s": 2.9,
+   "fin_s": 3.086
+  },
+  {
+   "texto": "divide",
+   "inicio_s": 3.12,
+   "fin_s": 3.422
+  },
+  {
+   "texto": "por",
+   "inicio_s": 3.469,
+   "fin_s": 3.596
+  },
+  {
+   "texto": "veinticinco,",
+   "inicio_s": 3.631,
+   "fin_s": 4.27
+  },
+  {
+   "texto": "no",
+   "inicio_s": 4.293,
+   "fin_s": 4.363
+  },
+  {
+   "texto": "por",
+   "inicio_s": 4.409,
+   "fin_s": 4.514
+  },
+  {
+   "texto": "treinta.",
+   "inicio_s": 4.56,
+   "fin_s": 5.257
   }
  ]
 }

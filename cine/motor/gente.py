@@ -487,9 +487,10 @@ class Persona:
     EXPRESION = 1.45
     BOCA = {v: {f'AA_VI_{n}_{v}': k} for v, n, k in (('PP', '01', 0.9), ('FF', '02', 0.8), ('SS', '07', 0.7), ('aa', '10', 0.95), ('E', '11', 0.85), ('I', '12', 0.8), ('O', '13', 0.95), ('U', '14', 0.95))}
 
-    GESTOS_VRM = {'neutra': {}, 'sonrisa': {'Fun': 1.0}, 'alegria': {'boca-alegre': 1.0, 'ceja-alegre': 0.9}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
+    GESTOS_VRM = {'neutra': {}, 'sonrisa': {'Fun': 1.0}, 'alegria': {'A': 0.42, 'E': 0.55, 'ceja-alegre': 0.6}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
     # Los gestos armados del modelo cierran los ojos al reírse: para mirar a cámara contento van sólo la boca y las cejas.
-    PIEZAS_VRM = {'boca-alegre': [(26, 1.0)], 'ceja-alegre': [(8, 1.0)]}
+    PIEZAS_VRM = {'ceja-alegre': [(9, 1.0)]}
+    CALLA = {'AK_25_JawOpen': 1.0, 'AA_VI_12_I': 1.0, 'AK_44_MouthSmileLeft': 0.35, 'AK_45_MouthSmileRight': 0.35, 'A': 0.95, 'E': 0.95, 'Fun': 0.4, 'Surprised': 0.6}
     BOCA_VRM = {'PP': {}, 'FF': {'I': 0.35}, 'SS': {'I': 0.45}, 'aa': {'A': 0.85}, 'E': {'E': 0.8}, 'I': {'I': 0.8}, 'O': {'O': 0.85}, 'U': {'U': 0.85}}
 
     def _parpadeo(self, t):
@@ -503,6 +504,12 @@ class Persona:
     def _gesticular(self, ts):
         ks = [(o, o.data.shape_keys) for o in self.mallas if o.data.shape_keys]
         V = {}
+        # Al hablar manda la palabra: la boca del gesto se retira y quedan los ojos, las cejas y la sonrisa de fondo.
+        habla = np.zeros(len(ts))
+        for j, (t0, v) in enumerate(self.boca):
+            if v is not None:
+                t1 = self.boca[j + 1][0] if j + 1 < len(self.boca) else t0 + 0.1
+                habla = np.maximum(habla, np.array([suave(lim((t - t0 + 0.16) / 0.14)) * (1 - suave(lim((t - t1 - 0.04) / 0.18))) for t in ts]))
 
         def suma(nombre, v):
             V[nombre] = V.get(nombre, 0) + v
@@ -513,7 +520,7 @@ class Persona:
                 t1, d1 = orden[i + 1][0], orden[i + 1][3]
                 sube = sube * np.array([1 - suave(lim((t - t1) / d1)) for t in ts])
             for k, v in ({g: 1.0} if g[0] == '#' else self.GESTOS[g]).items():
-                suma(k, sube * v * f)
+                suma(k, sube * v * f * (1 - habla * self.CALLA.get(k, 0.0)))
         b = np.array([self._parpadeo(t) for t in ts])
         for k in self.PARPADO:
             V[k] = np.maximum(V.get(k, 0), b)
@@ -595,6 +602,23 @@ class Persona:
         obj.matrix_parent_inverse = Matrix()
         obj.matrix_basis = (hu.matrix_local @ Matrix.Translation(Vector((0, hu.length, 0)))).inverted() @ m
         return obj
+
+    def contorno_cabeza(self):
+        """Los puntos que pueden ser lo más alto de la persona, con pelo y gorro, desde el hueso de la cabeza y en reposo."""
+        if not hasattr(self, '_arriba'):
+            h = self.H[self.huesos['cabeza']]
+            vs = []
+            for o in self.mallas:
+                v = np.empty(len(o.data.vertices) * 3, np.float32)
+                o.data.vertices.foreach_get('co', v)
+                m = np.array(o.matrix_basis)
+                v = v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
+                vs.append(v[(v[:, 2] > h[2] + 0.06) & (np.hypot(v[:, 0] - h[0], v[:, 1] - h[1]) < 0.34)])
+            v = np.concatenate(vs)
+            a = np.arange(16) / 16 * 2 * math.pi
+            d = np.concatenate([np.stack([np.cos(a) * math.cos(e), np.sin(a) * math.cos(e), np.full(16, math.sin(e))], 1) for e in (0.5, 0.9, 1.25)] + [np.array([[0, 0, 1.0]])])
+            self._arriba = v[np.unique((v @ d.T).argmax(0))] - h
+        return self._arriba
 
     def punto(self, hueso, t, corre=(0, 0, 0)):
         """Dónde está un hueso en el momento t, en el mundo. Sirve después de `hornear`."""

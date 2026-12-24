@@ -10,6 +10,7 @@ from mathutils import Vector
 from .. import color as C
 from .. import formas as F
 from .. import materiales as M
+from ..gente import silabeo
 from .escenario import Escenario
 
 """Mundo de cubos: personaje de cajas con piel de píxeles, playa de bloques y nubes cuadradas. El esqueleto es el mismo de siempre."""
@@ -194,9 +195,6 @@ class Mundo(Escenario):
         y = 4
         if gesto == 'cerrados':
             im[y, 1:3] = im[y, 5:7] = p * 0.62
-        elif gesto == 'alegria':
-            im[y - 1, 1:3] = im[y - 1, 5:7] = ne
-            im[y, 1], im[y, 6] = p, p
         else:
             im[y, 1], im[y, 2] = bl, ne
             im[y, 5], im[y, 6] = ne, bl
@@ -220,6 +218,9 @@ class Mundo(Escenario):
             im[5:8, 0] = im[5:8, 7] = h
             im[7, 1:7] = h
             im[5, 2:6] = np.where(np.arange(4)[:, None] % 3 == 0, h, im[5, 2:6])
+        if gesto == 'habla':
+            im[6, 2:6] = boca
+            im[7, 3:5] = boca * 0.72
         return im
 
     def vestir(self, p, a):
@@ -249,12 +250,14 @@ class Mundo(Escenario):
         caja('cadera', (an, pr, medio - cad.z + 0.10), pant, (0, cad.y, (medio + cad.z - 0.10) / 2), 'cintura')
         caja(pecho, (an * 1.02, pr * 1.04, cue.z - medio + 0.03), remera, (0, cad.y, (cue.z + medio) / 2), 'torso')
         lado = 0.42
-        gestos = ['neutra', 'cerrados', 'alegria', 'sorpresa', 'preocupa', 'sonrisa']
+        gestos = ['neutra', 'cerrados', 'alegria', 'sorpresa', 'preocupa', 'sonrisa', 'habla']
         self.lam = {}
         cz = cab.z + lado * 0.5 - 0.02
         for g in gestos:
             frente = self.pixeles('cara-' + g, self.cara(g, a))
             self.lam[g] = caja('cabeza', (lado, lado, lado), [frente, pelo, pelo, pelo, pelo, piel], (0, cab.y - 0.02, cz), 'cabeza-' + g)
+        tope = cz + lado * (0.57 if a.get('gorra') else 0.5)
+        p._arriba = np.array([(x * lado / 2, cab.y - 0.02 + y * lado / 2, tope) for x in (-1, 1) for y in (-1, 1)]) - np.array(tuple(cab))
         if a.get('gorra'):
             caja('cabeza', (lado * 1.06, lado * 1.06, lado * 0.22), remera, (0, cab.y - 0.02, cz + lado * 0.45), 'gorra')
             caja('cabeza', (lado * 0.9, lado * 0.42, lado * 0.07), remera, (0, cab.y - 0.02 - lado * 0.72, cz + lado * 0.36), 'visera')
@@ -264,6 +267,9 @@ class Mundo(Escenario):
             self.miembro(p, f'brazo_{s}', hb, co, caja_, remera, -0.02, 0.03)
             self.miembro(p, f'ante_{s}', co, mu, caja_ * 0.97, piel, 0.0, 0.10)
             ca, ro, to = H(f'muslo_{s}'), H(f'pant_{s}'), H(f'pie_{s}')
+            # Un cubo en cada articulación: sin él, al doblarse queda un hueco entre las dos cajas.
+            caja(f'ante_{s}', (caja_ * 0.985,) * 3, remera, co, 'codo')
+            caja(f'pant_{s}', (0.200,) * 3, pant, ro, 'rodilla')
             self.miembro(p, f'muslo_{s}', ca, ro, 0.205, pant, 0.0, 0.02)
             self.miembro(p, f'pant_{s}', ro, to, 0.200, pant, 0.0, 0.02)
             caja(f'pie_{s}', (0.21, 0.31, 0.11), zap, (to.x, to.y - 0.05, max(0.055, to.z - 0.03)), 'zapatilla')
@@ -290,9 +296,14 @@ class Mundo(Escenario):
             pest.append(t)
             t += r.uniform(1.6, 3.2)
 
+        boca = silabeo(c.conf.get('palabras', [])) if a.get('habla') else []
+
         def cual(t):
             g = [n for u, n in caras if t >= u - 1e-6]
             g = eq.get(g[-1], g[-1]) if g else 'neutra'
+            v = [x for u, x in boca if t >= u]
+            if v and v[-1] in ('aa', 'E', 'O'):
+                return 'habla'
             if g != 'alegria' and any(u <= t < u + 0.10 for u in pest):
                 return 'cerrados'
             return g

@@ -32,7 +32,7 @@ class Mundo(Escenario):
         s = d.get('lado', 1)
         n = self.niebla = C.lineal(d.get('niebla', '#16233F'))
         M.fondo_liso(c, n, 1.0)
-        M.lampara(c, 'SUN', (-1.6 * s, -2.2, 3.4), (0, 0, 1.2), watts=2.6, color=(1.0, 0.93, 0.82), angulo=0.4)
+        M.lampara(c, 'SUN', (-1.6 * s, -2.2, 3.4), (0, 0, 1.2), watts=3.3, color=(1.0, 0.93, 0.82), angulo=0.4)
         M.lampara(c, 'AREA', (1.6 * s, 1.1, 2.0), (0, 0, 1.4), watts=46, color=C.fundir(self.ac, (1, 1, 1), 0.25), tam=0.4)
         self.calle(d)
 
@@ -90,8 +90,8 @@ class Mundo(Escenario):
         for i in range(4):
             for lado in (-1, 1):
                 y = 8.0 + i * 3.0
-                c.objeto('poste', F.torno([(0.05, 0.0), (0.04, 3.0), (0.0, 3.0)], 5, 1), far, None, (lado * 1.55, y, 0))
-                c.objeto('foco', F.esfera(0.14, 1), M.luz(c, 'foco', (1.0, 0.78, 0.45), 1.0), None, (lado * 1.55, y, 3.08))
+                c.objeto('poste', F.torno([(0.05, 0.0), (0.04, 2.2), (0.0, 2.2)], 5, 1), far, None, (lado * 1.55, y, 0))
+                c.objeto('foco', F.esfera(0.14, 1), M.luz(c, 'foco', (1.0, 0.78, 0.45), 1.0), None, (lado * 1.55, y, 2.28))
 
     def piso(self, mat, w, h):
         me = F.malla('piso', [(-w / 2, -3, 0), (w / 2, -3, 0), (w / 2, h, 0), (-w / 2, h, 0)], [(0, 1, 2, 3)], False)

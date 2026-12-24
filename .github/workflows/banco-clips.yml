@@ -1,0 +1,77 @@
+name: Clips de cine (temporal)
+on:
+  push:
+    branches: [claude/cine-premium]
+    paths: ['cine/banco/clips.json']
+permissions:
+  contents: read
+concurrency:
+  group: banco-clips
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      tramos: ${{ steps.p.outputs.tramos }}
+      piezas: ${{ steps.p.outputs.piezas }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: p
+        run: python3 cine/tramos.py cine/banco/clips.json >> "$GITHUB_OUTPUT"
+  tramo:
+    needs: plan
+    name: ${{ matrix.id }} ${{ matrix.i }}
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.tramos) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: cine/requisitos.txt }
+      - run: |
+          (sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg) > /dev/null 2>&1 &
+          python -m pip install --quiet --disable-pip-version-check -r cine/requisitos.txt
+          wait
+      - shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/s"
+          PYTHONUNBUFFERED=1 python cine/render.py "cine/${{ matrix.escena }}.json" "$RUNNER_TEMP/c" --cuadros ${{ matrix.a }}-${{ matrix.b }} --calidad final 2>&1 | grep -avE 'CUEW|use_nodes|Saved:' | tee "$RUNNER_TEMP/s/registro.txt" | tail -n 5
+          ffmpeg -loglevel error -y -framerate ${{ matrix.fps }} -start_number ${{ matrix.a }} -i "$RUNNER_TEMP/c/c%05d.png" -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v libx264 -preset veryfast -crf 6 "$RUNNER_TEMP/s/${{ matrix.i }}.mp4"
+          cp "$RUNNER_TEMP/c/informe.json" "$RUNNER_TEMP/s/${{ matrix.i }}.json"
+          for k in ${{ matrix.fotos }}; do ffmpeg -loglevel error -y -i "$RUNNER_TEMP/c/c$(printf %05d "$k").png" -q:v 2 "$RUNNER_TEMP/s/foto-$k.jpg"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 't-${{ matrix.id }}-${{ matrix.i }}', path: '${{ runner.temp }}/s', retention-days: 2, if-no-files-found: ignore }
+  junta:
+    needs: [plan, tramo]
+    if: always() && needs.plan.result == 'success'
+    name: junta ${{ matrix.id }}
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.piezas) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 't-${{ matrix.id }}-*', path: '${{ runner.temp }}/t', merge-multiple: true }
+      - shell: bash
+        run: |
+          (sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy) > /dev/null 2>&1
+          mkdir -p "$RUNNER_TEMP/v"
+          /usr/bin/python3 cine/sonido.py "cine/${{ matrix.escena }}.json" "$RUNNER_TEMP/v/${{ matrix.id }}.mp4" --videos $(ls "$RUNNER_TEMP"/t/[0-9]*.mp4 | sort) --informe "$RUNNER_TEMP/t/00.json"
+          cp "$RUNNER_TEMP"/t/foto-*.jpg "$RUNNER_TEMP/v/" || true
+          cp "$RUNNER_TEMP/t/00.json" "$RUNNER_TEMP/v/informe.json"
+          ffmpeg -hide_banner -i "$RUNNER_TEMP/v/${{ matrix.id }}.mp4" 2>&1 | grep -E 'Duration|Stream'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'v-${{ matrix.id }}', path: '${{ runner.temp }}/v', retention-days: 5, if-no-files-found: ignore }

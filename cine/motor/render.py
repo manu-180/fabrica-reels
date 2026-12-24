@@ -182,33 +182,35 @@ def al_tamano(q, w, h):
     return r
 
 
-def _capa_de_letras(ctx, letras, si):
-    """Prende o apaga la pasada de títulos: sólo las letras, con el resto de la escena como recorte. Sale nítida a 1080
-    y con el color exacto de la marca, que el revelado de cine corre de lugar."""
-    e, c = ctx.esc, ctx.esc.cycles
-    suyas = set(letras)
-    for o in ctx.esc.objects:
-        if o in suyas:
-            o.visible_camera = si
-        elif o.type in ('MESH', 'CURVE'):
-            o.is_holdout = si
-        elif o.type == 'LIGHT':
-            o.hide_render = si
-    if si:
-        ctx._antes = (c.samples, c.use_denoising, c.max_bounces, e.view_settings.view_transform, e.view_settings.look, e.render.resolution_x, e.render.resolution_y, e.view_settings.exposure, e.render.film_transparent)
-        c.samples, c.use_denoising, c.max_bounces = 12, False, 0
-        e.view_settings.look = 'None'
-        e.view_settings.view_transform, e.view_settings.exposure = 'Standard', 0.0
-        k = FINAL / ctx.ancho
-        e.render.resolution_x, e.render.resolution_y = int(round(e.render.resolution_x * k / 2)) * 2, int(round(e.render.resolution_y * k / 2)) * 2
-        _formato(ctx, 'recorte')
-    else:
-        c.samples, c.use_denoising, c.max_bounces, vista, look, x, y, ex, tr = ctx._antes
-        e.view_settings.view_transform = vista
-        e.view_settings.look = look
-        e.view_settings.exposure = ex
-        e.render.resolution_x, e.render.resolution_y = x, y
-        e.render.film_transparent = tr
+def _escena_de_letras(ctx, letras):
+    """Los títulos van en una escena aparte, sin nada más adentro: salen nítidos a 1080, con el color exacto de la marca
+    (el revelado de cine lo corre de lugar) y en una fracción de lo que cuesta volver a pasar por toda la toma."""
+    if getattr(ctx, '_titulos', None):
+        return ctx._titulos
+    e, o_ = bpy.data.scenes.new('titulos'), ctx.esc
+    for o in letras:
+        e.collection.objects.link(o)
+        ctx.col.objects.unlink(o)
+    e.collection.objects.link(o_.camera)
+    e.camera = o_.camera
+    r, c = e.render, e.cycles
+    r.engine = 'CYCLES'
+    c.device, c.samples, c.max_bounces, c.transparent_max_bounces = 'CPU', 12, 0, 32
+    c.use_adaptive_sampling = c.use_denoising = False
+    c.pixel_filter_type, c.filter_width = 'BLACKMAN_HARRIS', 1.3
+    c.film_exposure = 1.0
+    k = FINAL / ctx.ancho
+    r.resolution_x, r.resolution_y = (int(round(x * k / 2)) * 2 for x in (o_.render.resolution_x, o_.render.resolution_y))
+    r.resolution_percentage = 100
+    r.fps, r.use_motion_blur, r.motion_blur_shutter = o_.render.fps, o_.render.use_motion_blur, o_.render.motion_blur_shutter
+    r.film_transparent = r.use_persistent_data = True
+    e.frame_start, e.frame_end = o_.frame_start, o_.frame_end
+    v = e.view_settings
+    v.view_transform, v.look, v.exposure = 'Standard', 'None', 0.0
+    f = r.image_settings
+    f.file_format, f.color_mode, f.color_depth, f.compression = 'PNG', 'RGBA', '16', 10
+    ctx._titulos = e
+    return e
 
 
 def encimar(a, b, sombra=0.0, borde=None, dura=None):
@@ -246,9 +248,7 @@ def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
     post = dict(m.post or {})
     grano = post.pop('grano', 0.0) if letras else 0.0
     titulo = dict(getattr(m, 'titulo', None) or {})
-    if letras:
-        for o in letras:
-            o.visible_camera = o.visible_diffuse = o.visible_glossy = o.visible_shadow = False
+    titulos = _escena_de_letras(ctx, letras) if letras else None
     igual = ctx.cada if getattr(ctx, 'camara_a_saltos', False) else 1
     fin = lambda k: os.path.join(dir_, f'c{k:05d}.png')
     base = sorted({k - k % igual for k in lista})
@@ -287,16 +287,14 @@ def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
         guardar(fin(k), im)
         log(f'cuadro {k} de {ctx.n}: {t1 - a:.1f} s + {time.time() - t1:.1f} s')
     if letras or grano:
-        if letras:
-            _capa_de_letras(ctx, letras, True)
         for k in base:
             a = time.time()
             im = leer(fin(k))
             if letras:
-                e.frame_set(k)
+                titulos.frame_set(k)
                 capa = os.path.join(dir_, f'_l{k:05d}.png')
-                e.render.filepath = capa
-                bpy.ops.render.render(write_still=True)
+                titulos.render.filepath = capa
+                bpy.ops.render.render(write_still=True, scene=titulos.name)
                 b = leer(capa)
                 os.remove(capa)
                 im = np.clip(llevar(im, b.shape[1], b.shape[0]), 0, 1)
@@ -305,8 +303,6 @@ def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
                 im = revelar(im, 0, 1, 0, grano, None, k)
             guardar(fin(k), im)
             log(f'titulo {k}: {time.time() - a:.1f} s')
-        if letras:
-            _capa_de_letras(ctx, letras, False)
     for k in lista:
         if k % igual:
             shutil.copyfile(fin(k - k % igual), fin(k))

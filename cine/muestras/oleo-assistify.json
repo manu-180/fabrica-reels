@@ -3,7 +3,7 @@
  "mundo": "oleo",
  "marca": "assistify",
  "paleta": "papel",
- "duracion": 7.0,
+ "duracion": 6.5,
  "ambiente": {
   "fondo": "dib-atelier",
   "ilumina": "taller",
@@ -23,7 +23,7 @@
      0.8
     ],
     [
-     3.3,
+     2.621,
      "f_gestic_presentation_right_01",
      0.5,
      1.0,
@@ -38,7 +38,7 @@
      0.1
     ],
     [
-     3.3,
+     2.621,
      "camara",
      1.0,
      0.5
@@ -52,12 +52,13 @@
      0.1
     ],
     [
-     3.4,
+     2.7,
      "sonrisa",
      1.0,
      0.5
     ]
-   ]
+   ],
+   "habla": true
   }
  ],
  "planos": [
@@ -67,12 +68,12 @@
    "vuelta": 12
   },
   {
-   "t": 3.2,
+   "t": 2.541,
    "alto": 1.38,
    "vuelta": 5
   },
   {
-   "t": 7.0,
+   "t": 6.5,
    "alto": 1.2,
    "vuelta": -5
   }
@@ -80,15 +81,58 @@
  "estaciones": [
   {
    "t0": 0,
-   "t1": 3.4,
+   "t1": 2.7,
    "texto": "Sos profe, no secretaria",
    "destacar": "profe"
   },
   {
-   "t0": 3.4,
-   "t1": 7.0,
+   "t0": 2.7,
+   "t1": 6.5,
    "texto": "La agenda se arma sola",
    "destacar": "sola"
+  }
+ ],
+ "voz": {
+  "archivo": "voces/oleo-assistify.mp3",
+  "texto": "Sos profe, no secretaria. La agenda se arma sola.",
+  "frases": [
+   [
+    0,
+    1.8,
+    0.4
+   ],
+   [
+    1.974,
+    3.483,
+    2.9
+   ]
+  ]
+ },
+ "palabras": [
+  {
+   "texto": "La",
+   "inicio_s": 2.9,
+   "fin_s": 3.027
+  },
+  {
+   "texto": "agenda",
+   "inicio_s": 3.051,
+   "fin_s": 3.411
+  },
+  {
+   "texto": "se",
+   "inicio_s": 3.457,
+   "fin_s": 3.527
+  },
+  {
+   "texto": "arma",
+   "inicio_s": 3.55,
+   "fin_s": 3.759
+  },
+  {
+   "texto": "sola.",
+   "inicio_s": 3.805,
+   "fin_s": 4.409
   }
  ]
 }
