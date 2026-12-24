@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-24T15:40:02.924Z",
+  "actualizado": "2026-12-24T15:40:04.690Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6882,6 +6882,24 @@
           }
         }
       ]
+    },
+    "2026-12-25-118-yoga-recordatorio-solo": {
+      "id": "2026-12-25-118-yoga-recordatorio-solo",
+      "clave": "118-yoga-recordatorio-solo",
+      "idea": "yoga-recordatorio-solo",
+      "tema": "recordatorios",
+      "fecha": "2026-12-25",
+      "titulo": "El recordatorio que se manda solo",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
