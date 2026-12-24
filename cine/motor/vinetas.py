@@ -175,7 +175,7 @@ def negocio(w, g, e, d):
     l = U.local(w, d.get('nombre') or P.t(c, 'negocio'), g, 2.75)
     l.raiz.location = (-0.12, 0.70, 0)
     l.raiz.rotation_euler = (0, 0, rad(9))
-    l.raiz.scale = (0.86,) * 3
+    l.raiz.scale = (0.80,) * 3
     entra(w, l.raiz, a.t0 - 0.2, 'crece', hz=1.6, am=0.6)
     est = d.get('estado', 'abierto')
     abre = est in ('abierto', 'abre')
@@ -221,13 +221,13 @@ def fila(w, g, e, d):
     gira(w, p.p['hoja'], lambda q: (0, 0, -rad(108) * resorte(q - a.a - 0.05, 1.3, 0.7)))
     w.encender(p.p['luz'], lambda q: 2.6 * suave(tramo(q, a.a, a.a + 0.4)))
     c.sonido(a.a, 'puerta', 0.5)
-    puestos = [(0.52, -0.15), (-0.12, -0.35), (-0.76, -0.55), (-1.40, -0.75)]
+    puestos = [(0.70, -0.12), (0.02, -0.34), (-0.66, -0.56), (-1.34, -0.78)]
     n = 4
     for i in range(n):
         m = (w.prota if i == 1 else lambda *z: w.figurante(z[0], i, *z[1:]))(g, puestos[i][0], puestos[i][1], 62, 1.52)
         m.pose(a.t0 - 0.2, 'firme')
         if i == 0:
-            m.camina(a.m, a.m + 0.95, puestos[0], (1.02, 1.6))
+            m.camina(a.m, a.m + 0.95, puestos[0], (1.19, 1.58))
             m.boca_en(a.a, 'risa')
         else:
             q = a.m + 0.18 + 0.12 * i
@@ -268,7 +268,7 @@ def sillas(w, g, e, d):
         f.raiz.location = (0, -0.05, 1.86)
         f.raiz.rotation_euler = (0, PI / 2, 0)
         z0 = 1.86
-        c.mover(f.raiz, loc=lambda t: (0.26, -0.05, z0 + 0.10 * abs(math.sin((t - a.f) * 5.2)) * math.exp(-(max(0, t - a.f)) * 0.9)), esc=lambda t: max(1e-3, resorte(t - a.f + 0.05, 2.2, 0.55)))
+        c.mover(f.raiz, loc=lambda t: (-0.25, -0.05, z0 + 0.10 * abs(math.sin((t - a.f) * 5.2)) * math.exp(-(max(0, t - a.f)) * 0.9)), esc=lambda t: max(1e-3, resorte(t - a.f + 0.05, 2.2, 0.55)))
         c.sonido(a.f, 'aviso', 0.5)
     else:
         q = a.t0 + 0.1
@@ -279,7 +279,7 @@ def sillas(w, g, e, d):
         c.sonido(ll + 0.25, 'golpe', 0.35)
         m.pose(max(ll + 0.7, a.f), mia=0.30, mis=0.46, mda=0.30, mds=0.46, mif=0.05, mdf=0.05)
     m.hornear()
-    return 1.95
+    return 2.62 if modo == 'se-libera' else 1.80
 
 
 # ---- tiempo ----
@@ -356,7 +356,7 @@ def reloj(w, g, e, d):
         c.sonido(a.t0 + 0.25 * i, 'tic', 0.30)
     m = w.prota(g, s * 1.02, -0.42, 0, 1.6)
     if modo == 'corre':
-        m.camina(a.t0 - 0.3, a.t1 + 0.6, (-s * 1.5, -0.72), (s * 1.9, -0.80), paso=0.86)
+        m.camina(a.t0 - 0.3, a.t1 + 0.6, (-1.5, -0.72), (1.9, -0.80), paso=0.86)
         m.pose(a.t0 - 0.3, incl=13, cejr=0.8).boca_en(0, 'abierta')
         c.sonido(a.t0, 'pasos', 0.45)
     elif modo == 'espera':
@@ -425,13 +425,14 @@ def carta(w, g, e, d):
     b = Vector((-s * 0.30, 0.25, 0.42))
     k.raiz.location = tuple(b)
     k.raiz.rotation_euler = (0, 0, rad(-s * 8))
-    c.mover(k.raiz, loc=lambda q: tuple(b + Vector((-s * 3.0, 0.2, 1.6)) * (1 - resorte(q - a.t0 + 0.2, 1.35, 0.72))), rot=lambda q: (0, rad(-s * 26) * (1 - resorte(q - a.t0 + 0.2, 1.3, 0.6)), rad(-s * 8)))
+    c.mover(k.raiz, loc=lambda q: tuple(b + Vector((s * 0.7, 0.0, 3.3)) * (1 - resorte(q - a.t0 + 0.15, 1.25, 0.72))), rot=lambda q: (0, rad(-s * 24) * (1 - resorte(q - a.t0 + 0.15, 1.1, 0.42)), rad(-s * 8)))
     c.sonido(a.t0, 'desliza', 0.5)
-    gira(w, k.p['solapa'], lambda q: (rad(-172) * resorte(q - a.m + 0.25, 1.5, 0.8), 0, 0))
+    h = Vector(k.p['solapa'].location)
+    c.mover(k.p['solapa'], loc=lambda q: (h.x, h.y + 0.078 * tramo(q, a.m - 0.2, a.m - 0.05), h.z), rot=lambda q: (rad(-174) * resorte(q - a.m + 0.25, 1.5, 0.85), 0, 0))
     hoja = U.Cosa(w, 'hoja', k.p['eje'])
     hoja.pon(F.placa(F.rect_redondo(1.78, 1.18, 0.03), 0.022, 0.006), 'blanco', rot=U.PARADO)
     U.parrafo(w, d.get('texto') or 'Tenés novedades', 1.50, 0.62, 'detalle', hoja.raiz, (0, -0.018, 0.16), 'titulo', 0.012, tope=0.24)
-    c.mover(hoja.raiz, loc=lambda q: (0, -0.012, 0.86 * resorte(q - a.m, 1.5, 0.66)))
+    c.mover(hoja.raiz, loc=lambda q: (0, 0.010, 0.86 * resorte(q - a.m, 1.5, 0.66)), visible=lambda q: q >= a.m)
     c.sonido(a.m, 'papel', 0.5)
     m = w.prota(g, s * 1.08, -0.45, -s * 28, 1.6)
     m.pose(a.t0 - 0.2, 'firme', cy=-s * 16)
@@ -470,14 +471,19 @@ def compartir(w, g, e, d):
     m.pose(lanza, 'senala-der', 0.25, mdf=0.42).boca_en(lanza, 'risa')
     m.hornear()
     dest = [(0.10, 0.30), (0.78, 0.0), (1.36, 0.42)]
-    v = U.avion(w, 0.62, g)
+    v = U.avion(w, 0.95, g)
     dur = max(1.0, a.f - lanza + 0.25)
 
     def vuelo(q):
         k = tramo(q, lanza, lanza + dur)
         return (-0.72 + 3.3 * k, -0.30 + 0.25 * k, 1.55 + 0.62 * math.sin(k * PI * 1.15) + 0.10 * math.sin(k * 9))
-    c.mover(v.raiz, loc=vuelo, rot=lambda q: (rad(18) * math.sin(q * 5), -math.atan2(vuelo(q + 0.02)[2] - vuelo(q - 0.02)[2], 0.12) if lanza < q < lanza + dur else 0, 0), visible=lambda q: q <= lanza + dur)
+    c.mover(v.raiz, loc=vuelo, rot=lambda q: (rad(38 + 14 * math.sin(q * 5)), -math.atan2(vuelo(q + 0.02)[2] - vuelo(q - 0.02)[2], 0.12) if lanza < q < lanza + dur else 0, 0), visible=lambda q: q <= lanza + dur)
     c.sonido(lanza, 'vuelo', 0.6)
+    bola = F.esfera(1.0, 3)
+    for j in range(15):
+        t = lanza + dur * (j + 0.5) / 15
+        o = w.pieza(bola, 'blanco', g, vuelo(t - 0.10))
+        c.mover(o, esc=lambda q, t=t: max(1e-3, 0.036 * min(resorte(q - t, 2.6, 0.6), 1 - tramo(q, t + 0.55, t + 0.95))), visible=lambda q, t=t: t <= q < t + 0.95)
     for i, (x, y) in enumerate(dest):
         p = w.figurante(g, i, x, y, -22, 1.46)
         t = lanza + dur * (x + 0.72) / 3.3
@@ -540,7 +546,7 @@ def cuenta(w, g, e, d):
         q = _ladrillo(w, g, W, h, 'blanco' if i % 2 == 0 else 'base', f['concepto'], f['valor'], 'detalle')
         q.raiz.location = (0, 0.45, z)
         t = a.t0 - 0.05 + i * paso
-        entra(w, q.raiz, t, 'izq' if i % 2 == 0 else 'der', 3.4, 1.8, 0.74)
+        entra(w, q.raiz, t, 'der', 3.4, 1.8, 0.74)
         c.sonido(t + 0.16, 'golpe', 0.45)
         z -= h + 0.05
     q = _ladrillo(w, g, W + 0.20, ht, 'acento', total['concepto'], total['valor'], 'sobreacento', prof=0.44)
@@ -581,7 +587,7 @@ def recibo(w, g, e, d):
 def calculadora(w, g, e, d):
     c, a, s = w.ctx, Acto(e), e['lado']
     val = str(d.get('valor', '17 %'))
-    vis = [P.rotulo(c, ' ', '#10131A', '#FFFFFF', 780, 240), P.rotulo(c, val, '#10131A', '#FFFFFF' if P.C.contraste(c.conf['paleta']['acento'], '#10131A') < 3 else c.conf['paleta']['acento'], 780, 240)]
+    vis = [P.rotulo(c, '0', '#10131A', '#FFFFFF', 780, 240), P.rotulo(c, val, '#10131A', '#FFFFFF' if P.C.contraste(c.conf['paleta']['acento'], '#10131A') < 3 else c.conf['paleta']['acento'], 780, 240)]
     k = U.calculadora(w, vis, 2.42, g)
     k.raiz.location = (-s * 0.36, 0.30, 0)
     k.raiz.rotation_euler = (rad(-6), 0, rad(-s * 14))
@@ -684,9 +690,9 @@ def balanza(w, g, e, d):
         gira(w, k.p[n], lambda q: (0, -f(q), 0))
         txt = (d.get(n) or '').strip()
         q = U.Cosa(w, 'pesa', k.p[n])
-        q.pon(F.caja(0.80, 0.42, 0.36, 0.07), 'acento' if lado == gana else 'blanco', (0, 0, -0.93))
+        q.pon(F.caja(0.86, 0.42, 0.50, 0.08), 'acento' if lado == gana else 'blanco', (0, 0, -0.93))
         if txt:
-            U.parrafo(w, txt, 0.70, 0.24, 'sobreacento' if lado == gana else 'detalle', q.raiz, (0, -0.218, -0.75), 'cuerpo', 0.01, tope=0.13)
+            U.parrafo(w, txt, 0.76, 0.27, 'sobreacento' if lado == gana else 'detalle', q.raiz, (0, -0.218, -0.61), 'cuerpo', 0.01, tope=0.14)
         b = Vector(q.raiz.location)
         t = a.a + (0.05 if lado != gana else 0.05) + (0.0 if lado != gana else max(0.2, a.m - a.a - 0.1))
         c.mover(q.raiz, loc=lambda z, b=b, t=t: (b.x, b.y, b.z + 1.7 * (1 - suave(tramo(z, t - 0.2, t)))), visible=lambda z, t=t: z >= t - 0.2)
@@ -743,10 +749,9 @@ def comparacion(w, g, e, d):
             c.mover(q.raiz, loc=lambda z, b=b, t=t: (b.x, b.y, b.z - 2.4 * (1 - resorte(z - t, 1.7, 0.68)) + 0.05), rot=lambda z: (-rad(88) * min(1.0, tramo(z, fin - 0.05, fin + 0.33) ** 2.2 + 0.05 * math.sin(PI * tramo(z, fin + 0.33, fin + 0.55))), 0, rad(7)))
         c.sonido(t + 0.12, 'desliza', 0.4)
     c.sonido(fin + 0.33, 'golpe', 0.7)
-    m = w.prota(g, -0.86, -0.72, 0, 1.02)
-    m.pose(a.t0 - 0.2, 'piensa')
-    m.pose(fin - 0.02, 'senala-der')
-    actua(m, fin + 0.42, 'feliz')
+    m = w.prota(g, -2.6, -0.62, 0, 1.40)
+    m.camina(fin + 0.02, fin + 0.55, (-2.6, -0.62), (-0.86, -0.62), 24)
+    actua(m, fin + 0.56, 'feliz')
     m.hornear()
     return H + 0.12
 
@@ -833,6 +838,7 @@ def taller(w, g, e, d):
     k = U.torno_alfarero(w, g)
     k.raiz.location = (-0.42, -0.25, 0)
     entra(w, k.raiz, a.t0 - 0.2, 'crece')
+    k.p['giro'].scale = (0.80, 0.80, 0.74)
     gira(w, k.p['giro'], lambda q: (0, 0, q * 7.5))
     c.sonido(a.t0, 'torno', 0.35)
     m = w.prota(g, -0.42, 0.50, 0, 1.62)
@@ -900,7 +906,7 @@ def viaje(w, g, e, d):
     v.raiz.rotation_euler = (0, 0, rad(-24))
     entra(w, v.raiz, a.t0 - 0.1, 'der', 2.2, 1.5, 0.72, 'desliza')
     m = w.prota(g, 0, 0, 0, 1.5)
-    x0, y0 = -0.35, 0.05
+    x0, y0 = -0.50, 0.23
     ll = a.a + 0.65
     m.camina(a.t0 - 0.3, ll, (2.2, -0.95), (0.22, -0.72), 38)
     m.pose(ll + 0.10, 'sentado', 0.34, z=0.10, x=x0 + 0.05, y=y0 - 0.05, incl=-24, cp=10, mia=0.22, mif=-0.05, mis=0.34, mda=0.22, mdf=-0.05, mds=0.34).boca_en(ll + 0.2, 'risa')
@@ -918,10 +924,10 @@ def puerta(w, g, e, d):
     gira(w, p.p['hoja'], lambda q: (0, 0, -rad(112) * resorte(q - a.a - 0.12, 0.9, 0.78)))
     w.encender(p.p['luz'], lambda q: 5.0 * suave(tramo(q, a.a + 0.05, a.a + 0.6)))
     c.sonido(a.a, 'puerta', 0.7)
-    m = w.prota(g, 0.62, -0.95, 180 - 18, 1.62)
+    m = w.prota(g, 0.40, -0.95, 180 - 10, 1.62)
     m.pose(a.t0 - 0.2, 'firme')
     m.pose(a.a + 0.2, 'sorpresa')
-    m.camina(a.f - 0.25, a.t1 + 0.4, (0.62, -0.95), (0.12, 1.1))
+    m.camina(a.f - 0.25, a.t1 + 0.4, (0.40, -0.95), (0.10, 1.25))
     m.hornear()
     return 2.42
 
@@ -943,7 +949,7 @@ def despegue(w, g, e, d):
         an, v, q0, tam = r.uniform(0, 2 * PI), r.uniform(0.5, 1.5), t - 0.32 + i * 0.045, r.uniform(0.16, 0.34)
         o = k.w.pieza(bola, 'nube', g)
         c.mover(o, loc=lambda q, an=an, v=v, q0=q0: (x + math.cos(an) * v * sale(tramo(q, q0, q0 + 1.3)), 0.35 + math.sin(an) * v * 0.7 * sale(tramo(q, q0, q0 + 1.3)), 0.10 + 0.32 * tramo(q, q0, q0 + 1.3)),
-                esc=lambda q, q0=q0, tam=tam: max(1e-3, tam * sale(tramo(q, q0, q0 + 0.35)) * (1 - 0.75 * tramo(q, q0 + 0.6, q0 + 1.7))), visible=lambda q, q0=q0: q >= q0)
+                esc=lambda q, q0=q0, tam=tam: max(1e-3, tam * sale(tramo(q, q0, q0 + 0.35)) * (1 - tramo(q, q0 + 0.45, q0 + 1.15))), visible=lambda q, q0=q0: q >= q0)
     c.sonido(t - 0.3, 'cohete', 0.7)
     m = w.prota(g, s * 0.95, -0.50, -s * 24, 1.52)
     m.pose(a.t0 - 0.2, 'firme')
@@ -957,11 +963,11 @@ def despegue(w, g, e, d):
 def titular(w, g, e, d):
     """Sólo el título y el protagonista: el que manda es el texto."""
     a, s = Acto(e), e['lado']
-    m = w.prota(g, s * 0.86, -0.45, -s * 12, 1.36)
+    m = w.prota(g, s * 0.78, -0.45, -s * 12, 1.66)
     an = d.get('animo') or 'piensa'
     m.pose(a.t0 - 0.4, 'firme')
     actua(m, a.t0 + (0.10 if e['i'] == 0 else 0.45), an)
     if a.t1 - a.t0 > 2.4:
         m.pose(a.f, 'senala-arriba')
     m.hornear()
-    return 1.46
+    return 1.74

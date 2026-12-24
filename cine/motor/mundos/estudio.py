@@ -92,25 +92,21 @@ class Mundo(Base):
         """Sol que entra por una ventana que no se ve, más un contraluz para despegar al personaje de la pared."""
         c, s = self.ctx, self.lado_sol
         sol = np.array([s * 3.4, 6.2, -9.0]) / np.linalg.norm([3.4, 6.2, 9.0])
-        px, pz = -s * 0.25, 2.6
-        t = 6.2
-        p0 = np.array([px, PARED, pz]) - sol * t
-        u = np.array([sol[1], -sol[0], 0.0])
-        u /= np.linalg.norm(u)
-        v = np.cross(u, sol)
-        marco = c.vacio('ventana', g)
-        from mathutils import Matrix, Vector
-        marco.matrix_local = Matrix((Vector((u[0], v[0], sol[0])), Vector((u[1], v[1], sol[1])), Vector((u[2], v[2], sol[2])))).to_4x4()
-        marco.location = p0
+        # Las chapas de todos los cuartos viven en un mismo plano, lado a lado: si se pisan, el cuarto vecino apaga este sol.
+        plano = -5.6
+        k = (PARED - plano) / sol[1]
+        cx, cz = -s * 0.25 - sol[0] * k, 2.55 - sol[2] * k
+        W, H, x0 = 3.5, 4.6, i * PASO
+        der = PASO * (0.5 if i < len(c.conf['estaciones']) - 1 else 4)
+        izq = PASO * (0.5 if i else 4)
         neg = self.mat('negro')
-        W, H = 3.9, 5.2
-        piezas = [F.placa([F.rect_redondo(26, 26, 0.1), F.rect_redondo(W, H, 0.05)], 0.05, 0.0)]
-        piezas += [F.caja(0.10, H, 0.05, 0.0, 0), F.caja(W, 0.10, 0.05, 0.0, 0), F.caja(W, 0.10, 0.05, 0.0, 0)]
-        for m, z in zip(piezas, (0, 0, 0.9, -0.9)):
-            o = c.objeto('gobo', m, neg, marco, (0, z, 0) if m is not piezas[0] else None)
+        chapa = [[(cx - izq, 24), (cx - izq, -3), (cx + der, -3), (cx + der, 24)], [(cx + a, cz + b) for a, b in F.rect_redondo(W, H, 0.05)]]
+        piezas = [(F.placa(chapa, 0.05, 0.0), 0, 0), (F.caja(0.10, 0.05, H, 0.0, 0, False), cx, cz), (F.caja(W, 0.05, 0.10, 0.0, 0, False), cx, cz + 0.75), (F.caja(W, 0.05, 0.10, 0.0, 0, False), cx, cz - 0.75)]
+        for j, (m, x, z) in enumerate(piezas):
+            o = c.objeto('gobo', m, neg, None, (x0 + x, plano, z), None if j else (math.pi / 2, 0, 0))
             o.visible_camera = o.visible_glossy = o.visible_diffuse = False
         M.lampara(c, 'AREA', (-s * 2.2, 1.25, 4.9), (0.0, -0.6, 1.0), watts=95, color=(1.0, 0.95, 0.90), tam=1.1, padre=g)
-        M.lampara(c, 'AREA', (0.0, -6.4, 5.4), (0.0, 0.6, 1.2), watts=230, color=(0.93, 0.96, 1.0), tam=5.0, padre=g)
+        M.lampara(c, 'AREA', (0.0, -5.2, 5.4), (0.0, 0.6, 1.2), watts=175, color=(0.93, 0.96, 1.0), tam=5.0, padre=g)
 
     def decorado(self, i, g, e, q):
         """Lo que asoma por los bordes: da mundo sin pelear con la escena. Nunca en el centro."""

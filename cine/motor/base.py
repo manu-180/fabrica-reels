@@ -27,6 +27,7 @@ class Ctx:
         self.eventos = []
         self.medidas = []
         self._curvas = {}
+        self._ventanas = []
         self._fuentes = {}
         self._mats = {}
         self._mallas = {}
@@ -86,7 +87,11 @@ class Ctx:
             for i in range(n):
                 self._curva(o, ruta, i, [v[i] for v in vs])
         if visible is not None:
-            self._curva(o, 'hide_render', 0, [0.0 if visible(t) else 1.0 for t in self.tiempos], CONSTANTE)
+            fuera = np.array([0.0 if visible(t) else 1.0 for t in self.tiempos])
+            if o.type == 'EMPTY':
+                self._ventanas.append((o, fuera))
+            else:
+                self._curva(o, 'hide_render', 0, fuera, CONSTANTE)
 
     def pose(self, o, f):
         """Hornea una transformación completa: `f(t)` → Matrix, o (loc, cuaternión[, escala])."""
@@ -127,12 +132,10 @@ class Ctx:
 
     def ventana(self, raiz, a, b):
         """Todo lo que cuelga de `raiz` existe sólo entre a y b: lo que no se ve no gasta memoria ni tiempo."""
-        self._ventanas = getattr(self, '_ventanas', [])
-        self._ventanas.append((raiz, a, b))
+        self._ventanas.append((raiz, np.array([0.0 if a <= t <= b else 1.0 for t in self.tiempos])))
 
     def _aplicar_ventanas(self):
-        for raiz, a, b in getattr(self, '_ventanas', []):
-            fuera = np.array([0.0 if a <= t <= b else 1.0 for t in self.tiempos])
+        for raiz, fuera in self._ventanas:
             for o in [raiz, *raiz.children_recursive]:
                 if o.type == 'EMPTY':
                     continue

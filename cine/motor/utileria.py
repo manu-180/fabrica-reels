@@ -68,9 +68,9 @@ def parrafo(w, s, ancho, alto, rol, padre, loc=(0, 0, 0), fuente='cuerpo', extr=
                 a = i + 1
         an = max(tp.medir(q)[1] for q in ls) / tp.alto_h
         t = min(ancho / an, alto / (1 + inter * (len(ls) - 1)))
-        if mejor is None or t > mejor[0] * 1.02:
-            mejor = (t, ls)
-    t, ls = mejor
+        if mejor is None or t > mejor[0] * 1.02 or (t > mejor[0] * 0.98 and an < mejor[2]):
+            mejor = (t, ls, an)
+    t, ls, _ = mejor
     t = min(t, tope or t)
     z = loc[2] + t * (inter * (len(ls) - 1)) / 2 - t / 2
     out = []
@@ -327,7 +327,7 @@ def moneda(w, r=0.30, simbolo='$', padre=None):
     c.pon(F.torno([(0, -h * 0.36), (r * 0.80, -h * 0.36), (r * 0.84, -h * 0.5), (r * 0.96, -h * 0.5), (r, -h * 0.38), (r, h * 0.38), (r * 0.96, h * 0.5), (r * 0.84, h * 0.5), (r * 0.80, h * 0.36), (0, h * 0.36)], 64, 35), 'oro', rot=PARADO, en=g)
     for s in (0, PI):
         if simbolo:
-            palabra(w, simbolo, r * 0.82, 'oro', c.ctx.vacio('s', g), (0, 0, -r * 0.41), 'titulo', h * 0.46, h * 0.08).parent.rotation_euler = (0, 0, s)
+            palabra(w, simbolo, r * 0.82, 'oro', c.ctx.vacio('s', g), (0, -h * 0.36, -r * 0.41), 'titulo', h * 0.27, h * 0.09).parent.rotation_euler = (0, 0, s)
     c.ancho = c.alto = 2 * r
     return c
 

@@ -45,7 +45,7 @@ def legible(c, fondo, minimo=3.0):
     for i in range(24):
         if contraste(c, fondo) >= minimo:
             return c
-        c = mezclar(c, (1, 1, 1), 0.10) if claro else por(c, 0.86)
+        c = fundir(c, (1, 1, 1), 0.10, 1.06) if claro else por(c, 0.86)
     return c
 
 

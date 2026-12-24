@@ -114,12 +114,12 @@ class Muneco:
         for s in (-1, 1):
             p(oreja, rp, self.cabeza, loc=(s * 0.392, 0.01, -0.03), esc=(0.045, 0.062, 0.078))
         p(F.esfera(1.0, 3), rp, self.cabeza, loc=(0, -0.392, -0.045), esc=(0.040, 0.036, 0.034))
-        self.ojos = []
+        self.ojos, self.chispas = [], []
         ojo, chispa = F.esfera(1.0, 4), F.esfera(1.0, 2)
         for s in (-1, 1):
             g = c.vacio('ojo', self.cabeza)
             p(ojo, 'ojo', g, esc=(0.040, 0.018, 0.060))
-            p(chispa, 'chispa', g, loc=(0.012, -0.0165, 0.022), esc=(0.0125, 0.006, 0.0145))
+            self.chispas.append(p(chispa, 'chispa', g, loc=(0.012, -0.0165, 0.022), esc=(0.0125, 0.006, 0.0145)))
             self.ojos.append((g, s))
         self.cejas = []
         cj = F.tubo([(-0.055, 0, -0.008), (-0.02, 0, 0.008), (0.02, 0, 0.010), (0.055, 0, -0.004)], 0.0125, radios=[0.6, 1, 1, 0.6])
@@ -202,7 +202,7 @@ class Muneco:
     def _peinar(self, pelo, rol):
         p, R = self.w.pieza, self.R
         if pelo == 'corto':
-            p(_pelo(R, 0.52, 0.10, -0.28, 0.075, 15, 0.022, [((0.35, -0.75, 0.72), 0.16, 0.34), ((-0.2, -0.8, 0.75), 0.07, 0.3)]), rol, self.cabeza)
+            p(_pelo(R, 0.43, 0.10, -0.28, 0.080, 15, 0.022, [((0.40, -0.80, 0.62), 0.20, 0.36), ((-0.15, -0.86, 0.60), 0.13, 0.30)], corte=0.08), rol, self.cabeza)
         elif pelo == 'rodete':
             p(_pelo(R, 0.50, 0.02, -0.34, 0.055, 22, 0.012), rol, self.cabeza)
             p(F.esfera(1.0, 4), rol, self.cabeza, loc=(0, 0.13, 0.475), esc=(0.155, 0.150, 0.130))
@@ -221,9 +221,9 @@ class Muneco:
                     p(bola, rol, self.cabeza, loc=tuple(d * R * 1.06), esc=r.uniform(0.078, 0.108))
         elif pelo == 'gorra':
             p(_pelo(R, 0.10, 0.02, -0.34, 0.03, 16, 0.012), rol, self.cabeza)
-            p(_pelo(R * 1.03, 0.36, 0.34, 0.22, 0.075, corte=0.05), 'acento', self.cabeza)
-            v = F.placa([(0.30 * math.cos(a), -0.30 - 0.24 * math.sin(a) ** 0.8) for a in np.linspace(0.02, math.pi - 0.02, 30)] + [(-0.30, -0.24), (0, -0.33), (0.30, -0.24)], 0.034, 0.014)
-            p(v, 'acento', self.cabeza, loc=(0, -0.045, 0.165), rot=(math.radians(7), 0, 0))
+            p(_pelo(R * 1.03, 0.47, 0.42, 0.24, 0.075, corte=0.05), 'acento', self.cabeza)
+            v = F.placa([(0.30 * math.cos(a), -0.30 - 0.19 * math.sin(a) ** 0.8) for a in np.linspace(0.02, math.pi - 0.02, 30)] + [(-0.30, -0.24), (0, -0.33), (0.30, -0.24)], 0.034, 0.014)
+            p(v, 'acento', self.cabeza, loc=(0, -0.035, 0.232), rot=(math.radians(-5), 0, 0))
         elif pelo == 'pelado':
             p(_pelo(R, 2.0, 0.02, -0.30, 0.045, 16, 0.012), rol, self.cabeza)
 
@@ -348,7 +348,12 @@ class Muneco:
             # Arranque y frenada cortos: el tramo del medio va a velocidad pareja.
             m = min(0.22, 0.25 / max(0.3, t1 - t0))
             q = (k * k / (2 * m) if k < m else (k - m / 2) if k < 1 - m else 1 - m - (1 - k) ** 2 / (2 * m)) / (1 - m)
-            e['x'], e['y'] = a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q
+            for eje, j in (('x', 0), ('y', 1)):
+                v = a[j] + (b[j] - a[j]) * q
+                for tk, d, dur in self._orden:
+                    if eje in d and tk >= t1 - 1e-6 and t > tk:
+                        v += (d[eje] - v) * resorte(t - tk, 0.95 / max(0.12, dur), 0.9)
+                e[eje] = v
             if t0 <= t <= t1 + 0.18:
                 largo = math.hypot(b[0] - a[0], b[1] - a[1]) / self.k
                 n = max(1, round(largo / paso))
@@ -414,6 +419,7 @@ class Muneco:
             c.pose(o, de(f'pie{j}'))
         for j, (o, s) in enumerate(self.ojos):
             c.pose(o, de(f'ojo{j}'))
+            c.mover(self.chispas[j], visible=lambda t: self._parpadeo(t) > 0.55)
         for j, (o, s) in enumerate(self.cejas):
             c.pose(o, de(f'ceja{j}'))
         for grupo, n in ((self.brazos, 'brazo'), (self.piernas, 'pierna')):
