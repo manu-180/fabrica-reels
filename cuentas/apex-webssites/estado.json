@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-24T15:37:55.843Z",
+  "actualizado": "2026-12-24T15:40:27.634Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4666,12 +4666,177 @@
       "formato": "antes-despues",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-24T15:40:27.634Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 296,
+        "caracteres_cache": 229
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "antes-despues",
+            "layout": "web",
+            "motivo": "luz",
+            "paleta": "crema",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "crema-tipografico",
+            "color": "frio",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · web · crema · luz · frío · acústica 1 · grano",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-25/2026-12-25-027-gimnasio-antes-despues-0-reel-b02aeb01.mp4",
+          "video_historia_url": null,
+          "duracion_s": 23.8,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "Someone looking for a gym wants to know what classes there are, at what time and how to get started. If your website shows that at a glance, that first step gets a lot easier.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-25T16:37:25.000Z",
+              "vence": "2026-12-26T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "A blurry photo of your schedule can't be read on a phone, and Google can't read it either. A real schedule grid can.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": null,
+              "vence": "2026-12-26T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-26T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        },
+        {
+          "indice": 1,
+          "hook": 1,
+          "firma": {
+            "formato": "antes-despues",
+            "layout": "web",
+            "motivo": "luz",
+            "paleta": "tinta",
+            "hook": 1,
+            "musica": "tech-house-1",
+            "cierre": "tinta-tipografico",
+            "color": "calido",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 2 · web · tinta · luz · cálido · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2026-12-25/2026-12-25-027-gimnasio-antes-despues-1-reel-b9890649.mp4",
+          "video_historia_url": null,
+          "duracion_s": 22.9,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "Booking a first trial class with one button takes the fear out of getting started. Your trainers handle the rest.\n\n#webdesign #website #smallbusiness #smallbusinessowner #entrepreneur\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2026-12-25T23:08:34.000Z",
+              "vence": "2026-12-26T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "Someone looking for a gym wants to know what classes there are, at what time and how to get started. If your website shows that at a glance, that first step gets a lot easier.\n\n#website #smallbusiness #smallbusinessowner #entrepreneur #digitalmarketing\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": null,
+              "vence": "2026-12-26T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-26T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
