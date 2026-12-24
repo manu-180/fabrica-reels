@@ -19,7 +19,8 @@ PASO, PARED = 5.0, 1.65
 
 class Mundo(Base):
     fps = 24
-    vista = dict(vista='Khronos PBR Neutral', contraste='None', movimiento=0.5, muestras=20)
+    ancho, alto = 1080, 1920
+    vista = dict(vista='Khronos PBR Neutral', contraste='None', movimiento=0.5, muestras=14)
     post = dict(resplandor=0.08, umbral=0.82, vineta=0.16)
 
     def __init__(self, ctx):

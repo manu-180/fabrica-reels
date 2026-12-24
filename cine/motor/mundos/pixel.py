@@ -110,7 +110,9 @@ class Mundo(Escenario):
         ys, xs = np.clip(np.arange(H) + oy, 0, im.shape[0] - 1), np.clip(np.arange(W) + ox, 0, im.shape[1] - 1)
         a = im[ys][:, xs].copy()
         r, al, fuera = self.sprite(ch, self.gente[0])
-        som = np.roll(al, (2, -3), (0, 1)) & ~al
+        som = np.zeros_like(al)
+        som[2:, :-3] = al[:-2, 3:]
+        som &= ~al
         a[som] *= 0.72
         a[fuera] = np.array([0.10, 0.03, 0.05], np.float32)
         a[al] = r[al]

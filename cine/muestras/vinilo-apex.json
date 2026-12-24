@@ -1,0 +1,108 @@
+{
+ "clave": "vinilo-apex",
+ "mundo": "estudio",
+ "marca": "apex-stack",
+ "paleta": "crema",
+ "musica": "vinilo",
+ "duracion": 7.2,
+ "protagonista": "negocio",
+ "elenco": 1,
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 2.9,
+   "escena": "celular",
+   "texto": "¿Tu página tarda?",
+   "destacar": "tarda",
+   "datos": {
+    "pantalla": "web-lenta",
+    "dominio": "flordelsur.com"
+   }
+  },
+  {
+   "t0": 2.9,
+   "t1": 7.2,
+   "escena": "celular",
+   "texto": "Abre en menos de 2 segundos",
+   "destacar": "2 segundos",
+   "datos": {
+    "pantalla": "web-lista",
+    "dominio": "flordelsur.com",
+    "nombre": "Flor del Sur"
+   }
+  }
+ ],
+ "voz": {
+  "archivo": "voces/vinilo-apex.mp3",
+  "texto": "¿Tu página tarda? La nuestra abre en menos de dos segundos.",
+  "frases": [
+   [
+    0,
+    0.9,
+    0.5
+   ],
+   [
+    1.06,
+    3.2,
+    3.05
+   ]
+  ]
+ },
+ "palabras": [
+  {
+   "texto": "¿Tu",
+   "inicio_s": 0.5,
+   "fin_s": 0.651
+  },
+  {
+   "texto": "página",
+   "inicio_s": 0.686,
+   "fin_s": 0.941
+  },
+  {
+   "texto": "tarda?",
+   "inicio_s": 0.976,
+   "fin_s": 1.301
+  },
+  {
+   "texto": "La",
+   "inicio_s": 3.116,
+   "fin_s": 3.209
+  },
+  {
+   "texto": "nuestra",
+   "inicio_s": 3.255,
+   "fin_s": 3.523
+  },
+  {
+   "texto": "abre",
+   "inicio_s": 3.557,
+   "fin_s": 3.708
+  },
+  {
+   "texto": "en",
+   "inicio_s": 3.731,
+   "fin_s": 3.778
+  },
+  {
+   "texto": "menos",
+   "inicio_s": 3.836,
+   "fin_s": 4.057
+  },
+  {
+   "texto": "de",
+   "inicio_s": 4.08,
+   "fin_s": 4.149
+  },
+  {
+   "texto": "dos",
+   "inicio_s": 4.196,
+   "fin_s": 4.335
+  },
+  {
+   "texto": "segundos.",
+   "inicio_s": 4.358,
+   "fin_s": 5.194
+  }
+ ]
+}

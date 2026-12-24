@@ -19,7 +19,7 @@ ALTO, TABLA, FONDO = 5.15, 0.34, -3.05
 class Mundo(Estudio):
     fps = 24
     cada = 2
-    vista = dict(vista='Khronos PBR Neutral', contraste='None', movimiento=0.45)
+    vista = dict(vista='Khronos PBR Neutral', contraste='None', movimiento=0.45, muestras=14)
     post = dict(resplandor=0.06, umbral=0.85, vineta=0.24)
 
     def lugar(self, i):
@@ -72,13 +72,13 @@ class Mundo(Estudio):
         w = 6.4
         hondo = PARED + 0.35 - FONDO
         yc = (PARED + 0.35 + FONDO) / 2
-        c.objeto('tabla', F.caja(w, hondo, TABLA, 0.05, 3), self.m_madera, g, (0, yc, -TABLA - 0.06))
+        c.objeto('tabla', F.caja(w, hondo, TABLA, 0.05, 3), self.m_madera, g, (0, yc, -TABLA - 0.10))
         if i == 0:
-            c.objeto('tabla', F.caja(w, hondo, TABLA, 0.05, 3), self.m_madera, g, (0, yc, ALTO - TABLA - 0.06))
+            c.objeto('tabla', F.caja(w, hondo, TABLA, 0.05, 3), self.m_madera, g, (0, yc, ALTO - TABLA - 0.10))
         mp = M.arcilla(c, f'pared{i}', q['pared'], 0.42, 0.62, False)
         ms = M.arcilla(c, f'piso{i}', C.por(C.saturar(q['pared'], 1.06), 0.74), 0.55, 0.55, False)
         c.objeto('pared', self.masa(w, ALTO - TABLA, 0.075, 0.5), mp, g, (0, PARED + 0.12, (ALTO - TABLA) / 2 - 0.06), (math.pi / 2, 0, 0))
-        c.objeto('piso', self.masa(w - 0.10, hondo - 0.40, 0.060, 0.8, True), ms, g, (0, yc + 0.10, 0))
+        c.objeto('piso', self.masa(w - 0.10, hondo - 0.40, 0.034, 0.8, True), ms, g, (0, yc + 0.10, 0))
         self.paisaje(i, g, q)
         self.decorado(i, g, e, q)
         self.lampara_de_estudio(i, g)

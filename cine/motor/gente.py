@@ -484,10 +484,17 @@ class Persona:
         'duda': {'AK_04_BrowOuterUpLeft': 0.85, 'AK_02_BrowDownRight': 0.5, 'AK_31_MouthFrownRight': 0.3, 'AK_36_MouthPressLeft': 0.4},
     }
     PARPADO = ('AK_09_EyeBlinkLeft', 'AK_10_EyeBlinkRight')
+
+    def abre_ojos(self, k=0.6):
+        """En los estilos dibujados un ojo entrecerrado se lee cerrado: las sonrisas van sin apretar los párpados."""
+        if self.grupos is None:
+            ancho = ('AK_21_EyeWideLeft', 'AK_22_EyeWideRight')
+            self.GESTOS = {g: {**{n: v for n, v in f.items() if 'EyeSquint' not in n}, **{n: max(k, f.get(n, 0)) for n in ancho}} for g, f in self.GESTOS.items()}
+
     EXPRESION = 1.45
     BOCA = {v: {f'AA_VI_{n}_{v}': k} for v, n, k in (('PP', '01', 0.9), ('FF', '02', 0.8), ('SS', '07', 0.7), ('aa', '10', 0.95), ('E', '11', 0.85), ('I', '12', 0.8), ('O', '13', 0.95), ('U', '14', 0.95))}
 
-    GESTOS_VRM = {'neutra': {'ojo-abierto': 0.3}, 'sonrisa': {'Fun': 1.0, 'ojo-abierto': 0.4}, 'alegria': {'risa': 0.9, 'ceja-alegre': 0.55, 'ojo-abierto': 0.55}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
+    GESTOS_VRM = {'neutra': {'ojo-abierto': 0.3}, 'sonrisa': {'Fun': 1.0, 'ojo-abierto': 0.4}, 'alegria': {'risa': 0.9, 'ceja-alegre': 0.8, 'ojo-abierto': 1.0}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
     # Los gestos armados del modelo cierran los ojos al reírse: para mirar a cámara contento van sólo la boca y las cejas.
     # El orden de las formas cambia entre el cuerpo de varón y el de mujer: se reconocen por el número del parpadeo.
     PIEZAS_VRM = {10: {'ceja-alegre': [(9, 1.0)], 'ojo-abierto': [(18, 1.0)], 'risa': [(26, 1.0)]},

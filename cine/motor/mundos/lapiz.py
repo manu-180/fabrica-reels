@@ -32,6 +32,7 @@ class Mundo(Escenario):
 
     def vestir(self, p, a):
         Q.realista(p, self.ctx, sss=0.0)
+        p.abre_ojos()
 
     def rotular(self, a, b, k, t):
         # La letra también es grafito: el grano del papel la gasta.

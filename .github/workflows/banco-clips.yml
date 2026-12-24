@@ -71,6 +71,7 @@ jobs:
           /usr/bin/python3 cine/sonido.py "cine/${{ matrix.escena }}.json" "$RUNNER_TEMP/v/${{ matrix.id }}.mp4" --videos $(ls "$RUNNER_TEMP"/t/[0-9]*.mp4 | sort) --informe "$RUNNER_TEMP/t/00.json"
           cp "$RUNNER_TEMP"/t/foto-*.jpg "$RUNNER_TEMP/v/" || true
           cp "$RUNNER_TEMP/t/00.json" "$RUNNER_TEMP/v/informe.json"
+          ffmpeg -loglevel error -y -i "$RUNNER_TEMP/v/${{ matrix.id }}.mp4" -vf "select='not(mod(n\,12))',scale=246:-2,tile=8x3:padding=4:margin=2" -frames:v 1 -q:v 3 "$RUNNER_TEMP/v/tira.jpg" || true
           ffmpeg -hide_banner -i "$RUNNER_TEMP/v/${{ matrix.id }}.mp4" 2>&1 | grep -E 'Duration|Stream' || true
       - uses: actions/upload-artifact@v4
         if: always()

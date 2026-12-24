@@ -407,6 +407,15 @@ def historieta(q, k, sombra=(0.50, 0.30, 0.36), lado=None, viveza=1.55, tinta=(0
     r = mezcla(r, np.ones(3, np.float32), luz * (lum(c) > 0.16))
     negro = paso(1 - s, 0.88, 0.95) * (lum(c) < 0.62)
     li = lineas(q, 2.6 * w / 1080, 0.75, 0.52)
+    mi = q.get('mirada')
+    if mi is not None:
+        # Un ojo real mide tres rayitas de tinta: se redibuja con el blanco, el iris y la línea de las pestañas bien separados.
+        o = np.clip(srgb(q['color']), 0, 1)
+        l, sat = lum(o), (o.max(-1) - o.min(-1)) / (o.max(-1) + 1e-3)
+        sin = paso(0.34 - sat, 0.0, 0.08)
+        r = mezcla(r, np.array((0.97, 0.985, 0.985), np.float32), mi * sin * paso(l, 0.50, 0.60))
+        iris = mi * np.maximum(paso(0.36 - l, 0.0, 0.08), sin * paso(0.50 - l, 0.0, 0.06))
+        li, negro = np.maximum(li * (1 - 0.85 * mi), iris), negro * (1 - mi)
     r = mezcla(r, np.array(tinta, np.float32), np.clip(np.maximum(li, negro), 0, 1))
     return r, al
 

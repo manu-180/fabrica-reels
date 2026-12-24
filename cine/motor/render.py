@@ -247,7 +247,7 @@ def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
     acabado = getattr(m, 'acabado', None)
     post = dict(m.post or {})
     grano = post.pop('grano', 0.0) if letras else 0.0
-    titulo = dict(getattr(m, 'titulo', None) or {})
+    titulo = dict(m.titulo) if isinstance(getattr(m, 'titulo', None), dict) else {}
     titulos = _escena_de_letras(ctx, letras) if letras else None
     igual = ctx.cada if getattr(ctx, 'camara_a_saltos', False) else 1
     fin = lambda k: os.path.join(dir_, f'c{k:05d}.png')

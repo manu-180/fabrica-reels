@@ -10,16 +10,6 @@
   ]
  },
  {
-  "id": "bloques-calcular",
-  "escena": "muestras/bloques-calcular",
-  "tramos": 6,
-  "fotos": [
-   40,
-   110,
-   150
-  ]
- },
- {
   "id": "comic-apex",
   "escena": "muestras/comic-apex",
   "tramos": 3,
@@ -37,68 +27,6 @@
    32,
    96,
    136
-  ]
- },
- {
-  "id": "lapiz-apex",
-  "escena": "muestras/lapiz-apex",
-  "tramos": 3,
-  "fotos": [
-   34,
-   98,
-   136
-  ]
- },
- {
-  "id": "lowpoly-apex",
-  "escena": "muestras/lowpoly-apex",
-  "tramos": 5,
-  "fotos": [
-   44,
-   114,
-   154
-  ]
- },
- {
-  "id": "manga-calcular",
-  "escena": "muestras/manga-calcular",
-  "tramos": 4,
-  "fotos": [
-   34,
-   96,
-   132
-  ]
- },
- {
-  "id": "marmol-calcular",
-  "escena": "muestras/marmol-calcular",
-  "tramos": 12,
-  "fotos": [
-   44,
-   114,
-   156
-  ]
- },
- {
-  "id": "noir-calcular",
-  "escena": "muestras/noir-calcular",
-  "tramos": 10,
-  "fotos": [
-   40,
-   90,
-   112,
-   160,
-   196
-  ]
- },
- {
-  "id": "oleo-assistify",
-  "escena": "muestras/oleo-assistify",
-  "tramos": 3,
-  "fotos": [
-   40,
-   106,
-   142
   ]
  },
  {
@@ -122,6 +50,16 @@
   ]
  },
  {
+  "id": "plastilina-assistify",
+  "escena": "muestras/plastilina-assistify",
+  "tramos": 8,
+  "fotos": [
+   42,
+   112,
+   152
+  ]
+ },
+ {
   "id": "realista-apex",
   "escena": "muestras/realista-apex",
   "tramos": 5,
@@ -132,13 +70,13 @@
   ]
  },
  {
-  "id": "retro-apex",
-  "escena": "muestras/retro-apex",
-  "tramos": 2,
+  "id": "vinilo-apex",
+  "escena": "muestras/vinilo-apex",
+  "tramos": 8,
   "fotos": [
-   70,
-   148,
-   180
+   44,
+   116,
+   158
   ]
  }
 ]

@@ -306,9 +306,11 @@ def almanaque(w, g, e, d):
         c.mover(q, loc=lambda t_, b=b, t=t: (b.x, b.y - (0.16 * salto * (resorte(t_ - t, 2.4, 0.45)) if dura else 0.20 * math.sin(PI * tramo(t_, t - 0.06, t + 0.22))), b.z),
                 esc=(lambda t_, t=t: 1 + (0.42 * salto) * resorte(t_ - t, 2.4, 0.45)) if dura else None)
     if modo == 'marca':
+        muchos = len(marc) > 4
+        desde, paso = (a.a + 0.10, (a.f - a.a - 0.10) / (len(marc) - 1)) if muchos else (a.m, 0.22)
         for i, x in enumerate(marc):
-            pinta(x, a.m + i * 0.22, True, 1.0 if len(marc) < 3 else 0.5)
-            c.sonido(a.m + i * 0.22, 'pop', 0.6)
+            pinta(x, desde + i * paso, True, 1.0 if len(marc) < 3 else 0.5)
+            c.sonido(desde + i * paso, 'pop', 0.35 if muchos else 0.6)
     else:
         libres = marc
         orden = [x for x in range(1, dias + 1) if x not in libres]
@@ -328,10 +330,10 @@ def almanaque(w, g, e, d):
             c.sonido(t, 'aviso', 0.5)
     m = w.prota(g, s * 1.10, -0.55, -s * 22, 1.6)
     m.pose(a.t0 - 0.2, 'firme')
-    if modo == 'marca' and d.get('animo') is None:
+    if modo == 'marca' and d.get('animo') is None and len(marc) <= 4:
         m.pose(a.m - 0.05, 'senala-izq' if s > 0 else 'senala-der', cy=s * 24).boca_en(a.m, 'sonrisa')
     else:
-        actua(m, a.f if modo == 'llena' else a.m + 0.2, d.get('animo') or 'feliz')
+        actua(m, a.f if modo == 'llena' or len(marc) > 4 else a.m + 0.2, d.get('animo') or 'feliz')
     m.hornear()
     return k.alto + 0.10
 

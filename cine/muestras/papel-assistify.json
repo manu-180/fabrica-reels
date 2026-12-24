@@ -9,7 +9,7 @@
  },
  "personas": [
   {
-   "quien": "anime/chaleco",
+   "quien": "anime/buzo",
    "giro": 8,
    "hace": [
     [
@@ -57,7 +57,7 @@
     "d": [
      "m_cell_phone_textmessage",
      1.6,
-     0.3
+     0.12
     ]
    },
    "muestra": [
@@ -112,10 +112,7 @@
      "alto": 0.04
     }
    },
-   "habla": true,
-   "tintes": {
-    "ACCESSORYNECK": "acento"
-   }
+   "habla": true
   }
  ],
  "planos": [
@@ -160,46 +157,46 @@
   "frases": [
    [
     0,
-    0.894,
-    0.5
+    1.0,
+    0.45
    ],
    [
-    1.01,
-    2.647,
-    2.4
+    1.12,
+    2.74,
+    2.35
    ]
   ]
  },
  "palabras": [
   {
    "texto": "El",
-   "inicio_s": 2.4,
-   "fin_s": 2.528
+   "inicio_s": 2.426,
+   "fin_s": 2.577
   },
   {
    "texto": "lugar",
-   "inicio_s": 2.551,
-   "fin_s": 2.795
+   "inicio_s": 2.612,
+   "fin_s": 2.867
   },
   {
    "texto": "ya",
-   "inicio_s": 2.864,
-   "fin_s": 2.934
+   "inicio_s": 2.925,
+   "fin_s": 2.983
   },
   {
    "texto": "se",
-   "inicio_s": 2.981,
-   "fin_s": 3.039
+   "inicio_s": 3.03,
+   "fin_s": 3.088
   },
   {
    "texto": "ocupó",
-   "inicio_s": 3.062,
-   "fin_s": 3.34
+   "inicio_s": 3.111,
+   "fin_s": 3.366
   },
   {
    "texto": "solo.",
-   "inicio_s": 3.399,
-   "fin_s": 4.037
+   "inicio_s": 3.413,
+   "fin_s": 3.97
   }
  ],
  "efectos": [

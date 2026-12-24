@@ -35,6 +35,7 @@ class Mundo(Escenario):
 
     def vestir(self, p, a):
         Q.realista(p, self.ctx, sss=0.0)
+        p.abre_ojos()
 
     def acabado(self, q, k, t):
         h, w = q['alfa'].shape
