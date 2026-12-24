@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-24T15:45:01.932Z",
+  "actualizado": "2026-12-24T15:45:03.502Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7878,6 +7878,24 @@
           }
         }
       ]
+    },
+    "2026-12-25-158-chat-primo-plazo-fijo": {
+      "id": "2026-12-25-158-chat-primo-plazo-fijo",
+      "clave": "158-chat-primo-plazo-fijo",
+      "idea": "plazo-fijo-tem-no-es-dividido-12",
+      "tema": "plazo-fijo",
+      "fecha": "2026-12-25",
+      "titulo": "La tasa mensual del plazo fijo",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
