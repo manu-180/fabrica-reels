@@ -123,7 +123,7 @@ def celular(w, g, e, d):
     entra(w, t.raiz, a.t0 - 0.12, 'abajo', 2.6, 1.7, 0.66)
     for i, (q, dur) in enumerate(cortes):
         w.pasar(t.p['pantalla'], i + 1, q, dur)
-        c.sonido(q + 0.05, 'pop' if cual in ('chat', 'avisos') else 'toque' if dur == 0 else 'desliza', 0.5)
+        c.sonido(q + 0.05, 'pop' if cual in ('chat', 'avisos') else 'tic' if dur == 0 else 'desliza', 0.5)
     if cual in ('avisos', 'chat'):
         ts = [q for q, _ in cortes]
         def tiembla(q):

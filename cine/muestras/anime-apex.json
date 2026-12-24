@@ -74,6 +74,7 @@
     "d": [
      "m_cell_phone_textmessage",
      1.6,
+     0.02,
      0.12
     ]
    },
@@ -99,7 +100,7 @@
      ]
     ],
     "agarre": {
-     "alto": 0.04
+     "alto": 0.032
     }
    },
    "habla": true

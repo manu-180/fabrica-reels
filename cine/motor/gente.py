@@ -166,9 +166,10 @@ class Persona:
         self.manos.append((lado, f if callable(f) else (lambda t, p=f: p), t0, t1, dur, giro))
         return self
 
-    def cierra(self, lado, clip, seg, cuanto=1.0):
-        """Los dedos de esa mano quedan como en el segundo `seg` de `clip`, haga lo que haga el resto del cuerpo."""
-        self.punos[lado] = (Movimiento(clip), seg, cuanto)
+    def cierra(self, lado, clip, seg, cuanto=1.0, pulgar=None):
+        """Los dedos de esa mano quedan como en el segundo `seg` de `clip`, haga lo que haga el resto del cuerpo. En manos
+        chicas los cuatro dedos cerrados atraviesan el teléfono: van casi derechos, y el que abraza el borde es el pulgar."""
+        self.punos[lado] = (Movimiento(clip), seg, cuanto, cuanto if pulgar is None else pulgar)
         return self
 
     def muestra(self, t0, t1, punto, camara, lado='d', dur=0.42, ladeo=0.0):
@@ -248,12 +249,12 @@ class Persona:
             D = qmez(D, q, np.repeat(k[:, None], q.shape[1], 1))
             p = p * (1 - k[:, None]) + pos * k[:, None]
         col = {x: i for i, x in enumerate(nom)}
-        for lado, (m, seg, cuanto) in self.punos.items():
+        for lado, (m, seg, cuanto, pulgar) in self.punos.items():
             q = m.en(np.array([seg]))[0][0]
             palma = qi(q[m.nombres[f'mano_{lado}']])
             for k in nom:
                 if k[0] == 'd' and k[-1] == lado and k[1].isdigit():
-                    D[:, col[k]] = qm(D[:, col[f'mano_{lado}']], qmez(np.array([1.0, 0, 0, 0]), qm(palma, q[m.nombres[k]]), cuanto))
+                    D[:, col[k]] = qm(D[:, col[f'mano_{lado}']], qmez(np.array([1.0, 0, 0, 0]), qm(palma, q[m.nombres[k]]), pulgar if k[1] == '0' else cuanto))
         # Un gesto capturado con otro cuerpo se corrige con la diferencia de pose de descanso entre los dos.
         A = {}
         for k, b in self.huesos.items():

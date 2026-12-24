@@ -10,26 +10,6 @@
   ]
  },
  {
-  "id": "comic-apex",
-  "escena": "muestras/comic-apex",
-  "tramos": 3,
-  "fotos": [
-   38,
-   106,
-   146
-  ]
- },
- {
-  "id": "figura-assistify",
-  "escena": "muestras/figura-assistify",
-  "tramos": 9,
-  "fotos": [
-   32,
-   96,
-   136
-  ]
- },
- {
   "id": "papel-assistify",
   "escena": "muestras/papel-assistify",
   "tramos": 3,
@@ -37,46 +17,6 @@
    32,
    94,
    132
-  ]
- },
- {
-  "id": "pixel-calcular",
-  "escena": "muestras/pixel-calcular",
-  "tramos": 1,
-  "fotos": [
-   78,
-   160,
-   192
-  ]
- },
- {
-  "id": "plastilina-assistify",
-  "escena": "muestras/plastilina-assistify",
-  "tramos": 8,
-  "fotos": [
-   42,
-   112,
-   152
-  ]
- },
- {
-  "id": "realista-apex",
-  "escena": "muestras/realista-apex",
-  "tramos": 5,
-  "fotos": [
-   36,
-   100,
-   138
-  ]
- },
- {
-  "id": "vinilo-apex",
-  "escena": "muestras/vinilo-apex",
-  "tramos": 8,
-  "fotos": [
-   44,
-   116,
-   158
   ]
  }
 ]
