@@ -2,7 +2,7 @@
  {
   "id": "anime-apex",
   "escena": "muestras/anime-apex",
-  "tramos": 5,
+  "tramos": 6,
   "fotos": [
    32,
    90,
@@ -12,7 +12,7 @@
  {
   "id": "papel-assistify",
   "escena": "muestras/papel-assistify",
-  "tramos": 3,
+  "tramos": 4,
   "fotos": [
    32,
    94,
