@@ -36,7 +36,7 @@ class Mundo(Escenario):
         lab[..., 1:] *= 1.25
         a = np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2BGR), 0, 1)
         self.escenografia = A.a_paleta(a, A.paleta_de(a, 22), 7.0)[0] * d.get('brillo', 0.86)
-        self.acento = A.bgr(self.ac)
+        self.acento = A.bgr(C.legible(self.ac, (0.03, 0.02, 0.05), 7.0))
 
     def titular(self, e):
         self.ctx.medidas.append({'t': round(e['t0'] + 0.9, 2), 'que': e['texto'], 'uv': [0.06, 0.12, 0.94, 0.34]})
@@ -127,7 +127,7 @@ class Mundo(Escenario):
         r, al = A.letras_pixel(e['texto'], PRESS, tam, W - 18, cla, osc, osc, 1.30)
         if e.get('destacar'):
             r2, al2 = A.letras_pixel(e['texto'], PRESS, tam, W - 18, self.acento, osc, osc, 1.30)
-            m = self.palabra(e['texto'], e['destacar'], tam)
+            m = A.palabra_pixel(e['texto'], e['destacar'], PRESS, tam, W - 18, 1.30)
             r[:, :] = np.where(m[..., None] > 0, r2, r)
         baja = 0 if e['i'] == 0 or x > 0.22 else int(round((1 - x / 0.22) ** 2 * -26))
         A.estampar(a, r, al, (W - al.shape[1]) // 2, 42 + baja)
@@ -139,29 +139,6 @@ class Mundo(Escenario):
             if hasta > len(e['dice']) and int(t * 3) % 2 == 0:
                 for j in range(4):
                     a[264 + j, W - 22 + j:W - 15 - j] = cla
-
-    def palabra(self, txt, cual, tam):
-        """La máscara de los renglones donde cae la palabra fuerte."""
-        from PIL import ImageFont
-        f = ImageFont.truetype(PRESS, tam)
-        ancho = W - 18
-        filas, fila = [], ''
-        for p in txt.split():
-            x = (fila + ' ' + p).strip()
-            if f.getlength(x) > ancho and fila:
-                filas.append(fila)
-                fila = p
-            else:
-                fila = x
-        filas.append(fila)
-        pa = int(round(tam * 1.30))
-        m = np.zeros((pa * len(filas) + 6, ancho + 4), np.float32)
-        for i, l in enumerate(filas):
-            j = l.lower().find(cual.lower())
-            if j >= 0:
-                x0 = 2 + int((ancho - f.getlength(l)) / 2) + int(f.getlength(l[:j]))
-                m[i * pa:i * pa + pa + 2, max(0, x0 - 1):x0 + int(f.getlength(l[j:j + len(cual)])) + 1] = 1
-        return m
 
     CORAZON = ['.XX.XX.', 'XOXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..', '...X...']
 

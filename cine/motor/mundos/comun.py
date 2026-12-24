@@ -82,7 +82,7 @@ class Base:
             q = q @ Quaternion((0, 0, 1), math.radians(pose['giro']))
         p = q.inverted() @ (Vector(punto) - a)
         alto = -p.z * 36.0 / pose['lente']
-        return 0.5 + p.x / (alto * self.ctx.ancho / self.ctx.alto), 0.5 - p.y / alto
+        return float(0.5 + p.x / (alto * self.ctx.ancho / self.ctx.alto)), float(0.5 - p.y / alto)
 
     ARRIBA, LADO = 0.115, 0.058
 

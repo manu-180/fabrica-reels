@@ -1,0 +1,84 @@
+{
+ "clave": "cara-chaleco",
+ "mundo": "anime",
+ "marca": "apex-stack",
+ "paleta": "crema",
+ "duracion": 6.0,
+ "ambiente": {
+  "fondo": "dib-esquina",
+  "agranda": 0.6
+ },
+ "personas": [
+  {
+   "quien": "anime/chaleco",
+   "giro": 8,
+   "hace": [
+    [
+     0,
+     "m_idle_breathe_01",
+     0.4
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     "camara",
+     1.0,
+     0.1
+    ]
+   ],
+   "caras": [
+    [
+     -1,
+     "neutra",
+     1,
+     0.05
+    ],
+    [
+     1,
+     "sonrisa",
+     1,
+     0.05
+    ],
+    [
+     2,
+     "alegria",
+     1,
+     0.05
+    ],
+    [
+     3,
+     "sorpresa",
+     1,
+     0.05
+    ],
+    [
+     4,
+     "preocupa",
+     1,
+     0.05
+    ]
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 0.62,
+   "vuelta": 6,
+   "aire": 0.2
+  },
+  {
+   "t": 6,
+   "alto": 0.62,
+   "vuelta": -6,
+   "aire": 0.2
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 6
+  }
+ ]
+}

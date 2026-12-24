@@ -1,0 +1,93 @@
+{
+ "clave": "bloques-calcular",
+ "mundo": "bloques",
+ "marca": "calcular-ar",
+ "paleta": "menta",
+ "duracion": 7.0,
+ "ambiente": {
+  "lado": 1,
+  "lugar": "playa"
+ },
+ "personas": [
+  {
+   "quien": "realista/barba",
+   "giro": 8,
+   "piel": "#C98A5E",
+   "pelo": "#3A2618",
+   "barba": true,
+   "hace": [
+    [
+     0,
+     "m_gestic_shrug_01",
+     0.2
+    ],
+    [
+     3.4,
+     "m_cheer_03",
+     0.4,
+     1.0,
+     0.3
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     "camara",
+     0.8,
+     0.1
+    ]
+   ],
+   "caras": [
+    [
+     -1,
+     "preocupa",
+     1,
+     0
+    ],
+    [
+     3.4,
+     "alegria",
+     1,
+     0
+    ]
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 2.9,
+   "vuelta": 18,
+   "picado": 5,
+   "aire": 0.38
+  },
+  {
+   "t": 3.3,
+   "alto": 2.5,
+   "vuelta": 8,
+   "picado": 4,
+   "aire": 0.37
+  },
+  {
+   "t": 7.0,
+   "alto": 2.1,
+   "vuelta": -9,
+   "picado": 3,
+   "aire": 0.36
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 3.4,
+   "texto": "¿Tus vacaciones, sobre 30?",
+   "destacar": "30"
+  },
+  {
+   "t0": 3.4,
+   "t1": 7.0,
+   "texto": "No: el día se divide por 25",
+   "destacar": "25"
+  }
+ ]
+}

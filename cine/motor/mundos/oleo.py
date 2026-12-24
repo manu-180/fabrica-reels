@@ -14,10 +14,10 @@ class Mundo(Escenario):
     cada, camara_a_saltos = 2, True
     salida = 'recorte'
     vista = dict(vista='AgX', contraste='AgX - High Contrast', movimiento=0.0, muestras=16, rebotes=2)
-    post = dict(resplandor=0.10, umbral=0.80, vineta=0.26, tonos=((-0.012, 0.004, 0.022), (0.018, 0.006, -0.018)))
+    post = dict(resplandor=0.10, umbral=0.80, vineta=0.34, tonos=((-0.012, 0.004, 0.022), (0.018, 0.006, -0.018)))
     titulo = dict(sombra=0.30)
     LUCES = {
-        'tarde': dict(ambiente=0.40, clave=((-1.7, -1.3, 2.3), 62, (1.0, 0.80, 0.56), 0.9), contra=((1.6, 1.2, 2.0), 70, (0.55, 0.72, 1.0), 0.6)),
+        'tarde': dict(ambiente=0.16, clave=((-1.8, -1.1, 2.3), 74, (1.0, 0.76, 0.48), 0.7), contra=((1.6, 1.2, 2.0), 62, (0.45, 0.68, 1.0), 0.6)),
         'noche': dict(ambiente=0.16, clave=((-1.6, -1.4, 1.9), 34, (1.0, 0.66, 0.36), 0.7), contra=((1.6, 1.2, 2.1), 78, (0.40, 0.62, 1.0), 0.6)),
     }
 
@@ -48,7 +48,7 @@ class Mundo(Escenario):
         a = self.foto2d(d.get('fondo', 'dib-atelier'))
         k = w * 1.9 / a.shape[1]
         a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
-        a = self.viveza(a, 1.15, d.get('hunde', 1.35))
+        a = self.viveza(a, 1.15, d.get('hunde', 2.3))
         return A.pintar(a, 5, d.get('pincel', 1.0) * 1.15, capas=(0.026, 0.015, 0.0085), umbral=(0.0, 0.035, 0.045), ancho=w)
 
     def acabado(self, q, k, t):
@@ -65,5 +65,5 @@ class Mundo(Escenario):
         u, v = self.cara_en(t)
         y, x = np.mgrid[0:h, 0:w].astype(np.float32)
         r = self.ancla(t, 0.0, 1.5)[2] * w * 0.15
-        fino = np.exp(-(((x - u * w) / r) ** 2 + ((y - v * h) / (r * 1.2)) ** 2) * 0.9)
-        return A.pintar(a, k, d.get('pincel', 1.0) * 0.92, tela=f, zona=zona, fino=fino, ancla=(u * w, v * h))
+        fino = 0.55 * np.exp(-(((x - u * w) / r) ** 2 + ((y - v * h) / (r * 1.2)) ** 2) * 0.9)
+        return A.pintar(a, k, d.get('pincel', 1.0) * 1.12, tela=f, zona=zona, fino=fino, ancla=(u * w, v * h))

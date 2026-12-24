@@ -1,4 +1,5 @@
 import math
+import os
 
 import bpy
 
@@ -6,6 +7,7 @@ from .. import color as C
 from .. import formas as F
 from .. import materiales as M
 from .. import pieles as Q
+from ..render import leer
 from ..tiempo import tramo
 from .escenario import Escenario
 
@@ -65,6 +67,48 @@ class Mundo(Escenario):
         c.valor(m.m.node_tree, 'nodes["paso"].outputs[0].default_value', lambda t: math.floor(t * 12) * 3.7)
         c.mover(o, visible=lambda t: t0 <= t < t1)
         return o
+
+    # ---- los ojos por encima del flequillo ----
+    OJOS = 0.88
+
+    def segunda(self, k, dir_):
+        """Un segundo render, sólo de la franja de los ojos y sin el pelo: en el dibujo japonés la mirada nunca se tapa."""
+        c, p = self.ctx, self.gente[0]
+        e, r = c.esc, c.esc.render
+        t = k / c.fps
+        pose = self.f_camara(t)
+        u, v = self.donde(pose, p.punto('cabeza', t, (0, -0.07, 0.075)))
+        m = abs(self.donde(pose, p.punto('cabeza', t, (0, -0.07, 0.175)))[1] - v)
+        if not (-0.1 < u < 1.1 and -0.1 < v < 1.1):
+            return None
+        b = (max(0.0, u - m * 1.9), min(1.0, u + m * 1.9), max(0.0, 1 - v - m * 0.95), min(1.0, 1 - v + m * 0.95))
+        if b[1] - b[0] < 0.02 or b[3] - b[2] < 0.01:
+            return None
+        if not hasattr(self, '_llaves'):
+            ms = {s.material for o in p.mallas for s in o.material_slots if s.material} | {x for o in p.mallas for x in o.data.materials if x}
+            self._llaves = [n for x in ms for n in x.node_tree.nodes if n.name == 'solo_ojos']
+            suyas = set(p.mallas)
+            self._ajenas = [o for o in e.objects if o.type == 'MESH' and o not in suyas]
+        antes = (r.film_transparent, r.image_settings.color_mode, r.filepath, [o.is_holdout for o in self._ajenas])
+        for n in self._llaves:
+            n.outputs[0].default_value = 1.0
+        for o in self._ajenas:
+            o.is_holdout = True
+        r.use_border, r.use_crop_to_border = True, False
+        r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = b
+        r.film_transparent, r.image_settings.color_mode = True, 'RGBA'
+        ruta = os.path.join(dir_, f'_o{k:05d}.png')
+        r.filepath = ruta
+        bpy.ops.render.render(write_still=True)
+        im = leer(ruta)
+        os.remove(ruta)
+        r.use_border = False
+        for n in self._llaves:
+            n.outputs[0].default_value = 0.0
+        for o, x in zip(self._ajenas, antes[3]):
+            o.is_holdout = x
+        r.film_transparent, r.image_settings.color_mode, r.filepath = antes[:3]
+        return im
 
     def vestir(self, p, a):
         t = {k: (self.ac if v == 'acento' else C.lineal(v)) for k, v in a.get('tintes', {}).items()}

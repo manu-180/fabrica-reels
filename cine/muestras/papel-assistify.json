@@ -56,7 +56,8 @@
    "dedos": {
     "d": [
      "f_cell_phone_textmessage",
-     1.6
+     1.6,
+     0.62
     ]
    },
    "muestra": [
@@ -82,13 +83,34 @@
      ],
      [
       "agenda",
-      "Cerámica"
+      [
+       [
+        "16 h",
+        "Julia",
+        "ocupado"
+       ],
+       [
+        "18 h",
+        "Martín",
+        "ocupado"
+       ],
+       [
+        "20 h",
+        "Sofía",
+        "ocupado"
+       ]
+      ],
+      "Jueves",
+      1
      ]
     ],
     "cambia": [
      3.0
     ],
-    "dur": 0
+    "dur": 0,
+    "agarre": {
+     "alto": 0.04
+    }
    }
   }
  ],

@@ -166,9 +166,9 @@ class Persona:
         self.manos.append((lado, f if callable(f) else (lambda t, p=f: p), t0, t1, dur, giro))
         return self
 
-    def cierra(self, lado, clip, seg):
+    def cierra(self, lado, clip, seg, cuanto=1.0):
         """Los dedos de esa mano quedan como en el segundo `seg` de `clip`, haga lo que haga el resto del cuerpo."""
-        self.punos[lado] = (Movimiento(clip), seg)
+        self.punos[lado] = (Movimiento(clip), seg, cuanto)
         return self
 
     def muestra(self, t0, t1, punto, camara, lado='d', dur=0.42, ladeo=0.0):
@@ -248,12 +248,12 @@ class Persona:
             D = qmez(D, q, np.repeat(k[:, None], q.shape[1], 1))
             p = p * (1 - k[:, None]) + pos * k[:, None]
         col = {x: i for i, x in enumerate(nom)}
-        for lado, (m, seg) in self.punos.items():
+        for lado, (m, seg, cuanto) in self.punos.items():
             q = m.en(np.array([seg]))[0][0]
             palma = qi(q[m.nombres[f'mano_{lado}']])
             for k in nom:
                 if k[0] == 'd' and k[-1] == lado and k[1].isdigit():
-                    D[:, col[k]] = qm(D[:, col[f'mano_{lado}']], qm(palma, q[m.nombres[k]]))
+                    D[:, col[k]] = qm(D[:, col[f'mano_{lado}']], qmez(np.array([1.0, 0, 0, 0]), qm(palma, q[m.nombres[k]]), cuanto))
         # Un gesto capturado con otro cuerpo se corrige con la diferencia de pose de descanso entre los dos.
         A = {}
         for k, b in self.huesos.items():
@@ -480,13 +480,14 @@ class Persona:
         'sorpresa': {'AK_03_BrowInnerUp': 0.9, 'AK_04_BrowOuterUpLeft': 0.8, 'AK_05_BrowOuterUpRight': 0.8, 'AK_21_EyeWideLeft': 0.7, 'AK_22_EyeWideRight': 0.7, 'AK_25_JawOpen': 0.25},
         'preocupa': {'AK_03_BrowInnerUp': 0.9, 'AK_30_MouthFrownLeft': 0.55, 'AK_31_MouthFrownRight': 0.55, 'AK_36_MouthPressLeft': 0.3, 'AK_37_MouthPressRight': 0.3},
         'enojo': {'AK_01_BrowDownLeft': 0.85, 'AK_02_BrowDownRight': 0.85, 'AK_19_EyeSquintLeft': 0.4, 'AK_20_EyeSquintRight': 0.4, 'AK_36_MouthPressLeft': 0.5, 'AK_37_MouthPressRight': 0.5},
-        'alegria': {'AK_44_MouthSmileLeft': 1.0, 'AK_45_MouthSmileRight': 1.0, 'AK_07_CheekSquintLeft': 0.8, 'AK_08_CheekSquintRight': 0.8, 'AK_19_EyeSquintLeft': 0.45, 'AK_20_EyeSquintRight': 0.45, 'AK_25_JawOpen': 0.16, 'AK_03_BrowInnerUp': 0.3},
+        'alegria': {'AK_44_MouthSmileLeft': 1.0, 'AK_45_MouthSmileRight': 1.0, 'AK_07_CheekSquintLeft': 0.8, 'AK_08_CheekSquintRight': 0.8, 'AK_19_EyeSquintLeft': 0.45, 'AK_20_EyeSquintRight': 0.45, 'AK_25_JawOpen': 0.12, 'AK_03_BrowInnerUp': 0.3, 'AA_VI_12_I': 0.45},
         'duda': {'AK_04_BrowOuterUpLeft': 0.85, 'AK_02_BrowDownRight': 0.5, 'AK_31_MouthFrownRight': 0.3, 'AK_36_MouthPressLeft': 0.4},
     }
     PARPADO = ('AK_09_EyeBlinkLeft', 'AK_10_EyeBlinkRight')
+    EXPRESION = 1.45
     BOCA = {v: {f'AA_VI_{n}_{v}': k} for v, n, k in (('PP', '01', 0.9), ('FF', '02', 0.8), ('SS', '07', 0.7), ('aa', '10', 0.95), ('E', '11', 0.85), ('I', '12', 0.8), ('O', '13', 0.95), ('U', '14', 0.95))}
 
-    GESTOS_VRM = {'neutra': {}, 'sonrisa': {'Fun': 1.0}, 'alegria': {'Joy': 1.0}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
+    GESTOS_VRM = {'neutra': {}, 'sonrisa': {'Fun': 1.0}, 'alegria': {'Fun': 1.0, 'A': 0.42}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
     BOCA_VRM = {'PP': {}, 'FF': {'I': 0.35}, 'SS': {'I': 0.45}, 'aa': {'A': 0.85}, 'E': {'E': 0.8}, 'I': {'I': 0.8}, 'O': {'O': 0.85}, 'U': {'U': 0.85}}
 
     def _parpadeo(self, t):
@@ -541,7 +542,12 @@ class Persona:
         for o, sk in ks:
             for nombre, v in V.items():
                 if nombre in sk.key_blocks:
-                    self.ctx._curva(sk, f'key_blocks["{nombre}"].value', 0, np.clip(v, 0, 1))
+                    tope = 1.0
+                    if self.grupos is None and nombre.startswith('AK_') and 'Eye' not in nombre:
+                        # Las formas de estos cuerpos son tímidas: a tamaño de celular una sonrisa al cien por cien ni se nota.
+                        tope, v = 2.0, v * self.EXPRESION
+                        sk.key_blocks[nombre].slider_max = tope
+                    self.ctx._curva(sk, f'key_blocks["{nombre}"].value', 0, np.clip(v, 0, tope))
 
     def _mirada_ojos(self, suma):
         y, p = np.degrees(self.ojos[:, 0]) / 30, np.degrees(self.ojos[:, 1]) / 22

@@ -271,6 +271,11 @@ def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
             np.savez_compressed(os.path.join(dir_, f'q{k:05d}.npz'), rot=np.array(ctx._poses[k][1]), **{x: v.astype(np.float16) for x, v in q.items()})
         os.remove(crudo)
         im_ = q['alfa']
+        ojos = m.segunda(k, dir_) if hasattr(m, 'segunda') else None
+        if ojos is not None:
+            z = ojos[..., 3:4] * getattr(m, 'OJOS', 0.9)
+            q['img'] = q['img'] * (1 - z) + ojos[..., :3] * z
+            q['ojos'] = ojos[..., 3] * q['alfa']
         if acabado:
             q['rot'] = ctx._poses[k][1]
             q = al_tamano(q, *((im_.shape[1], im_.shape[0]) if getattr(m, 'acaba_chico', False) else (fw, fh)))

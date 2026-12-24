@@ -107,17 +107,52 @@ def alisar_normales(o, centro, k=0.85):
     me.normals_split_custom_set_from_vertices([tuple(x) for x in v])
 
 
-def contorno(ctx, o, color, grosor=0.0022, mat=None):
-    """Línea de tinta: una cáscara apenas más grande que sólo se ve por atrás del cuerpo."""
+def lado_de_afuera(p, o):
+    """1 en los vértices que llevan contorno. La ropa viene con caras dobles (una para cada lado): si la de adentro también
+    lo lleva, la tinta tapa la manga entera."""
+    me = o.data
+    n = len(me.vertices)
+    co = np.empty(n * 3, np.float32)
+    me.vertices.foreach_get('co', co)
+    co = co.reshape(-1, 3)
+    r = np.round(co, 5)
+    grupos = {}
+    for f in me.polygons:
+        grupos.setdefault(tuple(sorted(tuple(r[i]) for i in f.vertices)), []).append(f)
+    seg = []
+    ad = p.arm.data.bones
+    for a, b in (('cadera', 'col2'), ('col2', 'cabeza'), *((f'{x}_{l}', f'{y}_{l}') for l in 'id' for x, y in (('brazo', 'ante'), ('ante', 'mano'), ('muslo', 'pant'), ('pant', 'pie')))):
+        seg.append((np.array(ad[p.huesos[a]].head_local), np.array(ad[p.huesos[b]].head_local)))
+    vale = np.ones(n, np.float32)
+    afuera = set()
+    for fs in grupos.values():
+        if len(fs) < 2:
+            continue
+        for f in fs:
+            c = np.array(f.center)
+            mejor = min((c - (a + (b - a) * np.clip(np.dot(c - a, b - a) / np.dot(b - a, b - a), 0, 1)) for a, b in seg), key=lambda v: float(v @ v))
+            if float(mejor @ np.array(f.normal)) < 0:
+                vale[list(f.vertices)] = 0
+            else:
+                afuera.update(f.vertices)
+    vale[list(afuera)] = 1
+    return vale
+
+
+def contorno(ctx, o, color, vale, grosor=0.0022, mat=None):
+    """Línea de tinta: una cáscara apenas más grande que sólo se ve por atrás del cuerpo, y sólo donde `vale` es 1."""
     if mat is None:
         m = M.Mat(ctx, 'linea')
         lp = m.n('LightPath')
         ver = m.sube('MULTIPLY', lp.outputs['Is Camera Ray'], m.sube('SUBTRACT', 1.0, m.n('NewGeometry').outputs['Backfacing']))
+        ver = m.sube('MULTIPLY', ver, m.sube('GREATER_THAN', m.n('Attribute', attribute_name='con_linea').outputs['Fac'], 0.5))
         x = m.n('MixShader')
         m.une(ver, x.inputs[0])
         m.une(m.n('BsdfTransparent').outputs[0], x.inputs[1])
         m.une(m.emisor(color, 1.0), x.inputs[2])
-        mat = m.cerrar(x.outputs[0])
+        mat = m.cerrar(solo_ojos(m, x.outputs[0], True))
+    at = o.data.attributes.new('con_linea', 'FLOAT', 'POINT')
+    at.data.foreach_set('value', vale)
     o.data.materials.append(mat)
     s = o.modifiers.new('contorno', 'SOLIDIFY')
     s.thickness = grosor
@@ -126,6 +161,17 @@ def contorno(ctx, o, color, grosor=0.0022, mat=None):
     s.use_rim = False
     s.material_offset = len(o.data.materials) + 5
     return mat, s
+
+
+def solo_ojos(m, r, pasa):
+    """Llave para la segunda pasada: con el valor en 1 el pelo desaparece (`pasa`) y la piel recorta, y quedan sólo los ojos."""
+    k = m.n('Value', 'solo_ojos')
+    k.outputs[0].default_value = 0.0
+    x = m.n('MixShader')
+    m.une(k.outputs[0], x.inputs[0])
+    m.une(r, x.inputs[1])
+    m.une(m.n('BsdfTransparent' if pasa else 'Holdout').outputs[0], x.inputs[2])
+    return x.outputs[0]
 
 
 # Con el sol en 1 y el borde duro, el Toon de Cycles devuelve color * TOON: se divide para que la zona iluminada salga tal cual.
@@ -184,18 +230,18 @@ def anime(p, ctx, tintes=None, linea=(0.035, 0.018, 0.022), sombra=(0.62, 0.56, 
                         r = x.outputs[0]
                 else:
                     r = dibujo(ctx, m, col, som, None, alfa)
+                    r = solo_ojos(m, r, 'HAIR' in nombre.upper())
                 hechos[nombre] = m.cerrar(r)
             o.data.materials[i] = hechos[nombre]
         for f in o.data.polygons:
             f.use_smooth = True
         if cara:
-            # El contorno de la cara va aparte: pestañas y cejas con cáscara se vuelven manchones.
-            g = o.vertex_groups.new(name='con_linea')
-            vale = {v for f in o.data.polygons if 'Face_00_SKIN' in (o.data.materials[f.material_index].name) for v in f.vertices}
-            g.add(list(vale), 1.0, 'REPLACE')
-        tinta, s = contorno(ctx, o, linea, grosor * (0.8 if cara else 1.0), tinta)
-        if cara:
-            s.vertex_group = 'con_linea'
+            # El contorno de la cara va sólo en la piel: pestañas y cejas con cáscara se vuelven manchones.
+            vale = np.zeros(len(o.data.vertices), np.float32)
+            vale[list({v for f in o.data.polygons if 'Face_00_SKIN' in (o.data.materials[f.material_index].name) for v in f.vertices})] = 1
+        else:
+            vale = lado_de_afuera(p, o)
+        tinta, s = contorno(ctx, o, linea, vale, grosor * (0.8 if cara else 1.0), tinta)
     return hechos
 
 

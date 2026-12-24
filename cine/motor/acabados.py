@@ -229,7 +229,8 @@ def temblar(a, k, fuerza, escala):
     """Pulso de mano: corre los bordes apenas y distinto en cada dibujo."""
     h, w = a.shape[:2]
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    return cv2.remap(a, x + (nube(h, w, escala, k * 2 + 1, 2) - 0.5) * 2 * fuerza, y + (nube(h, w, escala, k * 2 + 2, 2) - 0.5) * 2 * fuerza, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    mx, my = (z + (nube(h, w, escala, k * 2 + i, 2) - 0.5) * 2 * fuerza for z, i in ((x, 1), (y, 2)))
+    return cv2.remap(a.astype(np.float32), mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
 # ---- estilos ----
@@ -425,16 +426,21 @@ def imprenta(a, k, corre=1.6, grano=0.035):
     return np.clip(b * np.array([0.955, 0.985, 1.0], np.float32), 0, 1)
 
 
-def manga(a, al, k, lado=None, tinta=0.055):
+def manga(a, al, k, lado=None, tinta=0.055, ojos=None):
     """Blanco, negro y tramas grises. Sale del dibujo animado ya entintado."""
     h, w = al.shape
     lado = lado or w / 150
     l = lum(a)
+    if ojos is not None:
+        # El iris claro se perdería en el papel: los ojos van con más contraste que todo lo demás.
+        l = l * (1 - ojos) + paso(l, 0.42, 0.86) * ojos
     os_ = np.clip(1 - l, 0, 1)
     d = np.select([os_ < 0.20, os_ < 0.40, os_ < 0.60, os_ < 0.80], [0.0, 0.14, 0.34, 0.60], 1.0).astype(np.float32)
     d = borroso(d, 0.9)
     m = tramado(np.clip(d, 0, 0.72), puntos(h, w, lado, 0.785), lado)
     m = np.maximum(m, paso(d, 0.78, 0.95))
+    if ojos is not None:
+        m = m * (1 - ojos) + np.clip(os_ * 1.05, 0, 1) * ojos
     # Líneas finas y pupilas: el negro del dibujo manda sobre la trama.
     m = np.maximum(m, paso(os_, 0.80, 0.90))
     return 1 - m * (1 - tinta), al
@@ -528,10 +534,7 @@ def pincelada(h, w, cx, cy, ancho, alto, k=0, filo=0.35):
     return np.clip(-np.maximum(dx * ancho, dy * alto) * 0.05, 0, 1)
 
 
-def letras_pixel(txt, ruta, tam, ancho_max, color=(1, 1, 1), sombra=None, borde=None, interlinea=1.35, centrado=True, hasta=None):
-    """Texto dibujado sobre la grilla de píxeles, sin suavizar. Devuelve BGR y máscara; `hasta` corta para escribir de a poco."""
-    from PIL import Image, ImageDraw, ImageFont
-    f = ImageFont.truetype(ruta, tam)
+def _renglones(txt, f, ancho_max):
     filas, fila = [], ''
     for p in txt.split():
         x = (fila + ' ' + p).strip()
@@ -540,7 +543,29 @@ def letras_pixel(txt, ruta, tam, ancho_max, color=(1, 1, 1), sombra=None, borde=
             fila = p
         else:
             fila = x
-    filas.append(fila)
+    return filas + [fila]
+
+
+def palabra_pixel(txt, cual, ruta, tam, ancho_max, interlinea=1.35):
+    """La máscara de los renglones donde cae la palabra fuerte, para pintarla de otro color."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(ruta, tam)
+    filas = _renglones(txt, f, ancho_max)
+    pa = int(round(tam * interlinea))
+    m = np.zeros((pa * len(filas) + 6, ancho_max + 4), np.float32)
+    for i, l in enumerate(filas):
+        j = l.lower().find(cual.lower())
+        if j >= 0:
+            x0 = 2 + int((ancho_max - f.getlength(l)) / 2) + int(f.getlength(l[:j]))
+            m[i * pa:i * pa + pa + 2, max(0, x0 - 1):x0 + int(f.getlength(l[j:j + len(cual)])) + 1] = 1
+    return m
+
+
+def letras_pixel(txt, ruta, tam, ancho_max, color=(1, 1, 1), sombra=None, borde=None, interlinea=1.35, centrado=True, hasta=None):
+    """Texto dibujado sobre la grilla de píxeles, sin suavizar. Devuelve BGR y máscara; `hasta` corta para escribir de a poco."""
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(ruta, tam)
+    filas = _renglones(txt, f, ancho_max)
     paso_ = int(round(tam * interlinea))
     im = Image.new('L', (ancho_max + 4, paso_ * len(filas) + 6), 0)
     d = ImageDraw.Draw(im)

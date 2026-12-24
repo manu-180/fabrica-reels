@@ -1,0 +1,95 @@
+{
+ "clave": "retro-apex",
+ "mundo": "retro",
+ "marca": "apex-stack",
+ "paleta": "noche",
+ "duracion": 7.0,
+ "ambiente": {
+  "lado": 1
+ },
+ "personas": [
+  {
+   "quien": "realista/saco",
+   "giro": 8,
+   "hace": [
+    [
+     0,
+     "m_idle_look_around_01",
+     0.4
+    ],
+    [
+     4.4,
+     "m_cheer_01",
+     0.6,
+     1.0,
+     0.2
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     "camara",
+     0.4,
+     0.1
+    ]
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 2.3,
+   "vuelta": 12,
+   "aire": 0.33
+  },
+  {
+   "t": 4.3,
+   "alto": 2.1,
+   "vuelta": 4,
+   "aire": 0.33
+  },
+  {
+   "t": 4.4,
+   "alto": 1.75,
+   "vuelta": -10,
+   "aire": 0.33,
+   "corte": true
+  },
+  {
+   "t": 7.0,
+   "alto": 1.65,
+   "vuelta": -13,
+   "aire": 0.33
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 4.4,
+   "texto": "Tu negocio no tiene página",
+   "destacar": "página",
+   "opciones": [
+    "Pedir la demo gratis",
+    "Seguir sin página"
+   ],
+   "cursor": [
+    [
+     0,
+     1
+    ],
+    [
+     2.4,
+     0
+    ]
+   ],
+   "elige": 3.3
+  },
+  {
+   "t0": 4.4,
+   "t1": 7.0,
+   "texto": "Demo en 24 horas",
+   "destacar": "24",
+   "tam": 30
+  }
+ ]
+}

@@ -65,7 +65,7 @@ class Mundo(Anime):
         else:
             m = A.foco(h, w, u * w, v * h, k, 170, 0.40, 0.74, 0.013)
             f = f * (1 - m[..., None] * 0.95)
-        fig, al = A.manga(q['img'], q['alfa'], k)
+        fig, al = A.manga(q['img'], q['alfa'], k, ojos=q.get('ojos'))
         halo = A.silueta(al, w * 0.0085)
         f = A.mezcla(f, np.ones(3, np.float32) * (0.0 if modo == 'negro' else 1.0), halo * (1.0 if modo != 'negro' else 0.0))
         r = A.mezcla(f, np.repeat(fig[..., None], 3, 2), al)

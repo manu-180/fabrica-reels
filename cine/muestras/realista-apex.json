@@ -60,7 +60,8 @@
    "dedos": {
     "d": [
      "m_cell_phone_textmessage",
-     1.6
+     1.6,
+     0.62
     ]
    },
    "muestra": [
@@ -96,7 +97,10 @@
     "cambia": [
      3.2
     ],
-    "dur": 0
+    "dur": 0,
+    "agarre": {
+     "alto": 0.04
+    }
    }
   }
  ],

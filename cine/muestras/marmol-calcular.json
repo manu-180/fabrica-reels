@@ -1,0 +1,82 @@
+{
+ "clave": "marmol-calcular",
+ "mundo": "marmol",
+ "marca": "calcular-ar",
+ "paleta": "selva",
+ "duracion": 7.4,
+ "ambiente": {
+  "lado": 1,
+  "chapa": "Empleado esperando el aguinaldo",
+  "prende": 0.35
+ },
+ "personas": [
+  {
+   "quien": "realista/saco",
+   "giro": -14,
+   "hace": [
+    [
+     0,
+     "m_gestic_thoughtful_01",
+     1.6,
+     0.12
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     null,
+     0,
+     0.1
+    ],
+    [
+     4.6,
+     "camara",
+     0.7,
+     0.9
+    ]
+   ],
+   "caras": [
+    [
+     -1,
+     "duda",
+     0.6,
+     0.1
+    ]
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 2.15,
+   "vuelta": -22,
+   "aire": 0.29
+  },
+  {
+   "t": 3.5,
+   "alto": 1.75,
+   "vuelta": -8,
+   "aire": 0.3
+  },
+  {
+   "t": 7.4,
+   "alto": 1.25,
+   "vuelta": 12,
+   "aire": 0.31
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 3.6,
+   "texto": "Así esperás el aguinaldo",
+   "destacar": "aguinaldo"
+  },
+  {
+   "t0": 3.6,
+   "t1": 7.4,
+   "texto": "Vence el 18 de diciembre",
+   "destacar": "18"
+  }
+ ]
+}

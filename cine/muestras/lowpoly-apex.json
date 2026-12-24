@@ -1,0 +1,84 @@
+{
+ "clave": "lowpoly-apex",
+ "mundo": "lowpoly",
+ "marca": "apex-stack",
+ "paleta": "crema",
+ "duracion": 7.2,
+ "ambiente": {
+  "lado": 1,
+  "arma": 1.1
+ },
+ "personas": [
+  {
+   "quien": "realista/barba",
+   "giro": 8,
+   "y": -0.15,
+   "x": -0.02,
+   "hace": [
+    [
+     0,
+     "m_gestic_presentation_left_01",
+     0.5
+    ],
+    [
+     3.4,
+     "m_cheer_01",
+     0.5,
+     1.0,
+     0.3
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     "camara",
+     0.6,
+     0.1
+    ]
+   ],
+   "cambia": [
+    [
+     "#A02020",
+     "acento"
+    ]
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 3.3,
+   "vuelta": 24,
+   "picado": 8,
+   "aire": 0.44
+  },
+  {
+   "t": 3.3,
+   "alto": 2.9,
+   "vuelta": 10,
+   "picado": 6,
+   "aire": 0.43
+  },
+  {
+   "t": 7.2,
+   "alto": 2.45,
+   "vuelta": -10,
+   "picado": 4,
+   "aire": 0.42
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 3.4,
+   "texto": "Armamos tu página",
+   "destacar": "página"
+  },
+  {
+   "t0": 3.4,
+   "t1": 7.2,
+   "texto": "En cinco días hábiles",
+   "destacar": "cinco"
+  }
+ ]
+}

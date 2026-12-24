@@ -1,8 +1,44 @@
 [
  {
-  "id": "realista-apex",
-  "escena": "muestras/realista-apex",
-  "args": "--segundos 1.8,5.5 --calidad final",
+  "id": "figura-assistify",
+  "escena": "muestras/figura-assistify",
+  "args": "--segundos 1.5,3.9,6.2 --calidad final",
+  "columnas": 3
+ },
+ {
+  "id": "marmol-calcular",
+  "escena": "muestras/marmol-calcular",
+  "args": "--segundos 1.6,5.4 --calidad final",
+  "columnas": 2
+ },
+ {
+  "id": "lowpoly-apex",
+  "escena": "muestras/lowpoly-apex",
+  "args": "--segundos 0.9,2.4,5.6 --calidad final",
+  "columnas": 3
+ },
+ {
+  "id": "bloques-calcular",
+  "escena": "muestras/bloques-calcular",
+  "args": "--segundos 1.6,5.0 --calidad final",
+  "columnas": 2
+ },
+ {
+  "id": "retro-apex",
+  "escena": "muestras/retro-apex",
+  "args": "--segundos 1.6,3.6,5.8 --calidad final",
+  "columnas": 3
+ },
+ {
+  "id": "lapiz-apex",
+  "escena": "muestras/lapiz-apex",
+  "args": "--segundos 1.6,3.95,6.0 --calidad final",
+  "columnas": 3
+ },
+ {
+  "id": "papel-assistify",
+  "escena": "muestras/papel-assistify",
+  "args": "--segundos 1.6,5.0 --calidad final",
   "columnas": 2
  },
  {
@@ -12,9 +48,21 @@
   "columnas": 2
  },
  {
-  "id": "comic-apex",
-  "escena": "muestras/comic-apex",
-  "args": "--segundos 1.5,4.6 --calidad final --crudos",
+  "id": "manga-calcular",
+  "escena": "muestras/manga-calcular",
+  "args": "--segundos 1.5,4.6 --calidad final",
+  "columnas": 2
+ },
+ {
+  "id": "pixel-calcular",
+  "escena": "muestras/pixel-calcular",
+  "args": "--segundos 1.8,5.5 --calidad final",
+  "columnas": 2
+ },
+ {
+  "id": "oleo-assistify",
+  "escena": "muestras/oleo-assistify",
+  "args": "--segundos 1.6,5.2 --calidad final",
   "columnas": 2
  },
  {
@@ -24,57 +72,27 @@
   "columnas": 3
  },
  {
-  "id": "oleo-assistify",
-  "escena": "muestras/oleo-assistify",
-  "args": "--segundos 1.6,5.2 --calidad final --crudos",
+  "id": "realista-apex",
+  "escena": "muestras/realista-apex",
+  "args": "--segundos 1.8,5.5 --calidad final",
   "columnas": 2
  },
  {
-  "id": "lapiz-apex",
-  "escena": "muestras/lapiz-apex",
-  "args": "--segundos 1.6,3.95,6.0 --calidad final --crudos",
-  "columnas": 3
+  "id": "cara-buzo",
+  "escena": "banco/escenas/cara-buzo",
+  "args": "--segundos 0.6,1.6,2.6,3.6,4.6 --calidad boceto",
+  "columnas": 5
  },
  {
-  "id": "papel-assistify",
-  "escena": "muestras/papel-assistify",
-  "args": "--segundos 1.6,5.0 --calidad final --crudos",
-  "columnas": 2
+  "id": "cara-chaleco",
+  "escena": "banco/escenas/cara-chaleco",
+  "args": "--segundos 0.6,1.6,2.6,3.6,4.6 --calidad boceto",
+  "columnas": 5
  },
  {
-  "id": "pixel-calcular",
-  "escena": "muestras/pixel-calcular",
-  "args": "--segundos 1.8,5.5 --calidad final --crudos",
-  "columnas": 2
- },
- {
-  "id": "manga-calcular",
-  "escena": "muestras/manga-calcular",
-  "args": "--segundos 1.5,4.6 --calidad final --crudos",
-  "columnas": 2
- },
- {
-  "id": "pj-chaleco",
-  "escena": "banco/escenas/pj-chaleco",
-  "args": "--segundos 1.6,4.2 --calidad boceto",
-  "columnas": 2
- },
- {
-  "id": "pj-vita",
-  "escena": "banco/escenas/pj-vita",
-  "args": "--segundos 1.6,4.2 --calidad boceto",
-  "columnas": 2
- },
- {
-  "id": "pj-victoria",
-  "escena": "banco/escenas/pj-victoria",
-  "args": "--segundos 1.6,4.2 --calidad boceto",
-  "columnas": 2
- },
- {
-  "id": "pj-vivi",
-  "escena": "banco/escenas/pj-vivi",
-  "args": "--segundos 1.6,4.2 --calidad boceto",
-  "columnas": 2
+  "id": "cara-docente",
+  "escena": "banco/escenas/cara-docente",
+  "args": "--segundos 0.6,1.6,2.6,3.6,4.6 --calidad final",
+  "columnas": 5
  }
 ]

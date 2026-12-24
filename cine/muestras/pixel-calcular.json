@@ -2,7 +2,7 @@
  "clave": "pixel-calcular",
  "mundo": "pixel",
  "marca": "calcular-ar",
- "paleta": "menta",
+ "paleta": "selva",
  "duracion": 7.6,
  "ambiente": {
   "fondo": "dib-calle",
@@ -53,26 +53,26 @@
  "planos": [
   {
    "t": 0,
-   "alto": 2.05,
+   "alto": 1.85,
    "vuelta": 8,
    "aire": 0.345
   },
   {
    "t": 3.7,
-   "alto": 1.95,
+   "alto": 1.78,
    "vuelta": 5,
    "aire": 0.345
   },
   {
    "t": 3.8,
-   "alto": 2.15,
+   "alto": 2.0,
    "vuelta": -5,
    "corte": true,
    "aire": 0.345
   },
   {
    "t": 7.6,
-   "alto": 2.05,
+   "alto": 1.92,
    "vuelta": -8,
    "aire": 0.345
   }
