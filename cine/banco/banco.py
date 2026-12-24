@@ -97,9 +97,16 @@ for m in MOTORES:
         elif m == 'cpu':
             esc.render.engine = 'CYCLES'; esc.cycles.device = 'CPU'
             esc.cycles.use_denoising = True; esc.cycles.denoiser = 'OPENIMAGEDENOISE'
-            esc.cycles.samples = 32; esc.cycles.use_adaptive_sampling = True; esc.cycles.adaptive_threshold = 0.05
-            esc.cycles.max_bounces = 6
-            correr('cpu-720-32', 720, 1280, (10, 11))
+            esc.cycles.use_adaptive_sampling = True
+            for nombre, w, h, spp, umbral, rebotes, rapido in (
+                ('cpu-720-16-b4', 720, 1280, 16, 0.1, 4, False),
+                ('cpu-720-16-b4-gi', 720, 1280, 16, 0.1, 4, True),
+                ('cpu-1080-12-b4', 1080, 1920, 12, 0.1, 4, False),
+                ('cpu-540-32-b4', 540, 960, 32, 0.05, 4, False),
+            ):
+                esc.cycles.samples = spp; esc.cycles.adaptive_threshold = umbral; esc.cycles.max_bounces = rebotes
+                esc.cycles.use_fast_gi = rapido; esc.cycles.ao_bounces_render = 1
+                correr(nombre, w, h, (10, 11))
         elif m == 'gpu':
             tipo, lista = gpu_cycles(); res['gpus'] = lista
             print('BANCO gpus', tipo, lista, flush=True)

@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { so: macos-15, motores: 'gpu,eevee' }
+          - { so: macos-15, motores: 'eevee' }
+          - { so: macos-14, motores: 'cpu' }
           - { so: ubuntu-24.04, motores: 'cpu' }
-          - { so: ubuntu-24.04-arm, motores: 'cpu' }
     runs-on: ${{ matrix.so }}
     timeout-minutes: 25
     steps:
