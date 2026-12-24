@@ -25,10 +25,13 @@ class Mundo(Escenario):
         s = d.get('lado', 1)
         M.fondo_liso(self.ctx, (0.9, 0.93, 1.0), 0.30)
         self.sol((-1.6 * s, -1.5, 1.8), 3.0, 1.5)
-        o = A.bgr(self.ac)
-        self.hondo = [A.bgr(C.fundir(self.ac, (1.0, 0.93, 0.80), k, 1.05)) for k in (0.92, 0.70, 0.46, 0.22, 0.0)]
-        self.hondo += [A.bgr(C.fundir(self.ac, C.lineal('#101426'), k, 1.1)) for k in (0.30, 0.55, 0.76)]
-        del o
+        # El hueco del medio es lo más oscuro: la figura y el título se despegan solos.
+        noche = C.lineal('#0B1D26')
+        self.hondo = [A.bgr(C.fundir(self.ac, noche, k, 1.05)) for k in (0.80, 0.62, 0.42, 0.20, 0.0)]
+        self.hondo += [A.bgr(C.fundir(self.ac, (1.0, 0.94, 0.83), k, 1.05)) for k in (0.34, 0.62, 0.86)]
+
+    def tintas(self):
+        return [(C.lineal('#FFF9EE'), 1.0), (C.legible(self.ac, C.lineal('#12303A'), 4.5), 1.0)]
 
     def vestir(self, p, a):
         Q.realista(p, self.ctx, sss=0.0)
@@ -45,7 +48,7 @@ class Mundo(Escenario):
             xs.append(im.reshape(-1, 1, 3))
         x = np.concatenate(xs)
         x = x[x.sum(-1)[:, 0] > 0.04]
-        cen = A.paleta_de(x, self.COLORES)
+        cen = self.juntar(A.paleta_de(x, self.COLORES), cv2.cvtColor(x.reshape(-1, 1, 3), cv2.COLOR_BGR2LAB)[:, 0])
         ver = cen.copy()
         ver[:, 0] = 100 * (ver[:, 0] / 100) ** 0.66
         ver[:, 1:] *= 1.40
@@ -56,6 +59,23 @@ class Mundo(Escenario):
             ver[i] = cv2.cvtColor(A.bgr(self.ac if a_ == 'acento' else C.lineal(a_))[None, None].astype(np.float32), cv2.COLOR_BGR2LAB)[0, 0]
         cols = np.clip(cv2.cvtColor(ver[None].astype(np.float32), cv2.COLOR_LAB2BGR)[0], 0, 1)
         return cen, cols
+
+    @staticmethod
+    def juntar(cen, x):
+        """Dos tonos de la misma piel no son dos papeles: se juntan los colores que sólo cambian en la luz."""
+        x = x[:: max(1, len(x) // 20000)]
+        n = np.bincount(((x[:, None] - cen[None]) ** 2).sum(-1).argmin(1), minlength=len(cen)).astype(np.float32) + 1
+        cen = [c for c in cen]
+        n = list(n)
+        while len(cen) > 4:
+            d = [(math.hypot((a[0] - b[0]) * 0.42, a[1] - b[1], a[2] - b[2]), i, j) for i, a in enumerate(cen) for j, b in enumerate(cen) if i < j]
+            m, i, j = min(d)
+            if m > 9.5:
+                break
+            cen[i] = (cen[i] * n[i] + cen[j] * n[j]) / (n[i] + n[j])
+            n[i] += n[j]
+            del cen[j], n[j]
+        return np.array(cen, np.float32)
 
     def fondo(self, t, h, w, fibra):
         y, x = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -84,12 +104,17 @@ class Mundo(Escenario):
         al = q['alfa']
         h, w = al.shape
         e = w / 1080
-        s = A.borroso(A.luz_de(q), 5 * e)
-        c = A.kuwahara(A.srgb(q['color']), max(3, int(6 * e)))
-        lab = cv2.cvtColor(np.clip(c, 0, 1), cv2.COLOR_BGR2LAB)
+        s = A.borroso(A.luz_de(q), 13 * e)
+        # El tejido de la ropa no existe en papel: cada prenda se aplana antes de elegirle la lámina. La cara, menos.
+        cara = np.abs(q['mat'] - 2) < 0.6
+        c0 = np.clip(A.srgb(q['color']), 0, 1)
+        ch = cv2.resize(c0, (w // 4, h // 4), interpolation=cv2.INTER_AREA)
+        ch = A.kuwahara(A.kuwahara(ch, 6), 5)
+        c = np.where(cara[..., None], A.kuwahara(c0, max(3, int(6 * e))), cv2.resize(ch, (w, h), interpolation=cv2.INTER_LINEAR))
+        lab = cv2.cvtColor(np.clip(c, 0, 1).astype(np.float32), cv2.COLOR_BGR2LAB)
         d = ((lab[:, :, None, :] - cen[None, None]) ** 2 * np.array([0.7, 1.5, 1.5], np.float32)).sum(-1)
-        d = cv2.GaussianBlur(d, (0, 0), 5 * e)
-        i = d.argmin(-1)
+        n = np.where(cara[..., None], cv2.GaussianBlur(d, (0, 0), 5 * e), cv2.GaussianBlur(d, (0, 0), 11 * e))
+        i = n.reshape(h, w, -1).argmin(-1)
         cuerpo = A.recortar(al > 0.5, 3.5 * e)
         borde = A.recortar(cv2.dilate((al > 0.5).astype(np.uint8), np.ones((3, 3), np.uint8), iterations=int(7 * e)), 4 * e)
         r = A.pegar(r, borde, (0.93, 0.965, 0.98), fibra, 2.4, 0.46)
@@ -100,7 +125,7 @@ class Mundo(Escenario):
                 continue
             m = A.recortar(((i == j) & (al > 0.5)), 3.0 * e) * cuerpo
             som = A.recortar((s > 0.52) & (i == j) & (al > 0.5), 4.2 * e) * m
-            osc = cols[j] * np.array([0.80, 0.66, 0.72], np.float32)
+            osc = cols[j] * np.array([0.84, 0.78, 0.80], np.float32)
             r = A.pegar(r, m, osc, fibra, 0.55, 0.34)
             r = A.pegar(r, som, cols[j], fibra, 0.42, 0.28)
         # Ojos, cejas y boca: tiritas finas de papel oscuro.

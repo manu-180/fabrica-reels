@@ -191,15 +191,14 @@ class Escenario(Base):
         m.une(m.emisor(color, fuerza), x.inputs[2])
         return m.cerrar(x.outputs[0], niebla=False)
 
-    def cabeza(self, t):
-        """La altura (en el cuadro) de la cabeza más alta que se ve en ese momento."""
-        pose = self.f_camara(t)
-        vs = []
+    def estorbos(self, t):
+        """Lo que el título no puede pisar en ese momento. La coronilla se mide hacia arriba desde el centro de la cabeza:
+        así vale igual mirando al frente que agachado sobre el teléfono."""
+        r = []
         for p in self.gente:
-            u, v = self.donde(pose, p.punto('cabeza', t, (0, 0, p.info['alto'] - p.H[p.huesos['cabeza']][2] + self.SOMBRERO)))
-            if -0.05 < u < 1.05:
-                vs.append(v)
-        return min(vs) if vs else 0.75
+            x, y, z = p.punto('cabeza', t, (0, 0, 0.10))
+            r.append((x, y, z + (p.info['alto'] - p.H[p.huesos['cabeza']][2] - 0.10) * p.k + self.SOMBRERO))
+        return r
 
     TIPO = dict(mayus=False, extr_abs=0.004, bisel=0.0, seg=1, ratio=1.75, aire=0.26, max_lineas=4)
 
@@ -213,26 +212,43 @@ class Escenario(Base):
             q = q @ Quaternion((0, 0, 1), math.radians(pose['giro']))
         D = (Vector(pose['mira']) - a).length + e.get('hondo', self.HONDO)
         alto = D * 36.0 / pose['lente']
-        ancho = alto * c.ancho / c.alto
-        v0, v1 = e.get('caja', (self.ARRIBA, None))
-        if v1 is None:
-            v1 = self.cabeza(t) + e.get('tapa', self.TAPA)
-        w, h = (1 - 2 * self.LADO) * ancho, (v1 - v0) * alto
+        O, ex, ey, n = a + q @ Vector((0, 0, -D)), q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0)), q @ Vector((0, 0, 1))
+
+        def cae(o, r):
+            """Dónde toca el plano del cartel un rayo de la cámara, en metros desde su centro."""
+            p = Vector(o) + Vector(r) * ((O - Vector(o)).dot(n) / Vector(r).dot(n)) - O
+            return p.dot(ex), p.dot(ey)
+        # El cartel está quieto y la cámara no: el hueco tiene que quedar libre durante toda la estación, no sólo al final.
+        xs, ys, pisos = [], [], []
+        for s in np.linspace(0.0 if e['i'] == 0 else e['t0'] + 0.35, e['t1'] - 0.12, 9):
+            ps = self.f_camara(float(s))
+            xs.append((cae(*self.rayo(ps, self.LADO, 0.25))[0], cae(*self.rayo(ps, 1 - self.LADO, 0.25))[0]))
+            ys.append(cae(*self.rayo(ps, 0.5, e.get('caja', (self.ARRIBA, None))[0]))[1])
+            for x in self.estorbos(float(s)):
+                if -0.05 < self.donde(ps, x)[0] < 1.05:
+                    pisos.append(cae(ps['pos'], Vector(x) - Vector(ps['pos']))[1])
+        x0, x1, arriba = max(x for x, _ in xs), min(x for _, x in xs), min(ys)
+        v1 = e.get('caja', (0, None))[1]
+        abajo = (0.5 - v1) * alto if v1 else (max(pisos) if pisos else -0.25 * alto) - e.get('tapa', self.TAPA) * alto
+        w, h = x1 - x0, max(arriba - abajo, 0.07 * alto)
         g = c.vacio('cartel')
         g.rotation_mode = 'QUATERNION'
-        g.location = a + q @ Vector((0, (0.5 - v1) * alto, -D))
+        g.location = O + ex * ((x0 + x1) / 2) + ey * abajo
         g.rotation_quaternion = q @ Quaternion((1, 0, 0), -math.pi / 2)
         ml, mf = self.letras_de(e)
         op = {**self.TIPO, **e.get('tipo', {})}
         for k in ('extr_abs', 'bisel'):
             op[k] = op[k] * alto / 1.4
         b = L.bloque(c, e['texto'], w, h, ml, mf, destacar=e.get('destacar'), padre=g, **op)
-        b.raiz.location = (0, 0, (h - b.alto) * e.get('sube', 0.5))
+        sube = (h - b.alto) * e.get('sube', 0.5)
+        b.raiz.location = (0, 0, sube)
         self.letras_aparte += [l.o for l in b.letras]
         e['bloque'] = b
         self.entrar(b, e)
         c.ventana(g, e['t0'] - 0.3 if e['i'] else -1, e['t1'] + 0.25)
-        c.medidas.append({'t': round(t, 2), 'que': e['texto'], 'uv': [self.LADO, v0, 1 - self.LADO, v1]})
+        cx, ancho = (x0 + x1) / 2, alto * c.ancho / c.alto
+        c.medidas.append({'t': round(t, 2), 'que': e['texto'], 'uv': [round(v, 4) for v in (0.5 + (cx - b.ancho / 2) / ancho, 0.5 - (abajo + sube + b.alto) / alto, 0.5 + (cx + b.ancho / 2) / ancho, 0.5 - (abajo + sube) / alto)],
+                          'letra': round(min(l.tam for l in b.letras) / alto, 4)})
         return b
 
     def entrar(self, b, e):

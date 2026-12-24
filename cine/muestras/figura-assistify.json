@@ -7,7 +7,7 @@
  "ambiente": {
   "lado": 1,
   "pared": "#F2B98F",
-  "nombre": "La profe",
+  "nombre": "La profe de danza",
   "gira": [
    -10,
    8
@@ -20,8 +20,8 @@
    "hace": [
     [
      0,
-     "f_wave_01",
-     0.4
+     "f_gestic_presentation_left_01",
+     0.6
     ],
     [
      3.2,
@@ -58,20 +58,20 @@
  "planos": [
   {
    "t": 0,
-   "alto": 2.35,
+   "alto": 2.78,
    "vuelta": 16,
    "aire": 0.27
   },
   {
    "t": 3.2,
-   "alto": 1.75,
-   "vuelta": 6,
-   "aire": 0.29
+   "alto": 2.05,
+   "vuelta": 7,
+   "aire": 0.28
   },
   {
    "t": 7.0,
-   "alto": 1.35,
-   "vuelta": -10,
+   "alto": 1.45,
+   "vuelta": -9,
    "aire": 0.3
   }
  ],

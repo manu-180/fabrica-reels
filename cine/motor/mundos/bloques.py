@@ -20,7 +20,7 @@ class Mundo(Escenario):
     post = dict(resplandor=0.12, umbral=0.82, vineta=0.12)
     HONDO = 0.9
     AIRE = 0.36
-    SOMBRERO = 0.02
+    SOMBRERO = 0.19
     CUBO = 0.5
     titulo = dict(sombra=0.18)
 
@@ -141,8 +141,8 @@ class Mundo(Escenario):
         for a in range(4):
             r = c.vacio('rama', copa)
             r.rotation_euler = (0, 0, a * math.pi / 2)
-            for i, (d, z) in enumerate(((0.5, 0.12), (1.5, 0.14), (2.5, 0.02), (3.4, -0.34), (3.9, -0.92))):
-                c.objeto('hoja', self.cubo(b * 1.08, b * 1.6 if i < 3 else b, b * 0.8, hoja), None, r, (d * b, 0, z * b * 2))
+            for i, (d, z) in enumerate(((0.5, 0.12), (1.5, 0.12), (2.4, -0.10), (3.1, -0.46), (3.45, -0.84))):
+                c.objeto('hoja', self.cubo(b * 1.08, b * (2.2, 2.0, 1.7, 1.3, 1.0)[i], b * 0.8, hoja), None, r, (d * b, 0, z * b * 2))
         for a, q in ((0.6, 0.0), (2.4, 0.0)):
             c.objeto('coco', self.cubo(0.15, 0.15, 0.15, self.pixeles('coco', self.jaspe('#5B3A22'))), None, copa, (0.17 * math.cos(a), 0.17 * math.sin(a), -0.10))
         f = self.rnd.uniform(0, 6)

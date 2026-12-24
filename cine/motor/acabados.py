@@ -32,7 +32,7 @@ def bgr(c):
 
 
 def azar(k, *extra):
-    return np.random.default_rng([int(k) & 0xffff, *[int(e) for e in extra]])
+    return np.random.default_rng([int(k) & 0xffff, *[abs(int(e)) for e in extra]])
 
 
 def borroso(a, s):

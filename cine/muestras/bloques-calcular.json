@@ -40,7 +40,13 @@
    "caras": [
     [
      -1,
-     "preocupa",
+     "sorpresa",
+     1,
+     0
+    ],
+    [
+     1.4,
+     "sonrisa",
      1,
      0
     ],
@@ -80,13 +86,13 @@
   {
    "t0": 0,
    "t1": 3.4,
-   "texto": "¿Tus vacaciones, sobre 30?",
-   "destacar": "30"
+   "texto": "En vacaciones, el día vale más",
+   "destacar": "vale más"
   },
   {
    "t0": 3.4,
    "t1": 7.0,
-   "texto": "No: el día se divide por 25",
+   "texto": "Sueldo dividido 25, no 30",
    "destacar": "25"
   }
  ]

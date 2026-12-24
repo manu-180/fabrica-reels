@@ -86,9 +86,10 @@ class Mundo(Escenario):
                     uv.data[j].uv = u
                 c.objeto('frente', me, mat, None, (x, y, 0))
         far = self.textura('farol', np.ones((8, 8, 3)) * np.array([0.30, 0.26, 0.22]))
+        # Los faroles de adelante caerían justo atrás del título.
         for i in range(4):
             for lado in (-1, 1):
-                y = 1.4 + i * 3.0
+                y = 8.0 + i * 3.0
                 c.objeto('poste', F.torno([(0.05, 0.0), (0.04, 3.0), (0.0, 3.0)], 5, 1), far, None, (lado * 1.55, y, 0))
                 c.objeto('foco', F.esfera(0.14, 1), M.luz(c, 'foco', (1.0, 0.78, 0.45), 1.0), None, (lado * 1.55, y, 3.08))
 

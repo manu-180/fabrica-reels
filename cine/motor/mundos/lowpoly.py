@@ -111,6 +111,10 @@ class Mundo(Escenario):
         v = r.uniform(0.05, 0.10)
         c.mover(g, loc=lambda t: (x + v * t, y, z))
 
+    def estorbos(self, t):
+        t0 = self.ctx.conf.get('ambiente', {}).get('arma')
+        return super().estorbos(t) + ([(0.0, 0.85, 1.93)] if t0 and t >= t0 else [])
+
     def pagina(self, t0):
         """La página se levanta con bloques que llegan volando y encajan: encabezado, foto, textos y botón."""
         c = self.ctx

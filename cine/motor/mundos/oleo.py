@@ -57,6 +57,9 @@ class Mundo(Escenario):
         if self._cuadro is None:
             self._cuadro = self.telon(w)
         f = self.telon2d(self._cuadro, t, w, h, 6.0, d.get('z', 1.45), d.get('metros', 6.0))
+        # Arriba, donde va el título, el cuadro se apaga como en un claroscuro.
+        s = np.clip(1 - np.arange(h, dtype=np.float32) / (0.46 * h), 0, 1)
+        f = f * (1 - d.get('apaga', 0.62) * (s * s * (3 - 2 * s)))[:, None, None]
         al = q['alfa']
         fig = self.viveza(q['img'], 1.22, 0.92)
         a = A.mezcla(f, fig, al)

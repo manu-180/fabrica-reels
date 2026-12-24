@@ -487,7 +487,9 @@ class Persona:
     EXPRESION = 1.45
     BOCA = {v: {f'AA_VI_{n}_{v}': k} for v, n, k in (('PP', '01', 0.9), ('FF', '02', 0.8), ('SS', '07', 0.7), ('aa', '10', 0.95), ('E', '11', 0.85), ('I', '12', 0.8), ('O', '13', 0.95), ('U', '14', 0.95))}
 
-    GESTOS_VRM = {'neutra': {}, 'sonrisa': {'Fun': 1.0}, 'alegria': {'Fun': 1.0, 'A': 0.42}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
+    GESTOS_VRM = {'neutra': {}, 'sonrisa': {'Fun': 1.0}, 'alegria': {'boca-alegre': 1.0, 'ceja-alegre': 0.9}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
+    # Los gestos armados del modelo cierran los ojos al reírse: para mirar a cámara contento van sólo la boca y las cejas.
+    PIEZAS_VRM = {'boca-alegre': [(26, 1.0)], 'ceja-alegre': [(8, 1.0)]}
     BOCA_VRM = {'PP': {}, 'FF': {'I': 0.35}, 'SS': {'I': 0.45}, 'aa': {'A': 0.85}, 'E': {'E': 0.8}, 'I': {'I': 0.8}, 'O': {'O': 0.85}, 'U': {'U': 0.85}}
 
     def _parpadeo(self, t):
@@ -510,7 +512,7 @@ class Persona:
             if i + 1 < len(orden):
                 t1, d1 = orden[i + 1][0], orden[i + 1][3]
                 sube = sube * np.array([1 - suave(lim((t - t1) / d1)) for t in ts])
-            for k, v in self.GESTOS[g].items():
+            for k, v in ({g: 1.0} if g[0] == '#' else self.GESTOS[g]).items():
                 suma(k, sube * v * f)
         b = np.array([self._parpadeo(t) for t in ts])
         for k in self.PARPADO:
@@ -536,7 +538,7 @@ class Persona:
             sk = next(k for _, k in ks if len(k.key_blocks) > 20)
             G, V = V, {}
             for g, v in G.items():
-                for idx, peso in self.grupos.get(g, []):
+                for idx, peso in self.PIEZAS_VRM.get(g) or ([(int(g[1:]), 1.0)] if g[0] == '#' else self.grupos.get(g, [])):
                     n = sk.key_blocks[idx + 1].name
                     V[n] = V.get(n, 0) + v * peso
         for o, sk in ks:

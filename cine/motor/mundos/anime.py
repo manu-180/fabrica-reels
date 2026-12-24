@@ -97,6 +97,8 @@ class Mundo(Escenario):
         r.use_border, r.use_crop_to_border = True, False
         r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = b
         r.film_transparent, r.image_settings.color_mode = True, 'RGBA'
+        # Son muchos mechones uno atrás del otro: con el tope de siempre, el rayo se corta y el pelo sale negro.
+        saltos, e.cycles.transparent_max_bounces = e.cycles.transparent_max_bounces, 256
         ruta = os.path.join(dir_, f'_o{k:05d}.png')
         r.filepath = ruta
         bpy.ops.render.render(write_still=True)
@@ -108,6 +110,7 @@ class Mundo(Escenario):
         for o, x in zip(self._ajenas, antes[3]):
             o.is_holdout = x
         r.film_transparent, r.image_settings.color_mode, r.filepath = antes[:3]
+        e.cycles.transparent_max_bounces = saltos
         return im
 
     def vestir(self, p, a):

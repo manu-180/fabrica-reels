@@ -6,7 +6,7 @@
  "duracion": 7.4,
  "ambiente": {
   "lado": 1,
-  "chapa": "Empleado esperando el aguinaldo",
+  "chapa": "Derecho irrenunciable",
   "prende": 0.35
  },
  "personas": [
@@ -48,20 +48,20 @@
  "planos": [
   {
    "t": 0,
-   "alto": 2.15,
-   "vuelta": -22,
-   "aire": 0.29
+   "alto": 3.38,
+   "vuelta": -24,
+   "aire": 0.26
   },
   {
    "t": 3.5,
-   "alto": 1.75,
-   "vuelta": -8,
-   "aire": 0.3
+   "alto": 2.35,
+   "vuelta": -9,
+   "aire": 0.28
   },
   {
    "t": 7.4,
-   "alto": 1.25,
-   "vuelta": 12,
+   "alto": 1.45,
+   "vuelta": 11,
    "aire": 0.31
   }
  ],
@@ -69,14 +69,14 @@
   {
    "t0": 0,
    "t1": 3.6,
-   "texto": "Así esperás el aguinaldo",
-   "destacar": "aguinaldo"
+   "texto": "Esto está tallado en piedra",
+   "destacar": "piedra"
   },
   {
    "t0": 3.6,
    "t1": 7.4,
-   "texto": "Vence el 18 de diciembre",
-   "destacar": "18"
+   "texto": "El aguinaldo no se negocia",
+   "destacar": "aguinaldo"
   }
  ]
 }
