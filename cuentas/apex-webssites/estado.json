@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-24T14:51:07.108Z",
+  "actualizado": "2026-12-24T15:37:55.843Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4654,6 +4654,24 @@
           }
         }
       ]
+    },
+    "2026-12-25-027-gimnasio-antes-despues": {
+      "id": "2026-12-25-027-gimnasio-antes-despues",
+      "clave": "027-gimnasio-antes-despues",
+      "idea": null,
+      "tema": "antes-despues",
+      "fecha": "2026-12-25",
+      "titulo": "A gym's website, before and after",
+      "categoria": "negocio",
+      "formato": "antes-despues",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
