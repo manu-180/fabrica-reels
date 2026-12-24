@@ -5,3 +5,4 @@ fonttools==4.69.1
 brotli==1.2.1
 uharfbuzz==0.57.0
 opencv-python-headless==5.1.0.95
+OpenEXR==3.5.5

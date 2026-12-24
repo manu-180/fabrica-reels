@@ -39,8 +39,10 @@ jobs:
       - if: ${{ !matrix.guion }}
         run: |
           mkdir -p "$RUNNER_TEMP/s"
-          PYTHONUNBUFFERED=1 python cine/render.py "cine/banco/escenas/${{ matrix.escena }}.json" "$RUNNER_TEMP/c" ${{ matrix.args }} --hoja "$RUNNER_TEMP/s/${{ matrix.id }}.jpg" --columnas ${{ matrix.columnas || 6 }} | grep -avE 'CUEW|use_nodes' | tee "$RUNNER_TEMP/s/${{ matrix.id }}.txt"
+          PYTHONUNBUFFERED=1 python cine/render.py "cine/${{ matrix.escena }}.json" "$RUNNER_TEMP/c" ${{ matrix.args }} --hoja "$RUNNER_TEMP/s/${{ matrix.id }}.jpg" --columnas ${{ matrix.columnas || 6 }} | grep -avE 'CUEW|use_nodes' | tee "$RUNNER_TEMP/s/${{ matrix.id }}.txt"
           cp "$RUNNER_TEMP/c/informe.json" "$RUNNER_TEMP/s/${{ matrix.id }}.json" || true
+          for f in "$RUNNER_TEMP"/c/q*.npz; do [ -f "$f" ] && cp "$f" "$RUNNER_TEMP/s/${{ matrix.id }}-$(basename "$f")"; done
+          if [ -n "${{ matrix.sueltos }}" ]; then for f in "$RUNNER_TEMP"/c/c*.png; do cp "$f" "$RUNNER_TEMP/s/${{ matrix.id }}-$(basename "$f")"; done; fi
           if [ -n "${{ matrix.video }}" ]; then sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true; ffmpeg -loglevel error -y -framerate ${{ matrix.video }} -pattern_type glob -i "$RUNNER_TEMP/c/*.png" -vf scale=720:-2 -c:v libx264 -crf 17 -pix_fmt yuv420p "$RUNNER_TEMP/s/${{ matrix.id }}.mp4"; fi
       - uses: actions/upload-artifact@v4
         if: always()

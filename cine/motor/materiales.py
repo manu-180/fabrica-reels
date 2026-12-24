@@ -304,7 +304,9 @@ def pantalla(ctx, nombre, rutas, brillo=1.0, reflejo=0.6, encendida=True):
         s = m.cuerpo((0.004, 0.004, 0.005), rug=0.08, espec=reflejo, emis=col, fuerza=brillo, nombre='panel')
     else:
         s = m.cuerpo(col, rug=0.55, espec=0.3, nombre='panel')
-    return m.cerrar(s)
+    mat = m.cerrar(s)
+    mat.pass_index = 9
+    return mat
 
 
 def estampa(ctx, nombre, ruta, rug=0.6, capa=0.0):

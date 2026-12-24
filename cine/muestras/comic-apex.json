@@ -1,0 +1,100 @@
+{
+ "clave": "comic-apex",
+ "mundo": "comic",
+ "marca": "apex-stack",
+ "paleta": "crema",
+ "duracion": 6.8,
+ "ambiente": {
+  "lado": 1,
+  "colores": [
+   "#2FB7C9",
+   "#F2542D"
+  ],
+  "fuerte": "#FFE14A"
+ },
+ "personas": [
+  {
+   "quien": "realista/docente",
+   "giro": 10,
+   "hace": [
+    [
+     0,
+     "f_gestic_shrug_01",
+     0.3
+    ],
+    [
+     3.0,
+     "f_cheer_01",
+     0.5,
+     1.0,
+     0.25
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     "camara",
+     0.8,
+     0.1
+    ]
+   ],
+   "caras": [
+    [
+     -1,
+     "preocupa",
+     0.9,
+     0.1
+    ],
+    [
+     3.0,
+     "alegria",
+     1.0,
+     0.2
+    ]
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 1.55,
+   "z": 1.38,
+   "vuelta": 10
+  },
+  {
+   "t": 3.0,
+   "alto": 1.42,
+   "z": 1.42,
+   "vuelta": 5
+  },
+  {
+   "t": 3.1,
+   "alto": 1.7,
+   "z": 1.5,
+   "vuelta": -9,
+   "giro": 3,
+   "corte": true
+  },
+  {
+   "t": 6.8,
+   "alto": 1.52,
+   "z": 1.52,
+   "vuelta": -12,
+   "giro": 4
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 3.1,
+   "texto": "¿Comisión por cada venta?",
+   "destacar": "Comisión"
+  },
+  {
+   "t0": 3.1,
+   "t1": 6.8,
+   "texto": "En tu tienda, 0 %",
+   "destacar": "0 %"
+  }
+ ]
+}

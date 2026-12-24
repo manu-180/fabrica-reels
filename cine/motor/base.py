@@ -12,6 +12,9 @@ LINEAL, CONSTANTE = 1, 0
 
 
 class Ctx:
+    # Con la cámara al mismo paso que el dibujo, dos cuadros seguidos son idénticos y se renderiza uno solo.
+    camara_a_saltos = False
+
     """La escena en construcción: tiempos, paleta, azar propio del guion, animación y eventos de sonido."""
 
     def __init__(self, conf, fps, ancho=720, alto=1280, cada=1):
@@ -176,7 +179,7 @@ class Ctx:
                 co = np.empty(self.n * 2)
                 co[0::2], co[1::2] = cuadros, v
                 fc.keyframe_points.foreach_set('co', co)
-                fc.keyframe_points.foreach_set('interpolation', [interp] * self.n)
+                fc.keyframe_points.foreach_set('interpolation', interp if isinstance(interp, list) else [interp] * self.n)
                 fc.update()
 
     def sonido(self, t, nombre, vol=1.0, **extra):
@@ -193,7 +196,7 @@ class Ctx:
         """A qué distancia un cuadro de ese ancho y alto entra justo."""
         return max(ancho * self.alto / self.ancho, alto) * lente / 36.0
 
-    def camara(self, f, fstop=None, cerca=0.05, lejos=4000):
+    def camara(self, f, fstop=None, cerca=0.05, lejos=4000, cortes=()):
         """`f(t)` → dict(pos, mira, lente, giro, foco). `giro` en grados; `foco` a una distancia (o a `mira`)."""
         cam = bpy.data.cameras.new('camara')
         o = bpy.data.objects.new('camara', cam)
@@ -203,7 +206,7 @@ class Ctx:
         cam.clip_start, cam.clip_end = cerca, lejos
         pos, rot, lentes, focos = [], [], [], []
         antes = None
-        for t in self.tiempos:
+        for t in (self.de_a if self.camara_a_saltos else self.tiempos):
             p = f(t)
             a, b = Vector(p['pos']), Vector(p['mira'])
             q = (b - a).to_track_quat('-Z', 'Y')
@@ -216,11 +219,14 @@ class Ctx:
             rot.append(tuple(q))
             lentes.append(p.get('lente', 35))
             focos.append(p.get('foco') or (b - a).length)
+        # En un corte el cuadro anterior queda quieto: interpolado, el desenfoque de movimiento barre de un plano al otro.
+        saltos = {int(math.ceil(t * self.fps - 1e-6)) - 1 for t in cortes}
+        modo = [CONSTANTE if k in saltos else LINEAL for k in range(self.n)] if saltos else LINEAL
         for i in range(3):
-            self._curva(o, 'location', i, [v[i] for v in pos], LINEAL)
+            self._curva(o, 'location', i, [v[i] for v in pos], modo)
         for i in range(4):
-            self._curva(o, 'rotation_quaternion', i, [v[i] for v in rot], LINEAL)
-        self._curva(cam, 'lens', 0, lentes, LINEAL)
+            self._curva(o, 'rotation_quaternion', i, [v[i] for v in rot], modo)
+        self._curva(cam, 'lens', 0, lentes, modo)
         if fstop:
             cam.dof.use_dof = True
             cam.dof.aperture_fstop = fstop

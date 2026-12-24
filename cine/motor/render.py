@@ -13,7 +13,7 @@ CALIDADES = {
 }
 
 
-def configurar(ctx, calidad='final', vista='AgX', contraste='AgX - Medium High Contrast', exposicion=0.0, movimiento=0.5, rebotes=4, muestras=None):
+def configurar(ctx, calidad='final', vista='AgX', contraste='AgX - Medium High Contrast', exposicion=0.0, movimiento=0.5, rebotes=4, muestras=None, dibujo=False):
     e, c = ctx.esc, ctx.esc.cycles
     q = CALIDADES[calidad]
     e.render.engine = 'CYCLES'
@@ -35,6 +35,12 @@ def configurar(ctx, calidad='final', vista='AgX', contraste='AgX - Medium High C
     c.transparent_max_bounces = 12
     c.volume_bounces = 0
     c.caustics_reflective = c.caustics_refractive = False
+    if dibujo:
+        # Color plano y sombra dura: no hay ruido que limpiar, sólo bordes que suavizar.
+        c.use_denoising = c.use_adaptive_sampling = False
+        c.samples = max(8, c.samples)
+        c.pixel_filter_type = 'BLACKMAN_HARRIS'
+        c.filter_width = 1.3
     c.sample_clamp_indirect = 6.0
     c.sample_clamp_direct = 0.0
     c.blur_glossy = 0.6
@@ -64,11 +70,27 @@ def configurar(ctx, calidad='final', vista='AgX', contraste='AgX - Medium High C
     e.frame_start, e.frame_end = 0, ctx.n - 1
 
 
-def revelar(ruta, salida, resplandor=0.22, umbral=0.72, vineta=0.22, calidez=0.0):
-    """Lo que hace el lente: resplandor suave de las luces altas y caída de luz en los bordes."""
+def leer(ruta):
     import cv2
     im = cv2.imread(ruta, cv2.IMREAD_UNCHANGED)
-    a = im.astype(np.float32) / (65535.0 if im.dtype == np.uint16 else 255.0)
+    return im.astype(np.float32) / (65535.0 if im.dtype == np.uint16 else 255.0)
+
+
+def guardar(ruta, a):
+    import cv2
+    cv2.imwrite(ruta, (np.clip(a, 0, 1) * 65535 + 0.5).astype(np.uint16), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+
+
+def llevar(a, w, h):
+    import cv2
+    if a.shape[1] == w and a.shape[0] == h:
+        return a
+    return cv2.resize(a, (w, h), interpolation=cv2.INTER_CUBIC if w > a.shape[1] else cv2.INTER_AREA)
+
+
+def revelar(a, resplandor=0.22, umbral=0.72, vineta=0.22, grano=0.0, tonos=None, cuadro=0):
+    """Lo que hace el lente: resplandor suave de las luces altas y caída de luz en los bordes."""
+    import cv2
     h, w = a.shape[:2]
     if resplandor > 0:
         altas = np.clip((a.max(axis=2, keepdims=True) - umbral) / (1 - umbral), 0, 1) * a
@@ -79,9 +101,18 @@ def revelar(ruta, salida, resplandor=0.22, umbral=0.72, vineta=0.22, calidez=0.0
     if vineta > 0:
         y, x = np.mgrid[0:h, 0:w].astype(np.float32)
         r2 = ((x / w - 0.5) / 0.72) ** 2 + ((y / h - 0.5) / 0.72) ** 2
-        a *= (1 - vineta * np.clip(r2, 0, 1.4) ** 1.4)[..., None]
-    a = np.clip(a, 0, 1)
-    cv2.imwrite(salida, (a * 65535 + 0.5).astype(np.uint16), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        a = a * (1 - vineta * np.clip(r2, 0, 1.4) ** 1.4)[..., None]
+    if tonos:
+        # Sombras para un lado y luces para el otro (BGR): es lo que hace que parezca revelado y no capturado.
+        l = a.mean(axis=2, keepdims=True)
+        baja, alta = (np.array(x[::-1], np.float32) for x in tonos)
+        a = a + baja * (1 - l) ** 2 * np.clip(l * 6, 0, 1) + alta * l
+    if grano > 0:
+        r = np.random.default_rng(cuadro)
+        g = cv2.GaussianBlur(r.standard_normal((h, w), np.float32), (0, 0), 0.7 * max(1.0, w / 900)) * 1.9 * max(1.0, w / 900)
+        l = a.mean(axis=2)
+        a = a + (g * grano * (1.15 - l))[..., None]
+    return np.clip(a, 0, 1)
 
 
 def hoja(rutas, salida, columnas=5, ancho=360):
@@ -97,23 +128,164 @@ def hoja(rutas, salida, columnas=5, ancho=360):
     cv2.imwrite(salida, np.vstack(filas), [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
-def cuadros(ctx, lista, dir_, post=None, log=print):
+FINAL = 1080
+
+
+def _formato(ctx, cual):
+    """`capas` guarda por separado luz, color propio, normales y distancia; `foto`, la imagen ya revelada por Blender."""
+    s = ctx.esc.render.image_settings
+    if hasattr(s, 'media_type'):
+        s.media_type = 'MULTI_LAYER_IMAGE' if cual == 'capas' else 'IMAGE'
+    s.file_format = 'OPEN_EXR_MULTILAYER' if cual == 'capas' else 'PNG'
+    s.color_mode = 'RGBA' if cual in ('capas', 'recorte') else 'RGB'
+    s.color_depth = '16'
+    if cual == 'capas':
+        s.exr_codec = 'ZIPS'
+        v = ctx.esc.view_layers[0]
+        v.use_pass_z = v.use_pass_normal = v.use_pass_diffuse_color = v.use_pass_material_index = True
+    else:
+        s.compression = 10
+    ctx.esc.render.film_transparent = cual != 'foto'
+
+
+def leer_capas(ruta):
+    import OpenEXR
+    with OpenEXR.File(ruta, separate_channels=True) as f:
+        ch = {n.split('.', 1)[-1]: np.array(c.pixels, np.float32) for n, c in f.channels().items()}
+    toma = lambda pre, ks: np.dstack([ch[next(n for n in ch if n.startswith(pre) and n.endswith('.' + k))] for k in ks])
+    al = toma('Combined', 'A')[..., 0]
+    d = np.maximum(al, 0.04)[..., None]
+    q = {'alfa': np.clip(al, 0, 1), 'rgb': np.maximum(toma('Combined', 'BGR'), 0) / d}
+    q['color'] = np.maximum(toma(next(p for p in ('Diffuse Color', 'DiffCol') if any(n.startswith(p) for n in ch)), 'BGR'), 0) / d
+    q['normal'] = toma('Normal', 'XYZ')
+    z = next(n for n in ch if n.startswith('Depth') or n.startswith('Z'))
+    q['z'] = np.minimum(ch[z], 200.0)
+    q['mat'] = ch[next(n for n in ch if n.startswith('Material Index') or n.startswith('IndexMA'))]
+    return q
+
+
+def _capa_de_letras(ctx, letras, si):
+    """Prende o apaga la pasada de títulos: sólo las letras, con el resto de la escena como recorte. Sale nítida a 1080
+    y con el color exacto de la marca, que el revelado de cine corre de lugar."""
+    e, c = ctx.esc, ctx.esc.cycles
+    suyas = set(letras)
+    for o in ctx.esc.objects:
+        if o in suyas:
+            o.visible_camera = si
+        elif o.type in ('MESH', 'CURVE'):
+            o.is_holdout = si
+        elif o.type == 'LIGHT':
+            o.hide_render = si
+    if si:
+        ctx._antes = (c.samples, c.use_denoising, c.max_bounces, e.view_settings.view_transform, e.view_settings.look, e.render.resolution_x, e.render.resolution_y, e.view_settings.exposure, e.render.film_transparent)
+        c.samples, c.use_denoising, c.max_bounces = 12, False, 0
+        e.view_settings.look = 'None'
+        e.view_settings.view_transform, e.view_settings.exposure = 'Standard', 0.0
+        k = FINAL / ctx.ancho
+        e.render.resolution_x, e.render.resolution_y = int(round(e.render.resolution_x * k / 2)) * 2, int(round(e.render.resolution_y * k / 2)) * 2
+        _formato(ctx, 'recorte')
+    else:
+        c.samples, c.use_denoising, c.max_bounces, vista, look, x, y, ex, tr = ctx._antes
+        e.view_settings.view_transform = vista
+        e.view_settings.look = look
+        e.view_settings.exposure = ex
+        e.render.resolution_x, e.render.resolution_y = x, y
+        e.render.film_transparent = tr
+
+
+def encimar(a, b, sombra=0.0, borde=None, dura=None):
+    """Título sobre la toma ya revelada. `borde` es tinta alrededor de la letra; `dura`, una sombra maciza hacia un lado."""
+    import cv2
+    h, w = b.shape[:2]
+    al = b[..., 3:4]
+    if sombra > 0:
+        a = a * (1 - sombra * cv2.GaussianBlur(al[..., 0], (0, 0), w * 0.020)[..., None])
+    t = al[..., 0]
+    if borde:
+        r = max(1, int(round(w * borde[1])))
+        t = cv2.dilate(t, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+    if dura:
+        col, dx, dy = dura
+        s, n = t.copy(), max(2, int(w * max(abs(dx), abs(dy)) / 2))
+        for i in range(1, n + 1):
+            m = np.float32([[1, 0, w * dx * i / n], [0, 1, w * dy * i / n]])
+            s = np.maximum(s, cv2.warpAffine(t, m, (w, h)))
+        a = a + (np.array(col[::-1], np.float32) - a) * cv2.GaussianBlur(s, (0, 0), 0.7)[..., None]
+    if borde:
+        a = a + (np.array(borde[0][::-1], np.float32) - a) * cv2.GaussianBlur(t, (0, 0), 0.8)[..., None]
+    return a * (1 - al) + b[..., :3] * al
+
+
+def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
+    """Renderiza la lista, le da el acabado del mundo y le encima los títulos. Un dibujo que dura dos cuadros se hace una vez."""
+    import shutil
     os.makedirs(dir_, exist_ok=True)
     t0 = time.time()
-    hechos = []
-    for k in lista:
+    e = ctx.esc
+    letras = getattr(m, 'letras_aparte', None)
+    salida = getattr(m, 'salida', 'foto')
+    acabado = getattr(m, 'acabado', None)
+    post = dict(m.post or {})
+    grano = post.pop('grano', 0.0) if letras else 0.0
+    titulo = dict(getattr(m, 'titulo', None) or {})
+    if letras:
+        for o in letras:
+            o.visible_camera = o.visible_diffuse = o.visible_glossy = o.visible_shadow = False
+    igual = ctx.cada if getattr(ctx, 'camara_a_saltos', False) else 1
+    fin = lambda k: os.path.join(dir_, f'c{k:05d}.png')
+    base = sorted({k - k % igual for k in lista})
+    _formato(ctx, salida)
+    q_ = e.render.resolution_x / ctx.ancho
+    fw, fh = int(round(FINAL * q_ / 2)) * 2, int(round(FINAL * ctx.alto / ctx.ancho * q_ / 2)) * 2
+    for k in base:
         a = time.time()
-        ctx.esc.frame_set(k)
-        crudo = os.path.join(dir_, f'_c{k:05d}.png')
-        fin = os.path.join(dir_, f'c{k:05d}.png')
-        ctx.esc.render.filepath = crudo
+        e.frame_set(k)
+        crudo = os.path.join(dir_, f'_c{k:05d}.' + ('exr' if salida == 'capas' else 'png'))
+        e.render.filepath = crudo
         bpy.ops.render.render(write_still=True)
-        if post is not None:
-            revelar(crudo, fin, **post)
-            os.remove(crudo)
+        t1 = time.time()
+        if salida == 'capas':
+            q = leer_capas(crudo)
         else:
-            os.replace(crudo, fin)
-        hechos.append(fin)
-        log(f'cuadro {k} de {ctx.n}: {time.time() - a:.1f} s')
-    log(f'{len(lista)} cuadros en {time.time() - t0:.0f} s')
-    return hechos
+            im = leer(crudo)
+            q = {'img': im[..., :3], 'alfa': im[..., 3] if im.shape[2] > 3 else np.ones(im.shape[:2], np.float32)}
+        if crudos:
+            np.savez_compressed(os.path.join(dir_, f'q{k:05d}.npz'), rot=np.array(ctx._poses[k][1]), **{x: v.astype(np.float16) for x, v in q.items()})
+        os.remove(crudo)
+        if acabado:
+            q['rot'] = ctx._poses[k][1]
+            if not getattr(m, 'acaba_chico', False):
+                q = {x: (llevar(v, fw, fh) if isinstance(v, np.ndarray) else v) for x, v in q.items()}
+            im = acabado(q, k // igual, k / ctx.fps)
+        else:
+            im = q['img']
+        if post:
+            im = revelar(im, cuadro=k, **post)
+        guardar(fin(k), im)
+        log(f'cuadro {k} de {ctx.n}: {t1 - a:.1f} s + {time.time() - t1:.1f} s')
+    if letras or grano:
+        if letras:
+            _capa_de_letras(ctx, letras, True)
+        for k in base:
+            a = time.time()
+            im = leer(fin(k))
+            if letras:
+                e.frame_set(k)
+                capa = os.path.join(dir_, f'_l{k:05d}.png')
+                e.render.filepath = capa
+                bpy.ops.render.render(write_still=True)
+                b = leer(capa)
+                os.remove(capa)
+                im = np.clip(llevar(im, b.shape[1], b.shape[0]), 0, 1)
+                im = m.rotular(im, b, k // igual, k / ctx.fps) if hasattr(m, 'rotular') else encimar(im, b, **titulo)
+            if grano:
+                im = revelar(im, 0, 1, 0, grano, None, k)
+            guardar(fin(k), im)
+            log(f'titulo {k}: {time.time() - a:.1f} s')
+        if letras:
+            _capa_de_letras(ctx, letras, False)
+    for k in lista:
+        if k % igual:
+            shutil.copyfile(fin(k - k % igual), fin(k))
+    log(f'{len(lista)} cuadros ({len(base)} distintos) en {time.time() - t0:.0f} s')
+    return [fin(k) for k in lista]

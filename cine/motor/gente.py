@@ -4,7 +4,7 @@ import os
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Quaternion, Vector
+from mathutils import Euler, Matrix, Quaternion, Vector
 
 from .tiempo import lim, suave
 
@@ -114,7 +114,7 @@ class Persona:
         self.dir = os.path.join(AQUI, carpeta)
         self.info = json.load(open(os.path.join(self.dir, 'persona.json'), encoding='utf8'))
         with bpy.data.libraries.load(os.path.join(self.dir, 'persona.blend')) as (a, b):
-            b.objects = list(a.objects)
+            b.objects = [n for n in a.objects if n != 'Icosphere']
         self.raiz = self.ctx.vacio(nombre, padre)
         self.arm = next(o for o in b.objects if o.type == 'ARMATURE')
         self.mallas = [o for o in b.objects if o.type == 'MESH']
@@ -127,11 +127,14 @@ class Persona:
                     m.object = self.arm
         self.k = (alto / self.info['alto']) if alto else 1.0
         self.raiz.scale = (self.k,) * 3
-        self.clips, self.miradas, self.gestos, self.boca, self.manos = [], [], [], [], []
+        self.clips, self.miradas, self.gestos, self.boca, self.manos, self.punos, self.agarres = [], [], [], [], [], {}, {}
         self.pasos = []
         self.lugar = (0.0, 0.0, 0.0, 0.0)
         self.fase = self.ctx.rnd.uniform(0, 9)
         self.huesos = self.info['huesos']
+        self.grupos = self.info.get('gestos')
+        if self.grupos is not None:
+            self.GESTOS, self.BOCA, self.PARPADO = self.GESTOS_VRM, self.BOCA_VRM, ('Blink',)
 
     # ---- órdenes ----
     def en(self, x=0.0, y=0.0, giro=0.0, z=0.0):
@@ -162,6 +165,30 @@ class Persona:
         """Lleva la mano ('i' o 'd') a un punto del mundo `f(t)` entre t0 y t1."""
         self.manos.append((lado, f if callable(f) else (lambda t, p=f: p), t0, t1, dur, giro))
         return self
+
+    def cierra(self, lado, clip, seg):
+        """Los dedos de esa mano quedan como en el segundo `seg` de `clip`, haga lo que haga el resto del cuerpo."""
+        self.punos[lado] = (Movimiento(clip), seg)
+        return self
+
+    def muestra(self, t0, t1, punto, camara, lado='d', dur=0.42, ladeo=0.0):
+        """Le enseña a la cámara lo que sostiene: lleva el objeto a `punto` y lo pone de frente. Va después de `sostiene`."""
+        qp, corre = self.agarres[lado]
+        g = math.radians(self.lugar[3])
+        f = punto if callable(punto) else (lambda t: punto)
+
+        def frente(t):
+            y = (Vector(f(t)) - Vector(camara(t))).normalized()
+            z = (Vector((0, 0, 1)) - y * y.z).normalized()
+            z = Quaternion(y, math.radians(ladeo)) @ z
+            return Matrix((y.cross(z), y, z)).transposed().to_quaternion() @ qp.inverted()
+
+        def donde(t):
+            return tuple(Vector(f(t)) - frente(t) @ corre * self.k)
+
+        def giro(t):
+            return np.array(tuple(Quaternion((0, 0, 1), -g) @ frente(t)))
+        return self.mano(lado, donde, t0, t1, dur, giro)
 
     # ---- esqueleto ----
     def _reposo(self):
@@ -201,7 +228,8 @@ class Persona:
             X[b] = base.get(b) if b in base else (np.broadcast_to(self.H[b], (len(W[b]), 3)) if p is None else X[p] + qv(W[p], qv(qi(self.R[p]), self.H[b] - self.H[p])))
         return X
 
-    def hornear(self):
+    def resolver(self):
+        """Giros en el mundo y posición de cada hueso, sin escribir nada en la escena."""
         self._reposo()
         c = self.ctx
         ts = np.array(c.de_a)
@@ -220,6 +248,12 @@ class Persona:
             D = qmez(D, q, np.repeat(k[:, None], q.shape[1], 1))
             p = p * (1 - k[:, None]) + pos * k[:, None]
         col = {x: i for i, x in enumerate(nom)}
+        for lado, (m, seg) in self.punos.items():
+            q = m.en(np.array([seg]))[0][0]
+            palma = qi(q[m.nombres[f'mano_{lado}']])
+            for k in nom:
+                if k[0] == 'd' and k[-1] == lado and k[1].isdigit():
+                    D[:, col[k]] = qm(D[:, col[f'mano_{lado}']], qm(palma, q[m.nombres[k]]))
         # Un gesto capturado con otro cuerpo se corrige con la diferencia de pose de descanso entre los dos.
         A = {}
         for k, b in self.huesos.items():
@@ -242,9 +276,17 @@ class Persona:
         self._mirar(W, base, ts)
         for m in self.manos:
             self._alcanzar(W, base, ts, *m)
+        self._girar_ojos(W)
         self._colgar(W, base, ts)
         X = self._cinematica(W, base)
         self.W, self.X = W, X
+        return ts, W, X, base
+
+    def hornear(self):
+        c = self.ctx
+        ts, W, X, base = self.resolver()
+        n = len(ts)
+        cad = self.huesos['cadera']
         ad = self.arm
         for b in self.orden:
             pa = self.P[b]
@@ -312,6 +354,18 @@ class Persona:
             g = qm(np.concatenate([np.cos(-cp * r / 2)[:, None], np.sin(-cp * r / 2)[:, None] * -lado], -1), qeje((0, 0, 1), cy * r))
             W[b] = qm(g, W[b])
         self._arrastrar(W, cab)
+
+    def _girar_ojos(self, W):
+        """En los modelos con hueso de ojo la mirada fina va ahí; los realistas la llevan en las formas de la cara."""
+        cab = self.huesos['cabeza']
+        for b in self.info.get('ojos') or []:
+            if not b:
+                continue
+            giro = qm(W[cab], np.broadcast_to(qi(self.R[cab]), W[cab].shape))
+            y = np.clip(self.ojos[:, 0], -0.22, 0.22)
+            p = np.clip(self.ojos[:, 1], -0.14, 0.14)
+            loc = qm(qeje((0, 0, 1), y), qeje((1, 0, 0), -p))
+            W[b] = qm(qm(giro, loc), qm(qi(giro), W[b]))
 
     def _arrastrar(self, W, desde):
         """Los huesos sueltos que cuelgan de `desde` (pelo, mandíbula) lo siguen."""
@@ -426,10 +480,14 @@ class Persona:
         'sorpresa': {'AK_03_BrowInnerUp': 0.9, 'AK_04_BrowOuterUpLeft': 0.8, 'AK_05_BrowOuterUpRight': 0.8, 'AK_21_EyeWideLeft': 0.7, 'AK_22_EyeWideRight': 0.7, 'AK_25_JawOpen': 0.25},
         'preocupa': {'AK_03_BrowInnerUp': 0.9, 'AK_30_MouthFrownLeft': 0.55, 'AK_31_MouthFrownRight': 0.55, 'AK_36_MouthPressLeft': 0.3, 'AK_37_MouthPressRight': 0.3},
         'enojo': {'AK_01_BrowDownLeft': 0.85, 'AK_02_BrowDownRight': 0.85, 'AK_19_EyeSquintLeft': 0.4, 'AK_20_EyeSquintRight': 0.4, 'AK_36_MouthPressLeft': 0.5, 'AK_37_MouthPressRight': 0.5},
+        'alegria': {'AK_44_MouthSmileLeft': 1.0, 'AK_45_MouthSmileRight': 1.0, 'AK_07_CheekSquintLeft': 0.8, 'AK_08_CheekSquintRight': 0.8, 'AK_19_EyeSquintLeft': 0.45, 'AK_20_EyeSquintRight': 0.45, 'AK_25_JawOpen': 0.16, 'AK_03_BrowInnerUp': 0.3},
         'duda': {'AK_04_BrowOuterUpLeft': 0.85, 'AK_02_BrowDownRight': 0.5, 'AK_31_MouthFrownRight': 0.3, 'AK_36_MouthPressLeft': 0.4},
     }
     PARPADO = ('AK_09_EyeBlinkLeft', 'AK_10_EyeBlinkRight')
     BOCA = {v: {f'AA_VI_{n}_{v}': k} for v, n, k in (('PP', '01', 0.9), ('FF', '02', 0.8), ('SS', '07', 0.7), ('aa', '10', 0.95), ('E', '11', 0.85), ('I', '12', 0.8), ('O', '13', 0.95), ('U', '14', 0.95))}
+
+    GESTOS_VRM = {'neutra': {}, 'sonrisa': {'Fun': 1.0}, 'alegria': {'Joy': 1.0}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
+    BOCA_VRM = {'PP': {}, 'FF': {'I': 0.35}, 'SS': {'I': 0.45}, 'aa': {'A': 0.85}, 'E': {'E': 0.8}, 'I': {'I': 0.8}, 'O': {'O': 0.85}, 'U': {'U': 0.85}}
 
     def _parpadeo(self, t):
         r = 0.0
@@ -469,7 +527,17 @@ class Persona:
                     formas[s] = np.maximum(formas.get(s, 0), k * p)
             for s, k in formas.items():
                 suma(s, k)
-        self._mirada_ojos(suma)
+        if self.grupos is None:
+            self._mirada_ojos(suma)
+        else:
+            # Un ojo que sonríe ya está casi cerrado: el parpadeo encima lo hunde en la cara.
+            V['Blink'] = V['Blink'] * (1 - np.clip(V.get('Joy', 0), 0, 1))
+            sk = next(k for _, k in ks if len(k.key_blocks) > 20)
+            G, V = V, {}
+            for g, v in G.items():
+                for idx, peso in self.grupos.get(g, []):
+                    n = sk.key_blocks[idx + 1].name
+                    V[n] = V.get(n, 0) + v * peso
         for o, sk in ks:
             for nombre, v in V.items():
                 if nombre in sk.key_blocks:
@@ -480,16 +548,49 @@ class Persona:
         for k, v in (('AK_15_EyeLookOutLeft', y), ('AK_14_EyeLookInRight', y), ('AK_13_EyeLookInLeft', -y), ('AK_16_EyeLookOutRight', -y), ('AK_17_EyeLookUpLeft', p), ('AK_18_EyeLookUpRight', p), ('AK_11_EyeLookDownLeft', -p), ('AK_12_EyeLookDownRight', -p)):
             suma(k, np.clip(v, 0, 1))
 
-    # ---- objetos en la mano ----
-    def lleva(self, obj, lado='d', loc=(0, 0, 0), rot=(0, 0, 0), hueso='mano'):
-        """Cuelga un objeto de un hueso, en las coordenadas del mundo que tiene el hueso en la pose de descanso."""
-        b = self.huesos[f'{hueso}_{lado}' if hueso == 'mano' else hueso]
+    # ---- objetos encima ----
+    def lleva(self, obj, hueso, loc=(0, 0, 0), rot=(0, 0, 0)):
+        """Cuelga un objeto de un hueso; `loc` y `rot` son los que tendría con el cuerpo en reposo, en metros del cuerpo."""
+        b = self.arm.data.bones[self.huesos.get(hueso, hueso)]
+        m = Euler(rot).to_matrix().to_4x4()
+        m.translation = Vector(loc)
         obj.parent = self.arm
         obj.parent_type = 'BONE'
-        obj.parent_bone = b
-        h = self.arm.data.bones[b]
-        cola = Matrix.Translation(Vector((0, h.length, 0)))
-        m = Matrix.Translation(h.head_local + Vector(loc)) @ Quaternion(Vector((0, 0, 1)), 0).to_matrix().to_4x4() @ Matrix.LocRotScale(None, Vector(rot) and __import__('mathutils').Euler(rot), None)
+        obj.parent_bone = b.name
         obj.matrix_parent_inverse = Matrix()
-        obj.matrix_basis = (h.matrix_local @ cola).inverted() @ m
+        obj.matrix_basis = (b.matrix_local @ Matrix.Translation(Vector((0, b.length, 0)))).inverted() @ m
         return obj
+
+    def sostiene(self, obj, lado='d', palma=0.085, alto=0.028, inclina=0.45, vuelco=0.0, corre=0.0):
+        """Apoya un objeto parado (de pie en +Z, mirando a -Y, con el origen en su centro) en la palma. Medidas en metros del cuerpo."""
+        self._reposo()
+        h = lambda k: Vector(self.H[self.huesos[f'{k}_{lado}']])
+        mu = h('mano')
+        a = (h('d20') - mu).normalized()
+        s = (h('d10') - h('d40'))
+        s = (s - a * s.dot(a)).normalized()
+        n = s.cross(a) if lado == 'd' else a.cross(s)
+        arriba = (a + s * inclina).normalized()
+        if vuelco:
+            arriba = Quaternion(arriba.cross(n), -vuelco) @ arriba
+            n = Quaternion(arriba.cross(n), 0) @ n
+        n = (n - arriba * n.dot(arriba)).normalized()
+        y = -n
+        x = y.cross(arriba)
+        m = Matrix((x, y, arriba)).transposed().to_4x4()
+        m.translation = mu + a * palma + n * alto + s * corre
+        self.agarres[lado] = (m.to_quaternion(), m.translation - mu)
+        hu = self.arm.data.bones[self.huesos[f'mano_{lado}']]
+        obj.parent = self.arm
+        obj.parent_type = 'BONE'
+        obj.parent_bone = hu.name
+        obj.matrix_parent_inverse = Matrix()
+        obj.matrix_basis = (hu.matrix_local @ Matrix.Translation(Vector((0, hu.length, 0)))).inverted() @ m
+        return obj
+
+    def punto(self, hueso, t, corre=(0, 0, 0)):
+        """Dónde está un hueso en el momento t, en el mundo. Sirve después de `hornear`."""
+        i = min(self.ctx.n - 1, max(0, int(round(t * self.ctx.fps))))
+        b = self.huesos.get(hueso, hueso)
+        v = self.X[b][i] + qv(qm(self.W[b][i], qi(self.R[b])), np.array(corre, float))
+        return tuple(self._al_mundo(v))

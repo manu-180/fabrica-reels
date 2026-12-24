@@ -1,0 +1,111 @@
+{
+ "clave": "manga-calcular",
+ "mundo": "manga",
+ "marca": "calcular-ar",
+ "paleta": "papel",
+ "duracion": 6.6,
+ "ambiente": {
+  "fondo": "dib-muelle",
+  "lado": 1,
+  "metros": 5.4
+ },
+ "personas": [
+  {
+   "quien": "anime/chaleco",
+   "giro": 10,
+   "hace": [
+    [
+     0,
+     "m_gestic_thoughtful_01",
+     0.8
+    ],
+    [
+     3.0,
+     "m_gestic_talk_excited_01",
+     0.8,
+     1.0,
+     0.2
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     null,
+     0,
+     0.1
+    ],
+    [
+     3.0,
+     "camara",
+     1.0,
+     0.15
+    ]
+   ],
+   "caras": [
+    [
+     -1,
+     "preocupa",
+     1.0,
+     0.1
+    ],
+    [
+     3.0,
+     "sorpresa",
+     1.0,
+     0.12
+    ],
+    [
+     4.2,
+     "alegria",
+     1.0,
+     0.2
+    ]
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 1.45,
+   "z": 1.38,
+   "vuelta": 14
+  },
+  {
+   "t": 3.0,
+   "alto": 1.32,
+   "z": 1.41,
+   "vuelta": 9
+  },
+  {
+   "t": 3.05,
+   "alto": 0.98,
+   "z": 1.52,
+   "vuelta": -6,
+   "giro": -5,
+   "corte": true
+  },
+  {
+   "t": 6.6,
+   "alto": 0.9,
+   "z": 1.54,
+   "vuelta": -8,
+   "giro": -6
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 3.05,
+   "texto": "¿Faltaste por enfermedad?",
+   "destacar": "Faltaste",
+   "fondo": "lugar"
+  },
+  {
+   "t0": 3.05,
+   "t1": 6.6,
+   "texto": "El aguinaldo no baja",
+   "destacar": "no baja",
+   "fondo": "foco"
+  }
+ ]
+}

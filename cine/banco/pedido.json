@@ -1,36 +1,81 @@
 [
  {
-  "id": "costo",
-  "guion": "costo"
+  "id": "realista-apex",
+  "escena": "muestras/realista-apex",
+  "args": "--segundos 1.8,5.5 --calidad final",
+  "columnas": 2,
+  "sueltos": 1
  },
  {
-  "id": "a",
-  "escena": "todas0",
-  "args": "--calidad boceto --segundos 0.96,1.92,2.94,23.36,24.32,25.34,26.56,27.52,28.54,29.76,30.72,31.74",
-  "columnas": 6
+  "id": "anime-apex",
+  "escena": "muestras/anime-apex",
+  "args": "--segundos 1.6,4.2 --calidad boceto",
+  "columnas": 2
  },
  {
-  "id": "b",
-  "escena": "todas1",
-  "args": "--calidad boceto --segundos 4.16,5.12,6.14,7.36,8.32,9.34,13.76,14.72,15.74,20.16,21.12,22.14",
-  "columnas": 6
+  "id": "comic-apex",
+  "escena": "muestras/comic-apex",
+  "args": "--segundos 1.5,4.6 --calidad boceto --crudos",
+  "columnas": 2
  },
  {
-  "id": "c",
-  "escena": "todas1",
-  "args": "--calidad boceto --segundos 26.56,27.52,28.54,29.76,30.72,31.74,32.96,33.92,34.94,36.16,37.12,38.14",
-  "columnas": 6
+  "id": "noir-calcular",
+  "escena": "muestras/noir-calcular",
+  "args": "--segundos 1.5,4.2,7.6 --calidad final",
+  "columnas": 3
  },
  {
-  "id": "d",
-  "escena": "todas2",
-  "args": "--calidad boceto --segundos 4.16,5.12,6.14,7.36,8.32,9.34,13.76,14.72,15.74,16.96,17.92,18.94",
-  "columnas": 6
+  "id": "oleo-assistify",
+  "escena": "muestras/oleo-assistify",
+  "args": "--segundos 1.6,5.2 --calidad boceto --crudos",
+  "columnas": 2
  },
  {
-  "id": "e",
-  "escena": "todas2",
-  "args": "--calidad boceto --segundos 26.56,27.52,28.54,32.96,33.92,34.94,36.16,37.12,38.14,39.36,40.32,41.34",
-  "columnas": 6
+  "id": "lapiz-apex",
+  "escena": "muestras/lapiz-apex",
+  "args": "--segundos 1.6,3.95,6.0 --calidad boceto --crudos",
+  "columnas": 3
+ },
+ {
+  "id": "papel-assistify",
+  "escena": "muestras/papel-assistify",
+  "args": "--segundos 1.6,5.0 --calidad boceto --crudos",
+  "columnas": 2
+ },
+ {
+  "id": "pixel-calcular",
+  "escena": "muestras/pixel-calcular",
+  "args": "--segundos 1.8,5.5 --calidad final --crudos",
+  "columnas": 2
+ },
+ {
+  "id": "manga-calcular",
+  "escena": "muestras/manga-calcular",
+  "args": "--segundos 1.5,4.6 --calidad boceto --crudos",
+  "columnas": 2
+ },
+ {
+  "id": "pj-chaleco",
+  "escena": "banco/escenas/pj-chaleco",
+  "args": "--segundos 1.6,4.2 --calidad boceto",
+  "columnas": 2
+ },
+ {
+  "id": "pj-vita",
+  "escena": "banco/escenas/pj-vita",
+  "args": "--segundos 1.6,4.2 --calidad boceto",
+  "columnas": 2
+ },
+ {
+  "id": "pj-victoria",
+  "escena": "banco/escenas/pj-victoria",
+  "args": "--segundos 1.6,4.2 --calidad boceto",
+  "columnas": 2
+ },
+ {
+  "id": "pj-vivi",
+  "escena": "banco/escenas/pj-vivi",
+  "args": "--segundos 1.6,4.2 --calidad boceto",
+  "columnas": 2
  }
 ]

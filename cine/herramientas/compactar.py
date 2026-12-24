@@ -92,7 +92,7 @@ def realista(carpeta, salida):
         im = Image.open(os.path.join(carpeta, f))
         base = f[:-4].split('_', 1)[1]
         if 'opacity' in f:
-            im.save(os.path.join(salida, base + '.png'), optimize=True)
+            im.convert('RGBA').save(os.path.join(salida, base + '.webp'), quality=93, alpha_quality=95, exact=True)
             continue
         if 'specular' in f:
             im = im.resize((1024, 1024), Image.LANCZOS)
@@ -115,7 +115,10 @@ def realista(carpeta, salida):
 
 
 def anime(vrm, salida):
+    import io
     import struct
+
+    from PIL import Image
     limpiar()
     b = open(vrm, 'rb').read()
     n = struct.unpack('<I', b[12:16])[0]
@@ -142,17 +145,18 @@ def anime(vrm, salida):
         im = j['images'][i]
         v = j['bufferViews'][im['bufferView']]
         a = v.get('byteOffset', 0)
-        open(os.path.join(salida, f'img{i}.png'), 'wb').write(bin_[a:a + v['byteLength']])
+        Image.open(io.BytesIO(bin_[a:a + v['byteLength']])).save(os.path.join(salida, f'img{i}.webp'), quality=93, alpha_quality=95, exact=True)
     huesos = {h['bone']: j['nodes'][h['node']]['name'] for h in j['extensions']['VRM']['humanoid']['humanBones']}
     grupos = {g['name']: [[b['index'], b['weight'] / 100] for b in g['binds']] for g in j['extensions']['VRM']['blendShapeMaster']['blendShapeGroups']}
     pelo = [j['nodes'][k]['name'] for g in j['extensions']['VRM'].get('secondaryAnimation', {}).get('boneGroups', []) for k in g['bones']]
     for o in mallas:
-        o.data.materials.foreach_get
         for md in o.modifiers:
             if md.type == 'ARMATURE':
                 md.object = arm
     for im in list(bpy.data.images):
         bpy.data.images.remove(im)
+    for b in arm.pose.bones:
+        b.custom_shape = None
     arm.name = 'esqueleto'
     guardar([arm] + mallas, os.path.join(salida, 'persona.blend'))
     alto = max(v.co.z for o in mallas for v in o.data.vertices)

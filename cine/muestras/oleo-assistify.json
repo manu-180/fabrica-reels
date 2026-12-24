@@ -1,0 +1,97 @@
+{
+ "clave": "oleo-assistify",
+ "mundo": "oleo",
+ "marca": "assistify",
+ "paleta": "papel",
+ "duracion": 7.0,
+ "ambiente": {
+  "fondo": "dib-atelier",
+  "ilumina": "taller",
+  "luz": "tarde",
+  "lado": 1,
+  "agranda": 0.72,
+  "z": 1.5
+ },
+ "personas": [
+  {
+   "quien": "realista/docente",
+   "giro": 14,
+   "hace": [
+    [
+     0,
+     "f_gestic_thoughtful_01",
+     0.8
+    ],
+    [
+     3.3,
+     "f_gestic_presentation_right_01",
+     0.5,
+     1.0,
+     0.5
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     null,
+     0,
+     0.1
+    ],
+    [
+     3.3,
+     "camara",
+     1.0,
+     0.5
+    ]
+   ],
+   "caras": [
+    [
+     -1,
+     "preocupa",
+     0.7,
+     0.1
+    ],
+    [
+     3.4,
+     "sonrisa",
+     1.0,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 1.55,
+   "z": 1.4,
+   "vuelta": 12
+  },
+  {
+   "t": 3.2,
+   "alto": 1.38,
+   "z": 1.44,
+   "vuelta": 5
+  },
+  {
+   "t": 7.0,
+   "alto": 1.2,
+   "z": 1.48,
+   "vuelta": -5
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 3.4,
+   "texto": "Sos profe, no secretaria",
+   "destacar": "profe"
+  },
+  {
+   "t0": 3.4,
+   "t1": 7.0,
+   "texto": "La agenda se arma sola",
+   "destacar": "sola"
+  }
+ ]
+}

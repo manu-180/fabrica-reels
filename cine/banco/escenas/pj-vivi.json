@@ -1,0 +1,144 @@
+{
+ "clave": "pj-vivi",
+ "mundo": "anime",
+ "marca": "apex-stack",
+ "paleta": "crema",
+ "duracion": 7.0,
+ "ambiente": {
+  "fondo": "dib-esquina",
+  "agranda": 0.6,
+  "lado": 1,
+  "rafagas": [
+   [
+    3.0,
+    4.9
+   ]
+  ]
+ },
+ "personas": [
+  {
+   "quien": "anime/vivi",
+   "giro": 12,
+   "tintes": {},
+   "hace": [
+    [
+     0,
+     "m_cell_phone_textmessage",
+     1.6
+    ],
+    [
+     2.9,
+     "m_gestic_talk_excited_01",
+     0.8,
+     1.0,
+     0.25
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     "mano",
+     0.9,
+     0.1
+    ],
+    [
+     2.95,
+     "camara",
+     1.0,
+     0.2
+    ]
+   ],
+   "caras": [
+    [
+     -1,
+     "neutra",
+     1.0,
+     0.1
+    ],
+    [
+     2.2,
+     "sorpresa",
+     0.7,
+     0.2
+    ],
+    [
+     3.0,
+     "alegria",
+     1.0,
+     0.15
+    ]
+   ],
+   "dedos": {
+    "d": [
+     "m_cell_phone_textmessage",
+     1.6
+    ]
+   },
+   "muestra": [
+    {
+     "de": 3.0,
+     "en": [
+      0.26,
+      0.62
+     ],
+     "lejos": 0.4,
+     "ladeo": -7,
+     "dur": 0.25
+    }
+   ],
+   "objeto": {
+    "que": "telefono",
+    "pantallas": [
+     [
+      "web_lista",
+      "ferreteria.com",
+      "Ferretería Ombú"
+     ]
+    ]
+   }
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 1.5,
+   "z": 1.4,
+   "vuelta": 14
+  },
+  {
+   "t": 2.7,
+   "alto": 1.36,
+   "z": 1.44,
+   "vuelta": 8
+  },
+  {
+   "t": 3.0,
+   "alto": 1.12,
+   "z": 1.55,
+   "vuelta": -5,
+   "giro": -4,
+   "corte": true
+  },
+  {
+   "t": 7.0,
+   "alto": 1.02,
+   "z": 1.57,
+   "vuelta": -7,
+   "giro": -5
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 3.0,
+   "texto": "Ayer no tenías página",
+   "destacar": "Ayer"
+  },
+  {
+   "t0": 3.0,
+   "t1": 7.0,
+   "texto": "Hoy ya tenés tu demo",
+   "destacar": "Hoy"
+  }
+ ]
+}

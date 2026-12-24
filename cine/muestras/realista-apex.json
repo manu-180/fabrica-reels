@@ -1,0 +1,143 @@
+{
+ "clave": "realista-apex",
+ "mundo": "realista",
+ "marca": "apex-stack",
+ "paleta": "crema",
+ "duracion": 7.2,
+ "ambiente": {
+  "fondo": "bar",
+  "luz": "noche",
+  "lado": -1,
+  "agranda": 0.8,
+  "fuerza": 0.34
+ },
+ "personas": [
+  {
+   "quien": "realista/barba",
+   "giro": -14,
+   "x": 0.02,
+   "hace": [
+    [
+     0,
+     "m_cell_phone_textmessage",
+     1.6
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     "mano",
+     0.85,
+     0.1
+    ],
+    [
+     3.45,
+     "camara",
+     1.0,
+     0.45
+    ]
+   ],
+   "caras": [
+    [
+     -1,
+     "duda",
+     0.5,
+     0.1
+    ],
+    [
+     2.2,
+     "sorpresa",
+     0.35,
+     0.3
+    ],
+    [
+     3.6,
+     "sonrisa",
+     1.0,
+     0.4
+    ]
+   ],
+   "dedos": {
+    "d": [
+     "m_cell_phone_textmessage",
+     1.6
+    ]
+   },
+   "muestra": [
+    {
+     "de": 3.35,
+     "en": [
+      0.27,
+      0.62
+     ],
+     "lejos": 0.42,
+     "ladeo": -6
+    }
+   ],
+   "objeto": {
+    "que": "telefono",
+    "pantallas": [
+     [
+      "avisos",
+      [
+       "¿Tenés lugar para el sábado?",
+       "Hola, quería reservar",
+       "¿Me pasás el horario?"
+      ],
+      "01:12"
+     ],
+     [
+      "web_lista",
+      "almacen.com",
+      "Almacén Ombú"
+     ]
+    ],
+    "luz": 4.5,
+    "cambia": [
+     3.2
+    ],
+    "dur": 0
+   }
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 1.62,
+   "z": 1.4,
+   "vuelta": -16
+  },
+  {
+   "t": 3.1,
+   "alto": 1.42,
+   "z": 1.44,
+   "vuelta": -8
+  },
+  {
+   "t": 3.75,
+   "alto": 1.16,
+   "z": 1.5,
+   "vuelta": 5
+  },
+  {
+   "t": 7.2,
+   "alto": 1.08,
+   "z": 1.515,
+   "vuelta": 8
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 3.4,
+   "texto": "Vos cerraste a las ocho",
+   "destacar": "ocho"
+  },
+  {
+   "t0": 3.4,
+   "t1": 7.2,
+   "texto": "Tu página sigue abierta",
+   "destacar": "abierta"
+  }
+ ]
+}

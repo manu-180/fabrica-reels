@@ -1,0 +1,339 @@
+import json
+import math
+import os
+
+import bpy
+import numpy as np
+from mathutils import Quaternion, Vector
+
+from .. import color as C
+from .. import formas as F
+from .. import letras as L
+from .. import materiales as M
+from .. import pantallas as P
+from .. import utileria as U
+from ..base import poses
+from ..gente import Persona
+from ..tiempo import lim, resorte, sale, suave5, tramo
+from .comun import Base
+
+"""Personas con esqueleto en plano de cine. La pieza dice quién actúa, qué hace y desde dónde se lo mira; el estilo
+decide de qué están hechos, dónde están y cómo cae la luz."""
+
+FONDOS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'fondos')
+
+
+class Escenario(Base):
+    fps = 24
+    vista = dict(vista='AgX', contraste='AgX - Medium High Contrast', movimiento=0.45)
+    post = dict(resplandor=0.10, umbral=0.8, vineta=0.18)
+    LENTE = 50
+    # Cuánto más atrás del personaje está el título, y cuánto se deja tapar por la cabeza.
+    HONDO, TAPA = 0.42, 0.022
+    # Lo que la cabeza suma por arriba del cuerpo (sombrero, pelo parado, cubo).
+    SOMBRERO = 0.0
+
+    def armar(self):
+        c = self.ctx
+        self.es = es = c.conf['estaciones']
+        for i, e in enumerate(es):
+            e['i'], e['lado'] = i, 1 if i % 2 == 0 else -1
+        self.letras_aparte = []
+        self.planos = sorted(c.conf['planos'], key=lambda p: p['t'])
+        self.f_camara, cortes = self.trazar()
+        self.ambiente()
+        self.gente = [self.actor(k, a) for k, a in enumerate(c.conf['personas'])]
+        for e in es:
+            if e.get('texto'):
+                self.titular(e)
+        c.camara(self.f_camara, fstop=c.conf.get('fstop'), cortes=cortes)
+        self.final()
+
+    def final(self):
+        pass
+
+    # ---- cámara ----
+    def toma(self, p):
+        """De un plano escrito para personas (alto del cuadro en metros, centro y vuelta) a una pose de cámara."""
+        l = p.get('lente', self.LENTE)
+        d = p['alto'] * l / 36.0
+        x, y, z = p.get('x', 0.0), p.get('y', 0.0), p['z']
+        a, b = math.radians(p.get('vuelta', 0.0)), math.radians(p.get('picado', 0.0))
+        pos = (x + math.sin(a) * d * math.cos(b), y - math.cos(a) * d * math.cos(b), z + math.sin(b) * d)
+        return dict(pos=pos, mira=(x, y, z), lente=l, giro=p.get('giro', 0.0))
+
+    def trazar(self):
+        tramos, cortes = [[]], []
+        for p in self.planos:
+            if p.get('corte'):
+                cortes.append(p['t'])
+                tramos.append([])
+            tramos[-1].append((p['t'], self.toma(p)))
+        fs = [(t[0][0], poses(t)) for t in tramos]
+
+        def f(t):
+            g = fs[0][1]
+            for t0, h in fs:
+                if t >= t0 - 1e-6:
+                    g = h
+            return g(t)
+        return f, cortes
+
+    # ---- elenco ----
+    def actor(self, k, a):
+        p = Persona(self, a['quien'], nombre=f'persona{k}', alto=a.get('alto'))
+        p.en(a.get('x', 0.0), a.get('y', 0.0), a.get('giro', 0.0), a.get('z', 0.0))
+        self.vestir(p, a)
+        for h in a.get('hace', []):
+            p.hace(h[0], h[1], *h[2:])
+        for m in a.get('mira', []):
+            q = m[1]
+            if q == 'camara':
+                q = lambda t: self.f_camara(t)['pos']
+            elif q == 'mano':
+                q = None if 'objeto' not in a else self._mira_objeto(p, a)
+            p.mira(m[0], q, *m[2:])
+        for g in a.get('caras', []):
+            p.cara(*g)
+        if a.get('habla'):
+            p.habla(self.ctx.conf.get('palabras', []))
+        if a.get('objeto'):
+            self.objeto_en_mano(p, a)
+        if a.get('dedos'):
+            for lado, q in a['dedos'].items():
+                p.cierra(lado, *q)
+        for m in a.get('muestra', []):
+            u, v = m['en']
+            # El punto se da en el cuadro (0 a 1): lo que importa es dónde lo ve el espectador, no los metros.
+            def lugar(t, u=u, v=v, d=m.get('lejos', 0.42)):
+                q = self.f_camara(t)
+                o, r = self.rayo(q, u, v)
+                cab = Vector((a.get('x', 0.0), a.get('y', 0.0), 1.4))
+                eje = (Vector(q['mira']) - Vector(q['pos'])).normalized()
+                k = ((cab - o).dot(eje) - d) / r.dot(eje)
+                return o + r * k
+            p.muestra(m['de'], m.get('hasta', 99), lugar, lambda t: self.f_camara(t)['pos'], m.get('mano', 'd'), m.get('dur', 0.42), m.get('ladeo', 0.0))
+        for m in a.get('manos', []):
+            p.mano(m['lado'], tuple(m['a']), m.get('de', -9), m.get('hasta', 99), m.get('dur', 0.35))
+        p.hornear()
+        return p
+
+    def _mira_objeto(self, p, a):
+        lado = a['objeto'].get('mano', 'd')
+
+        def f(t):
+            i = min(self.ctx.n - 1, max(0, int(round(t * self.ctx.fps))))
+            return self._mano_previa(p, lado)[i]
+        return f
+
+    def _mano_previa(self, p, lado):
+        """Dónde va a estar la mano según el movimiento, para poder mirarla antes de hornear."""
+        if not hasattr(p, '_manos_previas'):
+            p._manos_previas = {}
+        if lado not in p._manos_previas:
+            q = Persona.__new__(Persona)
+            q.__dict__.update({k: v for k, v in p.__dict__.items() if k != '_manos_previas'})
+            q.miradas = []
+            q.resolver()
+            b = q.huesos[f'mano_{lado}']
+            p._manos_previas[lado] = [tuple(q._al_mundo(v)) for v in q.X[b]]
+        return p._manos_previas[lado]
+
+    def vestir(self, p, a):
+        raise NotImplementedError
+
+    def objeto_en_mano(self, p, a):
+        o = a['objeto']
+        if o['que'] == 'telefono':
+            lams = [self.lamina(x) for x in o['pantallas']]
+            eje = self.ctx.vacio('en-mano')
+            tel = U.telefono(self, lams, 2.9, eje)
+            esc = o.get('alto', 0.158) / 2.9
+            tel.raiz.scale = (esc,) * 3
+            tel.raiz.location = (0, 0, -o.get('alto', 0.158) / 2)
+            p.sostiene(eje, o.get('mano', 'd'), **o.get('agarre', {}))
+            for i, t in enumerate(o.get('cambia', [])):
+                self.pasar(tel.p['pantalla'], i + 1, t, o.get('dur', 0.3))
+            if o.get('luz'):
+                l = M.lampara(self.ctx, 'AREA', (0, -0.03, 0), (0, -1, 0.0), watts=o['luz'], color=o.get('tono_luz', (0.78, 0.88, 1.0)), tam=0.07, tam_y=0.14, padre=eje)
+                l.rotation_euler = (math.radians(90), 0, 0)
+            p.telefono = tel
+
+    def lamina(self, x):
+        k, *a = x if isinstance(x, list) else [x]
+        return getattr(P, k)(self.ctx, *a)
+
+    # ---- título ----
+    def letras_de(self, e):
+        """Material del título y el de la palabra fuerte. El alfa sale de cada letra: así entran y salen de a una."""
+        c = self.ctx
+        if not hasattr(self, '_ml'):
+            self._ml = [self._mat_letra(f'letra{i}', *q) for i, q in enumerate(self.tintas())]
+        return self._ml
+
+    def tintas(self):
+        return [(C.lineal('#FFFFFF'), 1.0), (C.legible(self.ac, (0.02, 0.02, 0.02), 4.0), 1.0)]
+
+    def _mat_letra(self, nombre, color, fuerza):
+        m = M.Mat(self.ctx, nombre)
+        x = m.n('MixShader')
+        m.une(m.n('ObjectInfo').outputs['Alpha'], x.inputs[0])
+        m.une(m.n('BsdfTransparent').outputs[0], x.inputs[1])
+        m.une(m.emisor(color, fuerza), x.inputs[2])
+        return m.cerrar(x.outputs[0], niebla=False)
+
+    def cabeza(self, t):
+        """La altura (en el cuadro) de la cabeza más alta que se ve en ese momento."""
+        pose = self.f_camara(t)
+        vs = []
+        for p in self.gente:
+            u, v = self.donde(pose, p.punto('cabeza', t, (0, 0, p.info['alto'] - p.H[p.huesos['cabeza']][2] + self.SOMBRERO)))
+            if -0.05 < u < 1.05:
+                vs.append(v)
+        return min(vs) if vs else 0.75
+
+    TIPO = dict(mayus=False, extr_abs=0.004, bisel=0.0, seg=1, ratio=1.75, aire=0.26, max_lineas=4)
+
+    def titular(self, e):
+        c = self.ctx
+        t = min(e['t1'] - 0.2, e['t0'] + 0.75 * (e['t1'] - e['t0']))
+        pose = self.f_camara(t)
+        a = Vector(pose['pos'])
+        q = (Vector(pose['mira']) - a).to_track_quat('-Z', 'Y')
+        if pose.get('giro'):
+            q = q @ Quaternion((0, 0, 1), math.radians(pose['giro']))
+        D = (Vector(pose['mira']) - a).length + e.get('hondo', self.HONDO)
+        alto = D * 36.0 / pose['lente']
+        ancho = alto * c.ancho / c.alto
+        v0, v1 = e.get('caja', (self.ARRIBA, None))
+        if v1 is None:
+            v1 = self.cabeza(t) + e.get('tapa', self.TAPA)
+        w, h = (1 - 2 * self.LADO) * ancho, (v1 - v0) * alto
+        g = c.vacio('cartel')
+        g.rotation_mode = 'QUATERNION'
+        g.location = a + q @ Vector((0, (0.5 - v1) * alto, -D))
+        g.rotation_quaternion = q @ Quaternion((1, 0, 0), -math.pi / 2)
+        ml, mf = self.letras_de(e)
+        op = {**self.TIPO, **e.get('tipo', {})}
+        for k in ('extr_abs', 'bisel'):
+            op[k] = op[k] * alto / 1.4
+        b = L.bloque(c, e['texto'], w, h, ml, mf, destacar=e.get('destacar'), padre=g, **op)
+        b.raiz.location = (0, 0, (h - b.alto) * e.get('sube', 0.5))
+        self.letras_aparte += [l.o for l in b.letras]
+        e['bloque'] = b
+        self.entrar(b, e)
+        c.ventana(g, e['t0'] - 0.3 if e['i'] else -1, e['t1'] + 0.25)
+        c.medidas.append({'t': round(t, 2), 'que': e['texto'], 'uv': [self.LADO, v0, 1 - self.LADO, v1]})
+        return b
+
+    def entrar(self, b, e):
+        """Cada letra sube a su lugar y aparece; al irse, el renglón entero se va para arriba de un tirón."""
+        c, n = self.ctx, len(b.letras)
+        t0 = e['t0'] + e.get('demora', 0.0)
+        paso = min(0.022, 0.42 / max(1, n))
+        fin = e['t1'] if e['i'] < len(self.es) - 1 else 1e9
+        for l in b.letras:
+            t = t0 + l.i * paso if e['i'] else -0.30 + l.i * paso * 0.4
+            if l.acento and e['i'] == 0:
+                t += 0.22
+
+            def pose(u, t=t, l=l):
+                k = sale(lim((u - t) / 0.42), 4)
+                s = tramo(u, fin - 0.15, fin + 0.02) ** 2
+                return (l.x, 0, l.z - 0.55 * l.tam * (1 - k) + 0.5 * l.tam * s)
+
+            def alfa(u, t=t):
+                return lim((u - t) / 0.16) * (1 - tramo(u, fin - 0.13, fin))
+            c.mover(l.o, loc=pose)
+            c.valor(l.o, 'color', alfa, 3)
+        if e['i']:
+            c.sonido(t0, 'letras', 0.3)
+
+    # ---- fondos dibujados después del render ----
+    def ancla(self, t, hondo=4.0, z=1.45):
+        """Dónde cae y a qué tamaño (píxeles por metro, en fracción del ancho) un punto que está `hondo` metros detrás."""
+        p = self.f_camara(t)
+        a, b = self.donde(p, (0, hondo, z)), self.donde(p, (1, hondo, z))
+        return a[0], a[1], math.hypot(b[0] - a[0], (b[1] - a[1]) * self.ctx.alto / self.ctx.ancho)
+
+    def cara_en(self, t, i=0):
+        p = self.gente[i]
+        return self.donde(self.f_camara(t), p.punto('cabeza', t, (0, 0, 0.10)))
+
+    def estacion(self, t):
+        return next((e for e in reversed(self.es) if t >= e['t0'] - 1e-6), self.es[0])
+
+    def telon2d(self, im, t, w, h, hondo=6.0, z=1.45, metros=6.5):
+        """Una imagen puesta `hondo` metros atrás, con el corrimiento que le toca por la cámara."""
+        import cv2
+        u, v, e = self.ancla(t, hondo, z)
+        k = e * w * metros / im.shape[1]
+        m = np.float32([[k, 0, u * w - k * im.shape[1] / 2], [0, k, v * h - k * im.shape[0] / 2]])
+        return cv2.warpAffine(im, m, (w, h), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+    def foto2d(self, cual):
+        import cv2
+        r = os.path.join(FONDOS, cual + '_fondo.jpg')
+        return cv2.imread(r).astype(np.float32) / 255
+
+    # ---- ambientes ----
+    def sol(self, de, watts=3.0, angulo=0.02, color=(1, 1, 1), hacia=(0, 0, 1.4)):
+        x, y, z = de
+        return M.lampara(self.ctx, 'SUN', (hacia[0] + x, hacia[1] + y, hacia[2] + z), hacia, watts=watts, color=color, angulo=angulo)
+
+    def fondo_foto(self, cual, lejos=9.0, z=1.45, agranda=1.0, fuerza=1.0, x=0.0, tinte=None, sigue=0.72):
+        """La toma del ambiente, ya desenfocada, en un telón lejano. No ilumina: de eso se encarga `luz_foto`."""
+        c = self.ctx
+        f = json.load(open(os.path.join(FONDOS, cual + '.json')))
+        t = math.tan(math.radians(f['fov'] / 2)) * lejos * agranda
+        ruta = os.path.join(FONDOS, cual + '_fondo.exr')
+        exr = os.path.exists(ruta)
+        m = M.Mat(c, 'telon')
+        tx = m.n('TexImage', extension='EXTEND')
+        tx.image = bpy.data.images.load(ruta if exr else os.path.join(FONDOS, cual + '_fondo.jpg'))
+        tx.image.colorspace_settings.name = 'Linear Rec.709' if exr else 'sRGB'
+        m.une(m.n('TexCoord').outputs['UV'], tx.inputs[0])
+        col = tx.outputs[0]
+        if tinte:
+            col = m.mix(1.0, col, tinte, 'MULTIPLY')
+        h = 2 * t * tx.image.size[1] / tx.image.size[0]
+        me = F.malla('telon', [(-t, 0, -h / 2), (t, 0, -h / 2), (t, 0, h / 2), (-t, 0, h / 2)], [(0, 1, 2, 3)], False)
+        uv = me.uv_layers.new(name='UVMap')
+        for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+            uv.data[i].uv = q
+        o = c.objeto('telon', me, m.cerrar(m.emisor(col, fuerza)), None, (x, lejos, z))
+        o.visible_diffuse = o.visible_glossy = o.visible_shadow = o.visible_transmission = False
+        # El telón acompaña parte de la vuelta de la cámara: fijo, un giro de quince grados ya muestra dónde se termina.
+        eje = c.vacio('eje-telon')
+        o.parent = eje
+
+        def vuelta(t):
+            p = self.f_camara(t)
+            return math.atan2(p['pos'][0] - p['mira'][0], p['mira'][1] - p['pos'][1])
+        c.mover(eje, rot=lambda t: (0, 0, sigue * vuelta(t)))
+        return o
+
+    def luz_foto(self, cual, fuerza=1.0, tinte=(1, 1, 1), gira=0.0):
+        c = self.ctx
+        f = json.load(open(os.path.join(FONDOS, cual + '.json')))
+        w = bpy.data.worlds.new('ambiente')
+        if w.node_tree is None:
+            w.use_nodes = True
+        c.esc.world = w
+        t = w.node_tree
+        bg = next(n for n in t.nodes if n.type == 'BACKGROUND')
+        e = t.nodes.new('ShaderNodeTexEnvironment')
+        e.image = bpy.data.images.load(os.path.join(FONDOS, cual + '_luz.exr'))
+        e.image.colorspace_settings.name = 'Linear Rec.709'
+        mp = t.nodes.new('ShaderNodeMapping')
+        mp.inputs['Rotation'].default_value = (0, 0, math.radians(f['giro'] + gira))
+        t.links.new(t.nodes.new('ShaderNodeTexCoord').outputs['Generated'], mp.inputs[0])
+        t.links.new(mp.outputs[0], e.inputs[0])
+        x = t.nodes.new('ShaderNodeMix')
+        x.data_type, x.blend_type = 'RGBA', 'MULTIPLY'
+        x.inputs[0].default_value = 1.0
+        x.inputs[7].default_value = (*tinte, 1)
+        t.links.new(e.outputs[0], x.inputs[6])
+        t.links.new(x.outputs[2], bg.inputs[0])
+        bg.inputs[1].default_value = fuerza
+        return w

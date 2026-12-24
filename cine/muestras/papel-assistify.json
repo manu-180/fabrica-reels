@@ -1,0 +1,135 @@
+{
+ "clave": "papel-assistify",
+ "mundo": "papel",
+ "marca": "assistify",
+ "paleta": "teal",
+ "duracion": 6.8,
+ "ambiente": {
+  "lado": 1
+ },
+ "personas": [
+  {
+   "quien": "realista/docente",
+   "giro": 8,
+   "hace": [
+    [
+     0,
+     "f_cell_phone_textmessage",
+     1.6
+    ],
+    [
+     3.1,
+     "f_gestic_talk_excited_01",
+     0.6,
+     1.0,
+     0.35
+    ]
+   ],
+   "mira": [
+    [
+     -1,
+     "mano",
+     0.9,
+     0.1
+    ],
+    [
+     3.1,
+     "camara",
+     1.0,
+     0.4
+    ]
+   ],
+   "caras": [
+    [
+     -1,
+     "preocupa",
+     0.9,
+     0.1
+    ],
+    [
+     3.2,
+     "alegria",
+     1.0,
+     0.3
+    ]
+   ],
+   "dedos": {
+    "d": [
+     "f_cell_phone_textmessage",
+     1.6
+    ]
+   },
+   "muestra": [
+    {
+     "de": 3.1,
+     "en": [
+      0.27,
+      0.63
+     ],
+     "lejos": 0.4,
+     "ladeo": -6
+    }
+   ],
+   "objeto": {
+    "que": "telefono",
+    "pantallas": [
+     [
+      "avisos",
+      [
+       "Lucía canceló: jueves 18 h"
+      ],
+      "10:42"
+     ],
+     [
+      "agenda",
+      "Cerámica"
+     ]
+    ],
+    "cambia": [
+     3.0
+    ],
+    "dur": 0
+   }
+  }
+ ],
+ "planos": [
+  {
+   "t": 0,
+   "alto": 1.62,
+   "z": 1.42,
+   "vuelta": 9
+  },
+  {
+   "t": 3.0,
+   "alto": 1.48,
+   "z": 1.44,
+   "vuelta": 4
+  },
+  {
+   "t": 3.7,
+   "alto": 1.3,
+   "z": 1.48,
+   "vuelta": -3
+  },
+  {
+   "t": 6.8,
+   "alto": 1.24,
+   "z": 1.49,
+   "vuelta": -6
+  }
+ ],
+ "estaciones": [
+  {
+   "t0": 0,
+   "t1": 3.2,
+   "texto": "Alguien canceló",
+   "destacar": "canceló"
+  },
+  {
+   "t0": 3.2,
+   "t1": 6.8,
+   "texto": "El lugar ya se ocupó solo",
+   "destacar": "solo"
+  }
+ ]
+}
