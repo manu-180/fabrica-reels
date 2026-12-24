@@ -14,13 +14,16 @@ LINEAL, CONSTANTE = 1, 0
 class Ctx:
     """La escena en construcción: tiempos, paleta, azar propio del guion, animación y eventos de sonido."""
 
-    def __init__(self, conf, fps, ancho=720, alto=1280):
+    def __init__(self, conf, fps, ancho=720, alto=1280, cada=1):
         self.conf = conf
         self.fps = fps
         self.ancho, self.alto = ancho, alto
         self.duracion = float(conf['duracion'])
         self.n = int(math.ceil(self.duracion * fps - 1e-6))
         self.tiempos = [k / fps for k in range(self.n)]
+        # En stop motion lo que actúa cambia cada `cada` cuadros; la cámara sigue pareja.
+        self.cada = cada
+        self.de_a = [self.tiempos[k - k % cada] for k in range(self.n)]
         self.pal = {k: C.lineal(v) for k, v in conf['paleta'].items() if isinstance(v, str) and v.startswith('#')}
         self.oscura = C.luminancia(self.pal['fondo']) < 0.18
         self.rnd = random.Random(str(conf.get('semilla', conf.get('clave', 'x'))))
@@ -69,7 +72,9 @@ class Ctx:
         return o
 
     # ---- animación ----
-    def _curva(self, dato, ruta, indice, valores, interp=LINEAL):
+    def _curva(self, dato, ruta, indice, valores, interp=None):
+        if interp is None:
+            interp = LINEAL if self.cada == 1 else CONSTANTE
         v = np.asarray(valores, dtype=np.float64)
         self._curvas.setdefault(dato, {})[(ruta, indice)] = (v, interp)
 
@@ -81,7 +86,7 @@ class Ctx:
             if not callable(f):
                 setattr(o, ruta, (f,) * 3 if isinstance(f, (int, float)) else f)
                 continue
-            vs = [f(t) for t in self.tiempos]
+            vs = [f(t) for t in self.de_a]
             if isinstance(vs[0], (int, float)):
                 vs = [(v, v, v) for v in vs]
             for i in range(n):
@@ -97,7 +102,7 @@ class Ctx:
         """Hornea una transformación completa: `f(t)` → Matrix, o (loc, cuaternión[, escala])."""
         o.rotation_mode = 'QUATERNION'
         ls, qs, es, antes = [], [], [], None
-        for t in self.tiempos:
+        for t in self.de_a:
             r = f(t)
             if isinstance(r, Matrix):
                 l, q, e = r.decompose()
@@ -116,14 +121,14 @@ class Ctx:
             self._curva(o, 'rotation_quaternion', i, [v[i] for v in qs])
 
     def valor(self, dato, ruta, f, indice=0):
-        self._curva(dato, ruta, indice, [f(t) for t in self.tiempos])
+        self._curva(dato, ruta, indice, [f(t) for t in self.de_a])
 
     def entrada(self, mat, nodo, enchufe, f, indice=None):
         """Anima un enchufe de un nodo. `f` devuelve un número, o una tupla si `indice` es None y es color."""
         n = mat.node_tree.nodes[nodo]
         i = list(n.inputs).index(n.inputs[enchufe]) if isinstance(enchufe, str) else enchufe
         ruta = f'nodes["{nodo}"].inputs[{i}].default_value'
-        vs = [f(t) for t in self.tiempos]
+        vs = [f(t) for t in self.de_a]
         if isinstance(vs[0], (tuple, list)):
             for k in range(len(vs[0])):
                 self._curva(mat.node_tree, ruta, k, [v[k] for v in vs])
@@ -212,15 +217,15 @@ class Ctx:
             lentes.append(p.get('lente', 35))
             focos.append(p.get('foco') or (b - a).length)
         for i in range(3):
-            self._curva(o, 'location', i, [v[i] for v in pos])
+            self._curva(o, 'location', i, [v[i] for v in pos], LINEAL)
         for i in range(4):
-            self._curva(o, 'rotation_quaternion', i, [v[i] for v in rot])
-        self._curva(cam, 'lens', 0, lentes)
+            self._curva(o, 'rotation_quaternion', i, [v[i] for v in rot], LINEAL)
+        self._curva(cam, 'lens', 0, lentes, LINEAL)
         if fstop:
             cam.dof.use_dof = True
             cam.dof.aperture_fstop = fstop
             cam.dof.aperture_blades = 0
-            self._curva(cam, 'dof.focus_distance', 0, focos)
+            self._curva(cam, 'dof.focus_distance', 0, focos, LINEAL)
         self.cam = o
         self._poses = list(zip(pos, rot, lentes))
         return o

@@ -38,7 +38,7 @@ def armar(ruta, segundos=None):
         conf['fuentes'][k] = v if os.path.isabs(v) else os.path.normpath(os.path.join(base, v))
     conf['_base'] = base
     mod = importlib.import_module(f"motor.mundos.{conf['mundo']}")
-    ctx = Ctx(conf, mod.Mundo.fps)
+    ctx = Ctx(conf, mod.Mundo.fps, cada=mod.Mundo.cada)
     m = mod.Mundo(ctx)
     m.armar()
     ctx.hornear()

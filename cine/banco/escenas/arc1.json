@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "clave": "arc1",
+ "mundo": "arcilla",
+ "semilla": "a",
+ "paleta": {
+  "fondo": "#E8F1FC",
+  "superficie": "#FFFFFF",
+  "tinta": "#0A1E3D",
+  "tenue": "#4A5D7A",
+  "acento": "#1257AA",
+  "clave": "cielo"
+ },
+ "fuentes": {
+  "titulo": "../../../cuentas/assistify/marca/fuentes/oxanium-latin-800-normal.woff2",
+  "cuerpo": "../../../cuentas/assistify/marca/fuentes/inter-latin-400-normal.woff2",
+  "mono": "../../../cuentas/assistify/marca/fuentes/geist-mono-latin-500-normal.woff2"
+ },
+ "protagonista": "docente",
+ "duracion": 38.400000000000006,
+ "estaciones": [
+  {
+   "t0": 0.0,
+   "t1": 3.2,
+   "escena": "almanaque",
+   "texto": "El mes entero, armado",
+   "datos": {
+    "mes": "Abril",
+    "modo": "llena"
+   }
+  },
+  {
+   "t0": 3.2,
+   "t1": 6.4,
+   "escena": "reloj",
+   "texto": "Corre el reloj",
+   "datos": {
+    "modo": "corre"
+   }
+  },
+  {
+   "t0": 6.4,
+   "t1": 9.600000000000001,
+   "escena": "mensajes",
+   "texto": "Marzo y los mensajes",
+   "datos": {
+    "mensajes": [
+     "¿Hay lugar?",
+     "¿A qué hora es?",
+     "¿Me anotás?"
+    ]
+   }
+  },
+  {
+   "t0": 9.600000000000001,
+   "t1": 12.8,
+   "escena": "papeles",
+   "texto": "Todo en papel",
+   "datos": {}
+  },
+  {
+   "t0": 12.8,
+   "t1": 16.0,
+   "escena": "carta",
+   "texto": "Reclamá por escrito",
+   "datos": {
+    "texto": "Carta documento"
+   }
+  },
+  {
+   "t0": 16.0,
+   "t1": 19.200000000000003,
+   "escena": "aviso",
+   "texto": "Le llega el recordatorio",
+   "datos": {
+    "texto": "Mañana tenés turno"
+   }
+  },
+  {
+   "t0": 19.200000000000003,
+   "t1": 22.400000000000002,
+   "escena": "compartir",
+   "texto": "Un link para todos",
+   "datos": {}
+  },
+  {
+   "t0": 22.400000000000002,
+   "t1": 25.6,
+   "escena": "voz",
+   "texto": "Hablale a tu app",
+   "datos": {
+    "texto": "Cancelame la del martes"
+   }
+  },
+  {
+   "t0": 25.6,
+   "t1": 28.8,
+   "escena": "cuenta",
+   "texto": "Lo que te descuentan",
+   "datos": {
+    "filas": [
+     {
+      "concepto": "Jubilación",
+      "valor": "11 %"
+     },
+     {
+      "concepto": "PAMI",
+      "valor": "3 %"
+     },
+     {
+      "concepto": "Obra social",
+      "valor": "3 %"
+     }
+    ],
+    "total": {
+     "concepto": "Aportes de ley",
+     "valor": "17 %"
+    }
+   }
+  },
+  {
+   "t0": 28.8,
+   "t1": 32.0,
+   "escena": "recibo",
+   "texto": "Mirá tu recibo",
+   "datos": {
+    "filas": [
+     {
+      "concepto": "Jubilación",
+      "valor": "11 %"
+     },
+     {
+      "concepto": "PAMI",
+      "valor": "3 %"
+     },
+     {
+      "concepto": "Obra social",
+      "valor": "3 %"
+     }
+    ],
+    "total": {
+     "concepto": "Aportes",
+     "valor": "17 %"
+    },
+    "titulo": "Tu recibo",
+    "marca": 0
+   }
+  },
+  {
+   "t0": 32.0,
+   "t1": 35.2,
+   "escena": "calculadora",
+   "texto": "La cuenta es simple",
+   "datos": {
+    "valor": "41,5 %"
+   }
+  },
+  {
+   "t0": 35.2,
+   "t1": 38.400000000000006,
+   "escena": "torta",
+   "texto": "17 % de aportes",
+   "datos": {
+    "porcentaje": 17
+   }
+  }
+ ]
+}

@@ -4,7 +4,6 @@ import numpy as np
 
 from .. import color as C
 from .. import formas as F
-from .. import letras as L
 from .. import materiales as M
 from .. import utileria as U
 from .. import vinetas as V
@@ -64,10 +63,9 @@ class Mundo(Base):
 
     def cuarto(self, i, e, q):
         c = self.ctx
-        x = i * PASO
         self.pal = {'acento': q['acento'], 'superficie': self.claro, 'tinta': self.oscuro}
         g = c.vacio(f'cuarto{i}')
-        g.location = (x, 0, 0)
+        g.location = self.lugar(i)
         mp = M.simple(c, f'pared{i}', q['pared'], rug=0.72)
         ms = M.simple(c, f'piso{i}', C.por(C.saturar(q['pared'], 1.05), 0.80), rug=0.38, capa=0.22, capa_rug=0.18)
         mz = M.simple(c, f'zocalo{i}', C.por(q['pared'], 1.12 if C.luminancia(q['pared']) < 0.5 else 0.94), rug=0.5)
@@ -84,7 +82,6 @@ class Mundo(Base):
         self.decorado(i, g, e, q)
         grupo = c.vacio(f'escena{i}', g)
         techo = V.REG[e.get('escena', 'titular')](self, grupo, e, e.get('datos') or {})
-        e['techo'] = techo
         self.titulo(e, g, q, techo)
         c.ventana(g, e['t0'] - 0.75 if i else -1, e['t1'] + 0.75)
 
@@ -152,45 +149,32 @@ class Mundo(Base):
         return self._sa
 
     def titulo(self, e, g, q, techo):
-        """Letras montadas sobre la pared, en el hueco que deja libre la acción. Todo se mide en el plano del muñeco."""
         c = self.ctx
-        prof = PARED - 0.20
-        k = 1 + prof / self.d0
-        arriba, abajo = self.arriba - 0.115 * CUADRO, techo + 0.13
-        an, al = 2.98, arriba - abajo
         mt = M.simple(c, 'letra', q['titulo'], rug=0.42, capa=0.2)
         mf = M.simple(c, 'fuerte', q['fuerte'], rug=0.42, capa=0.2)
-        b = L.bloque(c, e['texto'], an * k, al * k, mt, mf, mayus=False, extr_abs=0.085, bisel=0.016, ratio=1.75, aire=0.30, destacar=e.get('destacar'), padre=g, max_lineas=4)
-        alto = b.alto / k
-        z = abajo + (al - alto) * 0.42
-        b.raiz.location = (0, prof, self.zc + (z - self.zc) * k)
-        t0 = e['t0'] - 0.16
-        n = len(b.letras)
-        paso = min(0.026, 0.55 / max(1, n))
-        for l in b.letras:
-            t = t0 + l.i * paso if e['i'] else -0.42 + l.i * paso * 0.55
-            if e['i'] == 0 and l.acento:
-                t += 0.30
-            x0, z0, s0 = l.x, l.z, l.tam
-            c.mover(l.o, loc=lambda u, t=t, x0=x0, z0=z0: (x0, 0.30 * (1 - resorte(u - t, 2.3, 0.6)), z0), esc=lambda u, t=t, s0=s0: s0 * max(1e-3, resorte(u - t, 2.3, 0.52)))
-        e['titulo'] = b
-        c.medidas.append({'t': round(e['t0'] + 0.9, 2), 'esquinas': [(g.location.x + sx * b.ancho / 2, prof, b.raiz.location.z + sz * b.alto) for sx in (-1, 1) for sz in (0, 1)], 'que': e['texto']})
-        if e['i']:
-            c.sonido(t0 + 0.12, 'letras', 0.35)
+        self.poner_titulo(e, g, mt, mf, techo, self.pose(), PARED - 0.20)
+
+    def pose(self, corre=0.0, cerca=1.0, baja=0.0):
+        """La cámara del cuarto: `corre` a los costados, `cerca` en veces la distancia."""
+        return dict(pos=(corre, -self.d0 * cerca, self.zc - baja), mira=(corre * 0.16, 0, self.arriba - CUADRO / 2), lente=LENTE, giro=0)
+
+    def lugar(self, i):
+        return (i * PASO, 0.0, 0.0)
+
+    def ir(self, i, pose):
+        x, y, z = self.lugar(i)
+        f = lambda p: (p[0] + x, p[1] + y, p[2] + z)
+        return {**pose, 'pos': f(pose['pos']), 'mira': f(pose['mira'])}
 
     def camara(self, es):
-        d, zc = self.d0, self.zc
-        zm = self.arriba - CUADRO / 2
         ps = []
         for i, e in enumerate(es):
-            x = i * PASO
             if i == 0:
-                ps.append((-0.05, dict(pos=(x - 1.55, -d * 0.80, 1.55), mira=(x - 0.10, 0, 1.52), lente=LENTE, giro=-2.4)))
-                ps.append((min(1.05, e['t1'] - 0.5), dict(pos=(x - 0.12, -d * 1.02, zc), mira=(x, 0, zm), lente=LENTE, giro=0)))
+                ps.append((-0.05, self.ir(i, dict(pos=(-1.55, -self.d0 * 0.80, 1.55), mira=(-0.10, 0, 1.52), lente=LENTE, giro=-2.4))))
+                ps.append((min(1.05, e['t1'] - 0.5), self.ir(i, self.pose(-0.12, 1.02))))
             else:
-                ps.append((e['t0'] + 0.30, dict(pos=(x - 0.20, -d * 1.03, zc), mira=(x - 0.03, 0, zm), lente=LENTE, giro=0)))
-            fin = e['t1'] - (0.24 if i < len(es) - 1 else 0.02)
-            ps.append((fin, dict(pos=(x + 0.18, -d * 0.955, zc - 0.10), mira=(x + 0.03, 0, zm + 0.02), lente=LENTE, giro=0)))
+                ps.append((e['t0'] + 0.30, self.ir(i, self.pose(-0.20, 1.03))))
+            ps.append((e['t1'] - (0.24 if i < len(es) - 1 else 0.02), self.ir(i, self.pose(0.18, 0.955, 0.10))))
             if i < len(es) - 1:
                 self.ctx.sonido(e['t1'] - 0.12, 'paso', 0.5)
         return poses(ps)

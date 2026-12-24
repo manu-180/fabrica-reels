@@ -406,11 +406,11 @@ class Muneco:
     def hornear(self):
         c = self.ctx
         self._orden = sorted(self.claves, key=lambda k: k[0])
-        cuadros = [self._resolver(t) for t in c.tiempos]
-        i = {t: k for k, t in enumerate(c.tiempos)}
+        listos = {t: self._resolver(t) for t in dict.fromkeys(c.de_a)}
+        cuadros = [listos[t] for t in c.de_a]
 
         def de(nombre):
-            return lambda t: cuadros[i[t]][nombre]
+            return lambda t: listos[t][nombre]
         for o, n in ((self.raiz, 'raiz'), (self.cuerpo, 'cuerpo'), (self.torso, 'torso'), (self.cabeza, 'cabeza')):
             c.pose(o, de(n))
         for j, (o, s) in enumerate(self.manos):

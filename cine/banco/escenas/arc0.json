@@ -1,0 +1,175 @@
+{
+ "version": 1,
+ "clave": "arc0",
+ "mundo": "arcilla",
+ "semilla": "a",
+ "paleta": {
+  "fondo": "#F3EDE3",
+  "superficie": "#FFFFFF",
+  "tinta": "#1D1B18",
+  "tenue": "#6E675E",
+  "acento": "#D8572A",
+  "clave": "crema"
+ },
+ "fuentes": {
+  "titulo": "../../../cuentas/apex-stack/marca/fuentes/bricolage-grotesque-latin-800-normal.woff2",
+  "cuerpo": "../../../cuentas/apex-stack/marca/fuentes/geist-sans-latin-600-normal.woff2",
+  "mono": "../../../cuentas/apex-stack/marca/fuentes/geist-mono-latin-500-normal.woff2"
+ },
+ "protagonista": "negocio",
+ "duracion": 38.400000000000006,
+ "estaciones": [
+  {
+   "t0": 0.0,
+   "t1": 3.2,
+   "escena": "titular",
+   "texto": "El cliente que perdiste sin enterarte",
+   "datos": {
+    "animo": "triste"
+   }
+  },
+  {
+   "t0": 3.2,
+   "t1": 6.4,
+   "escena": "celular",
+   "texto": "Entran desde el celular",
+   "datos": {
+    "pantalla": "web-lenta"
+   }
+  },
+  {
+   "t0": 6.4,
+   "t1": 9.600000000000001,
+   "escena": "celular",
+   "texto": "Ahora abre al toque",
+   "datos": {
+    "pantalla": "web-lista",
+    "nombre": "Tapicería Ombú"
+   }
+  },
+  {
+   "t0": 9.600000000000001,
+   "t1": 12.8,
+   "escena": "celular",
+   "texto": "Te buscan en Google",
+   "datos": {
+    "pantalla": "buscador",
+    "consulta": "tapicería de sillones",
+    "resultados": [
+     "Tapicería Ombú | Presupuesto online",
+     "Retapizados del Parque",
+     "Tapicero a domicilio"
+    ]
+   }
+  },
+  {
+   "t0": 12.8,
+   "t1": 16.0,
+   "escena": "celular",
+   "texto": "Y no para de sonar",
+   "datos": {
+    "pantalla": "avisos",
+    "mensajes": [
+     "¿Tenés lugar mañana?",
+     "Hola, ¿seguís abierto?",
+     "¿Me pasás el horario?",
+     "¿Hay turno hoy?"
+    ]
+   }
+  },
+  {
+   "t0": 16.0,
+   "t1": 19.200000000000003,
+   "escena": "celular",
+   "texto": "Eligen su horario",
+   "datos": {
+    "pantalla": "agenda",
+    "filas": [
+     [
+      "10:00",
+      "Reservado",
+      "ocupado"
+     ],
+     [
+      "12:00",
+      "Libre",
+      "libre"
+     ],
+     [
+      "15:00",
+      "Reservado",
+      "ocupado"
+     ],
+     [
+      "17:00",
+      "Libre",
+      "libre"
+     ],
+     [
+      "19:00",
+      "Reservado",
+      "ocupado"
+     ]
+    ],
+    "marcada": 3
+   }
+  },
+  {
+   "t0": 19.200000000000003,
+   "t1": 22.400000000000002,
+   "escena": "compu",
+   "texto": "Tu página, lista",
+   "datos": {
+    "nombre": "Tapicería Ombú"
+   }
+  },
+  {
+   "t0": 22.400000000000002,
+   "t1": 25.6,
+   "escena": "local",
+   "texto": "Se va al de al lado",
+   "datos": {
+    "cliente": "se-va",
+    "nombre": "Tapicería Ombú"
+   }
+  },
+  {
+   "t0": 25.6,
+   "t1": 28.8,
+   "escena": "fila",
+   "texto": "La lista avanza sola",
+   "datos": {}
+  },
+  {
+   "t0": 28.8,
+   "t1": 32.0,
+   "escena": "silla",
+   "texto": "Un lugar libre",
+   "datos": {
+    "modo": "se-libera"
+   }
+  },
+  {
+   "t0": 32.0,
+   "t1": 35.2,
+   "escena": "silla",
+   "texto": "Y alguien lo ocupa",
+   "datos": {
+    "modo": "se-ocupa"
+   }
+  },
+  {
+   "t0": 35.2,
+   "t1": 38.400000000000006,
+   "escena": "almanaque",
+   "texto": "Hasta el 31 de marzo",
+   "datos": {
+    "mes": "Marzo",
+    "dias": 31,
+    "marcados": [
+     31
+    ]
+   }
+  }
+ ]
+}
