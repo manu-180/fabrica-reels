@@ -141,6 +141,8 @@ def _formato(ctx, cual):
     s.color_depth = '16'
     if cual == 'capas':
         s.exr_codec = 'ZIPS'
+        # Sin intercalar, Blender 5 escribe cada capa en una parte distinta del archivo y se lee sólo la imagen final.
+        s.use_exr_interleave = True
         v = ctx.esc.view_layers[0]
         v.use_pass_z = v.use_pass_normal = v.use_pass_diffuse_color = v.use_pass_material_index = True
     else:
@@ -153,15 +155,31 @@ def leer_capas(ruta):
     with OpenEXR.File(ruta, separate_channels=True) as f:
         ch = {n.split('.', 1)[-1]: np.array(c.pixels, np.float32) for n, c in f.channels().items()}
     toma = lambda pre, ks: np.dstack([ch[next(n for n in ch if n.startswith(pre) and n.endswith('.' + k))] for k in ks])
-    al = toma('Combined', 'A')[..., 0]
-    d = np.maximum(al, 0.04)[..., None]
-    q = {'alfa': np.clip(al, 0, 1), 'rgb': np.maximum(toma('Combined', 'BGR'), 0) / d}
-    q['color'] = np.maximum(toma(next(p for p in ('Diffuse Color', 'DiffCol') if any(n.startswith(p) for n in ch)), 'BGR'), 0) / d
+    q = {'alfa': np.clip(toma('Combined', 'A')[..., 0], 0, 1), 'rgb': np.maximum(toma('Combined', 'BGR'), 0)}
+    q['color'] = np.maximum(toma('Diffuse Color', 'BGR'), 0)
     q['normal'] = toma('Normal', 'XYZ')
-    z = next(n for n in ch if n.startswith('Depth') or n.startswith('Z'))
-    q['z'] = np.minimum(ch[z], 200.0)
-    q['mat'] = ch[next(n for n in ch if n.startswith('Material Index') or n.startswith('IndexMA'))]
+    q['z'] = np.minimum(ch[next(n for n in ch if n.startswith('Depth'))], 200.0)
+    q['mat'] = ch[next(n for n in ch if n.startswith('Material Index'))]
     return q
+
+
+def al_tamano(q, w, h):
+    """Lleva las capas al tamaño final con el color multiplicado por el alfa: si no, el borde de la figura se ensucia de negro."""
+    import cv2
+    r = {}
+    for x, v in q.items():
+        if not isinstance(v, np.ndarray) or v.ndim < 2:
+            r[x] = v
+        elif x == 'mat' and v.shape[1] != w:
+            r[x] = cv2.resize(v, (w, h), interpolation=cv2.INTER_NEAREST)
+        else:
+            r[x] = llevar(v, w, h)
+    r['alfa'] = np.clip(r['alfa'], 0, 1)
+    d = np.maximum(r['alfa'], 0.04)[..., None]
+    for x in ('img', 'rgb', 'color'):
+        if x in r:
+            r[x] = np.maximum(r[x], 0) / d
+    return r
 
 
 def _capa_de_letras(ctx, letras, si):
@@ -248,14 +266,14 @@ def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
             q = leer_capas(crudo)
         else:
             im = leer(crudo)
-            q = {'img': im[..., :3], 'alfa': im[..., 3] if im.shape[2] > 3 else np.ones(im.shape[:2], np.float32)}
+            q = {'img': im[..., :3] * im[..., 3:4], 'alfa': im[..., 3]} if im.shape[2] > 3 else {'img': im, 'alfa': np.ones(im.shape[:2], np.float32)}
         if crudos:
             np.savez_compressed(os.path.join(dir_, f'q{k:05d}.npz'), rot=np.array(ctx._poses[k][1]), **{x: v.astype(np.float16) for x, v in q.items()})
         os.remove(crudo)
+        im_ = q['alfa']
         if acabado:
             q['rot'] = ctx._poses[k][1]
-            if not getattr(m, 'acaba_chico', False):
-                q = {x: (llevar(v, fw, fh) if isinstance(v, np.ndarray) else v) for x, v in q.items()}
+            q = al_tamano(q, *((im_.shape[1], im_.shape[0]) if getattr(m, 'acaba_chico', False) else (fw, fh)))
             im = acabado(q, k // igual, k / ctx.fps)
         else:
             im = q['img']

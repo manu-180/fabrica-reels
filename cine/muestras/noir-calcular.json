@@ -75,39 +75,35 @@
   {
    "t": 0,
    "alto": 1.62,
-   "z": 1.42,
    "vuelta": -20
   },
   {
    "t": 2.8,
    "alto": 1.4,
-   "z": 1.47,
    "vuelta": -14
   },
   {
    "t": 2.9,
    "alto": 0.86,
-   "z": 1.6,
    "vuelta": 22,
-   "corte": true
+   "corte": true,
+   "aire": 0.315
   },
   {
    "t": 5.6,
    "alto": 0.8,
-   "z": 1.61,
-   "vuelta": 17
+   "vuelta": 17,
+   "aire": 0.315
   },
   {
    "t": 5.7,
    "alto": 1.42,
-   "z": 1.45,
    "vuelta": 2,
    "corte": true
   },
   {
    "t": 9.2,
    "alto": 1.28,
-   "z": 1.49,
    "vuelta": 6
   }
  ],

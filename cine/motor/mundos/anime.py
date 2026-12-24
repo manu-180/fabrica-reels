@@ -16,8 +16,9 @@ cámara va pareja, como en la animación japonesa. No hay luz rebotada: por eso 
 class Mundo(Escenario):
     cada = 2
     vista = dict(vista='Standard', contraste='None', movimiento=0.0, muestras=20, rebotes=0, dibujo=True)
-    post = dict(resplandor=0.16, umbral=0.84, vineta=0.10, borde_titulo=((0.05, 0.035, 0.05), 0.0085))
-    TAPA = 0.030
+    post = dict(resplandor=0.16, umbral=0.84, vineta=0.10)
+    titulo = dict(borde=((0.05, 0.035, 0.05), 0.0085))
+    TAPA = 0.006
     SOL = (1.5, 2.3, 1.5)
     SOMBRA = (0.60, 0.55, 0.80)
     LINEA = (0.030, 0.016, 0.022)

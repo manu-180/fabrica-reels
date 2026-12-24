@@ -12,7 +12,7 @@ class Mundo(Escenario):
     LUCES = {
         'tarde': dict(ambiente=0.85, clave=((-1.6, -1.5, 2.4), 48, (1.0, 0.90, 0.78), 1.1), contra=((1.5, 1.2, 2.3), 62, (1.0, 0.88, 0.74), 0.7)),
         'dia': dict(ambiente=1.0, clave=((1.7, -1.6, 2.3), 34, (0.94, 0.97, 1.0), 1.4), contra=((-1.4, 1.3, 2.4), 46, (1.0, 0.96, 0.90), 0.8)),
-        'noche': dict(ambiente=0.10, tinte=(0.55, 0.72, 1.25), clave=((-1.7, -1.3, 2.1), 13, (0.62, 0.76, 1.0), 0.9), contra=((1.5, 1.3, 2.2), 44, (1.0, 0.62, 0.30), 0.5)),
+        'noche': dict(pantalla=0.42, ambiente=0.10, tinte=(0.55, 0.72, 1.25), clave=((-1.5, -1.6, 1.95), 24, (0.66, 0.78, 1.0), 0.9), contra=((1.5, 1.3, 2.2), 44, (1.0, 0.62, 0.30), 0.5)),
     }
 
     def ambiente(self):
@@ -21,6 +21,7 @@ class Mundo(Escenario):
         cual, l = d.get('fondo', 'loft'), self.LUCES[d.get('luz', 'tarde')]
         self.luz_foto(d.get('ilumina', cual), l['ambiente'], l.get('tinte', (1, 1, 1)))
         self.fondo_foto(cual, 9.0, d.get('z', 1.45), d.get('agranda', 0.62), d.get('fuerza', 1.0 if d.get('luz') != 'noche' else 0.16), d.get('x', 0.0), l.get('tinte'))
+        self.brillo_pantalla = l.get('pantalla', 0.8)
         s = d.get('lado', 1)
         for k in ('clave', 'contra'):
             (x, y, z), w, col, tam = l[k]

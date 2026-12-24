@@ -49,7 +49,7 @@ class Mundo(Escenario):
             im = cv2.resize(cv2.imread(os.path.join(p.dir, n + '_color.jpg')).astype(np.float32) / 255, (256, 256), interpolation=cv2.INTER_AREA)
             xs.append(im.reshape(-1, 1, 3))
         x = np.concatenate(xs)
-        x = x[x.sum(-1)[:, 0] > 0.04][:, None]
+        x = x[x.sum(-1)[:, 0] > 0.04]
         cen = A.paleta_de(x, 11)
         cen[:, 0] = 100 * (cen[:, 0] / 100) ** 0.72
         cen[:, 1:] *= 1.5

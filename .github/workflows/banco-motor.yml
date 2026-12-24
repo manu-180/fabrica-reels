@@ -37,9 +37,10 @@ jobs:
           lscpu | grep -E 'Model name|^CPU\(s\)'
           python "cine/banco/${{ matrix.guion }}.py" "$RUNNER_TEMP/c" | grep -E 'COSTO|Error' ; mkdir -p "$RUNNER_TEMP/s"; cp "$RUNNER_TEMP"/c/*.jpg "$RUNNER_TEMP/s/"
       - if: ${{ !matrix.guion }}
+        shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/s"
-          PYTHONUNBUFFERED=1 python cine/render.py "cine/${{ matrix.escena }}.json" "$RUNNER_TEMP/c" ${{ matrix.args }} --hoja "$RUNNER_TEMP/s/${{ matrix.id }}.jpg" --columnas ${{ matrix.columnas || 6 }} | grep -avE 'CUEW|use_nodes' | tee "$RUNNER_TEMP/s/${{ matrix.id }}.txt"
+          PYTHONUNBUFFERED=1 python cine/render.py "cine/${{ matrix.escena }}.json" "$RUNNER_TEMP/c" ${{ matrix.args }} --hoja "$RUNNER_TEMP/s/${{ matrix.id }}.jpg" --columnas ${{ matrix.columnas || 6 }} 2>&1 | grep -avE 'CUEW|use_nodes|Saved:' | tee "$RUNNER_TEMP/s/${{ matrix.id }}.txt"
           cp "$RUNNER_TEMP/c/informe.json" "$RUNNER_TEMP/s/${{ matrix.id }}.json" || true
           for f in "$RUNNER_TEMP"/c/q*.npz; do [ -f "$f" ] && cp "$f" "$RUNNER_TEMP/s/${{ matrix.id }}-$(basename "$f")"; done
           if [ -n "${{ matrix.sueltos }}" ]; then for f in "$RUNNER_TEMP"/c/c*.png; do cp "$f" "$RUNNER_TEMP/s/${{ matrix.id }}-$(basename "$f")"; done; fi

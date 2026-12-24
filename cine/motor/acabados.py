@@ -233,29 +233,119 @@ def temblar(a, k, fuerza, escala):
 
 
 # ---- estilos ----
-def oleo(a, k, pincel=1.0, relieve=1.0):
-    """Pintura al óleo: manchas de Kuwahara, cerdas que siguen la forma y empaste con luz rasante."""
+_CERDAS = {}
+
+
+def _cerdas(r, angulos=30, formas=5):
+    """Huellas de pincel ya giradas: máscara y altura del empaste. Se arman una vez por tamaño."""
+    if r in _CERDAS:
+        return _CERDAS[r]
+    g, todas = azar(7, int(r * 10)), []
+    an = max(3, int(round(2 * r)))
+    for f in range(formas):
+        la = max(4, int(round(2 * r * (1.5, 2.1, 2.7, 3.3, 1.8)[f])))
+        y = np.linspace(-1, 1, an, dtype=np.float32)[:, None]
+        x = np.linspace(0, 1, la, dtype=np.float32)[None]
+        n = max(3, int(an * 0.62))
+        pelo = cv2.resize(g.random((n, 1), np.float32), (1, an), interpolation=cv2.INTER_CUBIC)
+        pelo2 = cv2.resize(g.random((n, 3), np.float32), (la, an), interpolation=cv2.INTER_CUBIC)
+        pelo = np.clip(pelo * 0.65 + pelo2 * 0.35, 0, 1)
+        # El pincel apoya redondo y se levanta seco: las cerdas sueltan en momentos distintos.
+        ini = 0.10 * (1 - np.sqrt(np.clip(1 - y * y, 0, 1))) + 0.02
+        fin = 1.0 - 0.10 * y * y - 0.26 * pelo
+        e = 1.6 / an
+        al = np.clip((1 - np.abs(y)) / (2 * e), 0, 1) * np.clip((x - ini) * la * 0.5, 0, 1) * np.clip((fin - x) * la * 0.30, 0, 1)
+        al = al * np.clip(0.55 + pelo * 0.9, 0, 1)
+        alto = 0.30 + 0.55 * pelo + 0.40 * np.exp(-((np.abs(y) - 0.80) / 0.13) ** 2) + 0.25 * np.exp(-((x - 0.90) / 0.08) ** 2)
+        d = int(math.ceil(math.hypot(an, la))) + 2
+        for i in range(angulos):
+            m = cv2.getRotationMatrix2D((la / 2, an / 2), -180.0 * i / angulos, 1.0)
+            m[0, 2] += d / 2 - la / 2
+            m[1, 2] += d / 2 - an / 2
+            q = cv2.warpAffine(al.astype(np.float32), m, (d, d), flags=cv2.INTER_LINEAR)
+            h = cv2.warpAffine((alto * np.ones_like(al)).astype(np.float32), m, (d, d), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            ys, xs = np.where(q > 0.02)
+            y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+            todas.append((q[y0:y1, x0:x1, None].copy(), h[y0:y1, x0:x1, None].copy(), x0 - d / 2, y0 - d / 2))
+    _CERDAS[r] = (todas, angulos, formas)
+    return _CERDAS[r]
+
+
+def pintar(a, k=0, pincel=1.0, capas=(0.021, 0.0115, 0.0062, 0.0034), umbral=(0.0, 0.030, 0.036, 0.042), tela=None, zona=None, fino=None, ancla=(0, 0), relieve=1.0, ancho=None):
+    """Óleo de verdad: miles de pinceladas de gruesas a finas, cada una con su color, su dirección y su empaste.
+
+    `tela` es lo ya pintado abajo y `zona` dónde se pinta. `ancla` engancha la grilla de pinceladas a la figura: así, si
+    se mueve, las pinceladas van con ella y no se queda la pintura pegada al vidrio."""
     h, w = a.shape[:2]
-    r = max(3, int(round(w * 0.0064 * pincel)))
-    a = kuwahara(a, r)
-    a = kuwahara(a, max(3, r - 2), 10)
+    W = ancho or w
+    g = azar(k, 3)
+    lienzo = (np.ones_like(a) * a.reshape(-1, 3).mean(0) if tela is None else tela).astype(np.float32).copy()
+    capa = np.zeros((h, w, 1), np.float32)
     l = lum(a)
-    tx, ty, f = flujo(borroso(l, w * 0.0015), w * 0.007 * pincel)
-    fino = azar(k, 1).random((h, w), np.float32)
-    grueso = cv2.resize(azar(k, 2).random((h // 3, w // 3), np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
-    c = peinar(fino * 0.55 + grueso * 0.75, tx, ty, w * 0.020 * pincel, 9)
-    c = (c - borroso(c, w * 0.012))
-    c /= c.std() + 1e-6
-    # El color también se arrastra con el pincel: sin esto las cerdas parecen una textura pegada encima.
-    a = np.dstack([peinar(a[..., i], tx, ty, w * 0.0065 * pincel, 4) for i in range(3)])
-    gx, gy = cv2.Sobel(c, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(c, cv2.CV_32F, 0, 1, ksize=3)
-    rel = np.clip((gx + gy) * 0.16, -1.4, 1.4)
-    nivel = 11.0
-    ll = lum(a)
-    pl = (np.floor(ll * nivel) + paso(ll * nivel - np.floor(ll * nivel), 0.30, 0.70)) / nivel
-    a = a * ((pl + 0.02) / (ll + 0.02))[..., None] * 0.6 + a * 0.4
-    a = a * (1 + (0.050 * np.clip(c, -2, 2) * relieve)[..., None]) + (rel * 0.030 * relieve * (0.35 + ll))[..., None]
-    return np.clip(a, 0, 1)
+    campo = nube(h // 8, w // 8, w / 26, 91, 2)
+    for c, (rr, u) in enumerate(zip(capas, umbral)):
+        r = max(1.6, W * rr * pincel)
+        ref = borroso(a, r * 0.42)
+        tx, ty, f = flujo(borroso(l, max(0.8, r * 0.16)), max(2.0, r * 0.85))
+        paso_ = r * (1.02 if c == 0 else 0.98)
+        nx, ny = int(w / paso_) + 3, int(h / paso_) + 3
+        ox, oy = ancla[0] % paso_, ancla[1] % paso_
+        ix, iy = np.meshgrid(np.arange(-1, nx - 1), np.arange(-1, ny - 1))
+        # El desvío de cada pincelada depende de su lugar en la grilla anclada, no del cuadro.
+        bx, by = ix - int(ancla[0] // paso_), iy - int(ancla[1] // paso_)
+        t = (np.sin(bx * 127.1 + by * 311.7 + c * 17.3 + (k % 3) * 0.0) * 43758.5453) % 1.0
+        t2 = (np.sin(bx * 269.5 + by * 183.3 + c * 9.1) * 28001.8384) % 1.0
+        t3 = (np.sin(bx * 419.2 + by * 371.9 + c * 5.7) * 17231.1312) % 1.0
+        px = (ix + 0.5 + (t - 0.5) * 0.9) * paso_ + ox
+        py = (iy + 0.5 + (t2 - 0.5) * 0.9) * paso_ + oy
+        ok = (px >= 0) & (px < w) & (py >= 0) & (py < h)
+        px, py, t, t2, t3 = (v[ok] for v in (px, py, t, t2, t3))
+        xi, yi = px.astype(int), py.astype(int)
+        if zona is not None:
+            q = zona[yi, xi] > 0.5
+            px, py, t, t2, t3, xi, yi = (v[q] for v in (px, py, t, t2, t3, xi, yi))
+        if c:
+            dif = borroso(np.abs(lienzo - ref).sum(2) / 3, r * 0.5)
+            lim = np.full(len(xi), u, np.float32)
+            if fino is not None:
+                lim = lim * (1 - 0.75 * fino[yi, xi])
+            q = dif[yi, xi] > lim
+            px, py, t, t2, t3, xi, yi = (v[q] for v in (px, py, t, t2, t3, xi, yi))
+        cols = ref[yi, xi]
+        cols = np.clip(cols * (1 + (t3 - 0.5) * 0.10)[:, None] + ((t - 0.5) * 0.018)[:, None] * np.array([-1, 0.2, 1], np.float32), 0, 1).astype(np.float32)
+        ang = np.arctan2(ty[yi, xi], tx[yi, xi])
+        suelto = (campo[np.clip(yi // 8, 0, campo.shape[0] - 1), np.clip(xi // 8, 0, campo.shape[1] - 1)] - 0.5) * 2.4 + 0.6
+        fuerza = np.clip((f[yi, xi] - 0.12) / 0.30, 0, 1)
+        d = ((suelto - ang + math.pi / 2) % math.pi) - math.pi / 2
+        ang = ang + d * (1 - fuerza) + (t2 - 0.5) * 0.34
+        todas, na, nf = _cerdas(round(r, 1))
+        ia = np.round((ang % math.pi) / math.pi * na).astype(int) % na
+        fo = np.where(fuerza > 0.5, (t3 * 4).astype(int), np.where(t3 > 0.5, 0, 4))
+        orden = np.argsort((np.sin(xi * 12.9898 + yi * 78.233) * 43758.5453) % 1.0)
+        for i in orden:
+            al, al2, dx, dy = todas[fo[i] * na + ia[i]]
+            x0, y0 = int(px[i] + dx), int(py[i] + dy)
+            hh, ww = al.shape[:2]
+            a0, b0, a1, b1 = max(0, -y0), max(0, -x0), min(hh, h - y0), min(ww, w - x0)
+            if a1 <= a0 or b1 <= b0:
+                continue
+            m = al[a0:a1, b0:b1]
+            s = (slice(y0 + a0, y0 + a1), slice(x0 + b0, x0 + b1))
+            z = lienzo[s]
+            z += (cols[i] - z) * m
+            y = capa[s]
+            y += (al2[a0:a1, b0:b1] * (1.0 - 0.17 * c) - y) * m
+    b = capa[..., 0]
+    e = w / 1080 if ancho is None else W / 1080
+    b = borroso(b, 0.55 * e)
+    gx, gy = cv2.Sobel(b, cv2.CV_32F, 1, 0, ksize=3) / 8, cv2.Sobel(b, cv2.CV_32F, 0, 1, ksize=3) / 8
+    luz = np.clip((gx * 0.55 + gy * 0.83) * 2.6 * e * relieve, -0.30, 0.30)
+    ll = lum(lienzo)
+    r = lienzo * (1 + np.minimum(luz, 0) * 0.85)[..., None] + (np.maximum(luz, 0) * 0.30 * (0.30 + ll))[..., None]
+    if zona is not None and tela is not None:
+        m = borroso(zona.astype(np.float32), 1.0)[..., None]
+        r = tela * (1 - m) + r * m
+    return np.clip(r, 0, 1)
 
 
 def papel_dibujo(h, w, color=(0.90, 0.935, 0.955), grano=0.05, k=0):

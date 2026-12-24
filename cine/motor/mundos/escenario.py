@@ -13,6 +13,7 @@ from .. import materiales as M
 from .. import pantallas as P
 from .. import utileria as U
 from ..base import poses
+from ..gente import AQUI as PERSONAJES
 from ..gente import Persona
 from ..tiempo import lim, resorte, sale, suave5, tramo
 from .comun import Base
@@ -30,8 +31,9 @@ class Escenario(Base):
     LENTE = 50
     # Cuánto más atrás del personaje está el título, y cuánto se deja tapar por la cabeza.
     HONDO, TAPA = 0.42, 0.022
-    # Lo que la cabeza suma por arriba del cuerpo (sombrero, pelo parado, cubo).
-    SOMBRERO = 0.0
+    # Lo que la cabeza suma por arriba del cuerpo (sombrero, pelo parado, cubo) y la altura de lo que pisa.
+    SOMBRERO, PISO = 0.0, 0.0
+    AIRE = 0.300
 
     def armar(self):
         c = self.ctx
@@ -40,6 +42,11 @@ class Escenario(Base):
             e['i'], e['lado'] = i, 1 if i % 2 == 0 else -1
         self.letras_aparte = []
         self.planos = sorted(c.conf['planos'], key=lambda p: p['t'])
+        a = c.conf['personas'][0]
+        if a.get('sombrero'):
+            self.SOMBRERO = 0.05
+        alto = a.get('alto') or json.load(open(os.path.join(PERSONAJES, a['quien'], 'persona.json'), encoding='utf8'))['alto']
+        self.coronilla = alto + a.get('z', 0.0) + self.PISO + self.SOMBRERO
         self.f_camara, cortes = self.trazar()
         self.ambiente()
         self.gente = [self.actor(k, a) for k, a in enumerate(c.conf['personas'])]
@@ -57,7 +64,9 @@ class Escenario(Base):
         """De un plano escrito para personas (alto del cuadro en metros, centro y vuelta) a una pose de cámara."""
         l = p.get('lente', self.LENTE)
         d = p['alto'] * l / 36.0
-        x, y, z = p.get('x', 0.0), p.get('y', 0.0), p['z']
+        x, y = p.get('x', 0.0), p.get('y', 0.0)
+        # Sin altura escrita, el plano se acomoda solo: la cabeza queda siempre a la misma distancia del borde de arriba.
+        z = p['z'] if 'z' in p else self.coronilla + p['alto'] * (p.get('aire', self.AIRE) - 0.5)
         a, b = math.radians(p.get('vuelta', 0.0)), math.radians(p.get('picado', 0.0))
         pos = (x + math.sin(a) * d * math.cos(b), y - math.cos(a) * d * math.cos(b), z + math.sin(b) * d)
         return dict(pos=pos, mira=(x, y, z), lente=l, giro=p.get('giro', 0.0))
@@ -82,7 +91,7 @@ class Escenario(Base):
     # ---- elenco ----
     def actor(self, k, a):
         p = Persona(self, a['quien'], nombre=f'persona{k}', alto=a.get('alto'))
-        p.en(a.get('x', 0.0), a.get('y', 0.0), a.get('giro', 0.0), a.get('z', 0.0))
+        p.en(a.get('x', 0.0), a.get('y', 0.0), a.get('giro', 0.0), a.get('z', 0.0) + self.PISO)
         self.vestir(p, a)
         for h in a.get('hace', []):
             p.hace(h[0], h[1], *h[2:])

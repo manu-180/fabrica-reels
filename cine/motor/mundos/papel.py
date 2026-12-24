@@ -44,7 +44,7 @@ class Mundo(Escenario):
             im = A.kuwahara(im, 5)
             xs.append(im.reshape(-1, 1, 3))
         x = np.concatenate(xs)
-        x = x[x.sum(-1)[:, 0] > 0.04][:, None]
+        x = x[x.sum(-1)[:, 0] > 0.04]
         cen = A.paleta_de(x, self.COLORES)
         ver = cen.copy()
         ver[:, 0] = 100 * (ver[:, 0] / 100) ** 0.66

@@ -3,19 +3,18 @@
   "id": "realista-apex",
   "escena": "muestras/realista-apex",
   "args": "--segundos 1.8,5.5 --calidad final",
-  "columnas": 2,
-  "sueltos": 1
+  "columnas": 2
  },
  {
   "id": "anime-apex",
   "escena": "muestras/anime-apex",
-  "args": "--segundos 1.6,4.2 --calidad boceto",
+  "args": "--segundos 1.6,4.2 --calidad final",
   "columnas": 2
  },
  {
   "id": "comic-apex",
   "escena": "muestras/comic-apex",
-  "args": "--segundos 1.5,4.6 --calidad boceto --crudos",
+  "args": "--segundos 1.5,4.6 --calidad final --crudos",
   "columnas": 2
  },
  {
@@ -27,19 +26,19 @@
  {
   "id": "oleo-assistify",
   "escena": "muestras/oleo-assistify",
-  "args": "--segundos 1.6,5.2 --calidad boceto --crudos",
+  "args": "--segundos 1.6,5.2 --calidad final --crudos",
   "columnas": 2
  },
  {
   "id": "lapiz-apex",
   "escena": "muestras/lapiz-apex",
-  "args": "--segundos 1.6,3.95,6.0 --calidad boceto --crudos",
+  "args": "--segundos 1.6,3.95,6.0 --calidad final --crudos",
   "columnas": 3
  },
  {
   "id": "papel-assistify",
   "escena": "muestras/papel-assistify",
-  "args": "--segundos 1.6,5.0 --calidad boceto --crudos",
+  "args": "--segundos 1.6,5.0 --calidad final --crudos",
   "columnas": 2
  },
  {
@@ -51,7 +50,7 @@
  {
   "id": "manga-calcular",
   "escena": "muestras/manga-calcular",
-  "args": "--segundos 1.5,4.6 --calidad boceto --crudos",
+  "args": "--segundos 1.5,4.6 --calidad final --crudos",
   "columnas": 2
  },
  {

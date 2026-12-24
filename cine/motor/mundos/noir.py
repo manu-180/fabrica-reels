@@ -49,7 +49,9 @@ class Mundo(Escenario):
         f = lambda t: math.radians(90) - inc - math.radians(90) * (np.interp(t, [x[0] for x in abre], [x[1] for x in abre]))
         for x in self.tablas:
             c.mover(x, rot=lambda t: (f(t), 0, 0))
-        M.lampara(c, 'AREA', (1.5 * s, 1.2, 2.5), (0, 0, 1.5), watts=d.get('contra', 26), tam=0.35)
+        M.lampara(c, 'AREA', (1.5 * s, 1.2, 2.5), (0, 0, 1.5), watts=d.get('contra', 30), tam=0.35)
+        # Bajo el ala del sombrero no llega nada: este rebote chico es lo que deja leer los ojos.
+        M.lampara(c, 'AREA', (-0.7 * s, -1.7, 1.15), (0, 0, 1.62), watts=d.get('relleno', 7), tam=0.5)
 
     def tintas(self):
         return [(C.lineal('#F4F1EA'), 1.0), (C.legible(self.ac, (0.01, 0.01, 0.01), 4.6), 1.0)]
@@ -86,7 +88,6 @@ class Mundo(Escenario):
         h = p.arm.data.bones[p.huesos['cabeza']].head_local
         alto = p.info['alto']
         p.lleva(g, 'cabeza', (h.x, h.y - 0.022, alto - 0.088), (math.radians(-7), 0, 0))
-        self.SOMBRERO = 0.05
 
     def acabado(self, q, k, t):
         a = q['img']
@@ -94,11 +95,16 @@ class Mundo(Escenario):
         l = A.lum(a)
         l = np.clip(l * 1.10, 0, 1)
         l = l * 0.35 + A.paso(l, 0.04, 0.86) * 0.65
-        hu = A.nube(h, w, w * 0.55, 3, 4)
-        hu2 = A.nube(h, w, w * 0.34, 8, 4)
-        # Humo: dos capas quietas que se cruzan a distinta velocidad.
-        d1, d2 = int(t * w * 0.030), int(t * w * 0.052)
-        humo = np.roll(hu, (-d1 // 2, d1), (0, 1)) * np.roll(hu2, (-d2, -d2 // 3), (0, 1))
+        # Humo: dos capas quietas, más grandes que el cuadro, que se cruzan a distinta velocidad.
+        T = self.ctx.duracion
+        if not hasattr(self, '_humo'):
+            self._humo = [A.nube(int(h + v * T * w * 0.6) + 2, int(w + v * T * w) + 2, w * e, s, 4) for v, e, s in ((0.030, 0.55, 3), (0.046, 0.34, 8))]
+        capas = []
+        for (v, sx), hu in zip(((0.030, 1), (0.046, -1)), self._humo):
+            x0 = int((t if sx > 0 else T - t) * v * w)
+            y0 = int(t * v * w * 0.6)
+            capas.append(hu[y0:y0 + h, x0:x0 + w])
+        humo = capas[0] * capas[1]
         y = np.linspace(0, 1, h, dtype=np.float32)[:, None]
         l = 1 - (1 - l) * (1 - 0.20 * humo * (0.35 + 0.65 * y))
         r = np.dstack([l * 1.035, l * 1.0, l * 0.985])
