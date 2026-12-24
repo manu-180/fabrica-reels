@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-24T15:46:22.740Z",
+  "actualizado": "2026-12-24T15:46:24.369Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7878,6 +7878,24 @@
           }
         }
       ]
+    },
+    "2026-12-25-157-empleada-indemnizacion-sin-tope": {
+      "id": "2026-12-25-157-empleada-indemnizacion-sin-tope",
+      "clave": "157-empleada-indemnizacion-sin-tope",
+      "idea": "despido-empleada-domestica-sin-tope",
+      "tema": "despido-empleada-domestica",
+      "fecha": "2026-12-25",
+      "titulo": "Indemnización en casas particulares: sin tope",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 4,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-25-158-chat-primo-plazo-fijo": {
       "id": "2026-12-25-158-chat-primo-plazo-fijo",
