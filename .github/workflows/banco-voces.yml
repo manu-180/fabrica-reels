@@ -1,0 +1,36 @@
+name: Voces disponibles (temporal)
+on:
+  push:
+    branches: [claude/cine-premium]
+    paths: ['.github/workflows/banco-voces.yml']
+permissions:
+  contents: read
+jobs:
+  voces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - env:
+          K: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          node --input-type=module <<'EOF'
+          const h = { 'xi-api-key': process.env.K }
+          const pide = async (u, o = {}) => { const r = await fetch('https://api.elevenlabs.io' + u, { headers: { ...h, 'content-type': 'application/json' }, ...o }); return { s: r.status, d: r.headers.get('content-type')?.includes('json') ? await r.json() : null } }
+          const v = await pide('/v1/voices?show_legacy=false')
+          const vs = v.d?.voices ?? []
+          console.log('voces', v.s, vs.length, JSON.stringify(vs.reduce((a, x) => ({ ...a, [x.category]: (a[x.category] ?? 0) + 1 }), {})))
+          for (const x of vs.filter((x) => x.category !== 'cloned')) console.log(['cuenta', x.voice_id, x.name, x.category, x.labels?.gender, x.labels?.age, x.labels?.accent, x.labels?.language].join(' | '))
+          const c = await pide('/v1/user/subscription')
+          if (c.d?.character_limit) console.log('cupo usado', Math.round((100 * c.d.character_count) / c.d.character_limit) + ' %', 'renueva', new Date(c.d.next_character_count_reset_unix * 1000).toISOString().slice(0, 10), 'voces', c.d.voice_slots_used + '/' + c.d.voice_limit)
+          else console.log('cupo', c.s)
+          for (const g of ['male', 'female']) {
+            const q = await pide(`/v1/shared-voices?page_size=60&language=es&gender=${g}&sort=usage_character_count_1y`)
+            for (const x of (q.d?.voices ?? []).filter((x) => /argent/i.test([x.accent, x.descriptive, x.description, x.name].join(' ')))) console.log(['biblioteca', x.voice_id, x.public_owner_id, x.name, x.gender, x.age, x.accent, x.descriptive, x.use_case, 'x' + (x.rate ?? 1), x.cloned_by_count].join(' | '))
+            const a = await pide(`/v1/shared-voices?page_size=60&accent=argentine&gender=${g}&sort=usage_character_count_1y`)
+            for (const x of a.d?.voices ?? []) console.log(['argentina', x.voice_id, x.public_owner_id, x.name, x.gender, x.age, x.accent, x.descriptive, x.use_case, 'x' + (x.rate ?? 1), x.cloned_by_count].join(' | '))
+          }
+          for (const [n, id] of [['agustin', 'ByVRQtaK1WDOvTmP1PKO'], ['santiago', 'O1CnH2NGEehfL1nmYACp'], ['tomas', 'QK4xDwo9ESPHA4JNUpX3'], ['malena', 'p7AwDmKvTdoHTBuueGvP'], ['calcular', 'jIgvw3W75cbd6IP0JYwL']]) {
+            const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${id}?output_format=mp3_22050_32`, { method: 'POST', headers: { ...h, 'content-type': 'application/json' }, body: JSON.stringify({ text: 'Hola.', model_id: 'eleven_multilingual_v2' }) })
+            console.log('prueba', n, r.status, r.ok ? '' : (await r.text()).slice(0, 160))
+          }
+          EOF
