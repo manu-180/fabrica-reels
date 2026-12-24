@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "clave": "todas2",
+ "mundo": "estudio",
+ "semilla": "a",
+ "paleta": {
+  "fondo": "#ECFDF5",
+  "superficie": "#FFFFFF",
+  "tinta": "#052E26",
+  "tenue": "#4D6E63",
+  "acento": "#047857",
+  "clave": "menta"
+ },
+ "fuentes": {
+  "titulo": "../../../cuentas/calcular-ar/marca/fuentes/geist-sans-latin-800-normal.woff2",
+  "cuerpo": "../../../cuentas/calcular-ar/marca/fuentes/geist-sans-latin-600-normal.woff2",
+  "mono": "../../../cuentas/calcular-ar/marca/fuentes/geist-mono-latin-500-normal.woff2"
+ },
+ "protagonista": "empleado",
+ "duracion": 41.6,
+ "estaciones": [
+  {
+   "t0": 0.0,
+   "t1": 3.2,
+   "escena": "monedas",
+   "texto": "La plata crece",
+   "datos": {
+    "modo": "suben"
+   }
+  },
+  {
+   "t0": 3.2,
+   "t1": 6.4,
+   "escena": "monedas",
+   "texto": "El crédito vuelve",
+   "datos": {
+    "modo": "vuelve",
+    "simbolo": "1"
+   }
+  },
+  {
+   "t0": 6.4,
+   "t1": 9.600000000000001,
+   "escena": "balanza",
+   "texto": "Pesa más lo tuyo",
+   "datos": {
+    "izq": "Link prestado",
+    "der": "Dominio propio"
+   }
+  },
+  {
+   "t0": 9.600000000000001,
+   "t1": 12.8,
+   "escena": "tope",
+   "texto": "Hay un límite",
+   "datos": {
+    "texto": "Tope 20 %"
+   }
+  },
+  {
+   "t0": 12.8,
+   "t1": 16.0,
+   "escena": "comparacion",
+   "texto": "Por mensaje o solos",
+   "datos": {
+    "izq": {
+     "titulo": "Por mensaje",
+     "items": [
+      "Preguntas a toda hora",
+      "Te olvidás de anotar"
+     ]
+    },
+    "der": {
+     "titulo": "Turnos online",
+     "items": [
+      "Elige su horario",
+      "Recordatorio solo"
+     ]
+    }
+   }
+  },
+  {
+   "t0": 16.0,
+   "t1": 19.200000000000003,
+   "escena": "busqueda",
+   "texto": "Aparecés en Google",
+   "datos": {
+    "destacado": 2
+   }
+  },
+  {
+   "t0": 19.200000000000003,
+   "t1": 22.400000000000002,
+   "escena": "candado",
+   "texto": "Página segura",
+   "datos": {}
+  },
+  {
+   "t0": 22.400000000000002,
+   "t1": 25.6,
+   "escena": "cartel",
+   "texto": "Tu propia dirección",
+   "datos": {
+    "texto": "tunegocio.com"
+   }
+  },
+  {
+   "t0": 25.6,
+   "t1": 28.8,
+   "escena": "taller",
+   "texto": "Las manos con barro",
+   "datos": {}
+  },
+  {
+   "t0": 28.8,
+   "t1": 32.0,
+   "escena": "venta",
+   "texto": "Vendés sin estar",
+   "datos": {}
+  },
+  {
+   "t0": 32.0,
+   "t1": 35.2,
+   "escena": "viaje",
+   "texto": "Vacaciones pagas",
+   "datos": {}
+  },
+  {
+   "t0": 35.2,
+   "t1": 38.400000000000006,
+   "escena": "puerta",
+   "texto": "Se abre otra puerta",
+   "datos": {}
+  },
+  {
+   "t0": 38.400000000000006,
+   "t1": 41.6,
+   "escena": "despegue",
+   "texto": "Tu web, publicada",
+   "datos": {}
+  }
+ ]
+}

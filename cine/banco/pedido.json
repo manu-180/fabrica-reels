@@ -1,0 +1,69 @@
+[
+ {
+  "id": "todas0-0",
+  "escena": "todas0",
+  "args": "--calidad boceto --segundos 0.96,1.92,2.94,4.16,5.12,6.14,7.36,8.32,9.34,10.56,11.52,12.54",
+  "columnas": 6
+ },
+ {
+  "id": "todas0-1",
+  "escena": "todas0",
+  "args": "--calidad boceto --segundos 13.76,14.72,15.74,16.96,17.92,18.94,20.16,21.12,22.14,23.36,24.32,25.34",
+  "columnas": 6
+ },
+ {
+  "id": "todas0-2",
+  "escena": "todas0",
+  "args": "--calidad boceto --segundos 26.56,27.52,28.54,29.76,30.72,31.74,32.96,33.92,34.94,36.16,37.12,38.14",
+  "columnas": 6
+ },
+ {
+  "id": "todas1-0",
+  "escena": "todas1",
+  "args": "--calidad boceto --segundos 0.96,1.92,2.94,4.16,5.12,6.14,7.36,8.32,9.34,10.56,11.52,12.54",
+  "columnas": 6
+ },
+ {
+  "id": "todas1-1",
+  "escena": "todas1",
+  "args": "--calidad boceto --segundos 13.76,14.72,15.74,16.96,17.92,18.94,20.16,21.12,22.14,23.36,24.32,25.34",
+  "columnas": 6
+ },
+ {
+  "id": "todas1-2",
+  "escena": "todas1",
+  "args": "--calidad boceto --segundos 26.56,27.52,28.54,29.76,30.72,31.74,32.96,33.92,34.94,36.16,37.12,38.14",
+  "columnas": 6
+ },
+ {
+  "id": "todas2-0",
+  "escena": "todas2",
+  "args": "--calidad boceto --segundos 0.96,1.92,2.94,4.16,5.12,6.14,7.36,8.32,9.34,10.56,11.52,12.54",
+  "columnas": 6
+ },
+ {
+  "id": "todas2-1",
+  "escena": "todas2",
+  "args": "--calidad boceto --segundos 13.76,14.72,15.74,16.96,17.92,18.94,20.16,21.12,22.14,23.36,24.32,25.34",
+  "columnas": 6
+ },
+ {
+  "id": "todas2-2",
+  "escena": "todas2",
+  "args": "--calidad boceto --segundos 26.56,27.52,28.54,29.76,30.72,31.74,32.96,33.92,34.94,36.16,37.12,38.14",
+  "columnas": 6
+ },
+ {
+  "id": "todas2-3",
+  "escena": "todas2",
+  "args": "--calidad boceto --segundos 39.36,40.32,41.34",
+  "columnas": 6
+ },
+ {
+  "id": "clip0",
+  "escena": "todas0",
+  "args": "--calidad final --cuadros 58-93",
+  "columnas": 9,
+  "video": 24
+ }
+]

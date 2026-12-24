@@ -1,0 +1,7 @@
+bpy==5.3.1
+numpy==2.5.5
+pillow==13.0.0
+fonttools==4.69.1
+brotli==1.2.1
+uharfbuzz==0.57.0
+opencv-python-headless==5.1.0.95
