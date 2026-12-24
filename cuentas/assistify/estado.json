@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-24T14:51:07.132Z",
+  "actualizado": "2026-12-24T15:37:04.703Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6716,6 +6716,24 @@
           }
         }
       ]
+    },
+    "2026-12-25-116-mitos-del-cambio-de-mes": {
+      "id": "2026-12-25-116-mitos-del-cambio-de-mes",
+      "clave": "116-mitos-del-cambio-de-mes",
+      "idea": "mitos-cambio-de-mes",
+      "tema": "cambio-de-mes",
+      "fecha": "2026-12-25",
+      "titulo": "Tres mitos de pasar de mes",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
