@@ -47,13 +47,6 @@
      0.4
     ]
    ],
-   "dedos": {
-    "d": [
-     "m_cell_phone_textmessage",
-     1.6,
-     0.3
-    ]
-   },
    "muestra": [
     {
      "de": 2.186,
@@ -73,10 +66,7 @@
       "cafeombu.com",
       "Café Ombú"
      ]
-    ],
-    "agarre": {
-     "alto": 0.06
-    }
+    ]
    },
    "habla": false
   }

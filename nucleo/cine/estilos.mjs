@@ -12,16 +12,12 @@
  * @typedef {{ pasos: Tamano[], ancho: number, y0: number, alto: number }} Letra
  * @typedef {{ marca: string, guion: any, tomas: { t: number, fin: number, tono: string, titulo: string | null, mito?: boolean }[], giro: number, una: <T>(l: T[]) => T }} Plan
  * @typedef {{ n: number, nombre: string, mundo: string, camara: Camara, segundos: number, cada: number, rotulos: 'limpio' | 'contorno' | 'papel' | 'pixel',
- *   musica: string, fuerte?: string, habla: boolean, s: 1 | -1, inclina?: number, telefono: null | { dedos: any[], agarre: any, luz?: number, lejos: number, ladeo: number, fstop?: number },
+ *   musica: string, fuerte?: string, habla: boolean, s: 1 | -1, inclina?: number, telefono: null | { luz?: number, lejos: number, ladeo: number, fstop?: number },
  *   elenco: { m: any[], f: any[] }, paletas: Record<string, string[]>, letra?: Letra, ambiente: (p: Plan) => any, toma?: (k: number, p: Plan) => any, quieta?: boolean }} Estilo
  */
 
 /** @type {Camara} */
 const PERSONA = { altos: { gancho: 1.52, gesto: 1.44, angulo: 1.28, cara: 1.04, telefono: 1.12, cierre: 1.36 }, entra: 0.028, gira: 1.7, abre: 12 }
-
-const PUNO = 'm_cell_phone_textmessage'
-/** @param {number} cuanto @param {number} [pulgar] */
-const dedos = (cuanto, pulgar) => [PUNO, 1.6, cuanto, ...(pulgar === undefined ? [] : [pulgar])]
 
 const DOCENTE = { quien: 'realista/docente' }
 const BARBA = { quien: 'realista/barba' }
@@ -56,21 +52,21 @@ const SILKSCREEN = { tam: 16, letra: 'silkscreen', mide: (c) => ANCHOS.get(c.toU
 export const ESTILOS = {
   realista: {
     n: 3, nombre: 'Realista', mundo: 'realista', camara: PERSONA, segundos: 13, cada: 1, rotulos: 'limpio', musica: 'realista', habla: true, s: -1,
-    telefono: { dedos: dedos(0.3), agarre: { alto: 0.04 }, luz: 1.3, lejos: 0.42, ladeo: -6, fstop: 4 },
+    telefono: { luz: 1.3, lejos: 0.42, ladeo: -6, fstop: 4 },
     elenco: { m: [{ ...BARBA, giro: -14, x: 0.02 }, { ...SACO, giro: -12 }], f: [{ ...DOCENTE, giro: -12 }] },
     paletas: { 'apex-stack': ['crema', 'bosque'], assistify: ['papel'], 'calcular-ar': ['menta'] },
     ambiente: (p) => ({ lado: -1, ...LUGARES[p.una(DE_VERDAD[p.marca] ?? ['loft'])] }),
   },
   anime: {
     n: 4, nombre: 'Anime', mundo: 'anime', camara: PERSONA, segundos: 15, cada: 2, rotulos: 'contorno', musica: 'anime', habla: true, s: 1, inclina: 4,
-    telefono: { dedos: dedos(0.02, 0.12), agarre: { alto: 0.032 }, lejos: 0.4, ladeo: -7 },
+    telefono: { lejos: 0.4, ladeo: -7 },
     elenco: { m: [{ ...BUZO, giro: 12 }, { ...CHALECO, giro: 10 }], f: [{ ...VICTORIA, giro: 10 }] },
     paletas: { 'apex-stack': ['crema', 'tinta'], assistify: ['papel', 'teal'], 'calcular-ar': ['papel', 'menta'] },
     ambiente: (p) => ({ fondo: pintado(p), agranda: 0.6, lado: 1, rafagas: p.tomas.filter((s) => s.t === p.giro).map((s) => [s.t, s.fin]) }),
   },
   comic: {
     n: 5, nombre: 'Cómic', mundo: 'comic', camara: PERSONA, segundos: 11, cada: 2, rotulos: 'contorno', musica: 'comic', fuerte: '#FFE14A', habla: true, s: 1, inclina: 3,
-    telefono: { dedos: dedos(0.3), agarre: { alto: 0.05 }, lejos: 0.42, ladeo: -6 },
+    telefono: { lejos: 0.42, ladeo: -6 },
     elenco: { m: [{ ...BARBA, giro: 10 }, { ...SACO, giro: 10 }], f: [{ ...DOCENTE, giro: 10 }] },
     paletas: { 'apex-stack': ['crema'], assistify: ['papel'], 'calcular-ar': ['papel'] },
     ambiente: () => ({ lado: 1, colores: ['#2FB7C9', '#F2542D', '#2A9D6F', '#7A4BD0'], fuerte: '#FFE14A' }),
@@ -99,7 +95,7 @@ export const ESTILOS = {
   },
   lapiz: {
     n: 9, nombre: 'Lápiz', mundo: 'lapiz', camara: PERSONA, segundos: 8, cada: 2, rotulos: 'papel', musica: 'lapiz', habla: true, s: 1,
-    telefono: { dedos: dedos(0.3), agarre: { alto: 0.06 }, lejos: 0.42, ladeo: -6 },
+    telefono: { lejos: 0.42, ladeo: -6 },
     elenco: { m: [{ ...SACO, giro: 10 }, { ...BARBA, giro: 10 }], f: [{ ...DOCENTE, giro: 10 }] },
     paletas: { 'apex-stack': ['crema', 'arcilla'], assistify: ['papel'], 'calcular-ar': ['papel', 'menta'] },
     ambiente: () => ({ lado: 1 }),
@@ -107,7 +103,7 @@ export const ESTILOS = {
   },
   papel: {
     n: 10, nombre: 'Papel recortado', mundo: 'papel', camara: PERSONA, segundos: 9, cada: 2, rotulos: 'papel', musica: 'papel', habla: true, s: 1,
-    telefono: { dedos: dedos(0.02, 0.12), agarre: { alto: 0.032 }, lejos: 0.4, ladeo: -6 },
+    telefono: { lejos: 0.4, ladeo: -6 },
     // El vestido de la única mujer dibujada se deshace en láminas grises: este estilo va con varón.
     elenco: { m: [{ ...BUZO, tintes: undefined, giro: 8 }], f: [] },
     paletas: { 'apex-stack': ['crema', 'bosque'], assistify: ['teal'], 'calcular-ar': ['selva', 'menta'] },

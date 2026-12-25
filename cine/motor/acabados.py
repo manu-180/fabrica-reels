@@ -204,7 +204,11 @@ def luz_de(q, blanco=None):
     """Sólo la luz, sin el color de cada cosa: 1 es lo más iluminado de la toma."""
     s = lum(q['rgb']) / (lum(q['color']) + 0.035)
     s = s * (q['alfa'] > 0.02)
-    b = blanco or max(1e-3, float(np.percentile(s[q['alfa'] > 0.9][::11], 96))) if (q['alfa'] > 0.9).any() else 1.0
+    lleno = q['alfa'] > 0.9
+    # Una pantalla prendida no es luz que recibe nadie: contada como lo más claro, deja a oscuras a quien la sostiene.
+    sin = lleno & (q['mat'] < 6.5)
+    lleno = sin if sin.sum() > lleno.sum() / 2 else lleno
+    b = blanco or max(1e-3, float(np.percentile(s[lleno][::11], 96))) if lleno.any() else 1.0
     s = np.clip(s / b, 0, 1.6).astype(np.float32)
     if q.get('mirada') is not None:
         # Bajo la ceja la luz real no llega y el ojo se vuelve una mancha: quien dibuja siempre lo deja claro.

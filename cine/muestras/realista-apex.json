@@ -59,13 +59,6 @@
      0.4
     ]
    ],
-   "dedos": {
-    "d": [
-     "m_cell_phone_textmessage",
-     1.6,
-     0.3
-    ]
-   },
    "muestra": [
     {
      "de": 2.414,
@@ -99,10 +92,7 @@
     "cambia": [
      2.306
     ],
-    "dur": 0,
-    "agarre": {
-     "alto": 0.04
-    }
+    "dur": 0
    },
    "habla": true
   }

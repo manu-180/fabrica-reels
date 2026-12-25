@@ -70,14 +70,6 @@
      0.15
     ]
    ],
-   "dedos": {
-    "d": [
-     "m_cell_phone_textmessage",
-     1.6,
-     0.02,
-     0.12
-    ]
-   },
    "muestra": [
     {
      "de": 2.1,
@@ -98,10 +90,7 @@
       "ferreteria.com",
       "Ferretería Ombú"
      ]
-    ],
-    "agarre": {
-     "alto": 0.032
-    }
+    ]
    },
    "habla": true
   }

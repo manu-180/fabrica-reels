@@ -11,7 +11,7 @@ class Mundo(Escenario):
     post = dict(resplandor=0.13, umbral=0.78, vineta=0.24, grano=0.018, tonos=((-0.010, 0.002, 0.016), (0.014, 0.004, -0.014)))
 
     titulo = dict(sombra=0.40, tope=0.30)
-    reflejo_pantalla = 0.14
+    reflejo_pantalla = 0.02
 
     LUCES = {
         'tarde': dict(ambiente=0.85, clave=((-1.6, -1.5, 2.4), 48, (1.0, 0.90, 0.78), 1.1), contra=((1.5, 1.2, 2.3), 62, (1.0, 0.88, 0.74), 0.7)),

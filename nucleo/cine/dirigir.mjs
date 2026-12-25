@@ -335,8 +335,8 @@ function actuar({ tomas, e, giro, persona, gestos, planos, una }) {
     }
   })
   if (e.telefono && pantallas.length) {
-    p.objeto = { que: 'telefono', pantallas, cambia, dur: 0, ...(ventanas.length ? { ventanas, agarre: e.telefono.agarre, ...(e.telefono.luz ? { luz: e.telefono.luz } : {}) } : {}), ...(solo.length ? { solo } : {}) }
-    if (ventanas.length) Object.assign(p, { dedos: { d: e.telefono.dedos }, muestra })
+    p.objeto = { que: 'telefono', pantallas, cambia, dur: 0, ...(ventanas.length ? { ventanas, ...(e.telefono.luz ? { luz: e.telefono.luz } : {}) } : {}), ...(solo.length ? { solo } : {}) }
+    if (ventanas.length) Object.assign(p, { muestra })
   }
   return p
 }

@@ -121,9 +121,6 @@ class Escenario(Base):
             p.cara(*g)
         if a.get('habla'):
             p.habla(self.ctx.conf.get('palabras', []))
-        if a.get('dedos'):
-            for lado, q in a['dedos'].items():
-                p.cierra(lado, *q, ventanas=(a.get('objeto') or {}).get('ventanas'))
         if a.get('objeto'):
             self.objeto_en_mano(p, a)
         for m in a.get('muestra', []):
@@ -142,7 +139,7 @@ class Escenario(Base):
         o = a.get('objeto') or {}
         if a.get('muestra') and o.get('ventanas'):
             self.hacer_lugar(p, o['ventanas'])
-        if p.agarres and a.get('dedos'):
+        if p.agarres:
             p.acomoda(o.get('mano', 'd'), o.get('alto', 0.158) * 0.486, o.get('alto', 0.158), o.get('ventanas'))
         p.hornear()
         return p
@@ -231,7 +228,8 @@ class Escenario(Base):
                 if not o.get('ventanas'):
                     return
             eje, tel = self.telefono(o, lams, 'en-mano')
-            p.sostiene(eje, o.get('mano', 'd'), **o.get('agarre', {}))
+            p.sostiene(eje, o.get('mano', 'd'))
+            p.cierra(o.get('mano', 'd'), 'm_cell_phone_textmessage', 1.6, ventanas=o.get('ventanas'))
             if o.get('luz'):
                 # Va diez centímetros adelante y de espaldas a la pantalla: pegada al vidrio lo blanquea y quema los dedos.
                 l = M.lampara(self.ctx, 'AREA', (0, -0.10, 0), None, watts=o['luz'], color=o.get('tono_luz', (0.78, 0.88, 1.0)), tam=0.07, tam_y=0.14, padre=eje)
