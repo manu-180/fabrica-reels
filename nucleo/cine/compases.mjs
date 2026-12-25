@@ -74,8 +74,8 @@ const raices = (/** @type {string} */ texto) => tokens(texto).filter((w) => w.le
 
 /**
  * Qué lado de una comparación está contando la voz y desde qué palabra se pasa al otro. Mostrar "Antes" mientras se dice lo bueno
- * confunde más que no mostrarlo; si la voz no nombra a ninguno, va primero el malo y a la mitad el bueno. Del bueno no se vuelve al
- * malo, salvo donde los dos lados son reglas y no un antes y un después (`info`).
+ * confunde más que no mostrarlo: si la voz nombra uno solo, va ése. Si no nombra a ninguno, primero el malo y a la mitad el bueno. Del
+ * bueno no se vuelve al malo, salvo donde los dos lados son reglas y no un antes y un después (`info`).
  * @param {Idea} mal @param {Idea} bien @param {Palabra[]} palabras @param {number} desde @param {number} hasta @param {boolean} info
  * @returns {{ primero: Idea, luego: Idea | null, en: number }}
  */
@@ -84,7 +84,7 @@ function lados(mal, bien, palabras, desde, hasta, info) {
     palabras.findIndex((p, q) => q >= desde && q < hasta && raices(p.texto).some((w) => x.lado?.includes(w) && !otro.lado?.includes(w)))
   const m = nombra(mal, bien)
   const b = nombra(bien, mal)
-  if (b < 0) return { primero: mal, luego: bien, en: -1 }
+  if (b < 0) return { primero: mal, luego: m < 0 ? bien : null, en: -1 }
   if (m < 0 || (b < m && !info)) return { primero: bien, luego: null, en: -1 }
   let en = Math.max(m, b)
   while (en - 1 > Math.min(m, b) && !/[.,;:?!…]$/u.test(palabras[en - 1]?.texto ?? '')) en--

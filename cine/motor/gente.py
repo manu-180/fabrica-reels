@@ -232,6 +232,27 @@ class Persona:
             X[b] = base.get(b) if b in base else (np.broadcast_to(self.H[b], (len(W[b]), 3)) if p is None else X[p] + qv(W[p], qv(qi(self.R[p]), self.H[b] - self.H[p])))
         return X
 
+    def _abrir_manos(self, D, col, dirs):
+        """Un dedo solo levantado, con el dorso hacia la cámara, se lee como un insulto: los otros tres lo acompañan y la mano queda
+        abierta. Los puños no se tocan: para contar, el dedo tiene que estar estirado."""
+        for s in 'id':
+            ks = [[f'd{f}{j}_{s}' for j in range(3)] for f in range(1, 5)]
+            if f'mano_{s}' not in col or any(k not in col for f in ks for k in f):
+                continue
+            palma = D[:, col[f'mano_{s}']].copy()
+            r = np.stack([np.stack([qm(qi(palma), D[:, col[k]]) for k in f], 1) for f in ks], 1)
+            recta = dirs[col[f'mano_{s}']]
+            e = np.stack([(qv(r[:, f, 1], dirs[col[ks[f][1]]]) * recta).sum(-1) for f in range(4)], 1)
+            guia = e.argmax(1)
+            orden = np.sort(e, 1)
+            a, b = np.clip((orden[:, 3] - orden[:, 2] - 0.12) / 0.3, 0, 1), np.clip((orden[:, 3] - 0.1) / 0.3, 0, 1)
+            solo = a * a * (3 - 2 * a) * b * b * (3 - 2 * b)
+            sigue = r[np.arange(len(D)), guia]
+            for f in range(4):
+                k = solo * np.array([0.0, 0.85, 0.72, 0.62])[np.abs(guia - f)]
+                for j in range(3):
+                    D[:, col[ks[f][j]]] = qm(palma, qmez(r[:, f, j], sigue[:, j], k))
+
     def resolver(self):
         """Giros en el mundo y posición de cada hueso, sin escribir nada en la escena."""
         self._reposo()
@@ -252,6 +273,7 @@ class Persona:
             D = qmez(D, q, np.repeat(k[:, None], q.shape[1], 1))
             p = p * (1 - k[:, None]) + pos * k[:, None]
         col = {x: i for i, x in enumerate(nom)}
+        self._abrir_manos(D, col, ref.dirs)
         for lado, (m, seg, cuanto, pulgar) in self.punos.items():
             q = m.en(np.array([seg]))[0][0]
             palma = qi(q[m.nombres[f'mano_{lado}']])

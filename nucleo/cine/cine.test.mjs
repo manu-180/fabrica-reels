@@ -90,6 +90,7 @@ test('una comparación muestra el lado que la voz está contando', () => {
   const [antes, ahora] = /** @type {string[]} */ (lados('Tu alumno espera un lugar. La lista avisa y nadie más se entera de nada de lo que pasa ese día.', false))
   assert.ok(antes?.startsWith('Antes') && ahora?.startsWith('Ahora'), 'si la voz no nombra a ninguno, primero el malo y después el bueno')
   assert.deepEqual(lados('Tu alumno espera un lugar. La lista avisa sola, con un aviso automático y el lugar confirmado en el momento.', false), [ahora])
+  assert.deepEqual(lados('Tu alumno espera un lugar. La lista avisa y se terminó eso de andar mensaje por mensaje con cada uno.', false), [antes])
   assert.deepEqual(lados('Tu alumno espera un lugar. La lista avisa mejor que ir mensaje por mensaje, con un aviso automático en el momento.', false), [antes, ahora])
   assert.deepEqual(lados('Tu alumno espera un lugar. La lista avisa con un aviso automático en el momento, y no mensaje por mensaje.', false), [ahora])
   assert.deepEqual(lados('Tu alumno espera un lugar. La lista avisa con un aviso automático en el momento, y no mensaje por mensaje.', true), [ahora, antes])

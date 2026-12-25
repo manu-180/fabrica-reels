@@ -144,7 +144,6 @@ jobs:
         include: ${{ fromJSON(needs.elegir.outputs.reels) }}
     env:
       OBRA: ${{ github.workspace }}/obra/${{ matrix.id }}
-      VIDEO: ${{ github.workspace }}/../v/${{ matrix.id }}.mp4
     steps:
       - uses: actions/checkout@v4
         with:
@@ -176,6 +175,7 @@ jobs:
         shell: bash
         env:
           TRAMOS: ${{ matrix.tramos }}
+          VIDEO: ${{ runner.temp }}/v/${{ matrix.id }}.mp4
         run: |
           mkdir -p "$(dirname "$VIDEO")"
           mapfile -t partes < <(ls "$RUNNER_TEMP"/t/[0-9]*.mp4 | sort)
@@ -189,13 +189,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: video-${{ matrix.id }}
-          path: ${{ github.workspace }}/../v
+          path: ${{ runner.temp }}/v
           retention-days: 7
 
       - name: Subir
         if: ${{ true }}
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          VIDEO: ${{ runner.temp }}/v/${{ matrix.id }}.mp4
         run: node nucleo/cine/noche.mjs subir "$VIDEO" "$OBRA" "$RUNNER_TEMP/ficha/${{ matrix.id }}.json"
 
       - uses: actions/upload-artifact@v4

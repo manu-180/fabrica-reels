@@ -16,6 +16,7 @@ class Mundo(Escenario):
     post = dict(resplandor=0.10, umbral=0.84, vineta=0.10)
     HONDO = 0.9
     AIRE = 0.36
+    TAPA = -0.034
 
     def ambiente(self):
         c = self.ctx
@@ -151,7 +152,7 @@ class Mundo(Escenario):
 
     def vestir(self, p, a):
         cambia = [(x, self.ac if y == 'acento' else C.lineal(y)) for x, y in a.get('cambia', [])]
-        Q.facetado(p, self.ctx, a.get('caras', 2400), a.get('viveza', 1.45), cambia)
+        Q.facetado(p, self.ctx, a.get('facetas', 2400), a.get('viveza', 1.45), cambia)
 
     def tintas(self):
         osc = C.lineal('#1D2440')

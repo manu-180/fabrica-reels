@@ -95,6 +95,7 @@ test('cine.yml: dibuja de noche, las máquinas que dibujan no ven secretos y só
   const trabajos = Object.fromEntries([...yml.slice(yml.indexOf('\njobs:')).matchAll(/\n  (\w+):\r?\n([\s\S]*?)(?=\n  \w+:\r?\n|$)/g)].map((m) => [m[1], m[2] ?? '']))
   assert.deepEqual(Object.keys(trabajos), ['elegir', 'tramo', 'junta', 'registrar'])
   assert.ok(!trabajos.tramo?.includes('secrets.'))
+  assert.doesNotMatch(yml, /^\s*path: .*\.\./m, 'upload-artifact rechaza las rutas con ..')
   assert.deepEqual(Object.keys(trabajos).filter((t) => trabajos[t]?.includes('contents: write')), ['registrar'])
 })
 

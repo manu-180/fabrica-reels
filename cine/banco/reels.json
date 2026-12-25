@@ -1,8 +1,8 @@
 [
- {"id": "a2", "cuenta": "apex-stack", "guion": "031", "estilo": "realista", "sexo": "m", "persona": 1},
- {"id": "a5", "cuenta": "apex-stack", "guion": "030", "estilo": "noir", "sexo": "m"},
- {"id": "s2", "cuenta": "assistify", "guion": "009", "estilo": "papel", "sexo": "m"},
  {"id": "s4", "cuenta": "assistify", "guion": "012", "estilo": "lowpoly", "sexo": "f"},
  {"id": "c4", "cuenta": "calcular-ar", "guion": "022", "estilo": "pixel", "sexo": "f"},
+ {"id": "s2", "cuenta": "assistify", "guion": "009", "estilo": "papel", "sexo": "m"},
+ {"id": "a2", "cuenta": "apex-stack", "guion": "031", "estilo": "realista", "sexo": "m", "persona": 1},
+ {"id": "a5", "cuenta": "apex-stack", "guion": "030", "estilo": "noir", "sexo": "m"},
  {"id": "c5", "cuenta": "calcular-ar", "guion": "006", "estilo": "marmol", "sexo": "m"}
 ]
