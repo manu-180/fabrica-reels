@@ -140,6 +140,11 @@ estilo. `cine/muestras/` tiene una pieza corta de cada estilo para mirar un camb
 - El desenfoque de movimiento va con el obturador en `START`: centrado, el cuadro del corte mezcla dos tomas.
 - Un movimiento capturado puede dejar el índice estirado y los otros dedos cerrados, y de espaldas se lee como un
   insulto. `_abrir_manos` en `gente.py` hace que los demás lo acompañen.
+- La misma pose de la mano atraviesa el teléfono en un cuerpo y queda en el aire en otro. `acomoda` mide la piel y la
+  manga de cada personaje, adelanta el teléfono hasta dejarlas atrás y cierra cada dedo hasta tocarlo. No hay agarre por
+  estilo, y un personaje nuevo no necesita ajuste.
+- En los estilos dibujados la luz se mide sobre la figura (`luz_de`). La pantalla del teléfono queda afuera de esa cuenta:
+  adentro es lo más claro de la toma y la persona se va a negro.
 - El AAC levanta picos que el original no tiene: se mide el archivo ya codificado y se baja de a poco.
 - Press Start 2P sólo se ve nítida en múltiplos de 8. Si un título no entra en 16, va en Silkscreen, que es más
   angosta; si tampoco, el gancho se guarda para otro estilo.

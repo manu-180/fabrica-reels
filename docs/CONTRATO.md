@@ -46,7 +46,7 @@ variablePausa('apex-stack')       // → 'FABRICA_PAUSADA_APEX_STACK'
 | `activa` | `boolean` | `false`: planear la saltea en segundos |
 | `modo` | `'real' \| 'sombra'` | sombra produce y deja artefactos, no publica |
 | `creativos_por_dia` | entero 1 a 10 | el techo; la rampa puede dar menos |
-| `variantes_por_creativo` | entero 1 a 3 | APEX 2, el resto 1 |
+| `variantes_por_creativo` | entero 1 a 3 | apex-webssites 2, el resto 1 |
 | `destinos.prueba` | `{ activo, trial: 'MANUAL' \| 'SS_PERFORMANCE' }` | |
 | `destinos.normal` | `{ activo, share_to_feed, espera_min }` | `espera_min` cuenta desde que salió su prueba |
 | `destinos.historia` | `{ activo, espera_min, cierre: 'reel' \| 'historia' }` | `espera_min` desde su normal; `cierre: 'historia'` pide `cierre.texto_historia` |
