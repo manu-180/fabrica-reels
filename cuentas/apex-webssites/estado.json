@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-25T14:51:10.507Z",
+  "actualizado": "2026-12-25T15:37:47.338Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -4893,6 +4893,24 @@
           }
         }
       ]
+    },
+    "2026-12-26-028-dominio-propio": {
+      "id": "2026-12-26-028-dominio-propio",
+      "clave": "028-dominio-propio",
+      "idea": null,
+      "tema": "dominio-propio",
+      "fecha": "2026-12-26",
+      "titulo": "Your own domain vs a borrowed link",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
