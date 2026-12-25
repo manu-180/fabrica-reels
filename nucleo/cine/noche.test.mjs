@@ -58,6 +58,12 @@ test('noche: entra en el tiempo, con un solo estilo pesado', () => {
   assert.equal(todos(noche({ colas: [cola('a')], hoy: HOY, tope_s: 3600 })).length, 1)
 })
 
+test('noche: un gancho que en letra de consola sale chico va en otro estilo', () => {
+  const largo = guiones(4, { hooks: ['La indemnización correspondiente por antigüedad, explicada'] })
+  const ps = todos(noche({ colas: [cola('a', { por_dia: 1, estilos: ['pixel', 'lapiz'] }, { guiones: largo })], hoy: HOY }))
+  assert.deepEqual(ps.map((p) => p.estilo), ['lapiz', 'lapiz'])
+})
+
 test('noche: sin guiones avisa y sigue con las otras; a pedido, ese guion y ese estilo', () => {
   const n = noche({ colas: [cola('seca', {}, { guiones: [] }), cola('b', { por_dia: 1 })], hoy: HOY })
   assert.equal(todos(n).length, 2)

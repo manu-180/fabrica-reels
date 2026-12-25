@@ -10,7 +10,7 @@ import { repartir } from './repartir.mjs'
 
 /**
  * De un pedido a la carpeta que se manda a dibujar: `pieza.json`, la voz y el cierre dichos por la misma persona.
- * @typedef {{ id: string, cuenta: string, guion: string, hook?: number, estilo: string, sexo?: 'm' | 'f', paleta?: string, mudo?: boolean, fotos?: boolean }} Pedido
+ * @typedef {{ id: string, cuenta: string, guion: string, hook?: number, estilo: string, sexo?: 'm' | 'f', paleta?: string, persona?: number, ambiente?: any, mudo?: boolean, fotos?: boolean }} Pedido
  */
 
 /** @param {string} raiz @param {string} cuenta @param {string} clave */
@@ -53,6 +53,7 @@ export async function preparar({ pedido, raiz, salida, blob, env = process.env, 
   }
   const pieza = dirigir({ cuenta, guion: g, hook, estilo: pedido.estilo, sexo, persona: pedido.persona, paleta: pedido.paleta, voz, cta })
   if (pedido.mudo) delete pieza.voces
+  if (pedido.ambiente) pieza.ambiente = { ...pieza.ambiente, ...pedido.ambiente }
   writeFileSync(join(dir, 'pieza.json'), JSON.stringify(pieza, null, 1))
   return { pieza, tramos: repartir({ duracion: pieza.duracion, estilo: pedido.estilo }), caracteres, sexo }
 }

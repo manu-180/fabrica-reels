@@ -65,7 +65,7 @@ export function dirigir({ cuenta, guion, hook, estilo, sexo, persona: cual, pale
     const repetido = tokens(c.titulo).every((w) => delHook.has(w))
     c.titulo = enCifras(c.titulo, cuenta.idioma)
     // Un título que ya se leyó en el hook, o que en letra de consola sólo entra en el tamaño más chico, no va: lo dicen los subtítulos.
-    if (repetido || (e.letra && entraEn(c.titulo, e.letra).tam === e.letra.tams.at(-1))) Object.assign(c, { titulo: null, literal: false })
+    if (repetido || (e.letra && entraEn(c.titulo, e.letra).minima)) Object.assign(c, { titulo: null, literal: false })
   }
   const tomas = tomasDe({ hook, titulo: enCifras(hook.trim().replace(/[.…]+$/u, ''), cuenta.idioma), dichas, n, compases, info })
   const minimo = paso(finVoz + CORTE_A_CTA - ANTES)
@@ -95,7 +95,7 @@ export function dirigir({ cuenta, guion, hook, estilo, sexo, persona: cual, pale
     t1: s.fin,
     ...(s.titulo ? { texto: s.titulo, destacar: k === ultima ? cuenta.cine.cierre.destacar : fuerte(s.titulo) } : {}),
     ...(s.clase === 'inserto' ? { caja: [0.1, 0.222], hondo: 0 } : {}),
-    ...(letras[k] ? { tam: /** @type {{ tam: number }} */ (letras[k]).tam } : {}),
+    ...(letras[k] ? { tam: letras[k].tam, ...(letras[k].letra ? { letra: letras[k].letra } : {}) } : {}),
     ...(e.toma?.(k, plan) ?? {}),
   }))
 
@@ -210,20 +210,22 @@ function clasificar(tomas, e) {
 }
 
 /**
- * Letra de consola: ancho fijo, así que se sabe de antemano cuántos renglones ocupa y dónde tiene que quedar la cabeza.
- * @param {string} texto @param {{ tams: number[], ancho: number, y0: number, alto: number }} l @returns {{ tam: number, abajo: number, cabe: boolean }}
+ * Letra de consola: se sabe de antemano cuánto mide, cuántos renglones ocupa y dónde tiene que quedar la cabeza. `minima` es que no entró en ninguna de las grandes.
+ * @param {string} texto @param {import('./estilos.mjs').Letra} l @returns {{ tam: number, letra?: string, abajo: number, cabe: boolean, minima: boolean }}
  */
-export function entraEn(texto, { tams, ancho, y0, alto }) {
-  let ultimo = { tam: tams[0] ?? 8, abajo: 0, cabe: false }
-  for (const tam of tams) {
-    const cabe = Math.floor(ancho / tam)
-    const ps = texto.split(/\s+/)
+export function entraEn(texto, { pasos, ancho, y0, alto }) {
+  const ps = texto.split(/\s+/)
+  /** @type {{ tam: number, letra?: string, abajo: number, cabe: boolean, minima: boolean }} */
+  let ultimo = { tam: 8, abajo: 0, cabe: false, minima: true }
+  for (const [k, { tam, letra, mide }] of pasos.entries()) {
+    const largo = (/** @type {string} */ s) => [...s].reduce((w, c) => w + (mide ? mide(c) : tam), 0)
     let filas = 1
     let x = 0
     for (const p of ps) {
-      if (x > 0 && x + 1 + p.length > cabe) { filas++; x = p.length } else x += (x > 0 ? 1 : 0) + p.length
+      const w = largo(p)
+      if (x > 0 && x + largo(' ') + w > ancho) { filas++; x = w } else x += (x > 0 ? largo(' ') : 0) + w
     }
-    ultimo = { tam, abajo: (y0 + filas * Math.round(tam * 1.3) + tam * 0.5) / alto, cabe: ps.every((p) => p.length <= cabe) }
+    ultimo = { tam, ...(letra ? { letra } : {}), abajo: (y0 + filas * Math.round(tam * 1.3) + tam * 0.5) / alto, cabe: ps.every((p) => largo(p) <= ancho), minima: k === pasos.length - 1 }
     if (filas <= 4 && ultimo.cabe) break
   }
   return ultimo

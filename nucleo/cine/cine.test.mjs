@@ -53,9 +53,10 @@ test('todo estilo tiene elenco, y cada cuerpo sus movimientos', () => {
 })
 
 test('entraEn: la letra de consola nunca corta una palabra', () => {
-  const l = { tams: [16, 8], ancho: 162, y0: 42, alto: 320 }
-  assert.equal(entraEn('Tu recibo', l).tam, 16)
-  assert.equal(entraEn('Indemnización completa', l).tam, 8)
+  const l = /** @type {any} */ (ESTILOS.pixel).letra
+  assert.deepEqual([entraEn('Tu recibo', l).tam, entraEn('Tu recibo', l).letra], [16, undefined])
+  assert.deepEqual([entraEn('¿Tu rubro no necesita página web?', l).tam, entraEn('¿Tu rubro no necesita página web?', l).letra], [16, 'silkscreen'])
+  assert.deepEqual([entraEn('Indemnización completa', l).tam, entraEn('Indemnización completa', l).minima], [8, true])
   assert.ok(entraEn('Por qué tu sueldo de vacaciones rinde más', l).abajo > entraEn('Tu recibo', l).abajo)
 })
 
@@ -128,7 +129,7 @@ for (const id of CUENTAS) {
             assert.ok(x.t1 - x.t0 >= 1.1, `${que}: la toma ${k} dura ${x.t1 - x.t0}`)
             assert.ok(Math.abs(x.t0 * 12 - Math.round(x.t0 * 12)) < 0.01, `${que}: corta en cuadro impar (${x.t0})`)
             if (k) assert.equal(x.t0, es[k - 1].t1)
-            if (e.letra && x.texto) assert.ok(x.texto.split(' ').every((/** @type {string} */ w) => w.length * x.tam <= /** @type {any} */ (e.letra).ancho), `${que}: no entra "${x.texto}"`)
+            if (e.letra && x.texto) assert.ok(entraEn(x.texto, e.letra).cabe && entraEn(x.texto, e.letra).tam === x.tam, `${que}: no entra "${x.texto}"`)
           })
           const ts = p.planos.map((/** @type {any} */ x) => x.t)
           assert.ok(ts.every((/** @type {number} */ t, /** @type {number} */ k) => k === 0 || t >= ts[k - 1]), `${que}: planos desordenados`)

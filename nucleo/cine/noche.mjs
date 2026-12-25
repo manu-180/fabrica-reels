@@ -8,6 +8,7 @@ import { cargarCuenta, listarCuentas, variableActiva, variablePausa } from '../c
 import { elegirGuion } from '../elegir.mjs'
 import { diaAR, azar, mezclar, sumarDias } from '../tiempo.mjs'
 import { sirveParaCine } from './compases.mjs'
+import { entraEn } from './dirigir.mjs'
 import { ESTILOS, sexosDe } from './estilos.mjs'
 import { costo, repartir } from './repartir.mjs'
 import { leerArchivoStock, libres, rutaRelCine, sumar } from './stock.mjs'
@@ -64,8 +65,8 @@ export function noche({ colas, hoy, cuantos = null, estilo = null, guion = null,
   const notas = []
   const gastado = () => [...dados.values()].reduce((s, d) => s + d.pesa, 0)
 
-  /** @param {typeof turnos[number]} t */
-  const estiloPara = (t) => {
+  /** @param {typeof turnos[number]} t @param {string} gancho */
+  const estiloPara = (t, gancho) => {
     if (estilo) return estilo
     const deOtras = new Set([...dados.values()].map((d) => d.cola.estilos.at(-1)))
     const hayPesado = [...dados.values()].some((d) => d.pesa > PESADO_S)
@@ -73,9 +74,11 @@ export function noche({ colas, hoy, cuantos = null, estilo = null, guion = null,
       const c = costo({ duracion: LARGO_TIPICO_S, estilo: e })
       return gastado() + c <= tope_s && !(hayPesado && c > PESADO_S)
     }
+    // El gancho es la portada: en letra de consola, sólo si entra grande.
+    const seLee = (/** @type {string} */ e) => { const l = ESTILOS[e]?.letra; return !l || !entraEn(gancho, l).minima }
     const cine = /** @type {any} */ (t.cuenta).cine
     const orden = mezclar(/** @type {string[]} */ (cine.estilos), rnd).sort((a, b) => t.estilos.lastIndexOf(a) - t.estilos.lastIndexOf(b))
-    return orden.find((e) => entra(e) && !deOtras.has(e)) ?? orden.find(entra) ?? null
+    return orden.find((e) => entra(e) && seLee(e) && !deOtras.has(e)) ?? orden.find((e) => entra(e) && seLee(e)) ?? orden.find(entra) ?? null
   }
 
   return {
@@ -89,7 +92,8 @@ export function noche({ colas, hoy, cuantos = null, estilo = null, guion = null,
         const r = guion
           ? { elegido: t.afuera.has(guion) ? null : (t.guiones.find((g) => g.guion.clave === guion) ?? null), ronda: 0 }
           : elegirGuion({ guiones: t.guiones, estado: t.estado, hoy, slot: 100 + t.n, excluir: t.afuera, ideas: t.ideas, semilla: `cine:${id}` })
-        const e = r.elegido ? estiloPara(t) : null
+        const hook = r.elegido ? r.ronda % r.elegido.guion.hooks.length : 0
+        const e = r.elegido ? estiloPara(t, r.elegido.guion.hooks[hook]) : null
         if (!r.elegido || !e) {
           t.agotada = true
           notas.push(`${id}: ${r.elegido ? 'no entra otro reel en el tiempo de esta noche' : 'no quedan guiones para cine'}, faltan ${t.faltan}`)
@@ -98,7 +102,7 @@ export function noche({ colas, hoy, cuantos = null, estilo = null, guion = null,
         const g = r.elegido.guion
         const voces = sexosDe(e).filter((s) => /** @type {any} */ (t.cuenta).cine.voces[s])
         /** @type {Pedido} */
-        const pedido = { id: `${id}-${++t.n}`, cuenta: id, guion: g.clave, hook: r.ronda % g.hooks.length, estilo: e, sexo: /** @type {'m' | 'f'} */ (voces[t.estilos.length % voces.length]), persona: Math.floor(t.estilos.length / 2) }
+        const pedido = { id: `${id}-${++t.n}`, cuenta: id, guion: g.clave, hook, estilo: e, sexo: /** @type {'m' | 'f'} */ (voces[t.estilos.length % voces.length]), persona: Math.floor(t.estilos.length / 2) }
         dados.set(pedido.id, { cola: t, pesa: costo({ duracion: LARGO_TIPICO_S, estilo: e }) })
         t.afuera.add(g.clave)
         t.estilos.push(e)

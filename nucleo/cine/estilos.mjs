@@ -8,10 +8,12 @@
  * por segundo que la rodea, y `abre`, desde qué ángulo.
  * @typedef {'gancho' | 'gesto' | 'angulo' | 'cara' | 'telefono' | 'inserto' | 'cierre'} Clase
  * @typedef {{ altos: Partial<Record<Clase, number>>, entra: number, gira: number, abre: number, picado?: number, aire?: number }} Camara
+ * @typedef {{ tam: number, letra?: string, mide?: (c: string) => number }} Tamano de una letra de consola; sin `mide` es de ancho fijo
+ * @typedef {{ pasos: Tamano[], ancho: number, y0: number, alto: number }} Letra
  * @typedef {{ marca: string, guion: any, tomas: { t: number, fin: number, tono: string, titulo: string | null, mito?: boolean }[], giro: number, una: <T>(l: T[]) => T }} Plan
  * @typedef {{ n: number, nombre: string, mundo: string, camara: Camara, segundos: number, cada: number, rotulos: 'limpio' | 'contorno' | 'papel' | 'pixel',
  *   musica: string, fuerte?: string, habla: boolean, s: 1 | -1, inclina?: number, telefono: null | { dedos: any[], agarre: any, luz?: number, lejos: number, ladeo: number, fstop?: number },
- *   elenco: { m: any[], f: any[] }, paletas: Record<string, string[]>, letra?: { tams: number[], ancho: number, y0: number, alto: number }, ambiente: (p: Plan) => any, toma?: (k: number, p: Plan) => any, quieta?: boolean }} Estilo
+ *   elenco: { m: any[], f: any[] }, paletas: Record<string, string[]>, letra?: Letra, ambiente: (p: Plan) => any, toma?: (k: number, p: Plan) => any, quieta?: boolean }} Estilo
  */
 
 /** @type {Camara} */
@@ -32,6 +34,24 @@ const VICTORIA = { quien: 'anime/victoria' }
 const PINTADOS = { 'apex-stack': ['dib-esquina', 'dib-calle', 'dib-mercado', 'dib-cafeteria'], 'apex-webssites': ['dib-esquina', 'dib-calle'], assistify: ['dib-atelier'], 'calcular-ar': ['dib-muelle', 'dib-calle', 'dib-cafeteria'] }
 const pintado = (/** @type {Plan} */ p) => p.una(PINTADOS[p.marca] ?? ['dib-calle'])
 
+/** Lugares de verdad para el realista, con la luz que les corresponde. @type {Record<string, any>} */
+const LUGARES = {
+  bar: { fondo: 'bar', luz: 'noche', agranda: 0.8, fuerza: 0.34, clave: 2.1, contra: 1.15 },
+  loft: { fondo: 'loft', luz: 'tarde' },
+  local: { fondo: 'lanas', luz: 'tarde' },
+  taller: { fondo: 'taller', luz: 'tarde' },
+  cafe: { fondo: 'cafe', luz: 'dia' },
+  oficina: { fondo: 'oficina', luz: 'dia' },
+  aula: { fondo: 'aula', luz: 'dia' },
+}
+/** @type {Record<string, string[]>} */
+const DE_VERDAD = { 'apex-stack': ['bar', 'loft', 'local', 'taller', 'cafe'], assistify: ['aula', 'taller', 'local', 'loft'], 'calcular-ar': ['oficina', 'cafe', 'loft', 'taller'] }
+
+// Tan gruesa como Press Start 2P y mucho más angosta: con ella un gancho de siete palabras entra grande en la portada.
+const ANCHOS = new Map([[8, "IÍ ¡!.:'"], [10, ',;()'], [12, 'EFLTZÉ1-/"°=ºª'], [16, 'MNVWXYÑ+%']].flatMap(([w, cs]) => [...String(cs)].map((c) => /** @type {[string, number]} */ ([c, Number(w)]))))
+/** @type {Tamano} */
+const SILKSCREEN = { tam: 16, letra: 'silkscreen', mide: (c) => ANCHOS.get(c.toUpperCase()) ?? 14 }
+
 /** @type {Record<string, Estilo>} */
 export const ESTILOS = {
   realista: {
@@ -39,7 +59,7 @@ export const ESTILOS = {
     telefono: { dedos: dedos(0.3), agarre: { alto: 0.04 }, luz: 1.3, lejos: 0.42, ladeo: -6, fstop: 4 },
     elenco: { m: [{ ...BARBA, giro: -14, x: 0.02 }, { ...SACO, giro: -12 }], f: [{ ...DOCENTE, giro: -12 }] },
     paletas: { 'apex-stack': ['crema', 'bosque'], assistify: ['papel'], 'calcular-ar': ['menta'] },
-    ambiente: () => ({ fondo: 'bar', luz: 'noche', lado: -1, agranda: 0.8, fuerza: 0.34, clave: 2.1, contra: 1.15 }),
+    ambiente: (p) => ({ lado: -1, ...LUGARES[p.una(DE_VERDAD[p.marca] ?? ['loft'])] }),
   },
   anime: {
     n: 4, nombre: 'Anime', mundo: 'anime', camara: PERSONA, segundos: 15, cada: 2, rotulos: 'contorno', musica: 'anime', habla: true, s: 1, inclina: 4,
@@ -94,7 +114,7 @@ export const ESTILOS = {
     ambiente: () => ({ lado: 1 }),
   },
   pixel: {
-    n: 11, nombre: 'Pixel 16 bits', mundo: 'pixel', camara: { ...PERSONA, altos: { gancho: 1.95, gesto: 1.85, angulo: 1.75, cara: 1.55, cierre: 1.9 }, abre: 8 }, letra: { tams: [16, 8], ancho: 162, y0: 42, alto: 320 }, segundos: 2.4, cada: 2, rotulos: 'pixel', musica: 'pixel', habla: true, s: 1,
+    n: 11, nombre: 'Pixel 16 bits', mundo: 'pixel', camara: { ...PERSONA, altos: { gancho: 1.95, gesto: 1.85, angulo: 1.75, cara: 1.55, cierre: 1.9 }, abre: 8 }, letra: { pasos: [{ tam: 16 }, SILKSCREEN, { tam: 8 }], ancho: 162, y0: 42, alto: 320 }, segundos: 2.4, cada: 2, rotulos: 'pixel', musica: 'pixel', habla: true, s: 1,
     telefono: null,
     elenco: { m: [{ ...BARBA, giro: 8 }, { ...SACO, giro: 8 }], f: [{ ...DOCENTE, giro: 8 }] },
     paletas: { 'apex-stack': ['noche', 'tinta'], assistify: ['teal', 'noche'], 'calcular-ar': ['selva', 'noche'] },
@@ -140,7 +160,7 @@ export const ESTILOS = {
     ambiente: (p) => ({ lado: 1, chapa: p.marca === 'calcular-ar' ? 'Derecho laboral argentino' : 'Obra original', prende: 0.35 }),
   },
   retro: {
-    n: 16, nombre: 'Consola retro', mundo: 'retro', camara: { ...PERSONA, altos: { gancho: 2.3, gesto: 2.1, angulo: 1.9, cara: 1.65, cierre: 2.1 }, abre: 11 }, letra: { tams: [24, 16, 8], ancho: 244, y0: 58, alto: 480 }, segundos: 6, cada: 2, rotulos: 'pixel', musica: 'retro', habla: false, s: 1,
+    n: 16, nombre: 'Consola retro', mundo: 'retro', camara: { ...PERSONA, altos: { gancho: 2.3, gesto: 2.1, angulo: 1.9, cara: 1.65, cierre: 2.1 }, abre: 11 }, letra: { pasos: [{ tam: 24 }, { tam: 16 }, { tam: 8 }], ancho: 244, y0: 58, alto: 480 }, segundos: 6, cada: 2, rotulos: 'pixel', musica: 'retro', habla: false, s: 1,
     telefono: null,
     elenco: { m: [{ ...SACO, giro: 8 }, { ...BARBA, giro: 8 }], f: [{ ...DOCENTE, giro: 8 }] },
     paletas: { 'apex-stack': ['noche', 'tinta'], assistify: ['teal', 'noche'], 'calcular-ar': ['selva', 'noche'] },

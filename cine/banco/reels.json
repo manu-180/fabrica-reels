@@ -1,8 +1,10 @@
 [
- {"id": "s4", "cuenta": "assistify", "guion": "012", "estilo": "lowpoly", "sexo": "f"},
- {"id": "c4", "cuenta": "calcular-ar", "guion": "022", "estilo": "pixel", "sexo": "f"},
- {"id": "s2", "cuenta": "assistify", "guion": "009", "estilo": "papel", "sexo": "m"},
- {"id": "a2", "cuenta": "apex-stack", "guion": "031", "estilo": "realista", "sexo": "m", "persona": 1},
- {"id": "a5", "cuenta": "apex-stack", "guion": "030", "estilo": "noir", "sexo": "m"},
- {"id": "c5", "cuenta": "calcular-ar", "guion": "006", "estilo": "marmol", "sexo": "m"}
+ {"id": "loft", "cuenta": "apex-stack", "guion": "031", "estilo": "realista", "sexo": "m", "persona": 1, "mudo": true, "fotos": true, "ambiente": {"fondo": "loft", "luz": "tarde", "agranda": 0.62, "fuerza": 1.0, "clave": 1.0, "contra": 1.0}},
+ {"id": "local", "cuenta": "apex-stack", "guion": "030", "estilo": "realista", "sexo": "m", "persona": 0, "mudo": true, "fotos": true, "ambiente": {"fondo": "lanas", "luz": "tarde", "agranda": 0.62, "fuerza": 1.0, "clave": 1.0, "contra": 1.0}},
+ {"id": "taller", "cuenta": "assistify", "guion": "009", "estilo": "realista", "sexo": "f", "persona": 0, "mudo": true, "fotos": true, "ambiente": {"fondo": "taller", "luz": "tarde", "agranda": 0.62, "fuerza": 1.0, "clave": 1.0, "contra": 1.0}},
+ {"id": "cafe", "cuenta": "apex-stack", "guion": "003", "estilo": "realista", "sexo": "f", "persona": 0, "mudo": true, "fotos": true, "ambiente": {"fondo": "cafe", "luz": "dia", "agranda": 0.62, "fuerza": 1.0, "clave": 1.0, "contra": 1.0}},
+ {"id": "oficina", "cuenta": "calcular-ar", "guion": "006", "estilo": "realista", "sexo": "m", "persona": 1, "mudo": true, "fotos": true, "ambiente": {"fondo": "oficina", "luz": "dia", "agranda": 0.62, "fuerza": 1.0, "clave": 1.0, "contra": 1.0}},
+ {"id": "aula", "cuenta": "assistify", "guion": "012", "estilo": "realista", "sexo": "f", "persona": 0, "mudo": true, "fotos": true, "ambiente": {"fondo": "aula", "luz": "dia", "agranda": 0.62, "fuerza": 1.0, "clave": 1.0, "contra": 1.0}},
+ {"id": "px", "cuenta": "apex-stack", "guion": "002", "estilo": "pixel", "sexo": "m", "mudo": true, "fotos": true},
+ {"id": "px2", "cuenta": "calcular-ar", "guion": "100", "estilo": "pixel", "sexo": "f", "mudo": true, "fotos": true}
 ]

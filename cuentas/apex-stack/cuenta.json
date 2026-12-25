@@ -5,8 +5,8 @@
   "idioma": "es-AR",
   "activa": true,
   "modo": "real",
-  "creativos_por_dia": 1,
-  "variantes_por_creativo": 2,
+  "creativos_por_dia": 2,
+  "variantes_por_creativo": 1,
   "destinos": {
     "prueba": {
       "activo": true,
@@ -57,7 +57,7 @@
       "coma": 0.25
     },
     "respaldo": null,
-    "presupuesto_mes": 7000
+    "presupuesto_mes": 20000
   },
   "marca": {
     "paletas": "marca/paletas.json",
@@ -124,7 +124,7 @@
     "seccion": "reels-apex-stack"
   },
   "cine": {
-    "por_dia": 1,
+    "por_dia": 2,
     "estilos": [
       "realista",
       "anime",
