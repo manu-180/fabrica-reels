@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "cuenta": "apex-stack",
+ "actualizado": "2026-12-25T12:18:31.765Z",
+ "piezas": [
+  {
+   "clave": "002-mitos-boca-a-boca",
+   "hook": 0,
+   "estilo": "pixel",
+   "sexo": "m",
+   "paleta": "tinta",
+   "musica": "pixel",
+   "caracteres": 0,
+   "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-stack/cine/002-mitos-boca-a-boca-pixel-b81df81f.mp4",
+   "duracion_s": 24.4167,
+   "hecha_at": "2026-12-25T12:18:16.583Z"
+  }
+ ]
+}
