@@ -216,11 +216,16 @@ def _escena_de_letras(ctx, letras):
     return e
 
 
-def encimar(a, b, sombra=0.0, borde=None, dura=None):
-    """Título sobre la toma ya revelada. `borde` es tinta alrededor de la letra; `dura`, una sombra maciza hacia un lado."""
+def encimar(a, b, sombra=0.0, borde=None, dura=None, tope=None):
+    """Título sobre la toma ya revelada. `borde` es tinta alrededor de la letra; `dura`, una sombra maciza hacia un lado; `tope`,
+    lo más claro que puede quedar el fondo detrás de la letra: una ventana se quema y se lleva el título."""
     import cv2
     h, w = b.shape[:2]
     al = b[..., 3:4]
+    if tope and al.max() > 0:
+        zona = np.clip(cv2.GaussianBlur(al[..., 0], (0, 0), w * 0.05) * 2.6, 0, 1)
+        luz = cv2.GaussianBlur(a.max(-1).astype(np.float32), (0, 0), w * 0.03)
+        a = a * (1 - zona * (1 - np.minimum(1, tope / np.maximum(luz, 1e-3))))[..., None]
     if sombra > 0:
         a = a * (1 - sombra * cv2.GaussianBlur(al[..., 0], (0, 0), w * 0.020)[..., None])
     t = al[..., 0]

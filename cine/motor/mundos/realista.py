@@ -1,3 +1,4 @@
+from .. import color as C
 from .. import materiales as M
 from .. import pieles as Q
 from .escenario import Escenario
@@ -9,7 +10,8 @@ class Mundo(Escenario):
     vista = dict(vista='AgX', contraste='AgX - Medium High Contrast', movimiento=0.4, muestras=24)
     post = dict(resplandor=0.13, umbral=0.78, vineta=0.24, grano=0.018, tonos=((-0.010, 0.002, 0.016), (0.014, 0.004, -0.014)))
 
-    titulo = dict(sombra=0.40)
+    titulo = dict(sombra=0.40, tope=0.30)
+    reflejo_pantalla = 0.14
 
     LUCES = {
         'tarde': dict(ambiente=0.85, clave=((-1.6, -1.5, 2.4), 48, (1.0, 0.90, 0.78), 1.1), contra=((1.5, 1.2, 2.3), 62, (1.0, 0.88, 0.74), 0.7)),
@@ -28,6 +30,9 @@ class Mundo(Escenario):
         for k in ('clave', 'contra'):
             (x, y, z), w, col, tam = l[k]
             M.lampara(c, 'AREA', (x * s, y, z), (0, 0, 1.45), watts=w * d.get(k, 1.0), color=col, tam=tam)
+
+    def tintas(self):
+        return [(C.lineal('#FFFFFF'), 1.0), (C.legible(self.ac, (0.02, 0.02, 0.02), 5.5), 1.0)]
 
     def vestir(self, p, a):
         Q.realista(p, self.ctx)

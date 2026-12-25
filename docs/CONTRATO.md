@@ -63,6 +63,7 @@ variablePausa('apex-stack')       // → 'FABRICA_PAUSADA_APEX_STACK'
 | `secretos` | `{ ig_user, ig_token, ig_insights? }` | **nombres** de secretos de GitHub (`MAYÚSCULAS_CON_GUION`), nunca valores. `ig_insights: null` = usa `ig_token` |
 | `reglas_texto` | `{ prohibidas, max_palabras_voz: [min, max], sin_montos, fuentes_dominios }` | `fuentes_dominios: null` = sin restricción |
 | `banco` (opcional) | `{ guiones, ideas, hechos, tono }` | por defecto `guiones`, `ideas.json`, `hechos.json`, `TONO.md` |
+| `cine` (opcional) | `{ por_dia, estilos, voces: { m?, f? }, explica?, cierre: { titulo, destacar, firma, bajada } }` | reels con personajes en 3D (`docs/CINE.md`); `por_dia` 0 a `creativos_por_dia`; `estilos` son claves de `nucleo/cine/estilos.mjs` con al menos una voz de su elenco |
 | `kairo` | `{ seccion }` | |
 
 Reglas cruzadas que valida `validarCuenta`:
@@ -353,6 +354,9 @@ armarFinal({ cuerpo, firma, clip, musica, conVoz, dir, destino, env, guion })  /
 
 - `debeProducir({ cuenta, estado, ahora })` produce para `diaObjetivo(ahora)`: desde las 12 de BA el día
   siguiente, antes el mismo. Los slots salen de `porDiaHoy(cuenta, dia, { escalon: estado.rampa?.escalon })`.
+- Los primeros `cine.por_dia` slots toman una pieza de `cuentas/<id>/cine.json` (rama `estado`, `nucleo/cine/stock.mjs`): el
+  video ya está hecho y revisado, así que sólo se arman firma, captions y publicaciones. Sin pieza que sirva, el slot sigue
+  el camino de siempre. Cuál ya salió se sabe por `video_url`; no se anota en otro lado.
 - Por variante: `firmaPara` → `locutar({ hook: guion.hooks[firma.hook], cuerpo: guion.voz })` (nada en `chat`)
   → `temaDe({ paleta: firma.paleta, motivo: firma.motivo })` → `armar` → `renderizarCuerpo` → `armarFinal`
   (reel, y otra vez con un clip `destino: 'historia'` si la cuenta tiene `historia.cierre: 'historia'`) → Blob

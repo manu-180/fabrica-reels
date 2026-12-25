@@ -9,7 +9,8 @@ Cómo se prende, se apaga y se prueba cada cuenta. El porqué está en `docs/dec
 |---|---|---|
 | `fabrica.yml` producir | 17:05 y 19:05 (lo de mañana), 5:05 (reintento) | `planear` y, para cada cuenta con algo que producir, un job en la cola `producir-<id>` |
 | `fabrica.yml` tic | cada 30 min, de 8:17 a 23:47 | `planear` y, para cada cuenta con algo vencido o para medir, un job en la cola `publicar-<id>` |
-| `mantenimiento.yml` | 4:05 | borra de Blob los videos de más de 21 días, corre los tests, avisa si una cuenta prendida no movió su estado en 26 h y reprende `fabrica.yml` si GitHub lo apagó |
+| `cine.yml` | 1:05 | dibuja los reels con personajes en 3D que faltan para dos días y los deja en espera ([`CINE.md`](CINE.md)) |
+| `mantenimiento.yml` | 4:05 | borra de Blob los videos de más de 21 días, corre los tests, avisa si una cuenta prendida no movió su estado en 26 h o lleva más de dos noches sin reels de cine, y reprende `fabrica.yml` y `cine.yml` si GitHub los apagó |
 
 Un tic sin nada que hacer termina en el job `planear` (sólo node, sin instalar nada). Producir y
 publicar de una misma cuenta van en colas distintas: un tic nunca reemplaza a una producción que

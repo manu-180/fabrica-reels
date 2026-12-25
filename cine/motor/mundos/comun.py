@@ -160,11 +160,11 @@ class Base:
     def forma(self, malla, rol):
         return malla
 
-    brillo_pantalla = 1.0
+    brillo_pantalla, reflejo_pantalla = 1.0, 0.6
 
     def pantalla(self, w, h, r, rutas, padre, loc=None, rot=None):
         """Una pantalla encendida. Devuelve el objeto; `pasar` cambia de lámina."""
-        o = self.ctx.objeto('pantalla', F.plano(w, h, r), M.pantalla(self.ctx, 'pantalla', rutas, self.brillo_pantalla), padre, loc, rot)
+        o = self.ctx.objeto('pantalla', F.plano(w, h, r), M.pantalla(self.ctx, 'pantalla', rutas, self.brillo_pantalla, self.reflejo_pantalla), padre, loc, rot)
         return o
 
     def impreso(self, w, h, r, ruta, padre, loc=None, rot=None):

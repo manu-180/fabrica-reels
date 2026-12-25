@@ -139,8 +139,27 @@ class Escenario(Base):
             p.muestra(m['de'], m.get('hasta', 99), lugar, lambda t: self.f_camara(t)['pos'], m.get('mano', 'd'), m.get('dur', 0.42), m.get('ladeo', 0.0))
         for m in a.get('manos', []):
             p.mano(m['lado'], tuple(m['a']), m.get('de', -9), m.get('hasta', 99), m.get('dur', 0.35))
+        o = a.get('objeto') or {}
+        if a.get('muestra') and o.get('ventanas'):
+            self.hacer_lugar(p, o['ventanas'])
+        if p.agarres and a.get('dedos'):
+            p.acomoda(o.get('mano', 'd'), o.get('alto', 0.158) * 0.486, o.get('alto', 0.158), o.get('ventanas'))
         p.hornear()
         return p
+
+    def hacer_lugar(self, p, ventanas, u=0.57):
+        """Mientras muestra algo, la cabeza va del otro lado del cuadro: hay gestos que hamacan el cuerpo y la dejaban atrás."""
+        ts, _, X, _ = p.resolver(medir=True)
+        for de, hasta in ventanas:
+            corre = []
+            for i in [i for i, t in enumerate(ts) if de <= t < hasta][::4]:
+                q = self.f_camara(float(ts[i]))
+                o, v = Vector(q['pos']), Vector(p._al_mundo(X[p.huesos['cabeza']][i]))
+                eje = (Vector(q['mira']) - o).normalized()
+                ancho = (v - o).dot(eje) * 36.0 / q['lente'] * self.ctx.ancho / self.ctx.alto
+                corre.append(np.array(eje.cross(Vector((0, 0, 1))).normalized()) * (u - self.donde(q, v)[0]) * ancho)
+            if corre:
+                p.corridas.append((de, hasta, p._del_mundo(np.mean(corre, 0)) - p._del_mundo(np.zeros(3))))
 
     def _mira_objeto(self, p, a):
         lado = a['objeto'].get('mano', 'd')
@@ -158,7 +177,7 @@ class Escenario(Base):
             q = Persona.__new__(Persona)
             q.__dict__.update({k: v for k, v in p.__dict__.items() if k != '_manos_previas'})
             q.miradas = []
-            q.resolver()
+            q.resolver(medir=True)
             b = q.huesos[f'mano_{lado}']
             p._manos_previas[lado] = [tuple(q._al_mundo(v)) for v in q.X[b]]
         return p._manos_previas[lado]
@@ -212,8 +231,7 @@ class Escenario(Base):
                 if not o.get('ventanas'):
                     return
             eje, tel = self.telefono(o, lams, 'en-mano')
-            libre = (o.get('alto', 0.158) * 0.486, o.get('alto', 0.158)) if p.grupos is not None else None
-            p.sostiene(eje, o.get('mano', 'd'), **{'libre': libre, **o.get('agarre', {})})
+            p.sostiene(eje, o.get('mano', 'd'), **o.get('agarre', {}))
             if o.get('luz'):
                 # Va diez centímetros adelante y de espaldas a la pantalla: pegada al vidrio lo blanquea y quema los dedos.
                 l = M.lampara(self.ctx, 'AREA', (0, -0.10, 0), None, watts=o['luz'], color=o.get('tono_luz', (0.78, 0.88, 1.0)), tam=0.07, tam_y=0.14, padre=eje)

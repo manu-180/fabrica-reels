@@ -28,6 +28,7 @@ test('rotulo: entra entero, o su primera oración, o no va', () => {
 test('fuerte: la cifra con su unidad gana; si no hay, la última palabra con peso', () => {
   assert.equal(fuerte('Probala 15 días gratis'), '15 días')
   assert.equal(fuerte('Descuentos de ley: 17 %'), '17 %')
+  assert.equal(fuerte('PAMI (Ley 19.032) 3 %'), '3 %')
   assert.equal(fuerte('Más de la mitad se va'), 'mitad')
   assert.equal(fuerte('¿Cuánto tarda en abrir tu página?'), 'página')
   assert.equal(fuerte('Tarda más de tres segundos'), 'tres segundos')

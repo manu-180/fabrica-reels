@@ -56,7 +56,9 @@ const DEBILES = new Set(
 
 /** La palabra que se pinta: una cifra con su unidad, y si no hay, la última con peso, donde cae el acento de la frase. @param {string} titulo */
 export function fuerte(titulo) {
-  const cifra = titulo.match(/\d[\d.,/]*(?:\s?%|\s(?:días?|horas?|mes(?:es)?|años?|segundos?|minutos?|cuotas?|days?|hours?|seconds?))?/u) ?? titulo.match(/(?<!\p{L})(?:dos|tres|cuatro|cinco|seis|diez|quince|veinte|treinta|two|three|five|ten|fifteen) (?:días?|horas?|meses|años|segundos|minutos|cuotas|days|hours|seconds)/iu)
+  // Con dos números manda el que trae unidad: en "PAMI (Ley 19.032) 3 %" el dato no es la ley.
+  const cifras = [...titulo.matchAll(/\d[\d.,/]*(?:\s?%|\s(?:días?|horas?|mes(?:es)?|años?|segundos?|minutos?|cuotas?|days?|hours?|seconds?))?/gu)]
+  const cifra = cifras.find(([x]) => /[%\p{L}]/u.test(x)) ?? cifras[0] ?? titulo.match(/(?<!\p{L})(?:dos|tres|cuatro|cinco|seis|diez|quince|veinte|treinta|two|three|five|ten|fifteen) (?:días?|horas?|meses|años|segundos|minutos|cuotas|days|hours|seconds)/iu)
   if (cifra) return cifra[0].replace(/[.,]$/, '').trim()
   const ps = titulo.split(/\s+/).map((p) => p.replace(/^[¿¡"“(]+|[?!.,;:"”)…]+$/gu, '')).filter(Boolean)
   return ps.filter((p) => p.length >= 4 && !DEBILES.has(normalizar(p))).at(-1) ?? ps.at(-1) ?? titulo

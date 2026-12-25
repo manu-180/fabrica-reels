@@ -275,7 +275,7 @@ Cada creativo guarda su **firma**: `formato`, `layout`, `motivo`, `paleta`, `hoo
   (tres errores que se tachan), `pregunta` (una pregunta de comentario y su respuesta visual),
   `comparador` (A contra B en pantalla partida que se resuelve) y `cuenta-regresiva` (para
   fechas de calendario). Todos con la misma doctrina (`motion-doctrine`, `edicion-reels`,
-  `subtitulos-premium`, vetos de Manuel) y nunca video de gente generado con IA.
+  `subtitulos-premium`, vetos de Manuel) y nunca video de gente generado con IA (los personajes de `docs/CINE.md` son modelos 3D).
 
 ### 5.4 Creativo nuevo o variante (APEX)
 

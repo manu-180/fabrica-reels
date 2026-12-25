@@ -40,6 +40,9 @@ export function nombreDe(r, gancho) {
   return `${r.dia} ${ESTILOS[r.estilo]?.nombre ?? r.estilo} - ${titulo}.mp4`
 }
 
+/** De "calcular.ar" queda "Calcular". @param {string} firma */
+export const carpetaDe = (firma) => firma.charAt(0).toUpperCase() + firma.slice(1).split('.')[0]
+
 /** @param {string} raiz @param {string} destino */
 async function bajar(raiz, destino) {
   const git = (/** @type {string[]} */ ...args) => execFileSync('git', ['-C', raiz, ...args], { encoding: 'utf8', maxBuffer: 1 << 27, stdio: ['ignore', 'pipe', 'ignore'] })
@@ -58,7 +61,7 @@ async function bajar(raiz, destino) {
     for (const r of deCine({ stock, estado, hoy: diaAR(new Date()) }).filter((x) => !anotados.includes(x.url))) {
       const propio = join(raiz, 'cuentas', id, 'guiones', `${r.clave}.json`)
       const guion = JSON.parse((existsSync(propio) ? readFileSync(propio, 'utf8') : deEstado(`cuentas/${id}/guiones-auto/${r.clave}.json`)) || '{}')
-      const archivo = join(destino, cuenta.cine.cierre.firma, nombreDe(r, guion.hooks?.[r.hook] ?? null))
+      const archivo = join(destino, carpetaDe(cuenta.cine.cierre.firma), nombreDe(r, guion.hooks?.[r.hook] ?? null))
       try {
         const q = await fetch(r.url)
         if (!q.ok) throw new Error(`HTTP ${q.status}`)

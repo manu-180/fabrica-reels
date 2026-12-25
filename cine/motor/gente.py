@@ -128,7 +128,7 @@ class Persona:
         self.k = (alto / self.info['alto']) if alto else 1.0
         self.raiz.scale = (self.k,) * 3
         self.clips, self.miradas, self.gestos, self.boca, self.manos, self.punos, self.agarres = [], [], [], [], [], {}, {}
-        self.cuando = {}
+        self.cuando, self.corridas = {}, []
         self.pasos = []
         self.lugar = (0.0, 0.0, 0.0, 0.0)
         self.fase = self.ctx.rnd.uniform(0, 9)
@@ -168,16 +168,14 @@ class Persona:
         return self
 
     def cierra(self, lado, clip, seg, cuanto=1.0, pulgar=None, ventanas=None):
-        """Los dedos de esa mano quedan como en el segundo `seg` de `clip`, haga lo que haga el resto del cuerpo. En manos
-        chicas los cuatro dedos cerrados atraviesan el teléfono: van casi derechos, y el que abraza el borde es el pulgar.
+        """Los dedos de esa mano quedan como en el segundo `seg` de `clip`, haga lo que haga el resto del cuerpo.
         `ventanas`: [[desde, hasta]] en que la mano está tomada; sin eso, siempre."""
         self.cuando[lado] = ventanas
-        self.punos[lado] = (Movimiento(clip), seg, cuanto, cuanto if pulgar is None else pulgar)
+        self.punos[lado] = (Movimiento(clip), seg, [cuanto if pulgar is None else pulgar] + [cuanto] * 4)
         return self
 
     def muestra(self, t0, t1, punto, camara, lado='d', dur=0.42, ladeo=0.0):
         """Le enseña a la cámara lo que sostiene: lleva el objeto a `punto` y lo pone de frente. Va después de `sostiene`."""
-        qp, corre = self.agarres[lado]
         g = math.radians(self.lugar[3])
         f = punto if callable(punto) else (lambda t: punto)
 
@@ -185,10 +183,10 @@ class Persona:
             y = (Vector(f(t)) - Vector(camara(t))).normalized()
             z = (Vector((0, 0, 1)) - y * y.z).normalized()
             z = Quaternion(y, math.radians(ladeo)) @ z
-            return Matrix((y.cross(z), y, z)).transposed().to_quaternion() @ qp.inverted()
+            return Matrix((y.cross(z), y, z)).transposed().to_quaternion() @ self.agarres[lado][0].inverted()
 
         def donde(t):
-            return tuple(Vector(f(t)) - frente(t) @ corre * self.k)
+            return tuple(Vector(f(t)) - frente(t) @ self.agarres[lado][1] * self.k)
 
         def giro(t):
             return np.array(tuple(Quaternion((0, 0, 1), -g) @ frente(t)))
@@ -253,14 +251,14 @@ class Persona:
                 for j in range(3):
                     D[:, col[ks[f][j]]] = qm(palma, qmez(r[:, f, j], sigue[:, j], k))
 
-    def resolver(self):
-        """Giros en el mundo y posición de cada hueso, sin escribir nada en la escena."""
+    def resolver(self, medir=False):
+        """Giros en el mundo y posición de cada hueso, sin escribir nada en la escena. Para medir no hacen falta el pelo ni los ojos."""
         self._reposo()
         c = self.ctx
         ts = np.array(c.de_a)
         n = len(ts)
         clips = sorted(self.clips, key=lambda x: x[0]) or [(0.0, Movimiento('m_idle_breathe_01'), 0.0, 1.0, 0.0, True)]
-        ref = clips[0][1]
+        ref = self.ref = clips[0][1]
         nom = list(ref.nombres)
         D, p = None, None
         for t0, m, desde, vel, mez, vuelta in clips:
@@ -272,16 +270,18 @@ class Persona:
             k = np.array([suave(lim((t - t0) / max(1e-3, mez))) for t in ts])
             D = qmez(D, q, np.repeat(k[:, None], q.shape[1], 1))
             p = p * (1 - k[:, None]) + pos * k[:, None]
+        for a, b, v in self.corridas:
+            p[(ts >= a - 1e-4) & (ts < b - 1e-4)] += np.asarray(v) / self.H[self.huesos['cadera']][2]
         col = {x: i for i, x in enumerate(nom)}
         self._abrir_manos(D, col, ref.dirs)
-        for lado, (m, seg, cuanto, pulgar) in self.punos.items():
+        for lado, (m, seg, cierre) in self.punos.items():
             q = m.en(np.array([seg]))[0][0]
             palma = qi(q[m.nombres[f'mano_{lado}']])
             v = self.cuando.get(lado)
             si = np.ones(n, bool) if v is None else np.any([(ts >= a - 1e-4) & (ts < b - 1e-4) for a, b in v], axis=0)
             for k in nom:
                 if k[0] == 'd' and k[-1] == lado and k[1].isdigit():
-                    D[si, col[k]] = qm(D[:, col[f'mano_{lado}']], qmez(np.array([1.0, 0, 0, 0]), qm(palma, q[m.nombres[k]]), pulgar if k[1] == '0' else cuanto))[si]
+                    D[si, col[k]] = qm(D[:, col[f'mano_{lado}']], qmez(np.array([1.0, 0, 0, 0]), qm(palma, q[m.nombres[k]]), cierre[int(k[1])]))[si]
         # Un gesto capturado con otro cuerpo se corrige con la diferencia de pose de descanso entre los dos.
         A = {}
         for k, b in self.huesos.items():
@@ -304,8 +304,9 @@ class Persona:
         self._mirar(W, base, ts)
         for m in self.manos:
             self._alcanzar(W, base, ts, *m)
-        self._girar_ojos(W)
-        self._colgar(W, base, ts)
+        if not medir:
+            self._girar_ojos(W)
+            self._colgar(W, base, ts)
         X = self._cinematica(W, base)
         self.W, self.X = W, X
         return ts, W, X, base
@@ -447,7 +448,7 @@ class Persona:
                     W[b][i] = qm(gm, W[b][i])
         for b in self.orden:
             pa = self.P[b]
-            if pa in (hb, ha) and b not in (ha, hm) and not self.de.get(b):
+            if not self.de.get(b) and self._cuelga(b, hb) and not self._cuelga(b, hm):
                 W[b] = qm(W[pa], np.broadcast_to(qm(qi(self.R[pa]), self.R[b]), W[pa].shape))
 
     # Pelo y telas sueltas con inercia (el método de los modelos VRM).
@@ -617,37 +618,8 @@ class Persona:
         obj.matrix_basis = (b.matrix_local @ Matrix.Translation(Vector((0, b.length, 0)))).inverted() @ m
         return obj
 
-    def _sobresalen(self, lado, m, w, h, piel=0.007):
-        """Cuánto pasan los cuatro dedos por delante de un objeto de `w` por `h` puesto en `m` (mano en reposo)."""
-        clip, seg, cuanto, _ = self.punos[lado]
-        q = clip.en(np.array([seg]))[0][0]
-        n = clip.nombres
-        palma = qi(q[n[f'mano_{lado}']])
-        uno = np.array([1.0, 0, 0, 0])
-
-        def ajuste(k):
-            v = self._direccion(k)
-            return qentre(v, clip.dirs[n[k]]) if v is not None and k in n else uno
-        mano = qi(ajuste(f'mano_{lado}'))
-        inv, pasa = m.inverted(), 0.0
-        for f in range(1, 5):
-            ks = [f'd{f}{j}_{lado}' for j in range(3)]
-            if any(k not in self.huesos for k in ks):
-                continue
-            p = self.H[self.huesos[ks[0]]].copy()
-            tramos = [self.H[self.huesos[ks[j + 1]]] - self.H[self.huesos[ks[j]]] for j in range(2)]
-            tramos.append(tramos[1] * 0.95)
-            for j, v in enumerate(tramos):
-                a = ajuste(ks[min(j, 1)])
-                p = p + qv(qm(mano, qm(qmez(uno, qm(palma, q[n[ks[j]]]), cuanto), a)), v)
-                x, y, z = inv @ Vector(p)
-                if abs(x) < w / 2 and abs(z) < h / 2:
-                    pasa = max(pasa, piel - y)
-        return pasa
-
-    def sostiene(self, obj, lado='d', palma=0.085, alto=0.028, inclina=0.45, vuelco=0.0, corre=0.0, libre=None):
-        """Apoya un objeto parado (de pie en +Z, mirando a -Y, con el origen en su centro) en la palma. Medidas en metros del cuerpo.
-        Con `libre=(ancho, alto)` se adelanta lo que haga falta para que los dedos queden atrás y no crucen la pantalla."""
+    def sostiene(self, obj, lado='d', palma=0.112, alto=0.03, inclina=0.45, vuelco=0.0, corre=0.0):
+        """Apoya un objeto parado (de pie en +Z, mirando a -Y, con el origen en su centro) en la palma. Medidas en metros del cuerpo."""
         self._reposo()
         h = lambda k: Vector(self.H[self.huesos[f'{k}_{lado}']])
         mu = h('mano')
@@ -658,22 +630,130 @@ class Persona:
         arriba = (a + s * inclina).normalized()
         if vuelco:
             arriba = Quaternion(arriba.cross(n), -vuelco) @ arriba
-            n = Quaternion(arriba.cross(n), 0) @ n
         n = (n - arriba * n.dot(arriba)).normalized()
         y = -n
-        x = y.cross(arriba)
-        m = Matrix((x, y, arriba)).transposed().to_4x4()
-        m.translation = mu + a * palma + n * alto + s * corre
-        if libre and lado in self.punos:
-            m.translation += n * (self._sobresalen(lado, m, *libre) / self.k)
-        self.agarres[lado] = (m.to_quaternion(), m.translation - mu)
+        self.agarres[lado] = (Matrix((y.cross(arriba), y, arriba)).transposed().to_quaternion(), a * palma + n * alto + s * corre, obj)
+        self._prender(lado)
+        return obj
+
+    def _prender(self, lado):
+        q, corre, obj = self.agarres[lado]
         hu = self.arm.data.bones[self.huesos[f'mano_{lado}']]
         obj.parent = self.arm
         obj.parent_type = 'BONE'
         obj.parent_bone = hu.name
         obj.matrix_parent_inverse = Matrix()
+        m = Matrix.Translation(Vector(self.H[hu.name]) + corre) @ q.to_matrix().to_4x4()
         obj.matrix_basis = (hu.matrix_local @ Matrix.Translation(Vector((0, hu.length, 0)))).inverted() @ m
-        return obj
+
+    def _piel(self, lado):
+        """Puntos de la mano y la manga en reposo (cada vértice y el medio de cada arista) y cuánto los mueve cada hueso."""
+        ks = [f'ante_{lado}', f'mano_{lado}'] + [f'd{f}{j}_{lado}' for f in range(5) for j in range(3)]
+        ante, col = self.huesos[ks[0]], {}
+        for b in self.orden:
+            if b == ante or self._cuelga(b, ante):
+                k = self.de.get(b)
+                col[b] = ks.index(k) if k in ks else col[self.P[b]]
+        V, K = [], []
+        for o in self.mallas:
+            g = {x.index: col[x.name] for x in o.vertex_groups if x.name in col}
+            w = np.zeros((len(o.data.vertices), len(ks)))
+            for v in o.data.vertices if g else ():
+                for x in v.groups:
+                    if x.group in g:
+                        w[v.index, g[x.group]] += x.weight
+            si = w.sum(1) > 0.5
+            if not si.any():
+                continue
+            v = np.empty(len(w) * 3, np.float32)
+            o.data.vertices.foreach_get('co', v)
+            m = np.array(o.matrix_basis)
+            v = v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
+            e = np.empty(len(o.data.edges) * 2, np.int32)
+            o.data.edges.foreach_get('vertices', e)
+            e = e.reshape(-1, 2)
+            e = e[si[e].all(1)]
+            V += [v[si], v[e].mean(1)]
+            K += [w[si], w[e].mean(1)]
+        V, K = np.concatenate(V), np.concatenate(K)
+        return V, K / K.sum(1, keepdims=True), ks
+
+    def acomoda(self, lado, w, h, ventanas=None, borde=0.008):
+        """Un teléfono de `w` por `h` apoyado de verdad: se adelanta hasta dejar atrás la palma y la manga, y cada dedo se cierra
+        hasta tocarlo. Se mide sobre la piel de cada cuerpo: la misma pose, en otra mano, atraviesa la pantalla."""
+        V, K, ks = self._piel(lado)
+        gira = lambda q, v: qv(np.broadcast_to(q, (len(v), 4)), v)
+        de = [K[:, 2 + f * 3:5 + f * 3].sum(1) for f in range(5)]
+        fijo = np.max(de, 0) < 0.3
+        hm = self.huesos[f'mano_{lado}']
+        clip, seg, cs = self.punos[lado]
+        q = clip.en(np.array([seg]))[0][0]
+        palma, uno = qi(q[clip.nombres[f'mano_{lado}']]), np.array([1.0, 0, 0, 0])
+        atras, frente = w * 0.0525, w * 0.0615
+
+        def ajuste(k):
+            v = self._direccion(k)
+            return qentre(v, self.ref.dirs[self.ref.nombres[k]]) if v is not None else uno
+
+        def dedo(f, c):
+            si = de[f] >= 0.3
+            r = K[si, 1:2] * (V[si] - self.H[hm])
+            hs = [f'd{f}{j}_{lado}' for j in range(3)]
+            p = self.H[self.huesos[hs[0]]] - self.H[hm]
+            for j, k in enumerate(hs):
+                g = qm(qi(ajuste(f'mano_{lado}')), qm(qmez(uno, qm(palma, q[clip.nombres[k]]), c), ajuste(hs[min(j, 1)])))
+                r = r + K[si, 2 + f * 3 + j][:, None] * (p + gira(g, V[si] - self.H[self.huesos[k]]))
+                if j < 2:
+                    p = p + qv(g, self.H[self.huesos[hs[j + 1]]] - self.H[self.huesos[k]])
+            return r / (K[si, 1] + de[f][si])[:, None]
+
+        def local(p, corre):
+            return (p - np.array(corre)) @ ejes
+
+        def tapa(l, m=0.0):
+            return (np.abs(l[:, 0]) < w / 2 + m) & (np.abs(l[:, 2]) < h / 2 + m)
+
+        def choca(l):
+            d = tapa(l) & (l[:, 1] < atras)
+            return bool((d & ((l[:, 1] > -frente) | (tapa(l, -borde)))).any())
+
+        for _ in range(2):
+            ts, W, X, _b = self.resolver(medir=True)
+            giro, corre, obj = self.agarres[lado]
+            ejes = np.array(giro.to_matrix())
+            cuando = [i for i, t in enumerate(ts) if ventanas is None or any(a <= t < b for a, b in ventanas)][::5]
+            sobra = -9.0
+            for i in cuando:
+                p = 0
+                for j, k in enumerate(ks):
+                    b = self.huesos[k]
+                    p = p + K[fijo, j][:, None] * (X[b][i] + gira(qm(W[b][i], qi(self.R[b])), V[fijo] - self.H[b]))
+                l = local(gira(qi(qm(W[hm][i], qi(self.R[hm]))), p - X[hm][i]), corre)
+                l = l[tapa(l, 0.002)]
+                sobra = max(sobra, atras + 0.001 - l[:, 1].min()) if len(l) else sobra
+            for f in range(1, 5):
+                l = local(dedo(f, 0.0), corre)
+                l = l[tapa(l, 0.002)]
+                sobra = max(sobra, atras + 0.001 - l[:, 1].min()) if len(l) else sobra
+            corre = corre - Vector(ejes[:, 1]) * sobra
+            self.agarres[lado] = (giro, corre, obj)
+            cierre = [0.0] * 5
+            for f in range(1, 5):
+                for c in np.arange(0.03, 0.8, 0.03):
+                    if choca(local(dedo(f, c), corre)):
+                        break
+                    cierre[f] = float(c)
+            sirven = []
+            for c in np.arange(-0.4, 1.01, 0.05):
+                l = local(dedo(0, c), corre)
+                if not choca(l):
+                    sirven.append((float(np.linalg.norm(np.maximum(np.abs(l) - np.array([w / 2, frente, h / 2]), 0), axis=1).min()), float(c)))
+            cierre[0] = min(sirven)[1] if sirven else -0.4
+            self.punos[lado] = (clip, seg, cierre)
+        self._prender(lado)
+        if hasattr(self, '_manos_previas'):
+            del self._manos_previas
+        return sobra, cierre, len(sirven)
 
     def contorno_cabeza(self):
         """Los puntos que pueden ser lo más alto de la persona, con pelo y gorro, desde el hueso de la cabeza y en reposo."""
