@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-25T15:38:49.502Z",
+  "actualizado": "2026-12-25T15:38:50.992Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7051,6 +7051,24 @@
           }
         }
       ]
+    },
+    "2026-12-26-119-acuerdo-especial-creditos": {
+      "id": "2026-12-26-119-acuerdo-especial-creditos",
+      "clave": "119-acuerdo-especial-creditos",
+      "idea": "acuerdo-especial",
+      "tema": "pagos",
+      "fecha": "2026-12-26",
+      "titulo": "Un acuerdo especial, sin dudas después",
+      "categoria": "comparacion",
+      "formato": "comparador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-26-151-vacaciones-sin-audios": {
       "id": "2026-12-26-151-vacaciones-sin-audios",
