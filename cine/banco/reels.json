@@ -1,88 +1,10 @@
 [
- {
-  "id": "a2",
-  "cuenta": "apex-stack",
-  "guion": "003",
-  "estilo": "realista",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true
- },
- {
-  "id": "c2",
-  "cuenta": "calcular-ar",
-  "guion": "100",
-  "estilo": "comic",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true
- },
- {
-  "id": "a3",
-  "cuenta": "apex-stack",
-  "guion": "021",
-  "estilo": "lapiz",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true
- },
- {
-  "id": "s2",
-  "cuenta": "assistify",
-  "guion": "030",
-  "estilo": "papel",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true,
-  "hook": 2
- },
- {
-  "id": "a4",
-  "cuenta": "apex-stack",
-  "guion": "022",
-  "estilo": "retro",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true
- },
- {
-  "id": "c3",
-  "cuenta": "calcular-ar",
-  "guion": "016",
-  "estilo": "pixel",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true
- },
- {
-  "id": "c4",
-  "cuenta": "calcular-ar",
-  "guion": "009",
-  "estilo": "manga",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true
- },
- {
-  "id": "a1",
-  "cuenta": "apex-stack",
-  "guion": "003",
-  "estilo": "anime",
-  "sexo": "m"
- },
- {
-  "id": "s1",
-  "cuenta": "assistify",
-  "guion": "030",
-  "estilo": "oleo",
-  "sexo": "f",
-  "hook": 2
- },
- {
-  "id": "c1",
-  "cuenta": "calcular-ar",
-  "guion": "016",
-  "estilo": "bloques",
-  "sexo": "m"
- }
+ {"id": "a2", "cuenta": "apex-stack", "guion": "031", "estilo": "realista", "sexo": "m"},
+ {"id": "a3", "cuenta": "apex-stack", "guion": "021", "estilo": "lapiz", "sexo": "f"},
+ {"id": "a4", "cuenta": "apex-stack", "guion": "022", "estilo": "retro", "sexo": "m"},
+ {"id": "s2", "cuenta": "assistify", "guion": "009", "estilo": "papel", "sexo": "m"},
+ {"id": "s3", "cuenta": "assistify", "guion": "020", "estilo": "figura", "sexo": "f"},
+ {"id": "c2", "cuenta": "calcular-ar", "guion": "100", "estilo": "comic", "sexo": "m"},
+ {"id": "c3", "cuenta": "calcular-ar", "guion": "009", "estilo": "manga", "sexo": "m"},
+ {"id": "c4", "cuenta": "calcular-ar", "guion": "022", "estilo": "pixel", "sexo": "m"}
 ]

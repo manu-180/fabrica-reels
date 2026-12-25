@@ -168,7 +168,7 @@ export const cuerpoDe = (quien, sexo) => (quien.startsWith('anime/') ? (sexo ===
 export const GESTOS = {
   m: {
     explica: [['m_gestic_talk_excited_01', 1.75, 9.75], ['m_gestic_talk_relaxed_01', 5.75, 10], ['m_gestic_talk_excited_01', 5.75, 13.75], ['m_gestic_talk_relaxed_01', 22.25, 28.25], ['m_gestic_talk_excited_01', 10, 18], ['m_gestic_talk_excited_01', 15, 23], ['m_gestic_talk_excited_01', 19, 25.25]],
-    senala: [['m_gestic_presentation_left_01', 1.25, 7.5], ['m_gestic_presentation_right_01', 1.25, 9.25], ['m_gestic_presentation_left_01', 4.25, 7.5], ['m_gestic_presentation_right_01', 5.25, 13], ['m_gestic_presentation_left_01', 7.75, 15.75], ['m_gestic_presentation_right_01', 9, 13.5], ['m_gestic_presentation_left_01', 11.75, 19.75], ['m_gestic_presentation_right_01', 15.75, 23.25], ['m_gestic_presentation_left_01', 15.75, 22.5], ['m_gestic_presentation_right_01', 20, 24]],
+    senala: [['m_gestic_presentation_left_01', 3.75, 6.25], ['m_gestic_presentation_right_01', 3.25, 11.25], ['m_gestic_presentation_left_01', 8.75, 16.75], ['m_gestic_presentation_right_01', 7.75, 14], ['m_gestic_presentation_left_01', 12.75, 20.75], ['m_gestic_presentation_right_01', 10.75, 12.75], ['m_gestic_presentation_left_01', 16.75, 22.25], ['m_gestic_presentation_right_01', 17.5, 20.25]],
     piensa: [],
     festeja: [['m_cheer_01', 1.75, 4], ['m_claphands_01', 0.25, 6], ['m_cheer_01', 4.5, 11.75], ['m_claphands_01', 3, 5.5], ['m_cheer_01', 8.25, 11.75], ['m_cheer_01', 14, 17], ['m_cheer_01', 18.75, 21.25]],
     quieto: [['m_gestic_talk_neutral_01', 0, 8], ['m_gestic_talk_relaxed_01', 0, 6], ['m_gestic_talk_neutral_01', 4, 12], ['m_gestic_talk_relaxed_01', 8.25, 16.25], ['m_gestic_talk_neutral_01', 8, 16], ['m_gestic_talk_relaxed_01', 16.5, 22.25], ['m_gestic_talk_neutral_01', 12, 20], ['m_gestic_talk_relaxed_01', 25, 32.5], ['m_gestic_talk_neutral_01', 16, 24], ['m_gestic_talk_neutral_01', 20, 28]],
@@ -176,7 +176,7 @@ export const GESTOS = {
   },
   f: {
     explica: [['f_gestic_talk_excited_01', 3, 11], ['f_gestic_talk_relaxed_01', 1.75, 3.75], ['f_gestic_talk_excited_01', 7, 11.25], ['f_gestic_talk_relaxed_01', 7.25, 15.25], ['f_gestic_talk_excited_01', 12.5, 20.5], ['f_gestic_talk_relaxed_01', 11.25, 17.5], ['f_gestic_talk_excited_01', 16.5, 24.5], ['f_gestic_talk_relaxed_01', 22.75, 26.25], ['f_gestic_talk_excited_01', 20.5, 28.5], ['f_gestic_talk_excited_01', 24.5, 28.75]],
-    senala: [['f_gestic_presentation_left_01', 5.75, 13.75], ['f_gestic_presentation_right_01', 1.25, 3.25], ['f_gestic_presentation_left_01', 9.75, 16.25], ['f_gestic_presentation_right_01', 5, 13], ['f_gestic_presentation_left_01', 13, 15.25], ['f_gestic_presentation_right_01', 9, 14.25], ['f_gestic_presentation_right_01', 11.5, 13.5]],
+    senala: [['f_gestic_presentation_left_01', 7.5, 15.5], ['f_gestic_presentation_right_01', 5.75, 10.75], ['f_gestic_presentation_left_01', 11.5, 16], ['f_gestic_presentation_right_01', 8.25, 10.75]],
     piensa: [],
     festeja: [['f_cheer_01', 1, 3], ['f_claphands_01', 1.5, 3.5], ['f_cheer_01', 7, 10], ['f_claphands_01', 4.5, 6.5], ['f_claphands_01', 6.75, 10.25]],
     quieto: [['f_gestic_talk_neutral_01', 0, 8], ['f_gestic_talk_relaxed_01', 0, 8], ['f_gestic_talk_neutral_01', 4, 12], ['f_gestic_talk_relaxed_01', 4, 12], ['f_gestic_talk_neutral_01', 8, 16], ['f_gestic_talk_relaxed_01', 8, 13.25], ['f_gestic_talk_neutral_01', 12, 20], ['f_gestic_talk_relaxed_01', 14.75, 22.75], ['f_gestic_talk_neutral_01', 16, 24], ['f_gestic_talk_relaxed_01', 18.75, 24.5]],
@@ -184,7 +184,7 @@ export const GESTOS = {
   },
   mv: {
     explica: [['m_gestic_talk_excited_01', 1.75, 4.5], ['m_gestic_talk_relaxed_01', 7, 9.25], ['m_gestic_talk_excited_01', 6, 14], ['m_gestic_talk_relaxed_01', 24.75, 26.75], ['m_gestic_talk_excited_01', 10.25, 17.75], ['m_gestic_talk_excited_01', 15, 17.75]],
-    senala: [['m_gestic_presentation_left_01', 1.25, 3.5], ['m_gestic_presentation_right_01', 1.75, 9.75], ['m_gestic_presentation_left_01', 4.5, 10.75], ['m_gestic_presentation_right_01', 5.75, 12.5], ['m_gestic_presentation_left_01', 7.5, 13.5], ['m_gestic_presentation_right_01', 9, 13.5], ['m_gestic_presentation_left_01', 13.75, 20.5], ['m_gestic_presentation_right_01', 15.75, 23.25], ['m_gestic_presentation_left_01', 17, 19.25], ['m_gestic_presentation_right_01', 20, 24]],
+    senala: [['m_gestic_presentation_left_01', 8.25, 11], ['m_gestic_presentation_right_01', 1.75, 9.75], ['m_gestic_presentation_left_01', 13.75, 20.5], ['m_gestic_presentation_right_01', 5.75, 12.5], ['m_gestic_presentation_left_01', 17, 19.25], ['m_gestic_presentation_right_01', 9, 13.5], ['m_gestic_presentation_right_01', 15.75, 23.25], ['m_gestic_presentation_right_01', 20, 24]],
     piensa: [],
     festeja: [['m_cheer_01', 1.75, 3.75], ['m_claphands_01', 1.75, 3.75], ['m_cheer_01', 18.75, 21.25]],
     quieto: [['m_gestic_talk_neutral_01', 0, 8], ['m_gestic_talk_relaxed_01', 0, 6], ['m_gestic_talk_neutral_01', 4, 12], ['m_gestic_talk_relaxed_01', 8.25, 16.25], ['m_gestic_talk_neutral_01', 8, 16], ['m_gestic_talk_relaxed_01', 16.5, 22.25], ['m_gestic_talk_neutral_01', 12, 20], ['m_gestic_talk_relaxed_01', 25.25, 32.5], ['m_gestic_talk_neutral_01', 16, 24], ['m_gestic_talk_neutral_01', 20, 28]],
@@ -192,7 +192,7 @@ export const GESTOS = {
   },
   fv: {
     explica: [['f_gestic_talk_excited_01', 12.5, 19.5], ['f_gestic_talk_relaxed_01', 11.5, 17.5], ['f_gestic_talk_excited_01', 16, 18], ['f_gestic_talk_relaxed_01', 23, 26], ['f_gestic_talk_excited_01', 22.5, 29.25], ['f_gestic_talk_excited_01', 25.75, 28]],
-    senala: [['f_gestic_presentation_left_01', 3, 11], ['f_gestic_presentation_right_01', 1.25, 9.25], ['f_gestic_presentation_left_01', 7.75, 15.25], ['f_gestic_presentation_right_01', 5.25, 13.25], ['f_gestic_presentation_left_01', 11.5, 15.5], ['f_gestic_presentation_right_01', 9.25, 13]],
+    senala: [['f_gestic_presentation_left_01', 7.75, 15.25], ['f_gestic_presentation_right_01', 6, 11], ['f_gestic_presentation_left_01', 11.5, 15.5], ['f_gestic_presentation_right_01', 8.5, 11]],
     piensa: [],
     festeja: [['f_cheer_01', 1, 3], ['f_claphands_01', 8, 10], ['f_cheer_01', 7, 10]],
     quieto: [['f_gestic_talk_neutral_01', 0, 8], ['f_gestic_talk_relaxed_01', 0, 8], ['f_gestic_talk_neutral_01', 4, 12], ['f_gestic_talk_relaxed_01', 4, 12], ['f_gestic_talk_neutral_01', 8, 16], ['f_gestic_talk_relaxed_01', 8, 13.5], ['f_gestic_talk_neutral_01', 12, 20], ['f_gestic_talk_relaxed_01', 14.5, 22.5], ['f_gestic_talk_neutral_01', 16, 24], ['f_gestic_talk_relaxed_01', 18.5, 24.5]],

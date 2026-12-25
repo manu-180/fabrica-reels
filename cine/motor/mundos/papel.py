@@ -23,7 +23,8 @@ class Mundo(Escenario):
         d = self.ctx.conf.get('ambiente', {})
         s = d.get('lado', 1)
         M.fondo_liso(self.ctx, (0.9, 0.93, 1.0), 0.30)
-        self.sol((-1.6 * s, -1.5, 1.8), 3.0, 1.5)
+        # Casi de frente y baja: con el sol alto el flequillo le hace sombra a toda la cara y la poca luz que queda parece un parche.
+        self.sol((-0.85 * s, -2.2, 0.95), 3.0, 1.5)
         # El hueco del medio es lo más oscuro: la figura y el título se despegan solos.
         noche = C.lineal('#0B1D26')
         self.hondo = [A.bgr(C.fundir(self.ac, noche, k, 1.05)) for k in (0.80, 0.62, 0.42, 0.20, 0.0)]

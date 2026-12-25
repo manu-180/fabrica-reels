@@ -39,7 +39,7 @@ const CLASES = { pregunta: ['cara', 'angulo', 'gesto'], problema: ['angulo', 'ca
 /** @type {Record<Tono, string[]>} */
 const ACCIONES = { pregunta: ['duda', 'piensa'], problema: ['piensa', 'explica', 'duda'], dato: ['senala', 'explica'], solucion: ['explica', 'senala'], cierre: ['explica'] }
 /** @type {Record<Tono, [string, number]>} */
-const CARAS = { pregunta: ['duda', 0.8], problema: ['preocupa', 0.75], dato: ['sonrisa', 0.35], solucion: ['sonrisa', 0.85], cierre: ['sonrisa', 0.9] }
+const CARAS = { pregunta: ['duda', 0.8], problema: ['preocupa', 0.5], dato: ['sonrisa', 0.35], solucion: ['sonrisa', 0.85], cierre: ['sonrisa', 0.9] }
 
 /**
  * @param {{ cuenta: any, guion: any, hook: string, estilo: string, sexo: 'm' | 'f', paleta?: string, voz: Voz, cta: Voz, semilla?: string }} p
@@ -307,7 +307,8 @@ function actuar({ tomas, e, giro, persona, gestos, planos, una }) {
     const accion = conTelefono ? 'quieto' : k === 0 ? 'explica' : s === giro && k > 1 ? 'festeja' : /** @type {string} */ (lista[(vueltas[s.tono] = (vueltas[s.tono] ?? -1) + 1) % lista.length])
     hacer(accion, t, mezcla, s.fin)
 
-    const [gesto, fuerza] = s === giro ? /** @type {[string, number]} */ (['alegria', 0.9]) : CARAS[s.tono]
+    // Una portada con cara de preocupado no frena a nadie: la pregunta entra con las cejas arriba.
+    const [gesto, fuerza] = s === giro ? /** @type {[string, number]} */ (['alegria', 0.9]) : k === 0 && s.tono === 'pregunta' ? /** @type {[string, number]} */ (['sorpresa', 0.6]) : CARAS[s.tono]
     p.caras.push([r(k === 0 ? -1 : t), gesto, fuerza, k === 0 ? 0.1 : s.corta ? YA.dura : 0.35])
     if (s.clase === 'telefono') {
       p.mira.push([r(t), 'mano', 0.85, YA.dura], [r(s.t + Math.min(0.9, dur * 0.4)), 'camara', 1, 0.4])

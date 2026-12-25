@@ -498,7 +498,7 @@ class Persona:
             self.GESTOS = {g: {**{n: v for n, v in f.items() if 'EyeSquint' not in n}, **{n: max(k, f.get(n, 0)) for n in ancho}} for g, f in self.GESTOS.items()}
 
     EXPRESION = 1.45
-    BOCA = {v: {f'AA_VI_{n}_{v}': k} for v, n, k in (('PP', '01', 0.9), ('FF', '02', 0.8), ('SS', '07', 0.7), ('aa', '10', 0.95), ('E', '11', 0.85), ('I', '12', 0.8), ('O', '13', 0.95), ('U', '14', 0.95))}
+    BOCA = {v: {f'AA_VI_{n}_{v}': k} for v, n, k in (('PP', '01', 0.9), ('FF', '02', 0.8), ('SS', '07', 0.7), ('aa', '10', 0.72), ('E', '11', 0.72), ('I', '12', 0.72), ('O', '13', 0.68), ('U', '14', 0.8))}
 
     GESTOS_VRM = {'neutra': {'ojo-abierto': 0.3}, 'sonrisa': {'Fun': 1.0, 'ojo-abierto': 0.4}, 'alegria': {'risa': 0.9, 'ceja-alegre': 0.8, 'ojo-abierto': 1.0}, 'sorpresa': {'Surprised': 0.9}, 'preocupa': {'Sorrow': 0.9}, 'enojo': {'Angry': 0.9}, 'duda': {'Angry': 0.35, 'Sorrow': 0.35}}
     # Los gestos armados del modelo cierran los ojos al reírse: para mirar a cámara contento van sólo la boca y las cejas.
