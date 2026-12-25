@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-25T15:40:24.022Z",
+  "actualizado": "2026-12-25T15:40:25.472Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7136,6 +7136,24 @@
           }
         }
       ]
+    },
+    "2026-12-26-120-errores-al-arrancar-el-anio": {
+      "id": "2026-12-26-120-errores-al-arrancar-el-anio",
+      "clave": "120-errores-al-arrancar-el-anio",
+      "idea": "errores-al-arrancar-el-anio",
+      "tema": "inicio-de-clases",
+      "fecha": "2026-12-26",
+      "titulo": "Tres errores al arrancar las clases del año",
+      "categoria": "errores",
+      "formato": "lista-de-errores",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-26-151-vacaciones-sin-audios": {
       "id": "2026-12-26-151-vacaciones-sin-audios",
