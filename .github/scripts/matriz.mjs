@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { cargarCuenta, listarCuentas } from '../../nucleo/cuenta.mjs'
+import { cargarCuenta, listarCuentas, variableActiva } from '../../nucleo/cuenta.mjs'
 
 /*
   Entre `correr.mjs planear` y los jobs de fabrica.yml. Parte la matriz en producir y publicar (cada una
@@ -11,9 +11,6 @@ import { cargarCuenta, listarCuentas } from '../../nucleo/cuenta.mjs'
 */
 
 export const FIXTURES = 'nucleo/__fixtures__'
-
-/** @param {string} id */
-export const variableActiva = (id) => `FABRICA_ACTIVA_${id.toUpperCase().replace(/-/g, '_')}`
 
 /**
  * Dónde vive la cuenta: `.` (cuentas/) o la de prueba de los fixtures, que sólo corre en dry_run.

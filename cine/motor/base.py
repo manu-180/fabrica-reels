@@ -23,7 +23,10 @@ class Ctx:
         self.ancho, self.alto = ancho, alto
         self.duracion = float(conf['duracion'])
         self.n = int(math.ceil(self.duracion * fps - 1e-6))
-        self.tiempos = [k / fps for k in range(self.n)]
+        # Los tiempos del guion vienen con cuatro decimales: 7.9167 es el cuadro 190, aunque 190 / 24 dé un pelo menos. Sin este
+        # corrimiento la cámara y los objetos cortan en cuadros distintos.
+        self.tiempos = [k / fps + 6e-5 for k in range(self.n)]
+        self.saltos = set()
         # En stop motion lo que actúa cambia cada `cada` cuadros; la cámara sigue pareja.
         self.cada = cada
         self.de_a = [self.tiempos[k - k % cada] for k in range(self.n)]
@@ -154,6 +157,8 @@ class Ctx:
     def hornear(self):
         self._aplicar_ventanas()
         cuadros = np.arange(self.n, dtype=np.float64)
+        # En un corte el cuadro anterior queda quieto: interpolado, el desenfoque de movimiento barre de un plano al otro.
+        parejo = [CONSTANTE if k in self.saltos else LINEAL for k in range(self.n)]
         for dato, curvas in self._curvas.items():
             vivas = {k: c for k, c in curvas.items() if np.ptp(c[0]) > 1e-7}
             for (ruta, i), (v, _) in curvas.items():
@@ -179,7 +184,7 @@ class Ctx:
                 co = np.empty(self.n * 2)
                 co[0::2], co[1::2] = cuadros, v
                 fc.keyframe_points.foreach_set('co', co)
-                fc.keyframe_points.foreach_set('interpolation', interp if isinstance(interp, list) else [interp] * self.n)
+                fc.keyframe_points.foreach_set('interpolation', parejo if interp == LINEAL else [interp] * self.n)
                 fc.update()
 
     def sonido(self, t, nombre, vol=1.0, **extra):
@@ -219,14 +224,12 @@ class Ctx:
             rot.append(tuple(q))
             lentes.append(p.get('lente', 35))
             focos.append(p.get('foco') or (b - a).length)
-        # En un corte el cuadro anterior queda quieto: interpolado, el desenfoque de movimiento barre de un plano al otro.
-        saltos = {int(math.ceil(t * self.fps - 1e-6)) - 1 for t in cortes}
-        modo = [CONSTANTE if k in saltos else LINEAL for k in range(self.n)] if saltos else LINEAL
+        self.saltos |= {int(math.ceil(t * self.fps - 0.01)) - 1 for t in cortes}
         for i in range(3):
-            self._curva(o, 'location', i, [v[i] for v in pos], modo)
+            self._curva(o, 'location', i, [v[i] for v in pos], LINEAL)
         for i in range(4):
-            self._curva(o, 'rotation_quaternion', i, [v[i] for v in rot], modo)
-        self._curva(cam, 'lens', 0, lentes, modo)
+            self._curva(o, 'rotation_quaternion', i, [v[i] for v in rot], LINEAL)
+        self._curva(cam, 'lens', 0, lentes, LINEAL)
         if fstop:
             cam.dof.use_dof = True
             if callable(fstop):

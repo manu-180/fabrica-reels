@@ -75,7 +75,7 @@ class Mundo(Escenario):
         """Un segundo render, sólo de la franja de los ojos y sin el pelo: en el dibujo japonés la mirada nunca se tapa."""
         c, p = self.ctx, self.gente[0]
         e, r = c.esc, c.esc.render
-        t = k / c.fps
+        t = c.tiempos[k]
         if self.en_solo(t):
             return None
         pose = self.f_camara(t)

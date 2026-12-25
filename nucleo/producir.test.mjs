@@ -100,6 +100,55 @@ test('producir (APEX, 2 variantes): firmas distintas, el hook siguiente en la he
   assert.equal(c.intentos, 0)
 })
 
+/** @param {string} clave @param {any} [x] @returns {import('./cine/stock.mjs').Pieza} */
+const enEspera = (clave, x = {}) => ({
+  clave, hook: 1, estilo: 'oleo', sexo: 'm', paleta: 'papel', musica: 'oleo', video_url: `https://x.public.blob.vercel-storage.com/videos/prueba-ar/cine/${clave}-oleo.mp4`,
+  duracion_s: 24, caracteres: 260, hecha_at: '2026-11-09T05:00:00.000Z', ...x,
+})
+/** @returns {any} */
+const conCine = () => ({ ...cuentaAr(), cine: { por_dia: 1, estilos: ['oleo'], voces: { m: 'x' }, cierre: { titulo: 'Hacé tu cuenta', destacar: 'cuenta', firma: 'prueba', bajada: 'Con tus números' } } })
+/** @param {import('./cine/stock.mjs').Pieza[]} piezas @returns {import('./cine/stock.mjs').Stock} */
+const stockDe = (...piezas) => ({ version: 1, cuenta: 'prueba-ar', actualizado: null, piezas })
+
+test('producir con cine: el primer creativo es el reel que esperaba, ya terminado; el otro sale como siempre y no gasta un guion que está en espera', async () => {
+  const { deps, llamadas } = dobles()
+  const pieza = enEspera('002-vacaciones-dias')
+  const r = await producir({
+    cuenta: conCine(), estado: estadoCon('prueba-ar', []), raiz: RAIZ, ahora: TARDE, reloj: () => TARDE, deps, env: { BLOB_READ_WRITE_TOKEN: 'b' },
+    stock: stockDe(pieza, enEspera('003-preaviso-plazo', { hecha_at: '2026-11-09T06:00:00.000Z' })), trabajo: mkdtempSync(join(tmpdir(), 'fabrica-')),
+  })
+  assert.equal(r.ok, true, r.motivo)
+  const [cine, otro] = Object.values(r.estado.creativos).sort((a, b) => a.slot - b.slot)
+  assert.deepEqual([cine?.clave, cine?.slot, cine?.fecha, cine?.producido_at, cine?.error], [pieza.clave, 0, '2026-11-10', TARDE.toISOString(), null])
+  assert.equal(cine?.variantes.length, 1)
+  assert.deepEqual([cine?.variantes[0]?.video_url, cine?.variantes[0]?.hook, cine?.variantes[0]?.firma.layout], [pieza.video_url, 1, 'cine-oleo'])
+  const suyas = Object.values(cine?.variantes[0]?.publicaciones ?? {})
+  assert.ok(suyas.length > 0 && suyas.every((x) => x?.no_antes_de?.startsWith('2026-11-1')), 'cada destino con su horario')
+  assert.ok(suyas.some((x) => (x?.caption ?? '').length > 40))
+  assert.equal(otro?.slot, 1)
+  assert.ok(!['002-vacaciones-dias', '003-preaviso-plazo'].includes(String(otro?.clave)))
+  assert.ok(llamadas.subir.length > 0 && llamadas.subir.every((x) => !x.ruta.includes('002-vacaciones-dias')))
+})
+
+test('producir con cine: sin reels en espera sale con los formatos de siempre; a pedido, el guion que espera usa su reel, salvo en seco', async () => {
+  const comun = { cuenta: conCine(), raiz: RAIZ, ahora: TARDE, reloj: () => TARDE, env: { BLOB_READ_WRITE_TOKEN: 'b' } }
+  const trabajo = () => mkdtempSync(join(tmpdir(), 'fabrica-'))
+  const vacio = await producir({ ...comun, estado: estadoCon('prueba-ar', []), deps: dobles().deps, stock: stockDe(), trabajo: trabajo() })
+  assert.equal(vacio.ok, true, vacio.motivo)
+  assert.ok(Object.values(vacio.estado.creativos).every((c) => !c.variantes[0]?.firma.layout.startsWith('cine-')))
+
+  const pieza = enEspera('003-preaviso-plazo')
+  const estado = estadoCon('prueba-ar', [creativo('2026-11-10-x', [], { slot: 0 })])
+  const a = await producir({ ...comun, estado, deps: dobles().deps, stock: stockDe(pieza), guionClave: pieza.clave, trabajo: trabajo() })
+  const suyo = a.estado.creativos[`2026-11-10-${pieza.clave}`]
+  assert.deepEqual([suyo?.slot, suyo?.variantes[0]?.video_url], [1, pieza.video_url], a.motivo)
+
+  const { deps, llamadas } = dobles()
+  const seco = await producir({ ...comun, estado, deps, stock: stockDe(pieza), guionClave: pieza.clave, seco: trabajo(), trabajo: trabajo() })
+  assert.notEqual(seco.estado.creativos[`2026-11-10-${pieza.clave}`]?.variantes[0]?.video_url, pieza.video_url)
+  assert.ok(llamadas.locutar.length > 0)
+})
+
 test('producir: un guion que el formato no puede armar queda quemado; uno que falla por Blob no', async () => {
   const raiz = RAIZ
   const { deps } = dobles()

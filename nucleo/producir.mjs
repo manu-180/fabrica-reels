@@ -12,6 +12,7 @@ import { MAX_INTENTOS, publicacionVacia } from './estado.mjs'
 import { creativoAnterior, elegirGuion, historialGuion } from './elegir.mjs'
 import { entornoSinSecretos } from './entorno.mjs'
 import { diaAR, finDelDia, minutoAR, sumarDias } from './tiempo.mjs'
+import { firmaDe, libres, tomar } from './cine/stock.mjs'
 
 /*
   Los creativos del día de una cuenta: elige el guion y su ronda, y por cada variante su firma, la voz
@@ -152,8 +153,9 @@ export async function depsPorDefecto() {
 /**
  * @typedef {{ cuenta: Cuenta, estado: EstadoV2, raiz: string, ahora?: Date, guionClave?: string | null, seco?: string | null, env?: Record<string, string | undefined>,
  *   fetch?: typeof fetch, blob?: any, deps?: Partial<Deps>, log?: (m: string) => void, guardar?: (e: EstadoV2) => void | Promise<void>, reloj?: () => Date, trabajo?: string,
- *   temas?: Record<string, { puntaje: number, n: number }>, conservar?: string | null, vozLocal?: string | null }} OpcionesProducir
+ *   temas?: Record<string, { puntaje: number, n: number }>, conservar?: string | null, vozLocal?: string | null, stock?: import('./cine/stock.mjs').Stock | null }} OpcionesProducir
  * `conservar`: carpeta donde quedan copiados los mp4 finales (modo sombra: el workflow los sube como artefacto).
+ * `stock`: los reels de cine que esperan su día; los primeros `cine.por_dia` creativos salen de ahí y, si no alcanza, con los formatos de siempre.
  * @typedef {{ estado: EstadoV2, creativo: string | null, ok: boolean, motivo: string }} Resultado
  */
 
@@ -193,6 +195,45 @@ export async function producir(p) {
   return { estado, resultados, ok: resultados.length > 0 && resultados.every((r) => r.ok), motivo: resultados.map((r) => r.motivo).join('; ') }
 }
 
+/** @param {{ id: string, guion: any, banco: ReturnType<typeof leerBancoCuenta>, dia: string, ronda: number, slot: number }} p @returns {Creativo} */
+const entradaDe = ({ id, guion, banco, dia, ronda, slot }) => ({
+  id, clave: guion.clave, idea: guion.idea ?? null, tema: guion.tema ?? banco.ideas.get(guion.idea)?.tema ?? guion.categoria ?? null, fecha: dia,
+  titulo: guion.titulo, categoria: guion.categoria, formato: guion.formato, ronda, slot, producido_at: null, error: null, falla: null, intentos: 0, voz: null, variantes: [],
+})
+
+/** @param {{ vivos: import('./estado.mjs').Destino[], captions: string[], vence: string }} p @returns {Variante['publicaciones']} */
+function publicacionesDe({ vivos, captions: [prueba = '', normal = ''], vence }) {
+  /** @type {Variante['publicaciones']} */
+  const r = {}
+  if (vivos.includes('prueba')) r.prueba = publicacionVacia('prueba', prueba, vence)
+  if (vivos.includes('normal')) r.normal = publicacionVacia('normal', normal, vence)
+  if (vivos.includes('historia')) r.historia = publicacionVacia('historia', '', vence)
+  return r
+}
+
+/**
+ * Un reel de cine ya está dibujado, revisado y subido: producirlo es ponerle textos y horario.
+ * @param {{ pieza: import('./cine/stock.mjs').Pieza, guion: any, ronda: number, cuenta: Cuenta, estado: EstadoV2, dia: string, por: { creativos: number, variantes: number }, slot: number,
+ *   banco: ReturnType<typeof leerBancoCuenta>, guardar: (e: EstadoV2) => void | Promise<void>, reloj: () => Date, log: (m: string) => void }} p
+ * @returns {Promise<Resultado>}
+ */
+async function agendarPieza({ pieza, guion, ronda, cuenta, estado, dia, por, slot, banco, guardar, reloj, log }) {
+  const id = `${dia}-${guion.clave}`
+  const firma = firmaDe(pieza, guion)
+  const variante = {
+    indice: 0, hook: pieza.hook, firma, resumen: resumenFirma(firma), video_url: pieza.video_url, video_historia_url: null, duracion_s: pieza.duracion_s,
+    publicaciones: publicacionesDe({ vivos: destinosVivos(cuenta, estado), captions: captionsDeVariante({ guion, cuenta, ronda, indice: 0, variantes: 1 }), vence: finDelDia(dia) }),
+  }
+  const base = { ...entradaDe({ id, guion, banco, dia, ronda, slot }), voz: { proveedor: 'elevenlabs', caracteres_pagados: pieza.caracteres, caracteres_cache: 0 }, variantes: [variante] }
+  const [agendado] = agendar({ cuenta, creativos: [base], dia, semilla: cuenta.id, estado, por: { ...por, variantes: 1 }, ahora: reloj() })
+  const entrada = { .../** @type {Creativo} */ (agendado), producido_at: reloj().toISOString() }
+  const nuevo = { ...estado, creativos: { ...estado.creativos, [id]: entrada } }
+  await guardar(nuevo)
+  log(`${id} (slot ${slot + 1}): reel de cine, ${resumenFirma(firma)}`)
+  const sale = Object.values(entrada.variantes[0]?.publicaciones ?? {}).find((x) => x?.no_antes_de)?.no_antes_de ?? 'sin reloj'
+  return { estado: nuevo, creativo: id, ok: true, motivo: `${id}: reel de cine en ${pieza.estilo}, sale desde ${sale}` }
+}
+
 /**
  * Un creativo de un slot.
  * @param {OpcionesProducir & { ahora: Date, dia: string, por: { creativos: number, variantes: number }, slot: number, fijo: string | null,
@@ -211,6 +252,12 @@ async function producirSlot(p) {
   }
   // Un guion por día: lo que ya tiene otro slot del día no se elige otra vez.
   const delDia = new Set(Object.values(estado.creativos).filter((c) => c.fecha === dia && (c.slot ?? 0) !== slot).map((c) => c.clave))
+  const enEspera = new Set(p.stock ? libres({ stock: p.stock, estado, hoy: dia }).map((x) => x.clave) : [])
+  if (p.stock && !seco && (fijo ? enEspera.has(fijo) : slot < (cuenta.cine?.por_dia ?? 0))) {
+    const t = tomar({ stock: p.stock, estado, guiones, hoy: dia, slot, excluir: delDia, fijo })
+    if (t) return agendarPieza({ ...t, cuenta, estado, dia, por, slot, banco, guardar, reloj, log })
+    log(`slot ${slot + 1}: no hay reel de cine para hoy, sale con los formatos de siempre`)
+  }
 
   /** @type {any} */
   let guion = null
@@ -230,7 +277,7 @@ async function producirSlot(p) {
       }
       ronda = historialGuion(estado, fijo).length
     } else {
-      const r = elegirGuion({ guiones, estado, hoy: dia, slot, excluir: new Set([...rechazados, ...delDia]), temas, ideas: banco.ideas, semilla: cuenta.id })
+      const r = elegirGuion({ guiones, estado, hoy: dia, slot, excluir: new Set([...rechazados, ...delDia, ...enEspera]), temas, ideas: banco.ideas, semilla: cuenta.id })
       for (const s of r.saltados) if (estado.saltados[s.clave]?.motivo !== s.motivo) saltar(s.clave, s.motivo)
       elegido = r.elegido
       ronda = r.ronda
@@ -267,12 +314,7 @@ async function producirSlot(p) {
   const id = `${dia}-${guion.clave}`
   const previo = estado.creativos[id]
   if (previo?.producido_at) return nada(`${id} ya está producido`)
-  /** @type {Creativo} */
-  let entrada = {
-    id, clave: guion.clave, idea: guion.idea ?? null, tema: guion.tema ?? banco.ideas.get(guion.idea)?.tema ?? guion.categoria ?? null, fecha: dia,
-    titulo: guion.titulo, categoria: guion.categoria, formato: guion.formato, ronda, slot,
-    producido_at: null, error: 'produciendo: si queda así, la corrida se cortó a la mitad', falla: null, intentos: (previo?.intentos ?? 0) + 1, voz: null, variantes: [],
-  }
+  let entrada = { ...entradaDe({ id, guion, banco, dia, ronda, slot }), error: 'produciendo: si queda así, la corrida se cortó a la mitad', intentos: (previo?.intentos ?? 0) + 1 }
   const poner = async () => {
     estado = { ...estado, creativos: { ...estado.creativos, [id]: entrada } }
     await guardar(estado)
@@ -371,12 +413,7 @@ export async function producirCreativo({ cuenta, raiz, estado, guion, formato, i
     const base = `videos/${cuenta.id}/${dia}/${id}-${indice}`
     const video_url = seco ? pathToFileURL(reel.archivo).href : await deps.subir({ ruta: `${base}-reel.mp4`, archivo: reel.archivo, env })
     const video_historia_url = historia ? (seco ? pathToFileURL(historia.archivo).href : await deps.subir({ ruta: `${base}-historia.mp4`, archivo: historia.archivo, env })) : null
-    const [cp, cn] = captionsDeVariante({ guion, cuenta, ronda, indice, variantes: V })
-    /** @type {Variante['publicaciones']} */
-    const publicaciones = {}
-    if (vivos.includes('prueba')) publicaciones.prueba = publicacionVacia('prueba', cp, vence)
-    if (vivos.includes('normal')) publicaciones.normal = publicacionVacia('normal', cn, vence)
-    if (vivos.includes('historia')) publicaciones.historia = publicacionVacia('historia', '', vence)
+    const publicaciones = publicacionesDe({ vivos, captions: captionsDeVariante({ guion, cuenta, ronda, indice, variantes: V }), vence })
     salida.push({ indice, hook: firma.hook, firma, resumen: resumenFirma(firma), video_url, video_historia_url, duracion_s: reel.duracion_s, publicaciones })
     log(`${id} variante ${indice + 1}: ${resumenFirma(firma)}`)
   }

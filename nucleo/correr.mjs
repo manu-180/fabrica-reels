@@ -12,6 +12,7 @@ import { DIAS_MEDIR } from './meta/medir.mjs'
 import { publicadasSinId } from './meta/publicar.mjs'
 import { debeProducir } from './producir.mjs'
 import { DIA } from './tiempo.mjs'
+import { leerArchivoStock, libres } from './cine/stock.mjs'
 
 /*
   La entrada de los workflows (docs/CONTRATO.md § 8):
@@ -40,6 +41,20 @@ export const rutaRelEstado = (id) => `cuentas/${id}/estado.json`
 /** @param {string} ruta @param {string} id */
 export const leerArchivoEstado = (ruta, id) => leerEstado(existsSync(ruta) ? readFileSync(ruta, 'utf8') : '', id)
 
+
+/**
+ * Los reels de cine que esperan su día. Si el archivo no se entiende se avisa y la cuenta sale con los formatos de siempre: nunca frena.
+ * @param {string} dir @param {import('./cuenta.mjs').Cuenta} cuenta @param {(m: string) => void} log
+ */
+export function stockDe(dir, cuenta, log) {
+  if (!(cuenta.cine && cuenta.cine.por_dia > 0)) return null
+  try {
+    return leerArchivoStock(dir, cuenta.id)
+  } catch (e) {
+    log(String(/** @type {Error} */ (e).message).split('\n')[0] ?? '')
+    return null
+  }
+}
 
 /**
  * Los guiones que de verdad se pueden producir hoy: válidos, aceptados por el validar() de su formato,
@@ -257,7 +272,10 @@ async function comandoPlanear(raiz) {
       const estado = leerArchivoEstado(join(dirEstadoPorDefecto(raiz), rutaRelEstado(id)), id)
       const env = process.env
       const necesitaBanco = cuenta.activa && (env.ACCION || 'todo') !== 'publicar' && !env.GUION
-      const disponibles = necesitaBanco ? (await guionesDisponibles({ cuenta, estado, raiz, hoy: (await import('./producir.mjs')).diaObjetivo(ahora) })).disponibles.length : null
+      const hoy = (await import('./producir.mjs')).diaObjetivo(ahora)
+      const stock = necesitaBanco ? stockDe(dirEstadoPorDefecto(raiz), cuenta, (m) => anotar('warning', id, m)) : null
+      const disponibles = necesitaBanco ? (await guionesDisponibles({ cuenta, estado, raiz, hoy })).disponibles.length : null
+      if (stock) console.log(`[fabrica:${id}] ${libres({ stock, estado, hoy }).length} reels de cine en espera`)
       const p = planCuenta({ cuenta, estado, ahora, env, disponibles })
       for (const n of p.notas) console.log(`[fabrica:${id}] ${n}`)
       for (const a of p.avisos) anotar('warning', id, a)
@@ -285,7 +303,7 @@ async function comandoProducir(raiz) {
   const vozLocal = arg('--voz-local') ?? (process.env.FABRICA_VOZ_LOCAL || null)
   // En sombra los videos no salen a Instagram: quedan copiados para revisarlos (el workflow los sube como artefacto).
   const conservar = arg('--conservar') ?? (process.env.FABRICA_CONSERVAR || null) ?? (cuenta.modo === 'sombra' && process.env.RUNNER_TEMP ? join(process.env.RUNNER_TEMP, 'sombra') : null)
-  const r = await producir({ cuenta, estado, raiz, guionClave: arg('--guion') ?? (process.env.GUION || null), seco: seco ? resolve(seco) : null, conservar: conservar ? resolve(conservar) : null, vozLocal: vozLocal ? resolve(vozLocal) : null, log, guardar })
+  const r = await producir({ cuenta, estado, raiz, guionClave: arg('--guion') ?? (process.env.GUION || null), seco: seco ? resolve(seco) : null, conservar: conservar ? resolve(conservar) : null, vozLocal: vozLocal ? resolve(vozLocal) : null, log, guardar, stock: stockDe(dir, cuenta, (m) => anotar('warning', cuenta.id, m)) })
   salidas({ creativos: r.resultados.filter((x) => x.ok && x.creativo).map((x) => x.creativo).join(' ') })
   if (!r.resultados.length) anotar('notice', cuenta.id, r.motivo)
   for (const x of r.resultados) {

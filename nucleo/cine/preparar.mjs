@@ -23,7 +23,7 @@ function leerGuion(raiz, cuenta, clave) {
 
 /**
  * @param {{ pedido: Pedido, raiz: string, salida: string, blob: any, env?: Record<string, string | undefined>, quedan?: number | null, guion?: any, log?: (m: string) => void }} p
- * @returns {Promise<{ pieza: any, tramos: string[], caracteres: number }>}
+ * @returns {Promise<{ pieza: any, tramos: string[], caracteres: number, sexo: 'm' | 'f' }>}
  */
 export async function preparar({ pedido, raiz, salida, blob, env = process.env, quedan, guion, log = console.log }) {
   const cuenta = JSON.parse(readFileSync(join(raiz, 'cuentas', pedido.cuenta, 'cuenta.json'), 'utf8'))
@@ -51,10 +51,10 @@ export async function preparar({ pedido, raiz, salida, blob, env = process.env, 
     voz = a
     cta = b
   }
-  const pieza = dirigir({ cuenta, guion: g, hook, estilo: pedido.estilo, sexo, paleta: pedido.paleta, voz, cta })
+  const pieza = dirigir({ cuenta, guion: g, hook, estilo: pedido.estilo, sexo, persona: pedido.persona, paleta: pedido.paleta, voz, cta })
   if (pedido.mudo) delete pieza.voces
   writeFileSync(join(dir, 'pieza.json'), JSON.stringify(pieza, null, 1))
-  return { pieza, tramos: repartir({ duracion: pieza.duracion, estilo: pedido.estilo }), caracteres }
+  return { pieza, tramos: repartir({ duracion: pieza.duracion, estilo: pedido.estilo }), caracteres, sexo }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

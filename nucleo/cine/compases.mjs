@@ -8,7 +8,7 @@ import { buscarFrase, normalizar, tokens } from '../../formatos/_comun/tiempos.m
  * @typedef {'pregunta' | 'problema' | 'dato' | 'solucion' | 'cierre'} Tono
  * @typedef {[number, any[]]} Pantalla  a los cuántos segundos de la toma aparece, y qué función de `cine/motor/pantallas.py` la dibuja
  * @typedef {{ frase: string, titulo: string | null, tono: Tono, pantallas?: Pantalla[] | null, filas?: { concepto: string, valor: string }[],
- *   mito?: boolean, mitad?: boolean }} Idea
+ *   mito?: boolean, mitad?: boolean, lado?: string[] }} Idea
  * @typedef {Idea & { t: number, i: number, j: number, literal: boolean }} Compas
  * @typedef {{ info: boolean, conTelefono: boolean }} Modo  info: la marca explica reglas y no dolores
  */
@@ -69,6 +69,28 @@ const conItem = ({ titulo, items }) => {
   return rotulo(x ? `${titulo}: ${PROPIOS.test(x) ? x : x.charAt(0).toLocaleLowerCase('es') + x.slice(1)}` : titulo) ?? rotulo(titulo)
 }
 
+// Con la raíz alcanza: la tarjeta dice "consulta directa" y la voz, "consultas".
+const raices = (/** @type {string} */ texto) => tokens(texto).filter((w) => w.length >= 4 && !DEBILES.has(w)).map((w) => w.slice(0, 5))
+
+/**
+ * Qué lado de una comparación está contando la voz y desde qué palabra se pasa al otro. Mostrar "Antes" mientras se dice lo bueno
+ * confunde más que no mostrarlo; si la voz no nombra a ninguno, va primero el malo y a la mitad el bueno. Del bueno no se vuelve al
+ * malo, salvo donde los dos lados son reglas y no un antes y un después (`info`).
+ * @param {Idea} mal @param {Idea} bien @param {Palabra[]} palabras @param {number} desde @param {number} hasta @param {boolean} info
+ * @returns {{ primero: Idea, luego: Idea | null, en: number }}
+ */
+function lados(mal, bien, palabras, desde, hasta, info) {
+  const nombra = (/** @type {Idea} */ x, /** @type {Idea} */ otro) =>
+    palabras.findIndex((p, q) => q >= desde && q < hasta && raices(p.texto).some((w) => x.lado?.includes(w) && !otro.lado?.includes(w)))
+  const m = nombra(mal, bien)
+  const b = nombra(bien, mal)
+  if (b < 0) return { primero: mal, luego: bien, en: -1 }
+  if (m < 0 || (b < m && !info)) return { primero: bien, luego: null, en: -1 }
+  let en = Math.max(m, b)
+  while (en - 1 > Math.min(m, b) && !/[.,;:?!…]$/u.test(palabras[en - 1]?.texto ?? '')) en--
+  return m < b ? { primero: mal, luego: bien, en } : { primero: bien, luego: mal, en }
+}
+
 /** @param {{ titulo: string, items: string[] }} lado @param {boolean} bien @returns {Pantalla[]} */
 const deLado = ({ titulo, items }, bien) => items.map((_, n) => [n * 0.5, ['lado', titulo, items, bien, n + 1]])
 
@@ -90,8 +112,8 @@ function deBloque({ frase, visual: v }, tono, { conTelefono }) {
       return [{ ...base, titulo: rotulo(v.celular) ?? base.titulo, pantallas: [[0, [tono === 'problema' ? 'web_vieja' : 'web_lista', 'tunegocio.com']]] }]
     case 'comparacion':
       return [
-        { ...base, titulo: conTelefono ? rotulo(v.izq.titulo) : conItem(v.izq), tono: 'problema', pantallas: deLado(v.izq, false) },
-        { ...base, titulo: conTelefono ? rotulo(v.der.titulo) : conItem(v.der), tono: 'solucion', pantallas: deLado(v.der, true), mitad: true },
+        { ...base, titulo: conTelefono ? rotulo(v.izq.titulo) : conItem(v.izq), tono: 'problema', pantallas: deLado(v.izq, false), lado: raices([v.izq.titulo, ...v.izq.items].join(' ')) },
+        { ...base, titulo: conTelefono ? rotulo(v.der.titulo) : conItem(v.der), tono: 'solucion', pantallas: deLado(v.der, true), mitad: true, lado: raices([v.der.titulo, ...v.der.items].join(' ')) },
       ]
     case 'cuenta': {
       const filas = v.filas.map((/** @type {any} */ f) => [f.concepto, f.valor])
@@ -222,9 +244,10 @@ export function compasesDe(guion, palabras, { desde_i = 0, info = false, conTele
     const m = dichas[k]
     if (!m) return
     const suyas = palabras.slice(m.i, m.j + 1).map((p) => normalizar(p.texto)).filter(Boolean)
-    cs.push({ ...x, t: /** @type {Palabra} */ (palabras[m.i]).inicio, i: m.i, j: m.j, literal: x.titulo !== null && tokens(x.titulo).join(' ') === suyas.join(' ') })
     const otra = ideas[ideas.indexOf(x) + 1]
-    if (otra?.mitad) cs.push({ ...otra, t: NaN, i: -1, j: -1, literal: false })
+    const { primero, luego, en } = otra?.mitad ? lados(x, otra, palabras, m.i, dichas.slice(k + 1).find(Boolean)?.i ?? palabras.length, info) : { primero: x, luego: null, en: -1 }
+    cs.push({ ...primero, t: /** @type {Palabra} */ (palabras[m.i]).inicio, i: m.i, j: m.j, literal: primero.titulo !== null && tokens(primero.titulo).join(' ') === suyas.join(' ') })
+    if (luego) cs.push({ ...luego, t: palabras[en]?.inicio ?? NaN, i: -1, j: -1, literal: false })
   })
   cs.forEach((c, k) => {
     if (!Number.isNaN(c.t)) return

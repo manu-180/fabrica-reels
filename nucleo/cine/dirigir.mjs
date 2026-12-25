@@ -42,10 +42,11 @@ const ACCIONES = { pregunta: ['duda', 'piensa'], problema: ['piensa', 'explica',
 const CARAS = { pregunta: ['duda', 0.8], problema: ['preocupa', 0.5], dato: ['sonrisa', 0.35], solucion: ['sonrisa', 0.85], cierre: ['sonrisa', 0.9] }
 
 /**
- * @param {{ cuenta: any, guion: any, hook: string, estilo: string, sexo: 'm' | 'f', paleta?: string, voz: Voz, cta: Voz, semilla?: string }} p
+ * `persona`: cuál del elenco actúa; sin eso la elige la semilla.
+ * @param {{ cuenta: any, guion: any, hook: string, estilo: string, sexo: 'm' | 'f', persona?: number, paleta?: string, voz: Voz, cta: Voz, semilla?: string }} p
  * @returns {any}
  */
-export function dirigir({ cuenta, guion, hook, estilo, sexo, paleta, voz, cta, semilla = `${guion.clave}|${estilo}|${hook}` }) {
+export function dirigir({ cuenta, guion, hook, estilo, sexo, persona: cual, paleta, voz, cta, semilla = `${guion.clave}|${estilo}|${hook}` }) {
   const e = ESTILOS[estilo]
   if (!e) throw new Error(`no hay estilo de cine "${estilo}"`)
   const rnd = azar(semilla)
@@ -63,8 +64,8 @@ export function dirigir({ cuenta, guion, hook, estilo, sexo, paleta, voz, cta, s
     if (!c.titulo) continue
     const repetido = tokens(c.titulo).every((w) => delHook.has(w))
     c.titulo = enCifras(c.titulo, cuenta.idioma)
-    // Un título que ya se leyó en el hook, o que la letra de consola no puede escribir sin cortar, no va: lo dicen los subtítulos.
-    if (repetido || (e.letra && !entraEn(c.titulo, e.letra).cabe)) Object.assign(c, { titulo: null, literal: false })
+    // Un título que ya se leyó en el hook, o que en letra de consola sólo entra en el tamaño más chico, no va: lo dicen los subtítulos.
+    if (repetido || (e.letra && entraEn(c.titulo, e.letra).tam === e.letra.tams.at(-1))) Object.assign(c, { titulo: null, literal: false })
   }
   const tomas = tomasDe({ hook, titulo: enCifras(hook.trim().replace(/[.…]+$/u, ''), cuenta.idioma), dichas, n, compases, info })
   const minimo = paso(finVoz + CORTE_A_CTA - ANTES)
@@ -83,7 +84,8 @@ export function dirigir({ cuenta, guion, hook, estilo, sexo, paleta, voz, cta, s
   const plan = { marca: cuenta.id, guion, tomas, giro: solucion.t, una }
   const letras = tomas.map((s) => (e.letra && s.titulo ? entraEn(s.titulo, e.letra) : null))
   const planos = camara(tomas, e, letras)
-  const elegida = una(e.elenco[sexo])
+  const elenco = e.elenco[sexo]
+  const elegida = cual === undefined ? una(elenco) : elenco[cual % elenco.length]
   if (!elegida) throw new Error(`${e.nombre} no tiene elenco "${sexo}"`)
   const persona = actuar({ tomas, e, giro: solucion, persona: elegida, gestos: /** @type {any} */ (GESTOS[cuerpoDe(elegida.quien, sexo)]), planos, una })
 

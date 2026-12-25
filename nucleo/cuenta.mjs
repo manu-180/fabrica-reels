@@ -447,5 +447,8 @@ export function porDiaHoy(cuenta, fecha, { escalon: sostenido = null } = {}) {
   return { creativos: e.creativos, variantes: variantesDe(i), acciones: e.acciones, escalon: i }
 }
 
+/** La variable del repo que prende esta cuenta. @param {string} id */
+export const variableActiva = (id) => `FABRICA_ACTIVA_${id.toUpperCase().replace(/-/g, '_')}`
+
 /** La variable del repo que pausa sólo esta cuenta. @param {string} id */
 export const variablePausa = (id) => `FABRICA_PAUSADA_${id.toUpperCase().replace(/-/g, '_')}`

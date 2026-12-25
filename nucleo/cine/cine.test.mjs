@@ -14,9 +14,9 @@ const CUENTAS = ['apex-stack', 'assistify', 'calcular-ar']
 const cuenta = (/** @type {string} */ c) => leer(`cuentas/${c}/cuenta.json`)
 const guiones = (/** @type {string} */ c) => readdirSync(join(RAIZ, 'cuentas', c, 'guiones')).filter((f) => f.endsWith('.json')).map((f) => leer(`cuentas/${c}/guiones/${f}`))
 
-/** @param {any} c @param {any} g @param {string} estilo @param {number} [h] @param {'m' | 'f'} [sexo] */
-const pieza = (c, g, estilo, h = 0, sexo = 'm') =>
-  dirigir({ cuenta: c, guion: g, hook: g.hooks[h], estilo, sexo, voz: vozMuda({ hook: g.hooks[h], cuerpo: g.voz, pausas: c.voz.pausas }), cta: vozMuda({ hook: c.cierre.texto_voz, cuerpo: null, pausas: c.voz.pausas }) })
+/** @param {any} c @param {any} g @param {string} estilo @param {number} [h] @param {'m' | 'f'} [sexo] @param {number} [persona] */
+const pieza = (c, g, estilo, h = 0, sexo = 'm', persona = undefined) =>
+  dirigir({ cuenta: c, guion: g, hook: g.hooks[h], estilo, sexo, persona, voz: vozMuda({ hook: g.hooks[h], cuerpo: g.voz, pausas: c.voz.pausas }), cta: vozMuda({ hook: c.cierre.texto_voz, cuerpo: null, pausas: c.voz.pausas }) })
 
 test('rotulo: entra entero, o su primera oración, o no va', () => {
   assert.equal(rotulo('más de la mitad.'), 'Más de la mitad')
@@ -75,6 +75,33 @@ test('la tarjeta que la voz cuenta con otras palabras va con la oración que que
   const v = vozMuda({ hook: '', cuerpo: 'No se puede tocar una sola. Tampoco es cierto y listo. Tiene tope la espera. No, nada de eso.', pausas: cuenta('assistify').voz.pausas })
   const cs = compasesDe(g, v.palabras.map((p) => ({ texto: p.texto, inicio: p.inicio_s, fin: p.fin_s })))
   assert.deepEqual(cs.map((c) => v.palabras[c.i]?.texto), ['No', 'Tampoco', 'Tiene', 'No,'])
+})
+
+test('una comparación muestra el lado que la voz está contando', () => {
+  const lados = (/** @type {string} */ voz, /** @type {boolean} */ info) => {
+    const g = { formato: 'explicador', contenido: { bloques: [
+      { frase: 'Tu alumno espera', visual: { tipo: 'texto', texto: 'Tu alumno espera' } },
+      { frase: 'La lista avisa', visual: { tipo: 'comparacion', izq: { titulo: 'Antes', items: ['Mensaje por mensaje', 'Agenda en papel'] }, der: { titulo: 'Ahora', items: ['Aviso automático', 'Lugar confirmado'] } } },
+    ] } }
+    const v = vozMuda({ hook: '', cuerpo: voz, pausas: cuenta('assistify').voz.pausas })
+    const cs = compasesDe(g, v.palabras.map((p) => ({ texto: p.texto, inicio: p.inicio_s, fin: p.fin_s })), { info })
+    return cs.filter((c) => c.lado).map((c) => c.titulo)
+  }
+  const [antes, ahora] = /** @type {string[]} */ (lados('Tu alumno espera un lugar. La lista avisa y nadie más se entera de nada de lo que pasa ese día.', false))
+  assert.ok(antes?.startsWith('Antes') && ahora?.startsWith('Ahora'), 'si la voz no nombra a ninguno, primero el malo y después el bueno')
+  assert.deepEqual(lados('Tu alumno espera un lugar. La lista avisa sola, con un aviso automático y el lugar confirmado en el momento.', false), [ahora])
+  assert.deepEqual(lados('Tu alumno espera un lugar. La lista avisa mejor que ir mensaje por mensaje, con un aviso automático en el momento.', false), [antes, ahora])
+  assert.deepEqual(lados('Tu alumno espera un lugar. La lista avisa con un aviso automático en el momento, y no mensaje por mensaje.', false), [ahora])
+  assert.deepEqual(lados('Tu alumno espera un lugar. La lista avisa con un aviso automático en el momento, y no mensaje por mensaje.', true), [ahora, antes])
+})
+
+test('quién actúa se puede elegir, y dando la vuelta aparecen todos', () => {
+  const c = cuenta('apex-stack')
+  const g = guiones('apex-stack').find((x) => sirveParaCine(x))
+  const elenco = /** @type {any} */ (ESTILOS.realista).elenco.m
+  assert.ok(elenco.length > 1)
+  assert.deepEqual(elenco.map((/** @type {any} */ _, /** @type {number} */ k) => pieza(c, g, 'realista', 0, 'm', k).personas[0].quien), elenco.map((/** @type {any} */ x) => x.quien))
+  assert.equal(pieza(c, g, 'realista', 0, 'm', elenco.length).personas[0].quien, elenco[0].quien)
 })
 
 test('un chat no va al cine', () => {

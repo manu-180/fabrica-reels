@@ -60,10 +60,10 @@ class Mundo(Anime):
             f = 1 - (1 - f) * 0.62
         elif modo == 'negro':
             f = f * 0.045
-            m = A.foco(h, w, u * w, v * h, k, 120, 0.34, 0.60, 0.016)
+            m = A.foco(h, w, u * w, v * h, k // 2, 120, 0.34, 0.60, 0.016)
             f = f + m[..., None] * 0.93
         else:
-            m = A.foco(h, w, u * w, v * h, k, 170, 0.40, 0.74, 0.013)
+            m = A.foco(h, w, u * w, v * h, k // 2, 170, 0.40, 0.74, 0.013)
             f = f * (1 - m[..., None] * 0.95)
         fig, al = A.manga(q['img'], q['alfa'], k, ojos=q.get('ojos'), boca=self.zona(t, h, w, [(0, -0.085, -0.014)], 0.042, 0.032))
         halo = A.silueta(al, w * 0.0085)

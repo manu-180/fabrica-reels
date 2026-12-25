@@ -53,6 +53,8 @@ def configurar(ctx, calidad='final', vista='AgX', contraste='AgX - Medium High C
     e.render.fps = int(ctx.fps)
     e.render.use_motion_blur = movimiento > 0
     e.render.motion_blur_shutter = movimiento or 0.5
+    # Centrado, el primer cuadro de cada plano trae mezclado el anterior.
+    e.render.motion_blur_position = 'START'
     e.render.film_transparent = False
     c.film_exposure = 1.0
     v = e.view_settings
@@ -203,6 +205,7 @@ def _escena_de_letras(ctx, letras):
     r.resolution_x, r.resolution_y = (int(round(x * k / 2)) * 2 for x in (o_.render.resolution_x, o_.render.resolution_y))
     r.resolution_percentage = 100
     r.fps, r.use_motion_blur, r.motion_blur_shutter = o_.render.fps, o_.render.use_motion_blur, o_.render.motion_blur_shutter
+    r.motion_blur_position = o_.render.motion_blur_position
     r.film_transparent = r.use_persistent_data = True
     e.frame_start, e.frame_end = o_.frame_start, o_.frame_end
     v = e.view_settings
@@ -279,7 +282,7 @@ def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
         if acabado:
             q['rot'] = ctx._poses[k][1]
             q = al_tamano(q, *((im_.shape[1], im_.shape[0]) if getattr(m, 'acaba_chico', False) else (fw, fh)))
-            im = acabado(q, k // igual, k / ctx.fps)
+            im = acabado(q, k // igual, ctx.tiempos[k])
         else:
             im = q['img']
         if post:
@@ -299,7 +302,7 @@ def cuadros(ctx, lista, dir_, m, log=print, crudos=False):
                 b = leer(capa)
                 os.remove(capa)
                 im = np.clip(llevar(im, b.shape[1], b.shape[0]), 0, 1)
-                im = m.rotular(im, b, k // igual, k / ctx.fps) if hasattr(m, 'rotular') else encimar(im, b, **titulo)
+                im = m.rotular(im, b, k // igual, ctx.tiempos[k]) if hasattr(m, 'rotular') else encimar(im, b, **titulo)
             if grano:
                 im = revelar(im, 0, 1, 0, grano, None, k)
             guardar(fin(k), im)

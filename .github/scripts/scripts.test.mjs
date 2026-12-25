@@ -3,7 +3,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { FIXTURES, leerPlan, partir, raizDe, variableActiva } from './matriz.mjs'
+import { variableActiva } from '../../nucleo/cuenta.mjs'
+import { FIXTURES, leerPlan, partir, raizDe } from './matriz.mjs'
 import { revisar } from './vigia.mjs'
 
 const RAIZ = fileURLToPath(new URL('../..', import.meta.url))
@@ -73,6 +74,28 @@ test('vigía: avisa una cuenta prendida con el estado quieto más de 26 h', () =
   const r = revisar({ cuentas, estados, env, ahora })
   assert.equal(r.problemas.length, 1)
   assert.match(r.problemas[0], /^a: .*36 h/)
+})
+
+test('vigía: avisa una cuenta con cine que lleva más de 50 h sin reels nuevos', () => {
+  const ahora = new Date('2026-12-28T12:00:00Z')
+  const fresco = { actualizado: '2026-12-28T10:00:00Z' }
+  const r = revisar({
+    cuentas: ['a', 'b', 'c', 'd'].map((id) => ({ id, activa: true, cine: id !== 'd' })), estados: { a: fresco, b: fresco, c: fresco, d: fresco }, ahora,
+    cines: { a: { actualizado: '2026-12-26T00:00:00Z' }, b: { actualizado: '2026-12-27T05:00:00Z' }, c: { actualizado: null } },
+    env: { FABRICA_ACTIVA_A: '1', FABRICA_ACTIVA_B: '1', FABRICA_ACTIVA_C: '1', FABRICA_ACTIVA_D: '1' },
+  })
+  assert.equal(r.problemas.length, 1)
+  assert.match(r.problemas[0], /^a: .*60 h/)
+  assert.deepEqual(r.notas.map((n) => n.slice(0, 2)), ['c:'])
+})
+
+test('cine.yml: dibuja de noche, las máquinas que dibujan no ven secretos y sólo el último trabajo escribe en el repo', () => {
+  const yml = readFileSync(new URL('../workflows/cine.yml', import.meta.url), 'utf8')
+  assert.deepEqual([...yml.matchAll(/cron: '([^']+)'/g)].map((m) => m[1]), ['5 4 * * *'])
+  const trabajos = Object.fromEntries([...yml.slice(yml.indexOf('\njobs:')).matchAll(/\n  (\w+):\r?\n([\s\S]*?)(?=\n  \w+:\r?\n|$)/g)].map((m) => [m[1], m[2] ?? '']))
+  assert.deepEqual(Object.keys(trabajos), ['elegir', 'tramo', 'junta', 'registrar'])
+  assert.ok(!trabajos.tramo?.includes('secrets.'))
+  assert.deepEqual(Object.keys(trabajos).filter((t) => trabajos[t]?.includes('contents: write')), ['registrar'])
 })
 
 test('los crons de fabrica.yml calzan con el diseño (§ 8.5 y § 9)', () => {
