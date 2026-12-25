@@ -26,6 +26,30 @@ export function rotulo(texto, max = LARGO_TITULO) {
   return primera.length <= max && primera.split(' ').length >= 3 ? primera : null
 }
 
+/** @type {Record<string, number>} */
+const NUMEROS = {
+  dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciséis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19,
+  veinte: 20, veintiún: 21, veintiuno: 21, veintidós: 22, veintitrés: 23, veinticuatro: 24, veinticinco: 25, veintiséis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100,
+}
+/** @type {Record<string, number>} */
+const NUMBERS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, ninety: 90 }
+const UNIDADES = /^(?:días?|horas?|semanas?|mes(?:es)?|años?|segundos?|minutos?|cuotas?|veces|por ciento|days?|hours?|weeks?|months?|years?|seconds?|minutes?|times|percent)(?!\p{L})/iu
+
+/**
+ * En pantalla un número se lee de un vistazo si está en cifras. Los chicos sueltos quedan en letras: "los dos" no es "los 2".
+ * @param {string} titulo @param {string} [idioma]
+ */
+export function enCifras(titulo, idioma = 'es-AR') {
+  const tabla = idioma.startsWith('en') ? NUMBERS : NUMEROS
+  const s = titulo
+    .replace(/(?<!\p{L})(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa) y (un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)(?!\p{L})/giu, (_, d, u) => String((NUMEROS[d.toLowerCase()] ?? 0) + (NUMEROS[u.toLowerCase()] ?? 1)))
+    .replace(/\p{L}+/gu, (w, /** @type {number} */ k, /** @type {string} */ todo) => {
+      const n = tabla[w.toLowerCase()]
+      return n === undefined || !Object.hasOwn(tabla, w.toLowerCase()) || (n < 10 && !UNIDADES.test(todo.slice(k + w.length).trimStart())) ? w : String(n)
+    })
+  return s.replace(/(\d) (?:por ciento|percent)(?!\p{L})/giu, idioma.startsWith('en') ? '$1%' : '$1 %')
+}
+
 const DEBILES = new Set(
   'y e o u ni que de del a al en con por para sin sobre tu tus su sus mi mis el la los las lo un una unos unas es son se te me nos le les como cada mas muy ya no si cuando donde este esta estos estas ese esa eso esto hay fue ser esta estan the a an of to in on and or your you is are it for with'.split(' '),
 )

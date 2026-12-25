@@ -76,6 +76,8 @@ class Mundo(Escenario):
         c, p = self.ctx, self.gente[0]
         e, r = c.esc, c.esc.render
         t = k / c.fps
+        if self.en_solo(t):
+            return None
         pose = self.f_camara(t)
         u, v = self.donde(pose, p.punto('cabeza', t, (0, -0.07, 0.075)))
         m = abs(self.donde(pose, p.punto('cabeza', t, (0, -0.07, 0.175)))[1] - v)

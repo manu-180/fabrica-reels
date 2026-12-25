@@ -148,6 +148,23 @@
     "seccion": "reels-calcular-ar"
   },
   "cine": {
+    "por_dia": 3,
+    "estilos": [
+      "realista",
+      "anime",
+      "comic",
+      "manga",
+      "noir",
+      "oleo",
+      "lapiz",
+      "papel",
+      "pixel",
+      "lowpoly",
+      "bloques",
+      "figura",
+      "marmol",
+      "retro"
+    ],
     "voces": {
       "f": "9oPKasc15pfAbMr7N6Gs",
       "m": "jIgvw3W75cbd6IP0JYwL"

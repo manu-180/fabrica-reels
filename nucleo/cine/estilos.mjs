@@ -10,7 +10,7 @@
  * @typedef {{ altos: Partial<Record<Clase, number>>, entra: number, gira: number, abre: number, picado?: number, aire?: number }} Camara
  * @typedef {{ marca: string, guion: any, tomas: { t: number, fin: number, tono: string, titulo: string | null, mito?: boolean }[], giro: number, una: <T>(l: T[]) => T }} Plan
  * @typedef {{ n: number, nombre: string, mundo: string, camara: Camara, segundos: number, cada: number, rotulos: 'limpio' | 'contorno' | 'papel' | 'pixel',
- *   musica: string, habla: boolean, s: 1 | -1, inclina?: number, telefono: null | { dedos: any[], agarre: any, luz?: number, lejos: number, ladeo: number, fstop?: number },
+ *   musica: string, fuerte?: string, habla: boolean, s: 1 | -1, inclina?: number, telefono: null | { dedos: any[], agarre: any, luz?: number, lejos: number, ladeo: number, fstop?: number },
  *   elenco: { m: any[], f: any[] }, paletas: Record<string, string[]>, letra?: { tams: number[], ancho: number, y0: number, alto: number }, ambiente: (p: Plan) => any, toma?: (k: number, p: Plan) => any, quieta?: boolean }} Estilo
  */
 
@@ -49,7 +49,7 @@ export const ESTILOS = {
     ambiente: (p) => ({ fondo: pintado(p), agranda: 0.6, lado: 1, rafagas: p.tomas.filter((s) => s.t === p.giro).map((s) => [s.t, s.fin]) }),
   },
   comic: {
-    n: 5, nombre: 'Cómic', mundo: 'comic', camara: PERSONA, segundos: 11, cada: 2, rotulos: 'contorno', musica: 'comic', habla: true, s: 1, inclina: 3,
+    n: 5, nombre: 'Cómic', mundo: 'comic', camara: PERSONA, segundos: 11, cada: 2, rotulos: 'contorno', musica: 'comic', fuerte: '#FFE14A', habla: true, s: 1, inclina: 3,
     telefono: { dedos: dedos(0.3), agarre: { alto: 0.05 }, lejos: 0.42, ladeo: -6 },
     elenco: { m: [{ ...BARBA, giro: 10 }, { ...SACO, giro: 10 }], f: [{ ...DOCENTE, giro: 10 }] },
     paletas: { 'apex-stack': ['crema'], assistify: ['papel'], 'calcular-ar': ['papel'] },
@@ -88,7 +88,8 @@ export const ESTILOS = {
   papel: {
     n: 10, nombre: 'Papel recortado', mundo: 'papel', camara: PERSONA, segundos: 9, cada: 2, rotulos: 'papel', musica: 'papel', habla: true, s: 1,
     telefono: { dedos: dedos(0.02, 0.12), agarre: { alto: 0.032 }, lejos: 0.4, ladeo: -6 },
-    elenco: { m: [{ ...BUZO, tintes: undefined, giro: 8 }], f: [{ ...VICTORIA, giro: 8 }] },
+    // El vestido de la única mujer dibujada se deshace en láminas grises: este estilo va con varón.
+    elenco: { m: [{ ...BUZO, tintes: undefined, giro: 8 }], f: [] },
     paletas: { 'apex-stack': ['crema', 'bosque'], assistify: ['teal'], 'calcular-ar': ['selva', 'menta'] },
     ambiente: () => ({ lado: 1 }),
   },
@@ -108,7 +109,7 @@ export const ESTILOS = {
     ambiente: (p) => ({ lado: 1, claro: true, ...(p.marca.startsWith('apex') ? { arma: p.giro } : {}) }),
   },
   bloques: {
-    n: 13, nombre: 'Bloques', mundo: 'bloques', camara: { altos: { gancho: 2.85, gesto: 2.5, angulo: 2.3, cara: 1.95, cierre: 2.5 }, entra: 0.032, gira: 2.6, abre: 18, picado: 4, aire: 0.37 }, segundos: 14, cada: 1, rotulos: 'limpio', musica: 'bloques', habla: true, s: 1,
+    n: 13, nombre: 'Bloques', mundo: 'bloques', camara: { altos: { gancho: 2.85, gesto: 2.5, angulo: 2.3, cara: 1.95, cierre: 2.5 }, entra: 0.032, gira: 2.6, abre: 18, picado: 4, aire: 0.37 }, segundos: 14, cada: 1, rotulos: 'limpio', musica: 'bloques', fuerte: '#FFE65C', habla: true, s: 1,
     telefono: null,
     elenco: {
       m: [{ ...BARBA, giro: 8, piel: '#DBA47C', pelo: '#2B1C15', ojos: '#3A2416', flores: true, corto: true, paja: true, pantalon: '#E4CFA2' }],
@@ -153,26 +154,48 @@ export const ESTILOS = {
   },
 }
 
+/** Los elencos que tiene un estilo. @param {string} estilo @returns {('m' | 'f')[]} */
+export const sexosDe = (estilo) => /** @type {('m' | 'f')[]} */ (['m', 'f']).filter((s) => (ESTILOS[estilo]?.elenco[s] ?? []).length > 0)
+
+/** Los dibujados tienen la cabeza más grande y los brazos más cortos: el mismo movimiento les tapa la cara. @param {string} quien @param {'m' | 'f'} sexo @returns {keyof typeof GESTOS} */
+export const cuerpoDe = (quien, sexo) => (quien.startsWith('anime/') ? (sexo === 'm' ? 'mv' : 'fv') : sexo)
+
 /**
- * Movimientos capturados que se pueden usar: [clip, desde, hasta] en segundos. Están medidos: afuera de estos tramos las manos
- * pasan por arriba de la cabeza y tapan el título, o quedan colgando fuera del cuadro.
- * @type {Record<'m' | 'f', Record<string, [string, number, number][]>>}
+ * Movimientos capturados que se pueden usar con cada cuerpo: [clip, desde, hasta] en segundos. Están medidos: arrancan con las
+ * manos ya en el aire, y afuera de estos tramos una mano tapa la cara o el título, o el torso queda de costado.
+ * @type {Record<'m' | 'f' | 'mv' | 'fv', Record<string, [string, number, number][]>>}
  */
 export const GESTOS = {
   m: {
-    explica: [['m_gestic_talk_excited_01', 1.5, 8], ['m_gestic_talk_excited_01', 15, 23], ['m_gestic_talk_excited_01', 10.5, 15], ['m_gestic_talk_relaxed_01', 20.5, 26.5], ['m_gestic_talk_relaxed_01', 5, 9]],
-    senala: [['m_gestic_presentation_left_01', 11, 16], ['m_gestic_presentation_right_01', 4, 9], ['m_gestic_presentation_right_01', 16, 20.5], ['m_gestic_presentation_left_01', 1.5, 5.5]],
-    piensa: [['m_gestic_thoughtful_01', 1, 6], ['m_gestic_thoughtful_01', 5, 11.5]],
-    quieto: [['m_gestic_talk_neutral_01', 0, 6], ['m_gestic_talk_neutral_01', 5, 12]],
-    festeja: [['m_cheer_01', 1, 9.5], ['m_claphands_01', 0, 4.5], ['m_cheer_01', 11.5, 16.5]],
-    duda: [['m_gestic_shrug_01', 0.2, 2.6]],
+    explica: [['m_gestic_talk_excited_01', 1.75, 9.75], ['m_gestic_talk_relaxed_01', 5.75, 10], ['m_gestic_talk_excited_01', 5.75, 13.75], ['m_gestic_talk_relaxed_01', 22.25, 28.25], ['m_gestic_talk_excited_01', 10, 18], ['m_gestic_talk_excited_01', 15, 23], ['m_gestic_talk_excited_01', 19, 25.25]],
+    senala: [['m_gestic_presentation_left_01', 1.25, 7.5], ['m_gestic_presentation_right_01', 1.25, 9.25], ['m_gestic_presentation_left_01', 4.25, 7.5], ['m_gestic_presentation_right_01', 5.25, 13], ['m_gestic_presentation_left_01', 7.75, 15.75], ['m_gestic_presentation_right_01', 9, 13.5], ['m_gestic_presentation_left_01', 11.75, 19.75], ['m_gestic_presentation_right_01', 15.75, 23.25], ['m_gestic_presentation_left_01', 15.75, 22.5], ['m_gestic_presentation_right_01', 20, 24]],
+    piensa: [],
+    festeja: [['m_cheer_01', 1.75, 4], ['m_claphands_01', 0.25, 6], ['m_cheer_01', 4.5, 11.75], ['m_claphands_01', 3, 5.5], ['m_cheer_01', 8.25, 11.75], ['m_cheer_01', 14, 17], ['m_cheer_01', 18.75, 21.25]],
+    quieto: [['m_gestic_talk_neutral_01', 0, 8], ['m_gestic_talk_relaxed_01', 0, 6], ['m_gestic_talk_neutral_01', 4, 12], ['m_gestic_talk_relaxed_01', 8.25, 16.25], ['m_gestic_talk_neutral_01', 8, 16], ['m_gestic_talk_relaxed_01', 16.5, 22.25], ['m_gestic_talk_neutral_01', 12, 20], ['m_gestic_talk_relaxed_01', 25, 32.5], ['m_gestic_talk_neutral_01', 16, 24], ['m_gestic_talk_neutral_01', 20, 28]],
+    duda: [['m_gestic_shrug_01', 0.2, 1.9]],
   },
   f: {
-    explica: [['f_gestic_talk_excited_01', 0, 6], ['f_gestic_talk_excited_01', 6, 12], ['f_gestic_talk_excited_01', 12, 18], ['f_gestic_talk_excited_01', 18, 29], ['f_gestic_talk_relaxed_01', 10, 16.5]],
-    senala: [['f_gestic_presentation_right_01', 5.5, 13], ['f_gestic_presentation_left_01', 7, 15.5]],
-    piensa: [['f_gestic_thoughtful_01', 1.5, 7.5]],
-    quieto: [['f_gestic_talk_neutral_01', 4.5, 11]],
-    festeja: [['f_claphands_01', 0.5, 8], ['f_claphands_01', 8, 15]],
-    duda: [['f_gestic_shrug_01', 0.2, 2.6]],
+    explica: [['f_gestic_talk_excited_01', 3, 11], ['f_gestic_talk_relaxed_01', 1.75, 3.75], ['f_gestic_talk_excited_01', 7, 11.25], ['f_gestic_talk_relaxed_01', 7.25, 15.25], ['f_gestic_talk_excited_01', 12.5, 20.5], ['f_gestic_talk_relaxed_01', 11.25, 17.5], ['f_gestic_talk_excited_01', 16.5, 24.5], ['f_gestic_talk_relaxed_01', 22.75, 26.25], ['f_gestic_talk_excited_01', 20.5, 28.5], ['f_gestic_talk_excited_01', 24.5, 28.75]],
+    senala: [['f_gestic_presentation_left_01', 5.75, 13.75], ['f_gestic_presentation_right_01', 1.25, 3.25], ['f_gestic_presentation_left_01', 9.75, 16.25], ['f_gestic_presentation_right_01', 5, 13], ['f_gestic_presentation_left_01', 13, 15.25], ['f_gestic_presentation_right_01', 9, 14.25], ['f_gestic_presentation_right_01', 11.5, 13.5]],
+    piensa: [],
+    festeja: [['f_cheer_01', 1, 3], ['f_claphands_01', 1.5, 3.5], ['f_cheer_01', 7, 10], ['f_claphands_01', 4.5, 6.5], ['f_claphands_01', 6.75, 10.25]],
+    quieto: [['f_gestic_talk_neutral_01', 0, 8], ['f_gestic_talk_relaxed_01', 0, 8], ['f_gestic_talk_neutral_01', 4, 12], ['f_gestic_talk_relaxed_01', 4, 12], ['f_gestic_talk_neutral_01', 8, 16], ['f_gestic_talk_relaxed_01', 8, 13.25], ['f_gestic_talk_neutral_01', 12, 20], ['f_gestic_talk_relaxed_01', 14.75, 22.75], ['f_gestic_talk_neutral_01', 16, 24], ['f_gestic_talk_relaxed_01', 18.75, 24.5]],
+    duda: [['f_gestic_shrug_01', 0.2, 1.9]],
+  },
+  mv: {
+    explica: [['m_gestic_talk_excited_01', 1.75, 4.5], ['m_gestic_talk_relaxed_01', 7, 9.25], ['m_gestic_talk_excited_01', 6, 14], ['m_gestic_talk_relaxed_01', 24.75, 26.75], ['m_gestic_talk_excited_01', 10.25, 17.75], ['m_gestic_talk_excited_01', 15, 17.75]],
+    senala: [['m_gestic_presentation_left_01', 1.25, 3.5], ['m_gestic_presentation_right_01', 1.75, 9.75], ['m_gestic_presentation_left_01', 4.5, 10.75], ['m_gestic_presentation_right_01', 5.75, 12.5], ['m_gestic_presentation_left_01', 7.5, 13.5], ['m_gestic_presentation_right_01', 9, 13.5], ['m_gestic_presentation_left_01', 13.75, 20.5], ['m_gestic_presentation_right_01', 15.75, 23.25], ['m_gestic_presentation_left_01', 17, 19.25], ['m_gestic_presentation_right_01', 20, 24]],
+    piensa: [],
+    festeja: [['m_cheer_01', 1.75, 3.75], ['m_claphands_01', 1.75, 3.75], ['m_cheer_01', 18.75, 21.25]],
+    quieto: [['m_gestic_talk_neutral_01', 0, 8], ['m_gestic_talk_relaxed_01', 0, 6], ['m_gestic_talk_neutral_01', 4, 12], ['m_gestic_talk_relaxed_01', 8.25, 16.25], ['m_gestic_talk_neutral_01', 8, 16], ['m_gestic_talk_relaxed_01', 16.5, 22.25], ['m_gestic_talk_neutral_01', 12, 20], ['m_gestic_talk_relaxed_01', 25.25, 32.5], ['m_gestic_talk_neutral_01', 16, 24], ['m_gestic_talk_neutral_01', 20, 28]],
+    duda: [['m_gestic_shrug_01', 0.2, 1.9]],
+  },
+  fv: {
+    explica: [['f_gestic_talk_excited_01', 12.5, 19.5], ['f_gestic_talk_relaxed_01', 11.5, 17.5], ['f_gestic_talk_excited_01', 16, 18], ['f_gestic_talk_relaxed_01', 23, 26], ['f_gestic_talk_excited_01', 22.5, 29.25], ['f_gestic_talk_excited_01', 25.75, 28]],
+    senala: [['f_gestic_presentation_left_01', 3, 11], ['f_gestic_presentation_right_01', 1.25, 9.25], ['f_gestic_presentation_left_01', 7.75, 15.25], ['f_gestic_presentation_right_01', 5.25, 13.25], ['f_gestic_presentation_left_01', 11.5, 15.5], ['f_gestic_presentation_right_01', 9.25, 13]],
+    piensa: [],
+    festeja: [['f_cheer_01', 1, 3], ['f_claphands_01', 8, 10], ['f_cheer_01', 7, 10]],
+    quieto: [['f_gestic_talk_neutral_01', 0, 8], ['f_gestic_talk_relaxed_01', 0, 8], ['f_gestic_talk_neutral_01', 4, 12], ['f_gestic_talk_relaxed_01', 4, 12], ['f_gestic_talk_neutral_01', 8, 16], ['f_gestic_talk_relaxed_01', 8, 13.5], ['f_gestic_talk_neutral_01', 12, 20], ['f_gestic_talk_relaxed_01', 14.5, 22.5], ['f_gestic_talk_neutral_01', 16, 24], ['f_gestic_talk_relaxed_01', 18.5, 24.5]],
+    duda: [['f_gestic_shrug_01', 0.2, 1.9]],
   },
 }

@@ -124,6 +124,23 @@
     "seccion": "reels-apex-stack"
   },
   "cine": {
+    "por_dia": 1,
+    "estilos": [
+      "realista",
+      "anime",
+      "comic",
+      "manga",
+      "noir",
+      "oleo",
+      "lapiz",
+      "papel",
+      "pixel",
+      "lowpoly",
+      "bloques",
+      "figura",
+      "marmol",
+      "retro"
+    ],
     "voces": {
       "f": "p7AwDmKvTdoHTBuueGvP",
       "m": "O1CnH2NGEehfL1nmYACp"

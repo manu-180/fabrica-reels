@@ -513,6 +513,9 @@ class Persona:
         x = (t + self.fase) % 7.3
         for m in (0.9, 3.4, 3.72, 6.1):
             d = x - m
+            # El primer cuadro es la portada: ahí no se parpadea.
+            if t - d < 1.3:
+                continue
             r = max(r, 1 - abs(d) / 0.07 if d < 0 else 1 - d / 0.13)
         return suave(lim(r))
 

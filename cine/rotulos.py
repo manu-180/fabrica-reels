@@ -9,9 +9,10 @@ que leerse igual de bien en todos los estilos y caer en el cuadro exacto de cada
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ANCHO = 1080
-# La franja del cuadro que puede llevar rótulos. Termina en 1580: más abajo tapan los botones y el texto de Instagram.
-Y0, ALTO = 1040, 540
-SUBTITULO, FIRMA = 1452, 1212
+# La franja del cuadro que puede llevar rótulos. Termina en 1592: más abajo tapan los botones y el texto de Instagram.
+Y0, ALTO = 1040, 552
+# El centro del primer renglón del subtítulo, que no se mueve aunque haya dos, y el de la firma del cierre.
+SUBTITULO, FIRMA, FIRMA_PIXEL = 1452, 1278, 1260
 PIXEL = 5
 
 ASPECTOS = {
@@ -71,9 +72,10 @@ def suave(k):
 class Rotulos:
     def __init__(self, pieza, fps):
         self.p, self.fps = pieza, fps
-        self.acento = rgb(pieza['paleta']['acento'])
-        self.grupos = pieza.get('subtitulos', {}).get('grupos', [])
-        self.op = ASPECTOS[pieza.get('subtitulos', {}).get('aspecto', 'limpio')]
+        s = pieza.get('subtitulos', {})
+        self.acento = rgb(s.get('fuerte') or pieza['paleta']['acento'])
+        self.grupos = s.get('grupos', [])
+        self.op = ASPECTOS[s.get('aspecto', 'limpio')]
         self.px = bool(self.op.get('caja'))
         self.fs = pieza['fuentes']
         self.f = ImageFont.truetype(os.path.join(AQUI, 'fuentes', 'press-start-2p.ttf'), 8) if self.px else fuente(self.fs['titulo'], self.op['tam'])
@@ -110,7 +112,7 @@ class Rotulos:
         im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         tinta = rgb(op['tinta']) if 'tinta' in op else (255, 255, 255)
         fondo = rgb(op['ficha']) if 'ficha' in op else (18, 18, 20)
-        fuerte = legible(self.acento, fondo, 3.4 if 'ficha' in op else 5.0)
+        fuerte = legible(self.acento, fondo, 3.4 if 'ficha' in op else 8.5)
         sitios = []
         for j, r in enumerate(rs):
             x = (W - anchos[j]) / 2
@@ -153,7 +155,7 @@ class Rotulos:
         d.rectangle([1, 1, W - 2, H - 2], fill=(20, 26, 64, 255), outline=(248, 248, 248, 255))
         d.rectangle([0, 0, W - 1, H - 1], outline=(8, 10, 24, 255))
         d.rectangle([3, 3, W - 4, H - 4], outline=(92, 108, 196, 255))
-        fuerte = legible(self.acento, (20, 26, 64), 5.0)
+        fuerte = legible(self.acento, (20, 26, 64), 7.0)
         for j, r in enumerate(rs):
             x = (W - (sum(w[k] for k in r) + esp * (len(r) - 1))) / 2
             for k in r:
@@ -230,7 +232,7 @@ class Rotulos:
                 im = im.resize((round(im.width * e), round(im.height * e)), Image.BICUBIC)
                 im.putalpha(im.getchannel('A').point(lambda v: int(v * min(1.0, k * 1.4))))
             capa = Image.new('RGBA', (ANCHO, ALTO), (0, 0, 0, 0))
-            capa.alpha_composite(im, ((ANCHO - im.width) // 2, max(0, int(FIRMA - Y0 - im.height / 2 + 34 * (1 - k)))))
+            capa.alpha_composite(im, ((ANCHO - im.width) // 2, max(0, int((FIRMA_PIXEL if self.px else FIRMA) - Y0 - im.height / 2 + 34 * (1 - k)))))
         for i, g in enumerate(self.grupos):
             if g['inicio'] <= t < g['fin']:
                 activa = max((k for k, x in enumerate(g['palabras']) if x['inicio'] <= t + 0.02), default=0)
@@ -240,7 +242,8 @@ class Rotulos:
                     im = im.copy()
                     im.putalpha(im.getchannel('A').point(lambda v: int(v * k)))
                 capa = capa or Image.new('RGBA', (ANCHO, ALTO), (0, 0, 0, 0))
-                capa.alpha_composite(im, ((ANCHO - im.width) // 2, int(SUBTITULO - Y0 - im.height / 2 + (0 if self.px else 12 * (1 - k)))))
+                primero = 30 * PIXEL if self.px else self.op['tam'] * 1.16 + 120
+                capa.alpha_composite(im, ((ANCHO - im.width) // 2, int(SUBTITULO - Y0 - primero / 2 + (0 if self.px else 12 * (1 - k)))))
                 break
         return capa
 

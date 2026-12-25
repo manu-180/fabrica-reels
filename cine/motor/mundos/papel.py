@@ -30,7 +30,7 @@ class Mundo(Escenario):
         self.hondo += [A.bgr(C.fundir(self.ac, (1.0, 0.94, 0.83), k, 1.05)) for k in (0.34, 0.62, 0.86)]
 
     def tintas(self):
-        return [(C.lineal('#FFF9EE'), 1.0), (C.legible(self.ac, C.lineal('#12303A'), 4.5), 1.0)]
+        return [(C.lineal('#FFF9EE'), 1.0), (C.lineal('#FFC94F'), 1.0)]
 
     def vestir(self, p, a):
         if p.grupos is None:

@@ -1,11 +1,14 @@
 // @ts-check
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { ESTILOS, sexosDe } from './cine/estilos.mjs'
 
 /**
  * La forma de cuentas/<id>/cuenta.json (docs/CONTRATO.md § 1). Si cambia, cambia ahí primero.
  * @typedef {{ desde: string, hasta: string }} Franja
  * @typedef {{ creativos: number, acciones: number, variantes?: number, dias?: number }} Escalon
+ * @typedef {{ por_dia: number, estilos: string[], voces: { m?: string, f?: string }, explica?: boolean,
+ *   cierre: { titulo: string, destacar: string, firma: string, bajada: string } }} Cine  los reels con personaje (docs/CINE.md)
  * @typedef {{
  *   version: 1, id: string, usuario: string, idioma: 'es-AR' | 'en-US', activa: boolean, modo: 'real' | 'sombra',
  *   creativos_por_dia: number, variantes_por_creativo: number,
@@ -30,6 +33,7 @@ import { join } from 'node:path'
  *   secretos: { ig_user: string, ig_token: string, ig_insights?: string | null },
  *   reglas_texto: { prohibidas: string[], max_palabras_voz: [number, number], sin_montos: boolean, fuentes_dominios: string[] | null },
  *   banco?: { guiones?: string, ideas?: string, hechos?: string, tono?: string },
+ *   cine?: Cine,
  *   kairo: { seccion: string },
  * }} Cuenta
  */
@@ -52,7 +56,7 @@ const DIA = /^\d{4}-\d{2}-\d{2}$/
 const HASHTAG = /^[a-z0-9_]+$/
 
 const CAMPOS = {
-  raiz: ['version', 'id', 'usuario', 'idioma', 'activa', 'modo', 'creativos_por_dia', 'variantes_por_creativo', 'destinos', 'franjas', 'antispam', 'rampa', 'voz', 'marca', 'cierre', 'captions', 'secretos', 'reglas_texto', 'banco', 'kairo'],
+  raiz: ['version', 'id', 'usuario', 'idioma', 'activa', 'modo', 'creativos_por_dia', 'variantes_por_creativo', 'destinos', 'franjas', 'antispam', 'rampa', 'voz', 'marca', 'cierre', 'captions', 'secretos', 'reglas_texto', 'banco', 'cine', 'kairo'],
   prueba: ['activo', 'trial'],
   normal: ['activo', 'share_to_feed', 'espera_min'],
   historia: ['activo', 'espera_min', 'cierre'],
@@ -66,6 +70,8 @@ const CAMPOS = {
   secretos: ['ig_user', 'ig_token', 'ig_insights'],
   reglas_texto: ['prohibidas', 'max_palabras_voz', 'sin_montos', 'fuentes_dominios'],
   banco: ['guiones', 'ideas', 'hechos', 'tono'],
+  cine: ['por_dia', 'estilos', 'voces', 'explica', 'cierre'],
+  cine_cierre: ['titulo', 'destacar', 'firma', 'bajada'],
 }
 
 /** @param {unknown} v @returns {v is Record<string, any>} */
@@ -328,6 +334,33 @@ export function validarCuenta(obj) {
     else {
       sobrantes(c.banco, CAMPOS.banco, 'banco.')
       for (const [k, v] of Object.entries(c.banco)) if (!rutaRelativa(v)) mal(`banco.${k}: ruta relativa a la carpeta de la cuenta`)
+    }
+  }
+
+  if (c.cine !== undefined) {
+    if (!esObjeto(c.cine)) mal('cine: objeto con por_dia, estilos, voces y cierre')
+    else {
+      const k = c.cine
+      sobrantes(k, CAMPOS.cine, 'cine.')
+      if (!entero(k.por_dia, 0, creativosOk ? c.creativos_por_dia : 10)) mal('cine.por_dia: entero de 0 a creativos_por_dia')
+      const voces = esObjeto(k.voces) ? k.voces : {}
+      sobrantes(voces, ['m', 'f'], 'cine.voces.')
+      const conVoz = Object.keys(voces).filter((s) => texto(voces[s]))
+      if (!conVoz.length || conVoz.length !== Object.keys(voces).length) mal('cine.voces: { m, f } con el id de voz de cada elenco, al menos uno')
+      if (!Array.isArray(k.estilos) || !k.estilos.length || new Set(k.estilos).size !== k.estilos.length) mal('cine.estilos: al menos uno, sin repetir')
+      else {
+        for (const e of k.estilos) {
+          if (typeof e !== 'string' || !Object.hasOwn(ESTILOS, e)) mal(`cine.estilos: "${e}" no existe (hay ${Object.keys(ESTILOS).join(', ')})`)
+          else if (!sexosDe(e).some((s) => conVoz.includes(s))) mal(`cine.estilos: "${e}" no tiene a quién ponerle la voz (su elenco es ${sexosDe(e).join(' y ')})`)
+        }
+      }
+      if (k.explica !== undefined && typeof k.explica !== 'boolean') mal('cine.explica: true o false')
+      if (!esObjeto(k.cierre)) mal('cine.cierre: { titulo, destacar, firma, bajada }')
+      else {
+        sobrantes(k.cierre, CAMPOS.cine_cierre, 'cine.cierre.')
+        for (const [x, max] of /** @type {[string, number][]} */ ([['titulo', 34], ['destacar', 34], ['firma', 16], ['bajada', 24]])) if (!texto(k.cierre[x]) || k.cierre[x].length > max) mal(`cine.cierre.${x}: texto de hasta ${max} caracteres`)
+        if (texto(k.cierre.titulo) && texto(k.cierre.destacar) && !k.cierre.titulo.includes(k.cierre.destacar)) mal('cine.cierre.destacar: tiene que estar en el título')
+      }
     }
   }
 

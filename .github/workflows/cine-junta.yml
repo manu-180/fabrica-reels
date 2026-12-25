@@ -1,0 +1,53 @@
+name: Cine, junta (temporal)
+on:
+  push:
+    branches: [claude/cine-premium]
+    paths: ['cine/banco/junta.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lista:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      reels: ${{ steps.p.outputs.reels }}
+      corrida: ${{ steps.p.outputs.corrida }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: p
+        run: |
+          echo "reels=$(jq -c '.reels | map({id: .})' cine/banco/junta.json)" >> "$GITHUB_OUTPUT"
+          echo "corrida=$(jq -r .corrida cine/banco/junta.json)" >> "$GITHUB_OUTPUT"
+  junta:
+    needs: lista
+    name: junta ${{ matrix.id }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.lista.outputs.reels) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: obra, path: obra, run-id: '${{ needs.lista.outputs.corrida }}', github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 't-${{ matrix.id }}-*', path: '${{ runner.temp }}/t', merge-multiple: true, run-id: '${{ needs.lista.outputs.corrida }}', github-token: '${{ github.token }}' }
+      - shell: bash
+        run: |
+          (sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy python3-pil python3-fonttools python3-brotli) > /dev/null 2>&1
+          mkdir -p "$RUNNER_TEMP/v"
+          V="$RUNNER_TEMP/v/${{ matrix.id }}.mp4"
+          /usr/bin/python3 cine/sonido.py "obra/${{ matrix.id }}/pieza.json" "$V" --videos $(ls "$RUNNER_TEMP"/t/[0-9]*.mp4 | sort) --informe "$RUNNER_TEMP/t/00.json"
+          cp "$RUNNER_TEMP/t/00.json" "$RUNNER_TEMP/v/informe.json"
+          cp "obra/${{ matrix.id }}/pieza.json" "$RUNNER_TEMP/v/"
+          ffmpeg -loglevel error -y -i "$V" -vf "select='not(mod(n\,16))',scale=216:-2,tile=10x4:padding=4:margin=2" -frames:v 1 -q:v 3 "$RUNNER_TEMP/v/tira.jpg" || true
+          node nucleo/cine/revisar.mjs "$V" "obra/${{ matrix.id }}/pieza.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'v-${{ matrix.id }}', path: '${{ runner.temp }}/v', retention-days: 5, if-no-files-found: ignore }

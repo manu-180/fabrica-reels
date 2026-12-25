@@ -101,7 +101,7 @@ class Mundo(Escenario):
         self.ctx.objeto('piso', me, mat)
 
     def vestir(self, p, a):
-        Q.consola(p, self.ctx, a.get('caras', 1500), a.get('px', 128))
+        Q.consola(p, self.ctx, a.get('poligonos', 1500), a.get('px', 128))
 
     CORTE = None
 

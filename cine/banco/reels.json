@@ -1,33 +1,5 @@
 [
  {
-  "id": "a1",
-  "cuenta": "apex-stack",
-  "guion": "003",
-  "estilo": "anime",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true
- },
- {
-  "id": "s1",
-  "cuenta": "assistify",
-  "guion": "030",
-  "estilo": "oleo",
-  "sexo": "f",
-  "mudo": true,
-  "fotos": true,
-  "hook": 2
- },
- {
-  "id": "c1",
-  "cuenta": "calcular-ar",
-  "guion": "016",
-  "estilo": "bloques",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true
- },
- {
   "id": "a2",
   "cuenta": "apex-stack",
   "guion": "003",
@@ -46,20 +18,29 @@
   "fotos": true
  },
  {
+  "id": "a3",
+  "cuenta": "apex-stack",
+  "guion": "021",
+  "estilo": "lapiz",
+  "sexo": "m",
+  "mudo": true,
+  "fotos": true
+ },
+ {
   "id": "s2",
   "cuenta": "assistify",
   "guion": "030",
   "estilo": "papel",
-  "sexo": "f",
+  "sexo": "m",
   "mudo": true,
   "fotos": true,
   "hook": 2
  },
  {
-  "id": "a3",
+  "id": "a4",
   "cuenta": "apex-stack",
-  "guion": "021",
-  "estilo": "lapiz",
+  "guion": "022",
+  "estilo": "retro",
   "sexo": "m",
   "mudo": true,
   "fotos": true
@@ -74,15 +55,6 @@
   "fotos": true
  },
  {
-  "id": "a4",
-  "cuenta": "apex-stack",
-  "guion": "022",
-  "estilo": "retro",
-  "sexo": "m",
-  "mudo": true,
-  "fotos": true
- },
- {
   "id": "c4",
   "cuenta": "calcular-ar",
   "guion": "009",
@@ -90,5 +62,27 @@
   "sexo": "m",
   "mudo": true,
   "fotos": true
+ },
+ {
+  "id": "a1",
+  "cuenta": "apex-stack",
+  "guion": "003",
+  "estilo": "anime",
+  "sexo": "m"
+ },
+ {
+  "id": "s1",
+  "cuenta": "assistify",
+  "guion": "030",
+  "estilo": "oleo",
+  "sexo": "f",
+  "hook": 2
+ },
+ {
+  "id": "c1",
+  "cuenta": "calcular-ar",
+  "guion": "016",
+  "estilo": "bloques",
+  "sexo": "m"
  }
 ]

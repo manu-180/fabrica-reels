@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { blobVercel, locutar } from '../voz/index.mjs'
 import { dirigir } from './dirigir.mjs'
-import { ESTILOS } from './estilos.mjs'
+import { ESTILOS, sexosDe } from './estilos.mjs'
 import { vozMuda } from './muda.mjs'
 import { repartir } from './repartir.mjs'
 
@@ -29,7 +29,9 @@ export async function preparar({ pedido, raiz, salida, blob, env = process.env, 
   const cuenta = JSON.parse(readFileSync(join(raiz, 'cuentas', pedido.cuenta, 'cuenta.json'), 'utf8'))
   const g = guion ?? leerGuion(raiz, pedido.cuenta, pedido.guion)
   const hook = g.hooks[pedido.hook ?? 0]
-  const sexo = pedido.sexo ?? 'm'
+  const elencos = sexosDe(pedido.estilo).filter((s) => cuenta.cine.voces[s])
+  const sexo = pedido.sexo && elencos.includes(pedido.sexo) ? pedido.sexo : elencos[0]
+  if (!sexo) throw new Error(`${pedido.cuenta}: ${pedido.estilo} no tiene elenco con voz`)
   const dir = join(salida, pedido.id)
   mkdirSync(dir, { recursive: true })
   let voz

@@ -43,6 +43,7 @@ class Escenario(Base):
             e['i'], e['lado'] = i, 1 if i % 2 == 0 else -1
         self.letras_aparte = []
         self.planos = sorted(c.conf['planos'], key=lambda p: p['t'])
+        self.solos = [s for a in c.conf['personas'] for s in (a.get('objeto') or {}).get('solo', [])]
         a = c.conf['personas'][0]
         self.GORRO = 0.05 if a.get('sombrero') else 0.0
         if a.get('sombrero'):
@@ -165,19 +166,54 @@ class Escenario(Base):
     def vestir(self, p, a):
         raise NotImplementedError
 
+    def en_solo(self, t):
+        return any(s['de'] - 1e-4 <= t < s['hasta'] - 1e-4 for s in self.solos)
+
+    def telefono(self, o, lams, nombre):
+        eje = self.ctx.vacio(nombre)
+        tel = U.telefono(self, lams, 2.9, eje)
+        esc = o.get('alto', 0.158) / 2.9
+        tel.raiz.scale = (esc,) * 3
+        tel.raiz.location = (0, 0, -o.get('alto', 0.158) / 2)
+        for i, t in enumerate(o.get('cambia', [])):
+            self.pasar(tel.p['pantalla'], i + 1, t, o.get('dur', 0.3))
+        return eje, tel
+
+    SOLO = (0.0, 0.0, 1.45)
+
+    def telefono_solo(self, p, o, lams):
+        """Plano de producto: la persona sale de escena y el teléfono queda parado solo, de frente a la cámara. En la mano, a
+        este tamaño, los dedos y la ropa tapan lo que hay que leer."""
+        c, ss = self.ctx, sorted(o['solo'], key=lambda s: s['de'])
+        eje, _ = self.telefono(o, lams, 'solo')
+
+        def pose(t):
+            s = next((s for s in reversed(ss) if t >= s['de'] - 0.06), ss[0])
+            # En el corte ya viene girando: arrancar quieto después de un corte se siente como un tropiezo.
+            return s, 1 - sale(lim((t - s['de'] + 0.12) / 0.75), 4)
+
+        def lugar(t):
+            _, k = pose(t)
+            return self.SOLO[0], self.SOLO[1], self.SOLO[2] - 0.022 * k
+
+        def giro(t):
+            s, k = pose(t)
+            return math.radians(-6.0), math.radians(s.get('ladeo', 0.0)), math.radians(s['giro'] + s.get('desde', -40.0) * k)
+        c.mover(eje, loc=lugar, rot=giro)
+        c.mover(eje, visible=self.en_solo)
+        c.mover(p.raiz, visible=lambda t: not self.en_solo(t))
+
     def objeto_en_mano(self, p, a):
         o = a['objeto']
         if o['que'] == 'telefono':
             lams = [self.lamina(x) for x in o['pantallas']]
-            eje = self.ctx.vacio('en-mano')
-            tel = U.telefono(self, lams, 2.9, eje)
-            esc = o.get('alto', 0.158) / 2.9
-            tel.raiz.scale = (esc,) * 3
-            tel.raiz.location = (0, 0, -o.get('alto', 0.158) / 2)
+            if o.get('solo'):
+                self.telefono_solo(p, o, lams)
+                if not o.get('ventanas'):
+                    return
+            eje, tel = self.telefono(o, lams, 'en-mano')
             libre = (o.get('alto', 0.158) * 0.486, o.get('alto', 0.158)) if p.grupos is not None else None
             p.sostiene(eje, o.get('mano', 'd'), **{'libre': libre, **o.get('agarre', {})})
-            for i, t in enumerate(o.get('cambia', [])):
-                self.pasar(tel.p['pantalla'], i + 1, t, o.get('dur', 0.3))
             if o.get('luz'):
                 # Va diez centímetros adelante y de espaldas a la pantalla: pegada al vidrio lo blanquea y quema los dedos.
                 l = M.lampara(self.ctx, 'AREA', (0, -0.10, 0), None, watts=o['luz'], color=o.get('tono_luz', (0.78, 0.88, 1.0)), tam=0.07, tam_y=0.14, padre=eje)
@@ -294,6 +330,8 @@ class Escenario(Base):
         return a[0], a[1], math.hypot(b[0] - a[0], (b[1] - a[1]) * self.ctx.alto / self.ctx.ancho)
 
     def cara_en(self, t, i=0):
+        if self.en_solo(t):
+            return self.donde(self.f_camara(t), self.SOLO)
         p = self.gente[i]
         return self.donde(self.f_camara(t), p.punto('cabeza', t, (0, 0, 0.10)))
 
@@ -312,7 +350,7 @@ class Escenario(Base):
 
     def mirada(self, t, h, w, i=0):
         """Los dos ojos de una persona realista. En los de anime no hace falta: ya vienen dibujados."""
-        if self.gente[i].grupos is not None:
+        if self.gente[i].grupos is not None or self.en_solo(t):
             return None
         return self.zona(t, h, w, [((0, 0, 0), 'Bip01 LEye'), ((0, 0, 0), 'Bip01 REye')], 0.021, 0.0105, i)
 
@@ -337,8 +375,9 @@ class Escenario(Base):
         x, y, z = de
         return M.lampara(self.ctx, 'SUN', (hacia[0] + x, hacia[1] + y, hacia[2] + z), hacia, watts=watts, color=color, angulo=angulo)
 
-    def fondo_foto(self, cual, lejos=9.0, z=1.45, agranda=1.0, fuerza=1.0, x=0.0, tinte=None, sigue=0.72):
-        """La toma del ambiente, ya desenfocada, en un telón lejano. No ilumina: de eso se encarga `luz_foto`."""
+    def fondo_foto(self, cual, lejos=9.0, z=1.45, agranda=1.0, fuerza=1.0, x=0.0, tinte=None, sigue=0.72, apaga=0.0):
+        """La toma del ambiente, ya desenfocada, en un telón lejano. No ilumina: de eso se encarga `luz_foto`.
+        `apaga` oscurece la franja del título: una lamparita prendida detrás se come la letra blanca."""
         c = self.ctx
         f = json.load(open(os.path.join(FONDOS, cual + '.json')))
         t = math.tan(math.radians(f['fov'] / 2)) * lejos * agranda
@@ -352,6 +391,14 @@ class Escenario(Base):
         col = tx.outputs[0]
         if tinte:
             col = m.mix(1.0, col, tinte, 'MULTIPLY')
+        if apaga:
+            v = m.n('SeparateXYZ')
+            m.une(m.n('TexCoord').outputs['Window'], v.inputs[0])
+            r = m.n('MapRange', interpolation_type='SMOOTHSTEP')
+            for i, q in enumerate((0.50, 0.74, 1.0, 1.0 - apaga)):
+                r.inputs[i + 1].default_value = q
+            m.une(v.outputs[1], r.inputs[0])
+            fuerza = m.sube('MULTIPLY', r.outputs[0], fuerza)
         h = 2 * t * tx.image.size[1] / tx.image.size[0]
         me = F.malla('telon', [(-t, 0, -h / 2), (t, 0, -h / 2), (t, 0, h / 2), (-t, 0, h / 2)], [(0, 1, 2, 3)], False)
         uv = me.uv_layers.new(name='UVMap')

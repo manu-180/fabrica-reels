@@ -187,6 +187,23 @@
     "seccion": "reels-assistify"
   },
   "cine": {
+    "por_dia": 3,
+    "estilos": [
+      "realista",
+      "anime",
+      "comic",
+      "manga",
+      "noir",
+      "oleo",
+      "lapiz",
+      "papel",
+      "pixel",
+      "lowpoly",
+      "bloques",
+      "figura",
+      "marmol",
+      "retro"
+    ],
     "voces": {
       "f": "h60rOzgfLmYsntfqgGu2",
       "m": "ByVRQtaK1WDOvTmP1PKO"

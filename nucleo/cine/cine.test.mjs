@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { compasesDe, fuerte, rotulo, sirveParaCine } from './compases.mjs'
+import { compasesDe, enCifras, fuerte, rotulo, sirveParaCine } from './compases.mjs'
 import { dirigir, entraEn } from './dirigir.mjs'
-import { ESTILOS, GESTOS } from './estilos.mjs'
+import { ESTILOS, GESTOS, cuerpoDe, sexosDe } from './estilos.mjs'
 import { vozMuda } from './muda.mjs'
 
 const RAIZ = new URL('../../', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
@@ -31,6 +31,25 @@ test('fuerte: la cifra con su unidad gana; si no hay, la última palabra con pes
   assert.equal(fuerte('Más de la mitad se va'), 'mitad')
   assert.equal(fuerte('¿Cuánto tarda en abrir tu página?'), 'página')
   assert.equal(fuerte('Tarda más de tres segundos'), 'tres segundos')
+})
+
+test('enCifras: lo que se lee en pantalla va en números, sin tocar lo que no es una cantidad', () => {
+  assert.equal(enCifras('Tarda más de tres segundos'), 'Tarda más de 3 segundos')
+  assert.equal(enCifras('Tu sueldo dividido veinticinco'), 'Tu sueldo dividido 25')
+  assert.equal(enCifras('Tres mitos del aguinaldo'), 'Tres mitos del aguinaldo')
+  assert.equal(enCifras('Lo firman los dos'), 'Lo firman los dos')
+  assert.equal(enCifras('Once por ciento de jubilación'), '11 % de jubilación')
+  assert.equal(enCifras('Siete años y 14 días'), '7 años y 14 días')
+  assert.equal(enCifras('Son treinta y cinco días'), 'Son 35 días')
+  assert.equal(enCifras('Once it loads in three seconds', 'en-US'), 'Once it loads in 3 seconds')
+  assert.equal(fuerte(enCifras('Tarda más de tres segundos')), '3 segundos')
+})
+
+test('todo estilo tiene elenco, y cada cuerpo sus movimientos', () => {
+  for (const [id, e] of Object.entries(ESTILOS)) {
+    assert.ok(sexosDe(id).length > 0, id)
+    for (const s of sexosDe(id)) for (const p of e.elenco[s]) for (const que of ['explica', 'festeja', 'quieto', 'duda']) assert.ok((GESTOS[cuerpoDe(p.quien, s)][que] ?? []).length > 0, `${id} ${p.quien} ${que}`)
+  }
 })
 
 test('entraEn: la letra de consola nunca corta una palabra', () => {
@@ -68,7 +87,8 @@ for (const id of CUENTAS) {
     const c = cuenta(id)
     for (const [estilo, e] of Object.entries(ESTILOS)) {
       for (const [q, g] of guiones(id).filter(sirveParaCine).entries()) {
-        for (const sexo of /** @type {('m' | 'f')[]} */ ([q % 2 ? 'm' : 'f'])) {
+        const elencos = sexosDe(estilo)
+        for (const sexo of /** @type {('m' | 'f')[]} */ ([elencos[q % elencos.length]])) {
           const p = pieza(c, g, estilo, 0, sexo)
           const que = `${g.clave} ${estilo} ${sexo}`
           const es = p.estaciones
@@ -86,11 +106,15 @@ for (const id of CUENTAS) {
           assert.ok(ts.every((/** @type {number} */ t, /** @type {number} */ k) => k === 0 || t >= ts[k - 1]), `${que}: planos desordenados`)
           for (const x of p.planos.filter((/** @type {any} */ y) => y.corte)) assert.ok(es.some((/** @type {any} */ y) => y.t0 === x.t), `${que}: un corte fuera de una estación`)
           const [a] = p.personas
-          for (const [, clip] of a.hace) assert.ok(e.quieta || Object.values(GESTOS[sexo]).flat().some(([k]) => k === clip), `${que}: gesto ajeno ${clip}`)
+          const suyos = GESTOS[cuerpoDe(a.quien, sexo)]
+          for (const [, clip] of a.hace) assert.ok(e.quieta || Object.values(suyos).flat().some(([k]) => k === clip), `${que}: gesto ajeno ${clip}`)
+          if (!e.quieta) for (const n of [0, a.hace.findIndex((/** @type {any} */ h) => h[0] >= es.at(-1).t0 - 0.05)]) assert.ok(suyos.explica?.some(([k, d]) => k === a.hace[n][1] && d === a.hace[n][2]), `${que}: la portada y el cierre van de frente y con las manos en el aire`)
           if (a.objeto) {
             assert.equal(a.objeto.pantallas.length, a.objeto.cambia.length + 1)
             assert.ok(a.objeto.cambia.every((/** @type {number} */ t, /** @type {number} */ k) => k === 0 || t >= a.objeto.cambia[k - 1]), `${que}: pantallas desordenadas`)
-            assert.equal(a.muestra.length, a.objeto.ventanas.length)
+            assert.equal(a.muestra?.length ?? 0, a.objeto.ventanas?.length ?? 0)
+            assert.ok((a.objeto.ventanas?.length ?? 0) + (a.objeto.solo?.length ?? 0) > 0, `${que}: un teléfono que no se ve nunca`)
+            for (const s of a.objeto.solo ?? []) assert.ok(es.some((/** @type {any} */ x) => x.t0 === s.de && x.t1 === s.hasta), `${que}: el teléfono solo no coincide con su toma`)
           }
           for (const s of p.subtitulos.grupos) assert.ok(s.fin > s.inicio && s.fin <= p.duracion)
         }

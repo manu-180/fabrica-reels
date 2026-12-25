@@ -2,8 +2,8 @@
 import { gruposDeVoz } from '../../formatos/_comun/subtitulos.mjs'
 import { palabrasDe, palabrasDelHook, tokens } from '../../formatos/_comun/tiempos.mjs'
 import { azar } from '../tiempo.mjs'
-import { compasesDe, fuerte } from './compases.mjs'
-import { ESTILOS, GESTOS } from './estilos.mjs'
+import { compasesDe, enCifras, fuerte } from './compases.mjs'
+import { ESTILOS, GESTOS, cuerpoDe } from './estilos.mjs'
 
 /**
  * El director: con el guion, la voz ya grabada y el estilo arma la pieza completa que entiende `cine/render.py`. La misma
@@ -37,7 +37,7 @@ const IMAGENES = new Set(['web_lenta', 'web_lista', 'web_vieja', 'avisos'])
 /** @type {Record<Tono, Clase[]>} */
 const CLASES = { pregunta: ['cara', 'angulo', 'gesto'], problema: ['angulo', 'cara', 'gesto'], dato: ['gesto', 'angulo', 'cara'], solucion: ['gesto', 'cara', 'angulo'], cierre: ['gesto'] }
 /** @type {Record<Tono, string[]>} */
-const ACCIONES = { pregunta: ['duda', 'piensa'], problema: ['piensa', 'explica', 'duda'], dato: ['senala', 'explica'], solucion: ['explica', 'senala'], cierre: ['senala'] }
+const ACCIONES = { pregunta: ['duda', 'piensa'], problema: ['piensa', 'explica', 'duda'], dato: ['senala', 'explica'], solucion: ['explica', 'senala'], cierre: ['explica'] }
 /** @type {Record<Tono, [string, number]>} */
 const CARAS = { pregunta: ['duda', 0.8], problema: ['preocupa', 0.75], dato: ['sonrisa', 0.35], solucion: ['sonrisa', 0.85], cierre: ['sonrisa', 0.9] }
 
@@ -60,10 +60,13 @@ export function dirigir({ cuenta, guion, hook, estilo, sexo, paleta, voz, cta, s
   const compases = compasesDe(guion, dichas, { desde_i: n, info, conTelefono: e.telefono !== null, fin: finVoz })
   const delHook = new Set(tokens(hook))
   for (const c of compases) {
+    if (!c.titulo) continue
+    const repetido = tokens(c.titulo).every((w) => delHook.has(w))
+    c.titulo = enCifras(c.titulo, cuenta.idioma)
     // Un título que ya se leyó en el hook, o que la letra de consola no puede escribir sin cortar, no va: lo dicen los subtítulos.
-    if (c.titulo && (tokens(c.titulo).every((w) => delHook.has(w)) || (e.letra && !entraEn(c.titulo, e.letra).cabe))) Object.assign(c, { titulo: null, literal: false })
+    if (repetido || (e.letra && !entraEn(c.titulo, e.letra).cabe)) Object.assign(c, { titulo: null, literal: false })
   }
-  const tomas = tomasDe({ hook, dichas, n, compases, info })
+  const tomas = tomasDe({ hook, titulo: enCifras(hook.trim().replace(/[.…]+$/u, ''), cuenta.idioma), dichas, n, compases, info })
   const minimo = paso(finVoz + CORTE_A_CTA - ANTES)
   darTiempo(tomas, minimo)
   const cierre = paso(Math.max(minimo, /** @type {Toma} */ (tomas.at(-1)).t + Math.min(lectura(/** @type {Toma} */ (tomas.at(-1))), minimo - /** @type {Toma} */ (tomas.at(-1)).t + 0.6)))
@@ -80,14 +83,16 @@ export function dirigir({ cuenta, guion, hook, estilo, sexo, paleta, voz, cta, s
   const plan = { marca: cuenta.id, guion, tomas, giro: solucion.t, una }
   const letras = tomas.map((s) => (e.letra && s.titulo ? entraEn(s.titulo, e.letra) : null))
   const planos = camara(tomas, e, letras)
-  const persona = actuar({ tomas, e, giro: solucion, persona: una(e.elenco[sexo]), gestos: GESTOS[sexo], una })
+  const elegida = una(e.elenco[sexo])
+  if (!elegida) throw new Error(`${e.nombre} no tiene elenco "${sexo}"`)
+  const persona = actuar({ tomas, e, giro: solucion, persona: elegida, gestos: /** @type {any} */ (GESTOS[cuerpoDe(elegida.quien, sexo)]), planos, una })
 
   const ultima = tomas.length - 1
   const estaciones = tomas.map((s, k) => ({
     t0: s.t,
     t1: s.fin,
     ...(s.titulo ? { texto: s.titulo, destacar: k === ultima ? cuenta.cine.cierre.destacar : fuerte(s.titulo) } : {}),
-    ...(s.clase === 'inserto' ? { caja: [0.1, 0.235], hondo: 0 } : {}),
+    ...(s.clase === 'inserto' ? { caja: [0.1, 0.222], hondo: 0 } : {}),
     ...(letras[k] ? { tam: /** @type {{ tam: number }} */ (letras[k]).tam } : {}),
     ...(e.toma?.(k, plan) ?? {}),
   }))
@@ -113,7 +118,7 @@ export function dirigir({ cuenta, guion, hook, estilo, sexo, paleta, voz, cta, s
     estaciones,
     voces: [{ archivo: 'voz.wav', entra: ENTRA }, { archivo: 'cta.wav', entra: entraCta }],
     palabras: [...dichas, ...delCta].map((p) => ({ texto: p.texto, inicio_s: r(p.inicio), fin_s: r(p.fin) })),
-    subtitulos: { aspecto: e.rotulos, grupos: grupos.map((g) => ({ inicio: g.inicio, fin: g.fin, palabras: g.palabras.map((p) => ({ texto: p.texto, inicio: p.inicio })) })) },
+    subtitulos: { aspecto: e.rotulos, ...(e.fuerte ? { fuerte: e.fuerte } : {}), grupos: grupos.map((g) => ({ inicio: g.inicio, fin: g.fin, palabras: g.palabras.map((p) => ({ texto: p.texto, inicio: p.inicio })) })) },
     cierre: { t0: r(entraCta + 0.35), titulo: cuenta.cine.cierre.firma, bajada: cuenta.cine.cierre.bajada },
     sonido: { corte: 0.32 },
     efectos: efectosDe(tomas, estilo, solucion, entraCta),
@@ -123,12 +128,12 @@ export function dirigir({ cuenta, guion, hook, estilo, sexo, paleta, voz, cta, s
 /** @param {Voz['palabras']} palabras @param {number} cuanto @returns {Palabra[]} */
 const correr = (palabras, cuanto) => palabrasDe(palabras).map((p) => ({ texto: p.texto, inicio: p.inicio + cuanto, fin: p.fin + cuanto }))
 
-/** @param {{ hook: string, dichas: Palabra[], n: number, compases: import('./compases.mjs').Compas[], info: boolean }} p @returns {Toma[]} */
-function tomasDe({ hook, dichas, n, compases, info }) {
+/** @param {{ hook: string, titulo: string, dichas: Palabra[], n: number, compases: import('./compases.mjs').Compas[], info: boolean }} p @returns {Toma[]} */
+function tomasDe({ hook, titulo, dichas, n, compases, info }) {
   /** @param {number} t @param {Partial<Toma>} x @returns {Toma} */
   const toma = (t, x) => ({ t: paso(t), fin: 0, tono: 'dato', titulo: null, literal: false, i: -1, j: -1, pantallas: null, mito: false, clase: 'gesto', corta: true, ...x })
   const arranca = /** @type {Palabra} */ (dichas[n]).inicio - ANTES
-  const tomas = [toma(0, { tono: hook.trim().endsWith('?') ? 'pregunta' : info ? 'dato' : 'problema', titulo: hook.trim().replace(/[.…]+$/u, ''), literal: true, i: 0, j: n - 1, clase: 'gancho' })]
+  const tomas = [toma(0, { tono: hook.trim().endsWith('?') ? 'pregunta' : info ? 'dato' : 'problema', titulo, literal: true, i: 0, j: n - 1, clase: 'gancho' })]
   if (!compases.length || /** @type {{ t: number }} */ (compases[0]).t - ANTES - arranca > CORTA) tomas.push(toma(arranca, { tono: compases[0]?.tono ?? 'dato' }))
   for (const c of compases) {
     const t = tomas.length === 1 ? arranca : c.t - ANTES
@@ -239,17 +244,17 @@ function camara(tomas, e, letras) {
     // Siempre se gira para el mismo lado: cambiar de sentido entre dos tomas rebota.
     let v = 0
     if (!s.corta) v = antes.v - 5 * e.s
-    else if (s.clase === 'inserto') v = (mano++ % 2 === 0 ? -5 : 9) * e.s
+    else if (s.clase === 'inserto') v = (mano++ % 2 === 0 ? 6 : -8) * e.s
     else if (conTelefono) v = -3.5 * e.s
     else v = (turno++ % 2 === 0 ? (s.clase === 'cierre' ? 0.7 : 1) * abre : -3) * e.s
     const v1 = v - gira * Math.min(dur, 5) * e.s
-    const alto = s.clase === 'inserto' ? 0.316 : /** @type {number} */ (altos[s.clase] ?? altos.gesto)
+    const alto = s.clase === 'inserto' ? (s.titulo ? 0.372 : 0.318) : /** @type {number} */ (altos[s.clase] ?? altos.gesto)
     const alto1 = alto * (1 - Math.min(0.12, entra * dur * (s.clase === 'inserto' ? 0.7 : 1)))
     const tumba = e.inclina && s.corta && k > 0 && s.clase !== 'cierre' && s.clase !== 'inserto' ? Math.sign(v1) * e.inclina : 0
     /** @param {number} t @param {number} a @param {number} vuelta */
     const plano = (t, a, vuelta) => ({
       t: r(t), alto: r(a), vuelta: r(vuelta), giro: tumba, picado: s.clase === 'inserto' ? 4 : picado,
-      ...(s.clase === 'inserto' ? { lente: 70, cae: -0.56, y: -0.42 } : enCuadro === undefined ? {} : { aire: r(enCuadro) }),
+      ...(s.clase === 'inserto' ? { lente: 70, z: r(1.45 - (s.titulo ? 0.015 : 0.055) * a) } : enCuadro === undefined ? {} : { aire: r(enCuadro) }),
       ...(e.telefono?.fstop ? { fstop: s.clase === 'inserto' ? e.telefono.fstop : 40 } : {}),
     })
     planos.push({ ...plano(s.corta ? s.t : s.t + 0.32, alto, v), ...(s.corta && k > 0 ? { corte: true } : {}) })
@@ -261,42 +266,46 @@ function camara(tomas, e, letras) {
 
 /**
  * Qué hace la persona en cada toma. En un corte el cuerpo ya está en la pose nueva desde el primer cuadro; si la cámara sigue, llega de a poco.
- * @param {{ tomas: Toma[], e: import('./estilos.mjs').Estilo, giro: Toma, persona: any, gestos: Record<string, [string, number, number][]>, una: <T>(l: T[]) => T }} p
+ * @param {{ tomas: Toma[], e: import('./estilos.mjs').Estilo, giro: Toma, persona: any, gestos: Record<string, [string, number, number][]>, planos: any[], una: <T>(l: T[]) => T }} p
  */
-function actuar({ tomas, e, giro, persona, gestos, una }) {
+function actuar({ tomas, e, giro, persona, gestos, planos, una }) {
   /** @type {Record<string, any>} */
   const p = { ...persona, hace: [], mira: [], caras: [] }
   if (e.habla) p.habla = true
   if (e.quieta) return { ...p, hace: [[0, 'm_gestic_thoughtful_01', 5, 0]] }
   /** @type {Record<string, number>} */
   const usados = {}
-  /** @param {string} que @param {number} dur */
-  const ventana = (que, dur) => {
+  /** Afuera de su tramo un movimiento tapa la cara: si la toma dura más, se encadena con otro. @param {string} que @param {number} t @param {number} mezcla @param {number} fin */
+  const hacer = (que, t, mezcla, fin) => {
     const l = /** @type {[string, number, number][]} */ (gestos[que])
     usados[que] ??= Math.floor(una([0, 1, 2, 3]))
+    /** @type {[string, number, number]} */
+    let w = /** @type {any} */ (l[usados[que] % l.length])
     for (let k = 0; k < l.length; k++) {
-      const w = /** @type {[string, number, number]} */ (l[usados[que]++ % l.length])
-      if (w[2] - w[1] >= dur || k === l.length - 1) return w
+      const x = /** @type {[string, number, number]} */ (l[usados[que]++ % l.length])
+      if (x[2] - x[1] > w[2] - w[1]) w = x
+      if (x[2] - x[1] >= fin - t) { w = x; break }
     }
-    return /** @type {[string, number, number]} */ (l[0])
+    p.hace.push([r(t), w[0], w[1], 1, mezcla])
+    const queda = t + w[2] - w[1]
+    if (queda < fin - 0.2) hacer(que === 'duda' ? 'explica' : que, queda - 0.25, 0.4, fin)
   }
   /** @type {Record<string, number>} */
   const vueltas = {}
   const pantallas = /** @type {any[][]} */ ([])
   const cambia = /** @type {number[]} */ ([])
   const ventanas = /** @type {[number, number][]} */ ([])
+  const solo = /** @type {any[]} */ ([])
   const muestra = /** @type {any[]} */ ([])
 
   tomas.forEach((s, k) => {
     const dur = s.fin - s.t
     const [t, mezcla] = k === 0 ? [0, 0] : s.corta ? [s.t - YA.antes, YA.dura] : [s.t, 0.5]
     const conTelefono = s.clase === 'telefono' || s.clase === 'inserto'
-    const lista = ACCIONES[s.tono]
-    const accion = conTelefono ? 'quieto' : s === giro && k > 1 ? 'festeja' : /** @type {string} */ (lista[(vueltas[s.tono] = (vueltas[s.tono] ?? -1) + 1) % lista.length])
-    const [clip, desde] = ventana(accion, dur)
-    p.hace.push([r(t), clip, desde, 1, mezcla])
-    // Encogerse de hombros dura dos segundos: después sigue contando.
-    if (accion === 'duda' && dur > 2.3) p.hace.push([r(s.t + 1.75), ...ventana('explica', dur).slice(0, 2), 1, 0.4])
+    const lista = ACCIONES[s.tono].filter((x) => gestos[x]?.length)
+    // La portada arranca con las manos ya en el aire: un gesto que empieza desde los brazos caídos no frena a nadie.
+    const accion = conTelefono ? 'quieto' : k === 0 ? 'explica' : s === giro && k > 1 ? 'festeja' : /** @type {string} */ (lista[(vueltas[s.tono] = (vueltas[s.tono] ?? -1) + 1) % lista.length])
+    hacer(accion, t, mezcla, s.fin)
 
     const [gesto, fuerza] = s === giro ? /** @type {[string, number]} */ (['alegria', 0.9]) : CARAS[s.tono]
     p.caras.push([r(k === 0 ? -1 : t), gesto, fuerza, k === 0 ? 0.1 : s.corta ? YA.dura : 0.35])
@@ -311,14 +320,18 @@ function actuar({ tomas, e, giro, persona, gestos, una }) {
         if (pantallas.length) cambia.push(paso(s.t + d))
         pantallas.push(x)
       }
-      ventanas.push([s.t, s.fin])
-      muestra.push({ de: r(s.t - YA.antes), hasta: r(s.fin - YA.antes), dur: YA.dura, lejos: s.clase === 'inserto' ? 0.42 : e.telefono.lejos, ladeo: e.telefono.ladeo * (s.clase === 'inserto' ? 0.5 : 1), en: s.clase === 'inserto' ? [0.5, 0.5] : [0.26, 0.61] })
+      if (s.clase === 'inserto') {
+        // Queda de frente a la mitad de la toma: la cámara lo rodea y el teléfono se deja ver de un lado y del otro.
+        solo.push({ de: s.t, hasta: s.fin, giro: r((planos[k * 2].vuelta + planos[k * 2 + 1].vuelta) / 2), desde: -40 * e.s, ladeo: -2.5 * e.s })
+      } else {
+        ventanas.push([s.t, s.fin])
+        muestra.push({ de: r(s.t - YA.antes), hasta: r(s.fin - YA.antes), dur: YA.dura, lejos: e.telefono.lejos, ladeo: e.telefono.ladeo, en: [0.26, 0.61] })
+      }
     }
   })
-  if (e.telefono && ventanas.length) {
-    p.objeto = { que: 'telefono', pantallas, cambia, dur: 0, ventanas, agarre: e.telefono.agarre, ...(e.telefono.luz ? { luz: e.telefono.luz } : {}) }
-    p.dedos = { d: e.telefono.dedos }
-    p.muestra = muestra
+  if (e.telefono && pantallas.length) {
+    p.objeto = { que: 'telefono', pantallas, cambia, dur: 0, ...(ventanas.length ? { ventanas, agarre: e.telefono.agarre, ...(e.telefono.luz ? { luz: e.telefono.luz } : {}) } : {}), ...(solo.length ? { solo } : {}) }
+    if (ventanas.length) Object.assign(p, { dedos: { d: e.telefono.dedos }, muestra })
   }
   return p
 }

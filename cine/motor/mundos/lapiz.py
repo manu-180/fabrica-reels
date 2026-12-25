@@ -59,6 +59,12 @@ class Mundo(Escenario):
         ov = np.abs(np.sqrt(((x - cx) / 0.80) ** 2 + (y - cy) ** 2) - r * 1.12)
         guia = np.maximum(np.clip(1.4 - ov, 0, 1), np.clip(1.2 - np.abs(x - cx - (y - cy) * 0.03), 0, 1) * (np.abs(y - cy) < r * 2.1))
         guia = np.maximum(guia, np.clip(1.2 - np.abs(y - cy - (x - cx) * 0.05), 0, 1) * (np.abs(x - cx) < r * 1.9))
+        if self.en_solo(t):
+            # Un objeto se encaja con una caja, no con el óvalo de una cabeza.
+            m = w * self.ancla(t, 0.0)[2] * 0.158
+            dx, dy = np.abs(x - cx), np.abs(y - cy)
+            guia = np.maximum(np.clip(1.3 - np.abs(dx - m * 0.262), 0, 1) * (dy < m * 0.62), np.clip(1.3 - np.abs(dy - m * 0.522), 0, 1) * (dx < m * 0.40))
+            guia = np.maximum(guia, np.clip(1.0 - np.minimum(dx, dy), 0, 1) * (dy < m * 0.62) * (dx < m * 0.40))
         guia = A.temblar(guia, kk % 3, w * 0.002, w * 0.2)
         fondo = base * (1 - (guia * 0.26)[..., None] * (1 - np.array(self.LAPIZ, np.float32)))
         # Rayado suelto detrás de la figura, para que se despegue del papel.

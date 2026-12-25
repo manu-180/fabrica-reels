@@ -111,6 +111,23 @@ test('destinos: forma de cada uno', () => {
   tiene(validarCuenta(con((c) => (c.destinos.extra = { activo: true }))), 'destinos.extra')
 })
 
+const cine = () => ({ por_dia: 1, estilos: ['anime', 'realista'], voces: { m: 'O1CnH2NGEehfL1nmYACp' }, cierre: { titulo: 'Comentá WEB', destacar: 'WEB', firma: 'APEX', bajada: '@apex.stack' } })
+
+test('cine: opcional, y si está, completo', () => {
+  assert.deepEqual(validarCuenta(con((c) => (c.cine = cine()))), [])
+  assert.deepEqual(validarCuenta(con((c) => (c.cine = { ...cine(), por_dia: 0, explica: true }))), [])
+  tiene(validarCuenta(con((c) => (c.cine = { ...cine(), por_dia: 2 }))), 'cine.por_dia')
+  tiene(validarCuenta(con((c) => (c.cine = { ...cine(), estilos: ['acuarela'] }))), 'no existe')
+  tiene(validarCuenta(con((c) => (c.cine = { ...cine(), estilos: ['anime', 'anime'] }))), 'cine.estilos')
+  tiene(validarCuenta(con((c) => (c.cine = { ...cine(), voces: {} }))), 'cine.voces')
+  tiene(validarCuenta(con((c) => (c.cine = { ...cine(), cierre: { ...cine().cierre, destacar: 'DEMO' } }))), 'cine.cierre.destacar')
+  tiene(validarCuenta(con((c) => (c.cine = { ...cine(), otro: 1 }))), 'cine.otro')
+})
+
+test('cine: un estilo sin elenco para la voz que hay no pasa', () => {
+  tiene(validarCuenta(con((c) => (c.cine = { ...cine(), estilos: ['papel'], voces: { f: 'p7AwDmKvTdoHTBuueGvP' } }))), 'no tiene a quién ponerle la voz')
+})
+
 test('al menos un destino activo', () => {
   const c = con((c) => {
     for (const d of Object.values(c.destinos)) d.activo = false

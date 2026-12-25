@@ -9,6 +9,8 @@ class Mundo(Escenario):
     vista = dict(vista='AgX', contraste='AgX - Medium High Contrast', movimiento=0.4, muestras=24)
     post = dict(resplandor=0.13, umbral=0.78, vineta=0.24, grano=0.018, tonos=((-0.010, 0.002, 0.016), (0.014, 0.004, -0.014)))
 
+    titulo = dict(sombra=0.40)
+
     LUCES = {
         'tarde': dict(ambiente=0.85, clave=((-1.6, -1.5, 2.4), 48, (1.0, 0.90, 0.78), 1.1), contra=((1.5, 1.2, 2.3), 62, (1.0, 0.88, 0.74), 0.7)),
         'dia': dict(ambiente=1.0, clave=((1.7, -1.6, 2.3), 34, (0.94, 0.97, 1.0), 1.4), contra=((-1.4, 1.3, 2.4), 46, (1.0, 0.96, 0.90), 0.8)),
@@ -20,7 +22,7 @@ class Mundo(Escenario):
         d = c.conf.get('ambiente', {})
         cual, l = d.get('fondo', 'loft'), self.LUCES[d.get('luz', 'tarde')]
         self.luz_foto(d.get('ilumina', cual), l['ambiente'], l.get('tinte', (1, 1, 1)))
-        self.fondo_foto(cual, 9.0, d.get('z', 1.45), d.get('agranda', 0.62), d.get('fuerza', 1.0 if d.get('luz') != 'noche' else 0.16), d.get('x', 0.0), l.get('tinte'))
+        self.fondo_foto(cual, 9.0, d.get('z', 1.45), d.get('agranda', 0.62), d.get('fuerza', 1.0 if d.get('luz') != 'noche' else 0.16), d.get('x', 0.0), l.get('tinte'), apaga=d.get('apaga', 0.72))
         self.brillo_pantalla = l.get('pantalla', 0.8)
         s = d.get('lado', 1)
         for k in ('clave', 'contra'):

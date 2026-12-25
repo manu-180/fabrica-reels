@@ -7,8 +7,10 @@ import rotulos
 pieza, cuadros, salida = sys.argv[1:4]
 r = rotulos.Rotulos(de_marca(json.load(open(pieza, encoding='utf8'))), 24)
 ims = []
-for f in sorted(glob.glob(os.path.join(cuadros, 'c*.png'))):
-    n = int(os.path.basename(f)[1:6])
+fs = {int(os.path.basename(f)[1:6]): f for f in glob.glob(os.path.join(cuadros, 'c*.png'))}
+for n, f in sorted(fs.items()):
+    if n % 2 and n - 1 in fs:
+        continue
     im = Image.open(f).convert('RGBA').resize((1080, 1920), Image.LANCZOS)
     c = r.cuadro(n)
     if c is not None:
