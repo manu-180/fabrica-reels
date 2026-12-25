@@ -1,0 +1,239 @@
+name: Cine ensayo
+
+# TEMPORAL: el mismo recorrido de cine.yml desde la rama, con un solo reel.
+on:
+  push:
+    branches: ['claude/cine-premium']
+    paths: ['cine/banco/ensayo.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cine
+  cancel-in-progress: false
+
+env:
+  VERCEL_BLOB_VERSION: '2.8.1'
+
+jobs:
+  elegir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      hay: ${{ steps.elegir.outputs.hay }}
+      tramos: ${{ steps.elegir.outputs.tramos }}
+      reels: ${{ steps.elegir.outputs.reels }}
+    env:
+      FABRICA_ESTADO: ${{ github.workspace }}/../estado
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Traer el estado
+        run: bash .github/scripts/estado.sh lectura "$FABRICA_ESTADO"
+
+      - name: Variables de la fábrica
+        env:
+          VARIABLES: ${{ toJSON(vars) }}
+        run: |
+          node -e '
+            const v = JSON.parse(process.env.VARIABLES || "{}")
+            for (const [k, x] of Object.entries(v))
+              if (/^FABRICA_[A-Z0-9_]+$/.test(k) && !/[\r\n]/.test(String(x))) console.log(`${k}=${x}`)
+          ' >> "$GITHUB_ENV"
+
+      - name: Instalar @vercel/blob y ffmpeg
+        run: |
+          npm install --no-save --no-audit --no-fund --no-package-lock "@vercel/blob@${VERCEL_BLOB_VERSION}"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+
+      - name: Elegir y grabar las voces
+        id: elegir
+        env:
+          CUENTA: 'apex-stack'
+          CUANTOS: '1'
+          ESTILO: 'pixel'
+          GUION: ''
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: node nucleo/cine/noche.mjs elegir "$RUNNER_TEMP/obra"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.elegir.outputs.hay == 'true'
+        with:
+          name: obra
+          path: ${{ runner.temp }}/obra
+          retention-days: 3
+
+  tramo:
+    name: ${{ matrix.id }} ${{ matrix.n }}
+    needs: elegir
+    if: needs.elegir.outputs.hay == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      # GitHub da 20 máquinas a la vez para toda la cuenta: quedan seis para el resto de los repos.
+      max-parallel: 14
+      matrix:
+        include: ${{ fromJSON(needs.elegir.outputs.tramos) }}
+    env:
+      CUADROS: ${{ matrix.cuadros }}
+      PIEZA: ${{ github.workspace }}/obra/${{ matrix.id }}/pieza.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: cine/requisitos.txt
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: obra
+          path: obra
+
+      - name: Instalar Blender y ffmpeg
+        run: |
+          (sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg) > /dev/null 2>&1 &
+          python -m pip install --quiet --disable-pip-version-check -r cine/requisitos.txt
+          wait
+
+      - name: Dibujar
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/s"
+          dibujar() { PYTHONUNBUFFERED=1 python cine/render.py "$PIEZA" "$1" --cuadros "$CUADROS" --calidad final 2>&1 | grep -avE 'CUEW|use_nodes|Saved:' | tail -n 8; }
+          c="$RUNNER_TEMP/c1"
+          if ! dibujar "$c"; then
+            echo "::warning::[cine] ${{ matrix.id }} $CUADROS: segundo intento"
+            c="$RUNNER_TEMP/c2"
+            dibujar "$c"
+          fi
+          ffmpeg -loglevel error -y -framerate 24 -start_number "${CUADROS%-*}" -i "$c/c%05d.png" -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v libx264 -preset veryfast -crf 6 "$RUNNER_TEMP/s/${{ matrix.n }}.mp4"
+          cp "$c/informe.json" "$RUNNER_TEMP/s/${{ matrix.n }}.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t-${{ matrix.id }}-${{ matrix.n }}
+          path: ${{ runner.temp }}/s
+          retention-days: 3
+
+  junta:
+    name: junta ${{ matrix.id }}
+    needs: [elegir, tramo]
+    # Un tramo que no salió deja afuera sólo a su reel: los demás se juntan igual.
+    if: ${{ !cancelled() && needs.elegir.outputs.hay == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.elegir.outputs.reels) }}
+    env:
+      OBRA: ${{ github.workspace }}/obra/${{ matrix.id }}
+      VIDEO: ${{ github.workspace }}/../v/${{ matrix.id }}.mp4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: obra
+          path: obra
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: t-${{ matrix.id }}-*
+          path: ${{ runner.temp }}/t
+          merge-multiple: true
+
+      - name: Instalar @vercel/blob y ffmpeg
+        run: |
+          npm install --no-save --no-audit --no-fund --no-package-lock "@vercel/blob@${VERCEL_BLOB_VERSION}"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy python3-pil python3-fonttools python3-brotli > /dev/null
+
+      - name: Montar y revisar
+        shell: bash
+        env:
+          TRAMOS: ${{ matrix.tramos }}
+        run: |
+          mkdir -p "$(dirname "$VIDEO")"
+          mapfile -t partes < <(ls "$RUNNER_TEMP"/t/[0-9]*.mp4 | sort)
+          if [ "${#partes[@]}" != "$TRAMOS" ]; then
+            echo "::error::[cine] ${{ matrix.id }}: llegaron ${#partes[@]} tramos de $TRAMOS"
+            exit 1
+          fi
+          /usr/bin/python3 cine/sonido.py "$OBRA/pieza.json" "$VIDEO" --videos "${partes[@]}" --informe "$RUNNER_TEMP/t/00.json"
+          node nucleo/cine/revisar.mjs "$VIDEO" "$OBRA/pieza.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.id }}
+          path: ${{ github.workspace }}/../v
+          retention-days: 7
+
+      - name: Subir
+        if: ${{ true }}
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: node nucleo/cine/noche.mjs subir "$VIDEO" "$OBRA" "$RUNNER_TEMP/ficha/${{ matrix.id }}.json"
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ true }}
+        with:
+          name: ficha-${{ matrix.id }}
+          path: ${{ runner.temp }}/ficha
+          retention-days: 7
+
+  registrar:
+    needs: [elegir, junta]
+    if: ${{ !cancelled() && needs.elegir.outputs.hay == 'true' && true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      FABRICA_ESTADO: ${{ github.workspace }}/../estado
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ficha-*
+          path: ${{ runner.temp }}/fichas
+          merge-multiple: true
+
+      - name: Traer el estado
+        run: bash .github/scripts/estado.sh escritura "$FABRICA_ESTADO" "${{ fromJSON(needs.elegir.outputs.reels)[0].cuenta }}"
+
+      - name: Sumar al stock
+        env:
+          FABRICA_GIT_TOKEN: ${{ github.token }}
+        run: node nucleo/cine/noche.mjs registrar "$RUNNER_TEMP/fichas"

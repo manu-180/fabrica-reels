@@ -123,7 +123,7 @@ test('producir con cine: el primer creativo es el reel que esperaba, ya terminad
   assert.equal(cine?.variantes.length, 1)
   assert.deepEqual([cine?.variantes[0]?.video_url, cine?.variantes[0]?.hook, cine?.variantes[0]?.firma.layout], [pieza.video_url, 1, 'cine-oleo'])
   const suyas = Object.values(cine?.variantes[0]?.publicaciones ?? {})
-  assert.ok(suyas.length > 0 && suyas.every((x) => x?.no_antes_de?.startsWith('2026-11-1')), 'cada destino con su horario')
+  assert.deepEqual(suyas.map((x) => x?.no_antes_de?.slice(0, 10)).filter(Boolean), ['2026-11-10'], 'el primer destino tiene horario y los otros lo esperan')
   assert.ok(suyas.some((x) => (x?.caption ?? '').length > 40))
   assert.equal(otro?.slot, 1)
   assert.ok(!['002-vacaciones-dias', '003-preaviso-plazo'].includes(String(otro?.clave)))

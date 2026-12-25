@@ -58,15 +58,17 @@ jobs:
 
       # GitHub apaga los crons de un repo público tras 60 días sin actividad. Los pushes a `estado`
       # cuentan, pero si igual pasó, se vuelve a prender (Kairo hace lo mismo desde afuera).
-      - name: Fábrica prendida
+      - name: Fábrica y cine prendidos
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          estado=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/fabrica.yml" --jq .state)
-          if [ "$estado" != active ]; then
-            echo "::warning::fabrica.yml estaba $estado: se vuelve a prender."
-            gh workflow enable fabrica.yml -R "$GITHUB_REPOSITORY"
-          fi
+          for w in fabrica.yml cine.yml; do
+            estado=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w" --jq .state)
+            if [ "$estado" != active ]; then
+              echo "::warning::$w estaba $estado: se vuelve a prender."
+              gh workflow enable "$w" -R "$GITHUB_REPOSITORY"
+            fi
+          done
 
       - name: Traer el estado
         run: bash .github/scripts/estado.sh lectura "$FABRICA_ESTADO"
