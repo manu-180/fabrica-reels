@@ -2,6 +2,7 @@ import argparse
 import json
 import math
 import os
+import re
 import subprocess
 import tempfile
 import wave
@@ -186,10 +187,19 @@ def entrada(x, dur, cambios):
 
 
 def banda(pieza, eventos, dur, base, musica=None):
-    """`pieza['voz']`: {archivo, frases: [[desde, hasta, cuando entra]]}. Devuelve la mezcla en estéreo."""
+    """La mezcla en estéreo. La voz viene en tomas enteras (`voces`: [{archivo, entra}]) o en frases sueltas de una grabación
+    (`voz`: {archivo, frases: [[desde, hasta, cuando entra]]})."""
     n = int(dur * SR)
     son = {**{'musica_db': -15.0, 'sala': 0.5, 'reverb': 0.16, 'efectos_db': 0.0}, **pieza.get('sonido', {})}
     voz, hay = np.zeros((n, 2)), np.zeros(n)
+    for v in pieza.get('voces', []):
+        x = leer(os.path.join(base, v['archivo']))
+        i = int(v['entra'] * SR)
+        x = (x / _rms(x) * 0.17)[:max(0, n - i)]
+        voz[i:i + len(x)] += x
+    if pieza.get('voces'):
+        for p in pieza['palabras']:
+            hay[max(0, int((p['inicio_s'] - 0.16) * SR)):int((p['fin_s'] + 0.22) * SR)] = 1
     v = pieza.get('voz')
     if v:
         x = leer(os.path.join(base, v['archivo']))
@@ -241,18 +251,57 @@ def banda(pieza, eventos, dur, base, musica=None):
     return np.tanh(r * 1.05) / 1.05
 
 
-def montar(videos, pieza, eventos, dur, base, salida, musica=None, crf=17):
-    d = tempfile.mkdtemp()
-    crudo, lista = os.path.join(d, 'a.wav'), os.path.join(d, 'l.txt')
-    guardar(crudo, banda(pieza, eventos, dur, base, musica))
-    with open(lista, 'w', encoding='utf8') as f:
-        f.writelines(f"file '{os.path.abspath(v)}'\n" for v in videos)
+TOPE_MB = 15
+
+
+def medir(ruta):
+    """Sonoridad integrada (LUFS) y pico verdadero (dBTP) de un archivo ya codificado."""
+    e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', ruta, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    r = e[e.rindex('Summary:'):]
+    return float(re.search(r'I:\s+(-?[\d.]+) LUFS', r).group(1)), float(re.search(r'Peak:\s+(-?[\d.]+|-inf) dBFS', r).group(1))
+
+
+def normalizar(crudo, salida):
+    """A -14 LUFS sin pasar el pico. El AAC levanta picos que en el original no estaban: se mide lo codificado y se baja de a poco."""
     med = subprocess.run(['ffmpeg', '-hide_banner', '-i', crudo, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     j = json.loads(med[med.rindex('{'):med.rindex('}') + 1])
-    norma = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, '-i', crudo, '-map', '0:v', '-map', '1:a', '-af', norma, '-ar', '48000',
-                    '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf), '-maxrate', '14M', '-bufsize', '28M', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
-                    '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{dur:.3f}', salida], check=True)
+    for tp in (-2.2, -3.0, -4.0, -5.0):
+        norma = f"loudnorm=I=-14:TP={tp}:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', crudo, '-af', norma, '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '120k', salida], check=True)
+        lufs, pico = medir(salida)
+        print(f'sonido: {lufs} LUFS, pico {pico} dBTP (techo {tp})')
+        if pico <= -1.7:
+            return
+    raise RuntimeError(f'el pico no baja de {pico} dBTP')
+
+
+def montar(videos, pieza, eventos, dur, base, salida, musica=None, crf=17, fps=24):
+    d = tempfile.mkdtemp()
+    crudo, lista, audio = (os.path.join(d, x) for x in ('a.wav', 'l.txt', 'a.m4a'))
+    guardar(crudo, banda(pieza, eventos, dur, base, musica))
+    normalizar(crudo, audio)
+    with open(lista, 'w', encoding='utf8') as f:
+        f.writelines(f"file '{os.path.abspath(v)}'\n" for v in videos)
+    rot = None
+    if pieza.get('subtitulos') or pieza.get('cierre'):
+        import rotulos
+        rot = rotulos.Rotulos(pieza, fps)
+    orden = ['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, '-i', audio]
+    if rot:
+        orden += ['-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{rotulos.ANCHO}x{rotulos.ALTO}', '-r', str(fps), '-i', '-',
+                  '-filter_complex', f'[2:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p[r];[0:v][r]overlay=0:{rotulos.Y0}:format=yuv420,format=yuv420p[v]', '-map', '[v]']
+    else:
+        orden += ['-map', '0:v']
+    # Lo que entra en el tope de la fábrica, y no más de lo que Instagram conserva al recomprimir.
+    techo = int(min(8000, TOPE_MB * 0.92 * 8000 * 1.024 / dur - 130))
+    orden += ['-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf), '-maxrate', f'{techo}k', '-bufsize', f'{techo * 2}k', '-profile:v', 'high', '-level:v', '4.1', '-pix_fmt', 'yuv420p',
+              '-g', str(fps * 2), '-flags', '+cgop', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'copy', '-movflags', '+faststart', '-t', f'{dur:.3f}', salida]
+    p = subprocess.Popen(orden, stdin=subprocess.PIPE if rot else subprocess.DEVNULL)
+    if rot:
+        rot.escribir(p.stdin, int(round(dur * fps)))
+        p.stdin.close()
+    if p.wait():
+        raise RuntimeError('ffmpeg no pudo juntar el video')
 
 
 if __name__ == '__main__':
@@ -263,6 +312,9 @@ if __name__ == '__main__':
     ap.add_argument('--informe', required=True)
     a = ap.parse_args()
     p = json.load(open(a.pieza, encoding='utf8'))
+    if 'marca' in p:
+        from marca import de_marca
+        de_marca(p)
     inf = json.load(open(a.informe, encoding='utf8'))
     m = os.path.join(AQUI, 'musica', p.get('musica', p['mundo']) + '.m4a')
     montar(a.videos, p, inf['eventos'], inf['cuadros'] / inf['fps'], os.path.dirname(os.path.abspath(a.pieza)), a.salida, m if os.path.exists(m) else None)

@@ -185,5 +185,17 @@
   },
   "kairo": {
     "seccion": "reels-assistify"
+  },
+  "cine": {
+    "voces": {
+      "f": "h60rOzgfLmYsntfqgGu2",
+      "m": "ByVRQtaK1WDOvTmP1PKO"
+    },
+    "cierre": {
+      "titulo": "Probala 15 días gratis",
+      "destacar": "15 días",
+      "firma": "Assistify",
+      "bajada": "Link en el perfil"
+    }
   }
 }

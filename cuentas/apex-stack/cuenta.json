@@ -122,5 +122,17 @@
   },
   "kairo": {
     "seccion": "reels-apex-stack"
+  },
+  "cine": {
+    "voces": {
+      "f": "p7AwDmKvTdoHTBuueGvP",
+      "m": "O1CnH2NGEehfL1nmYACp"
+    },
+    "cierre": {
+      "titulo": "Comentá WEB",
+      "destacar": "WEB",
+      "firma": "APEX",
+      "bajada": "@apex.stack"
+    }
   }
 }

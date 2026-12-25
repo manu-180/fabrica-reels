@@ -146,5 +146,18 @@
   },
   "kairo": {
     "seccion": "reels-calcular-ar"
+  },
+  "cine": {
+    "voces": {
+      "f": "9oPKasc15pfAbMr7N6Gs",
+      "m": "jIgvw3W75cbd6IP0JYwL"
+    },
+    "explica": true,
+    "cierre": {
+      "titulo": "Hacé tu cuenta gratis",
+      "destacar": "gratis",
+      "firma": "calcular.ar",
+      "bajada": "Con tus números"
+    }
   }
 }

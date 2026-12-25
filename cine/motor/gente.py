@@ -128,6 +128,7 @@ class Persona:
         self.k = (alto / self.info['alto']) if alto else 1.0
         self.raiz.scale = (self.k,) * 3
         self.clips, self.miradas, self.gestos, self.boca, self.manos, self.punos, self.agarres = [], [], [], [], [], {}, {}
+        self.cuando = {}
         self.pasos = []
         self.lugar = (0.0, 0.0, 0.0, 0.0)
         self.fase = self.ctx.rnd.uniform(0, 9)
@@ -166,9 +167,11 @@ class Persona:
         self.manos.append((lado, f if callable(f) else (lambda t, p=f: p), t0, t1, dur, giro))
         return self
 
-    def cierra(self, lado, clip, seg, cuanto=1.0, pulgar=None):
+    def cierra(self, lado, clip, seg, cuanto=1.0, pulgar=None, ventanas=None):
         """Los dedos de esa mano quedan como en el segundo `seg` de `clip`, haga lo que haga el resto del cuerpo. En manos
-        chicas los cuatro dedos cerrados atraviesan el teléfono: van casi derechos, y el que abraza el borde es el pulgar."""
+        chicas los cuatro dedos cerrados atraviesan el teléfono: van casi derechos, y el que abraza el borde es el pulgar.
+        `ventanas`: [[desde, hasta]] en que la mano está tomada; sin eso, siempre."""
+        self.cuando[lado] = ventanas
         self.punos[lado] = (Movimiento(clip), seg, cuanto, cuanto if pulgar is None else pulgar)
         return self
 
@@ -252,9 +255,11 @@ class Persona:
         for lado, (m, seg, cuanto, pulgar) in self.punos.items():
             q = m.en(np.array([seg]))[0][0]
             palma = qi(q[m.nombres[f'mano_{lado}']])
+            v = self.cuando.get(lado)
+            si = np.ones(n, bool) if v is None else np.any([(ts >= a - 1e-4) & (ts < b - 1e-4) for a, b in v], axis=0)
             for k in nom:
                 if k[0] == 'd' and k[-1] == lado and k[1].isdigit():
-                    D[:, col[k]] = qm(D[:, col[f'mano_{lado}']], qmez(np.array([1.0, 0, 0, 0]), qm(palma, q[m.nombres[k]]), pulgar if k[1] == '0' else cuanto))
+                    D[si, col[k]] = qm(D[:, col[f'mano_{lado}']], qmez(np.array([1.0, 0, 0, 0]), qm(palma, q[m.nombres[k]]), pulgar if k[1] == '0' else cuanto))[si]
         # Un gesto capturado con otro cuerpo se corrige con la diferencia de pose de descanso entre los dos.
         A = {}
         for k, b in self.huesos.items():

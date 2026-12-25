@@ -148,13 +148,14 @@ class Mundo(Escenario):
         x = t - e['t0']
         ac = A.bgr(self.ac)
         tam = e.get('tam', 24)
-        r, al = A.letras_pixel(e['texto'], PRESS, tam, W - 26, cla, osc, osc, 1.30)
-        if e.get('destacar'):
-            r2, _ = A.letras_pixel(e['texto'], PRESS, tam, W - 26, ac, osc, osc, 1.30)
-            m = A.palabra_pixel(e['texto'], e['destacar'], PRESS, tam, W - 26, 1.30)
-            r = np.where(m[..., None] > 0, r2, r)
-        baja = 0 if e['i'] == 0 or x > 0.24 else int(round((1 - x / 0.24) ** 2 * -40))
-        A.estampar(a, r, al, (W - al.shape[1]) // 2, 58 + baja)
+        if e.get('texto'):
+            r, al = A.letras_pixel(e['texto'], PRESS, tam, W - 26, cla, osc, osc, 1.30)
+            if e.get('destacar'):
+                r2, _ = A.letras_pixel(e['texto'], PRESS, tam, W - 26, ac, osc, osc, 1.30)
+                m = A.palabra_pixel(e['texto'], e['destacar'], PRESS, tam, W - 26, 1.30)
+                r = np.where(m[..., None] > 0, r2, r)
+            baja = 0 if e['i'] == 0 or x > 0.24 else int(round((1 - x / 0.24) ** 2 * -40))
+            A.estampar(a, r, al, (W - al.shape[1]) // 2, 58 + baja)
         ops = e.get('opciones')
         if not ops:
             return

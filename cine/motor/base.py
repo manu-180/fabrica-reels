@@ -229,7 +229,10 @@ class Ctx:
         self._curva(cam, 'lens', 0, lentes, modo)
         if fstop:
             cam.dof.use_dof = True
-            cam.dof.aperture_fstop = fstop
+            if callable(fstop):
+                self._curva(cam, 'dof.aperture_fstop', 0, [fstop(t) for t in self.tiempos], CONSTANTE)
+            else:
+                cam.dof.aperture_fstop = fstop
             cam.dof.aperture_blades = 0
             self._curva(cam, 'dof.focus_distance', 0, focos, LINEAL)
         self.cam = o

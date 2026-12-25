@@ -53,17 +53,24 @@ class Escenario(Base):
         if self.CORTE:
             for t in cortes:
                 # El golpe del efecto cae 17 centésimas después de que arranca el soplido.
-                c.sonido(t - 0.17, self.CORTE, 0.5)
+                c.sonido(t - 0.17, self.CORTE, c.conf.get('sonido', {}).get('corte', 0.5))
         self.ambiente()
         self.gente = [self.actor(k, a) for k, a in enumerate(c.conf['personas'])]
         for e in es:
             if e.get('texto'):
                 self.titular(e)
-        c.camara(self.f_camara, fstop=c.conf.get('fstop'), cortes=cortes)
+        c.camara(self.f_camara, fstop=self.abertura(), cortes=cortes)
         self.final()
 
     def final(self):
         pass
+
+    def abertura(self):
+        """El diafragma de cada plano, si alguno lo pide: sólo el teléfono de cerca va con el fondo fuera de foco."""
+        ps = [p for p in self.planos if p.get('fstop')]
+        if not ps:
+            return self.ctx.conf.get('fstop')
+        return lambda t: next((p['fstop'] for p in reversed(ps) if t >= p['t'] - 1e-6), ps[0]['fstop'])
 
     # ---- cámara ----
     def toma(self, p):
@@ -72,7 +79,8 @@ class Escenario(Base):
         d = p['alto'] * l / 36.0
         x, y = p.get('x', 0.0), p.get('y', 0.0)
         # Sin altura escrita, el plano se acomoda solo: la cabeza queda siempre a la misma distancia del borde de arriba.
-        z = p['z'] if 'z' in p else self.coronilla + p['alto'] * (p.get('aire', self.AIRE) - 0.5)
+        # `cae` apunta a un lugar del cuerpo por cuánto está debajo de la coronilla.
+        z = p['z'] if 'z' in p else self.coronilla + p['cae'] if 'cae' in p else self.coronilla + p['alto'] * (p.get('aire', self.AIRE) - 0.5)
         a, b = math.radians(p.get('vuelta', 0.0)), math.radians(p.get('picado', 0.0))
         pos = (x + math.sin(a) * d * math.cos(b), y - math.cos(a) * d * math.cos(b), z + math.sin(b) * d)
         return dict(pos=pos, mira=(x, y, z), lente=l, giro=p.get('giro', 0.0))
@@ -114,7 +122,7 @@ class Escenario(Base):
             p.habla(self.ctx.conf.get('palabras', []))
         if a.get('dedos'):
             for lado, q in a['dedos'].items():
-                p.cierra(lado, *q)
+                p.cierra(lado, *q, ventanas=(a.get('objeto') or {}).get('ventanas'))
         if a.get('objeto'):
             self.objeto_en_mano(p, a)
         for m in a.get('muestra', []):
@@ -174,6 +182,8 @@ class Escenario(Base):
                 # Va diez centímetros adelante y de espaldas a la pantalla: pegada al vidrio lo blanquea y quema los dedos.
                 l = M.lampara(self.ctx, 'AREA', (0, -0.10, 0), None, watts=o['luz'], color=o.get('tono_luz', (0.78, 0.88, 1.0)), tam=0.07, tam_y=0.14, padre=eje)
                 l.rotation_euler = (math.radians(-90), 0, 0)
+            if o.get('ventanas'):
+                self.ctx.mover(eje, visible=lambda t: any(a - 1e-4 <= t < b - 1e-4 for a, b in o['ventanas']))
             p.telefono = tel
 
     def lamina(self, x):
@@ -261,9 +271,8 @@ class Escenario(Base):
         paso = min(0.022, 0.42 / max(1, n))
         fin = e['t1'] if e['i'] < len(self.es) - 1 else 1e9
         for l in b.letras:
-            t = t0 + l.i * paso if e['i'] else -0.30 + l.i * paso * 0.4
-            if l.acento and e['i'] == 0:
-                t += 0.22
+            # El primer cuadro es la portada: ahí el título ya está entero.
+            t = t0 + l.i * paso if e['i'] else -0.90 + l.i * paso * 0.4
 
             def pose(u, t=t, l=l):
                 k = sale(lim((u - t) / 0.42), 4)

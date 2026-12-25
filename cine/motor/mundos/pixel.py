@@ -130,13 +130,14 @@ class Mundo(Escenario):
             self.corazon(a, W - 18 - i * 13, 23, i >= 3 - vida)
         x = t - e['t0']
         tam = e.get('tam', 16)
-        r, al = A.letras_pixel(e['texto'], PRESS, tam, W - 18, cla, osc, osc, 1.30)
-        if e.get('destacar'):
-            r2, al2 = A.letras_pixel(e['texto'], PRESS, tam, W - 18, self.acento, osc, osc, 1.30)
-            m = A.palabra_pixel(e['texto'], e['destacar'], PRESS, tam, W - 18, 1.30)
-            r[:, :] = np.where(m[..., None] > 0, r2, r)
-        baja = 0 if e['i'] == 0 or x > 0.22 else int(round((1 - x / 0.22) ** 2 * -26))
-        A.estampar(a, r, al, (W - al.shape[1]) // 2, 42 + baja)
+        if e.get('texto'):
+            r, al = A.letras_pixel(e['texto'], PRESS, tam, W - 18, cla, osc, osc, 1.30)
+            if e.get('destacar'):
+                r2, al2 = A.letras_pixel(e['texto'], PRESS, tam, W - 18, self.acento, osc, osc, 1.30)
+                m = A.palabra_pixel(e['texto'], e['destacar'], PRESS, tam, W - 18, 1.30)
+                r[:, :] = np.where(m[..., None] > 0, r2, r)
+            baja = 0 if e['i'] == 0 or x > 0.22 else int(round((1 - x / 0.22) ** 2 * -26))
+            A.estampar(a, r, al, (W - al.shape[1]) // 2, 42 + baja)
         if e.get('dice'):
             self.caja(a, 8, 226, W - 16, 48)
             hasta = int(max(0.0, x - 0.15) * 26)

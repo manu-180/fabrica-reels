@@ -3,6 +3,7 @@ import io
 import json
 import math
 import os
+import re
 import tempfile
 
 from fontTools.ttLib import TTFont
@@ -128,8 +129,8 @@ class Lienzo:
 
 CEL = (780, 1640)
 TXT = {
-    'es': {'buscar': 'Buscar', 'cargando': 'Cargando', 'mensaje': 'Mensaje', 'abierto': 'ABIERTO', 'cerrado': 'CERRADO', 'escribir': 'Escribinos', 'total': 'Total', 'dias': 'LMMJVSD', 'online': 'en línea', 'hoy': 'Hoy', 'ver': 'Ver más', 'nuevo': 'Mensaje nuevo', 'ahora': 'ahora', 'negocio': 'Tu negocio', 'libre': 'Libre', 'reservado': 'Reservado'},
-    'en': {'buscar': 'Search', 'cargando': 'Loading', 'mensaje': 'Message', 'abierto': 'OPEN', 'cerrado': 'CLOSED', 'escribir': 'Text us', 'total': 'Total', 'dias': 'MTWTFSS', 'online': 'online', 'hoy': 'Today', 'ver': 'See more', 'nuevo': 'New message', 'ahora': 'now', 'negocio': 'Your business', 'libre': 'Open', 'reservado': 'Booked'},
+    'es': {'buscar': 'Buscar', 'cargando': 'Cargando', 'mensaje': 'Mensaje', 'abierto': 'ABIERTO', 'cerrado': 'CERRADO', 'escribir': 'Escribinos', 'total': 'Total', 'dias': 'LMMJVSD', 'online': 'en línea', 'hoy': 'Hoy', 'ver': 'Ver más', 'nuevo': 'Mensaje nuevo', 'ahora': 'ahora', 'negocio': 'Tu negocio', 'libre': 'Libre', 'reservado': 'Reservado', 'cuenta': 'La cuenta'},
+    'en': {'buscar': 'Search', 'cargando': 'Loading', 'mensaje': 'Message', 'abierto': 'OPEN', 'cerrado': 'CLOSED', 'escribir': 'Text us', 'total': 'Total', 'dias': 'MTWTFSS', 'online': 'online', 'hoy': 'Today', 'ver': 'See more', 'nuevo': 'New message', 'ahora': 'now', 'negocio': 'Your business', 'libre': 'Open', 'reservado': 'Booked', 'cuenta': 'The math'},
 }
 
 
@@ -458,3 +459,94 @@ def ficha(ctx, titulo, items, bien, w=900, h=1100):
         l.texto(186, cy - n * t0 * 0.6, it, t0, k['tinta'], 'cuerpo', max_w=w - 230, lineas=2)
         y += alto
     return l.guardar('ficha', titulo, items, bien, w, h)
+
+
+def _marca(l, x, y, r, c, bien, grosor):
+    """El tilde o la cruz, dentro de un círculo ya dibujado."""
+    if bien:
+        l.linea([(x - r * 0.46, y + r * 0.04), (x - r * 0.13, y + r * 0.37), (x + r * 0.50, y - r * 0.35)], c, grosor)
+    else:
+        l.linea([(x - r * 0.36, y - r * 0.36), (x + r * 0.36, y + r * 0.36)], c, grosor)
+        l.linea([(x + r * 0.36, y - r * 0.36), (x - r * 0.36, y + r * 0.36)], c, grosor)
+
+
+def cuenta(ctx, filas, total=None, cuantas=99, con_total=True):
+    """La cuenta en el teléfono, renglón por renglón. En el video la pantalla ocupa medio cuadro: por eso va todo enorme."""
+    k = _claros(ctx)
+    l = Lienzo(ctx, *CEL)
+    _barra_estado(l, k)
+    l.texto(48, 126, t(ctx, 'cuenta'), 104, k['tinta'], 'titulo', max_w=l.w - 96)
+    y0, y1 = 300, 1150 if total else 1560
+    alto = min(284, (y1 - y0) / max(1, len(filas)))
+    for i, (a, b) in enumerate(filas[:cuantas]):
+        y, h = y0 + i * alto, alto - 26
+        ahora = i == cuantas - 1 and not con_total
+        l.caja(32, y, l.w - 64, h, 36, mix(k['ac'], '#FFFFFF', 0.78) if ahora else k['suave'])
+        if h >= 230:
+            l.texto(72, y + 30, a, 54, mix(k['tinta'], '#FFFFFF', 0.25), 'cuerpo', max_w=l.w - 144)
+            l.texto(72, y + 94, b, 122, k['tinta'], 'titulo', max_w=l.w - 144)
+        else:
+            tv = 100
+            while l.ancho(b, 'titulo', tv) > l.w * 0.42 and tv > 40:
+                tv *= 0.95
+            n = min(2, len(l.partir(a, 'cuerpo', 52, l.w - 180 - l.ancho(b, 'titulo', tv))))
+            l.texto(66, y + h / 2 - n * 31, a, 52, k['tinta'], 'cuerpo', max_w=l.w - 180 - l.ancho(b, 'titulo', tv), lineas=2)
+            l.texto(l.w - 66, y + h / 2 - tv * 0.62, b, tv, k['tinta'], 'titulo', ancla='r')
+    if total and con_total:
+        l.sombra(32, 1176, l.w - 64, 384, 44, 58, 40, 16)
+        l.caja(32, 1176, l.w - 64, 384, 44, k['ac'])
+        l.texto(76, 1218, total[0], 58, k['sobre'], 'cuerpo', max_w=l.w - 152)
+        l.texto(76, 1296, total[1], 196, k['sobre'], 'titulo', max_w=l.w - 152)
+    return l.guardar('cuenta', filas, total, cuantas, con_total)
+
+
+def lado(ctx, titulo, items, bien, cuantos=99):
+    """Un lado de la comparación a pantalla completa: de qué se habla, si conviene, y las razones de a una."""
+    k = _claros(ctx)
+    c = k['ac'] if bien else mix(k['tinta'], '#FFFFFF', 0.38)
+    l = Lienzo(ctx, *CEL)
+    l.caja(0, 0, l.w, 640, 0, c)
+    _barra_estado(l, {**k, 'tinta': encima(c)})
+    l.circulo(l.w / 2, 278, 112, encima(c))
+    _marca(l, l.w / 2, 278, 112, c, bien, 26)
+    n = min(2, len(l.partir(titulo, 'titulo', 94, l.w - 90)))
+    l.texto(l.w / 2, 430 if n > 1 else 454, titulo, 94 if n == 1 else 82, encima(c), 'titulo', max_w=l.w - 90, lineas=2, inter=1.0, ancla='m')
+    alto = min(290, 900 / max(1, len(items)))
+    for i, it in enumerate(items[:cuantos]):
+        y, h = 690 + i * alto, alto - 30
+        l.caja(32, y, l.w - 64, h, 38, mix(c, '#FFFFFF', 0.82) if i == cuantos - 1 else k['suave'])
+        l.circulo(118, y + h / 2, 48, c)
+        _marca(l, 118, y + h / 2, 48, encima(c), bien, 12)
+        m = min(2, len(l.partir(it, 'cuerpo', 68, l.w - 276)))
+        l.texto(200, y + h / 2 - m * 41, it, 68, k['tinta'], 'cuerpo', max_w=l.w - 276, lineas=2)
+    return l.guardar('lado', titulo, items, bien, cuantos)
+
+
+def codigo(ctx, lineas, cuantas=99):
+    """El código de la página en un editor. Los renglones largos bajan: achicarlos los vuelve decoración."""
+    k = _claros(ctx)
+    fondo, claro = '#11141B', '#E7EAF1'
+    ac = k['ac']
+    while C.contraste(ac, fondo) < 5.0:
+        ac = mix(ac, '#FFFFFF', 0.12)
+    colores = {'etiqueta': ac, 'texto': '#F2C879', 'resto': claro}
+    l = Lienzo(ctx, *CEL, fondo=fondo)
+    _barra_estado(l, {**k, 'tinta': claro})
+    l.caja(0, 110, l.w, 104, 0, '#1A1F2A')
+    for i, c in enumerate(('#FF5F57', '#FEBC2E', '#28C840')):
+        l.circulo(58 + i * 42, 162, 13, c)
+    l.texto(l.w / 2 + 30, 140, 'index.html', 38, mix(claro, fondo, 0.35), 'mono', ancla='m')
+    tam, x0 = 50, 104
+    y, paso = 280, tam * 1.62
+    for i, s in enumerate(lineas[:cuantas]):
+        l.texto(66, y, str(i + 1), tam * 0.8, mix(claro, fondo, 0.65), 'mono', ancla='r')
+        sangria = len(s) - len(s.lstrip())
+        for j, r in enumerate(l.partir(s.strip(), 'mono', tam, l.w - x0 - 24 - (sangria > 0) * tam * 0.6)):
+            x = x0 + (tam * 0.6 if sangria or j else 0)
+            for trozo in re.findall(r'"[^"]*"?|</?[A-Za-z][\w-]*|/?>|[^"<>]+|<', r):
+                que = 'texto' if trozo.startswith('"') else 'etiqueta' if trozo[0] in '<>/' else 'resto'
+                l.texto(x, y, trozo, tam, colores[que], 'mono')
+                x += l.ancho(trozo, 'mono', tam)
+            y += paso
+        y += tam * 0.42
+    return l.guardar('codigo', lineas, cuantas)
