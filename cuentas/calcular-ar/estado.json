@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-25T15:41:48.716Z",
+  "actualizado": "2026-12-25T15:41:50.206Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8421,6 +8421,24 @@
           }
         }
       ]
+    },
+    "2026-12-26-164-hora-de-trabajo-208": {
+      "id": "2026-12-26-164-hora-de-trabajo-208",
+      "clave": "164-hora-de-trabajo-208",
+      "idea": "horas-extras-divisor-200",
+      "tema": "horas-extras",
+      "fecha": "2026-12-26",
+      "titulo": "Cuántas horas tiene un mes de trabajo",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
