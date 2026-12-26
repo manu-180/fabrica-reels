@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-26T18:55:42.424Z",
+  "actualizado": "2026-12-26T18:55:43.954Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8944,6 +8944,24 @@
           }
         }
       ]
+    },
+    "2026-12-27-173-chat-vecina-empleada": {
+      "id": "2026-12-27-173-chat-vecina-empleada",
+      "clave": "173-chat-vecina-empleada",
+      "idea": "empleada-domestica-varias-casas",
+      "tema": "empleada-domestica",
+      "fecha": "2026-12-27",
+      "titulo": "La empleada que trabaja en dos casas",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
