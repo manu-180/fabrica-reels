@@ -753,6 +753,380 @@
       ],
       "ventana": null,
       "origen": "hechos"
+    },
+    {
+      "id": "clientes-que-se-van-por-lentitud",
+      "tema": "clientes-que-se-van",
+      "idea": "Where your customers go while your site loads: 53% of mobile visits quit after 3 seconds, straight to whoever opened first. Yours should take under 2.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "velocidad-tres-segundos",
+        "carga-en-menos-de-2-segundos"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "cliente-sin-respuesta-de-noche",
+      "tema": "clientes-que-se-van",
+      "idea": "A customer messages a pet groomer late at night, hears nothing, and books the place down the street. A website with a ready WhatsApp message gets there first.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "vendedor-online-24-horas",
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "veterinaria-solo-por-telefono",
+      "tema": "clientes-que-se-van",
+      "idea": "A vet clinic where the only way to ask anything is calling during office hours, then a site that takes questions 24 hours a day, message already written.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "whatsapp-con-consulta-escrita",
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "ferreteria-horario-del-invierno",
+      "tema": "web-vieja",
+      "idea": "A hardware store site still showing last winter's holiday hours, then the same site kept current, with unlimited changes for life and no monthly fee.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "mito-mejor-vieja-que-nada",
+      "tema": "web-vieja",
+      "idea": "Myth: an old website is better than none. If it breaks on a phone or takes more than 3 seconds, 53% of mobile visits are gone before they see you.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "velocidad-tres-segundos",
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "deposito-contra-demo-primero",
+      "tema": "pagar-antes",
+      "idea": "Sending a deposit before seeing a single screen against seeing your own demo first, and paying nothing at all if it isn't right.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "demo-de-un-dia-para-otro",
+      "tema": "demo-gratis",
+      "idea": "Ask for a demo on Tuesday morning and it's on your phone by Wednesday: under 24 hours, designed for your business, before you pay anything.",
+      "angulo": "calendario",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "demo-en-24-horas",
+        "demo-gratis-antes-de-pagar"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "cuando-arranca-el-plazo",
+      "tema": "plazos",
+      "idea": "When does the clock start on your website? Once your photos and texts are in: 5 business days for a landing page, 10 for an interactive site, 15 for a store.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "plazos-por-plan"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-que-frenan-el-lanzamiento",
+      "tema": "plazos",
+      "idea": "What stalls a launch on the owner's side: photos never sent, a menu still being decided, texts nobody writes. The written deadline starts with your content.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "plazos-por-plan",
+        "plazo-por-escrito-o-devolucion"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "palabra-contra-plazo-escrito",
+      "tema": "plazos",
+      "idea": "A handshake and a \"should be ready soon\" against a deadline in writing that gives you your money back if it's missed.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "plazo-por-escrito-o-devolucion"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "panaderia-cambia-la-foto",
+      "tema": "mantenimiento",
+      "idea": "A baker apologizes for asking to swap the cake photo again this month. The reply: changes are unlimited for life, so send the new one.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "alquilar-contra-ser-dueno",
+      "tema": "codigo-propio",
+      "idea": "Renting a site that disappears the day you stop paying against owning the code once it's paid off, and taking your data with you at no cost.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "codigo-es-tuyo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "la-web-de-rehen",
+      "tema": "codigo-propio",
+      "idea": "An owner asks, half joking, if the website gets held hostage if they ever leave. The reply: once it's paid off the code is yours, data and all.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "codigo-es-tuyo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "bien-en-la-compu-rota-en-el-celular",
+      "tema": "celular",
+      "idea": "Why does your site look fine on your laptop and broken on your customer's phone? Every screen is different, so each one gets checked before delivery.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "se-adapta-al-celular"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-con-el-dominio",
+      "tema": "dominio-propio",
+      "idea": "Domain mistakes that cost owners their own address: letting someone else register it, never knowing who holds it, paying for hosting that could come included.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-el-hosting-es-cosa-tuya",
+      "tema": "dominio-propio",
+      "idea": "Myth: after the site is built, finding hosting is your problem. Hosting comes included, and the domain stays registered in your own name.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "florista-direccion-del-builder",
+      "tema": "dominio-propio",
+      "idea": "A florist whose site lives at a long free address with a builder's name stuck in it, then its own short domain, registered in the florist's name.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "hosting-incluido-dominio-propio"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "cafeteria-misma-plantilla",
+      "tema": "plantilla-gratis",
+      "idea": "A coffee shop on the same free template as half the cafes in town, then a 100% custom design that looks like that shop and nobody else.",
+      "angulo": "dato",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-con-el-numero-alcanza",
+      "tema": "whatsapp",
+      "idea": "Myth: putting your number on the site is enough. With a WhatsApp button and the question already written, nobody has to copy anything or think what to say.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "como-se-ve-el-mensaje-escrito",
+      "tema": "whatsapp",
+      "idea": "What a WhatsApp button with the message already written looks like: the customer taps, the chat opens with their question ready, and they just hit send.",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "whatsapp-con-consulta-escrita"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "mito-google-es-suerte",
+      "tema": "google",
+      "idea": "Myth: showing up on Google is pure luck. Fast loading and technical SEO are what help a small business appear when people nearby search.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "seo-tecnico"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "se-busca-y-aparece-otro",
+      "tema": "google",
+      "idea": "An owner searches for their own shop and the competitor across the street comes up first. The fix: a site with technical SEO that loads in under 2 seconds.",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "seo-tecnico",
+        "carga-en-menos-de-2-segundos"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "anuncios-contra-seo-tecnico",
+      "tema": "google",
+      "idea": "Paying for ads every month just to be seen against a site built with fast loading and technical SEO, so Google can find you on its own.",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "seo-tecnico"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "un-dia-de-tu-web",
+      "tema": "web-que-vende-de-noche",
+      "idea": "A day in the life of your website: questions before you open, orders during the lunch rush, inquiries after midnight. Your online salesperson, 24 hours a day.",
+      "angulo": "calendario",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mito-local-cerrado-no-vende",
+      "tema": "web-que-vende-de-noche",
+      "idea": "Myth: when the shop closes, the selling stops. Customers keep searching at night, and your website keeps answering them, 24 hours a day.",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "vendedor-online-24-horas"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "heladeria-que-sabores-hay",
+      "tema": "preguntas-repetidas",
+      "idea": "An ice cream shop answering \"what flavors today?\" over and over, then a website that shows the flavor list, updated whenever it changes, 24 hours a day.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "vendedor-online-24-horas",
+        "cambios-ilimitados-de-por-vida"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "paseador-de-perros-builder",
+      "tema": "hacerla-uno-mismo",
+      "idea": "A dog walker's homemade builder site with stock photos and a bare contact page, then a custom design with a form that brings each inquiry in complete.",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "diseno-a-medida-sin-plantillas",
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "preguntas-antes-de-contratar",
+      "tema": "errores-al-contratar",
+      "idea": "Three questions before hiring anyone for your website: can I see it before paying, is the deadline in writing, and is the code mine once it's paid off?",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "demo-gratis-antes-de-pagar",
+        "plazo-por-escrito-o-devolucion",
+        "codigo-es-tuyo"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "que-tan-rapido-tiene-que-abrir",
+      "tema": "velocidad",
+      "idea": "How fast should your site open on a phone? Under 2 seconds. Past 3 seconds, 53% of mobile visits are already gone.",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "carga-en-menos-de-2-segundos",
+        "velocidad-tres-segundos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-al-elegir-plan",
+      "tema": "que-plan-elegir",
+      "idea": "Plan mistakes: a full store when customers only call, a single page when every inquiry needs details, orders by DM when your own store charges 0%.",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "plazos-por-plan",
+        "tienda-sin-comision",
+        "formularios-consulta-completa"
+      ],
+      "ventana": null,
+      "origen": "hechos"
     }
   ]
 }
