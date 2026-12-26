@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-26T18:51:11.678Z",
+  "actualizado": "2026-12-26T18:51:30.275Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7358,6 +7358,24 @@
           }
         }
       ]
+    },
+    "2026-12-27-121-atajos-para-cargar-horarios": {
+      "id": "2026-12-27-121-atajos-para-cargar-horarios",
+      "clave": "121-atajos-para-cargar-horarios",
+      "idea": "atajos-de-dias",
+      "tema": "horarios",
+      "fecha": "2026-12-27",
+      "titulo": "Atajos para cargar tus horarios",
+      "categoria": "pregunta",
+      "formato": "pregunta",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
