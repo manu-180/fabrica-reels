@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-26T18:52:06.001Z",
+  "actualizado": "2026-12-26T18:52:35.129Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8715,6 +8715,91 @@
               "caption": "",
               "no_antes_de": null,
               "vence": "2026-12-27T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2026-12-27-166-asignaciones-que-ingresos-suman": {
+      "id": "2026-12-27-166-asignaciones-que-ingresos-suman",
+      "clave": "166-asignaciones-que-ingresos-suman",
+      "idea": "asignaciones-familiares-igf-sin-extras",
+      "tema": "asignaciones-familiares",
+      "fecha": "2026-12-27",
+      "titulo": "Qué ingresos cuentan para las asignaciones",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2026-12-26T18:52:35.129Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 313,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "papel",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "papel-tipografico",
+            "color": "neutro",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · papel · cuaderno · acústica 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-27/2026-12-27-166-asignaciones-que-ingresos-suman-0-reel-a3521b4f.mp4",
+          "video_historia_url": null,
+          "duracion_s": 28,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Hay un tope grupal y uno individual: si un solo integrante supera el individual, se excluye a todo el grupo, aunque la suma esté por debajo del tope grupal.\n\n#asignacionesfamiliares #anses #salariofamiliar #hijos #familia\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-27T14:19:29.000Z",
+              "vence": "2026-12-28T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-28T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
               "ig_media_id": null,
