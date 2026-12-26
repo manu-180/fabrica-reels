@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-26T18:54:31.334Z",
+  "actualizado": "2026-12-26T18:54:33.221Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7528,6 +7528,24 @@
           }
         }
       ]
+    },
+    "2026-12-27-123-clase-que-ya-paso": {
+      "id": "2026-12-27-123-clase-que-ya-paso",
+      "clave": "123-clase-que-ya-paso",
+      "idea": "clase-que-ya-paso",
+      "tema": "recuperos",
+      "fecha": "2026-12-27",
+      "titulo": "No se puede reservar una clase que ya pasó",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
