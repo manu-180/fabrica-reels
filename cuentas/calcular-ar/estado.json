@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-26T18:56:50.445Z",
+  "actualizado": "2026-12-26T18:56:51.998Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8944,6 +8944,24 @@
           }
         }
       ]
+    },
+    "2026-12-27-172-asignacion-por-hijo-80-20": {
+      "id": "2026-12-27-172-asignacion-por-hijo-80-20",
+      "clave": "172-asignacion-por-hijo-80-20",
+      "idea": "asignaciones-familiares-auh-80-20",
+      "tema": "asignaciones-familiares",
+      "fecha": "2026-12-27",
+      "titulo": "Asignación Universal por Hijo: el 80 y el 20",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 4,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-27-173-chat-vecina-empleada": {
       "id": "2026-12-27-173-chat-vecina-empleada",
