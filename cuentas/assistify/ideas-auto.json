@@ -2232,6 +2232,574 @@
         "hasta": "01-31"
       },
       "origen": "rendimiento"
+    },
+    {
+      "id": "cancela-desde-el-colectivo",
+      "tema": "cancelaciones",
+      "idea": "Una alumna cancela desde el colectivo a último momento: la app le avisa antes que el crédito no vuelve y a la profe le llega el aviso con la clase",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "cancelacion-tardia",
+        "aviso-al-profe"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "efectivo-o-transferencia",
+      "tema": "pagos",
+      "idea": "Un alumno no se acuerda si pagó el mes en efectivo o por transferencia, y la profe abre su ficha de pagos y se lo dice al toque",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "pagos-metodos",
+        "pagos-tipos"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "cual-hijo-cancelo-el-martes",
+      "tema": "familias",
+      "idea": "Una mamá pregunta cuál de sus hijos canceló el martes y la profe le muestra el historial del perfil de cada uno, dentro de la misma cuenta",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "familia-una-cuenta",
+        "historial-cancelaciones"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "darla-de-baja-en-julio",
+      "tema": "suscripcion",
+      "idea": "Una profe le pregunta a otra qué pasa si en julio cierra unos meses y quiere dar de baja la app: la otra le cuenta que no hay permanencia",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "sin-permanencia"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "celular-boca-abajo",
+      "tema": "caos-whatsapp",
+      "idea": "Dos profes en un café: una no suelta el celular, la otra lo deja boca abajo porque sus alumnos se anotan solos las 24 horas, los 7 días",
+      "angulo": "comedia",
+      "formato_sugerido": "chat",
+      "hechos": [
+        "inscripciones-24-7"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "mitos-del-alumno-nuevo-de-marzo",
+      "tema": "inicio-de-clases",
+      "idea": "Mitos del alumno nuevo de marzo: que lo das de alta vos, que sin smartphone queda afuera y que hay que explicarle por audio cuándo pierde la clase",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "cambio-de-mes-dia-1",
+        "invitar-link",
+        "cuenta-sin-smartphone",
+        "cancelacion-tardia"
+      ],
+      "ventana": {
+        "desde": "02-01",
+        "hasta": "03-20"
+      },
+      "origen": "temporada"
+    },
+    {
+      "id": "mitos-del-credito-y-la-clase-de-ayer",
+      "tema": "recuperos",
+      "idea": "Mitos del crédito: que podés anotarte en la clase de ayer para no perderla, que un crédito no siempre es una clase y que el saldo queda en rojo",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "clases-pasadas",
+        "sin-creditos-negativos",
+        "un-credito-una-clase"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "mitos-de-arrancar-con-una-app",
+      "tema": "prueba-gratis",
+      "idea": "Mitos de arrancar con una app nueva: que el soporte es un formulario que nadie contesta, que cargar horarios lleva semanas y que invitar es escribir todo",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "soporte-whatsapp",
+        "horarios-una-vez",
+        "invitar-whatsapp"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "mitos-de-enterarte-de-las-bajas",
+      "tema": "avisos",
+      "idea": "Mitos de enterarte de las bajas: que tenés que revisar el grupo cada hora, que el aviso no dice qué clase y que para avisar a todos vas uno por uno",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "aviso-al-profe",
+        "anuncios-del-taller"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "mitos-de-que-tu-rubro-es-distinto",
+      "tema": "rubros",
+      "idea": "Mitos de que tu rubro es distinto: que en música no hay lugares contados, que en idiomas no se recupera y que en teatro no se cuentan créditos",
+      "angulo": "mito",
+      "formato_sugerido": "mito",
+      "hechos": [
+        "rubros-que-sirve",
+        "un-credito-una-clase",
+        "capacidad-por-clase"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "primera-semana-de-enero",
+      "tema": "inicio-de-clases",
+      "idea": "Qué mirar la primera semana de enero: quién quedó debiendo diciembre en la ficha de pagos, qué días del verano están bloqueados y qué horarios fijos siguen",
+      "angulo": "calendario",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "cambio-de-mes-dia-1",
+        "pagos-al-dia",
+        "feriados",
+        "horarios-una-vez"
+      ],
+      "ventana": {
+        "desde": "01-02",
+        "hasta": "01-20"
+      },
+      "origen": "temporada"
+    },
+    {
+      "id": "como-llega-el-recordatorio",
+      "tema": "recordatorios",
+      "idea": "Cómo le llega el recordatorio a tu alumno: un aviso antes de su próxima clase, y además elige qué otros avisos del taller quiere recibir",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "recordatorio-de-clase",
+        "avisos-por-categoria"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "una-semana-del-alumno-solo",
+      "tema": "autogestion",
+      "idea": "Lo que tu alumno hace solo en una semana: ve qué clases tienen lugar, reserva a la hora que quiere y revisa cada crédito que usó",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "recuperos-repartidos",
+        "inscripciones-24-7",
+        "historial-creditos"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "que-le-llega-al-invitar-por-whatsapp",
+      "tema": "invitacion",
+      "idea": "Qué le llega a tu alumno cuando lo invitás por WhatsApp: un mensaje listo que vos confirmás, y con el código entra a tu taller y no a otro",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "invitar-whatsapp",
+        "codigo-invitacion"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "armar-el-verano-del-taller",
+      "tema": "horarios",
+      "idea": "Cómo armar el verano en el taller: menos lugares en el horario que se vacía, un cambio sólo en la clase puntual y los días que cerrás bloqueados",
+      "angulo": "dato",
+      "formato_sugerido": "explicador",
+      "hechos": [
+        "capacidad-por-clase",
+        "cupo-puntual",
+        "feriados"
+      ],
+      "ventana": {
+        "desde": "01-02",
+        "hasta": "02-15"
+      },
+      "origen": "temporada"
+    },
+    {
+      "id": "idiomas-recupera-en-otro-horario",
+      "tema": "recuperos",
+      "idea": "Una academia de idiomas pasa de recuperar sólo en el horario propio a que cada alumno use su crédito en cualquier clase con lugar del mes",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "mes-activo",
+        "recuperos-repartidos",
+        "un-credito-una-clase"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "teatro-deja-de-discutir-bajas",
+      "tema": "caos-whatsapp",
+      "idea": "Un taller de teatro pasa de discutir por chat si una baja fue a tiempo a que cada cancelación quede marcada a tiempo o tardía en el historial",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "cancelacion-tardia",
+        "historial-cancelaciones"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "yoga-marca-el-sabado-sin-clase",
+      "tema": "horarios",
+      "idea": "Una profe de yoga pasa de avisar uno por uno que el sábado no hay clase a marcar el día, mandar un aviso al taller y que nadie pueda reservarlo",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "feriados",
+        "anuncios-del-taller"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "pilates-marzo-sin-whatsapp",
+      "tema": "inicio-de-clases",
+      "idea": "Un estudio de pilates pasa de un marzo con el teléfono explotado a uno donde las alumnas reciben el link del taller y se anotan solas",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "cambio-de-mes-dia-1",
+        "inscripciones-24-7",
+        "invitar-link"
+      ],
+      "ventana": {
+        "desde": "02-10",
+        "hasta": "03-31"
+      },
+      "origen": "temporada"
+    },
+    {
+      "id": "danza-separa-por-nivel",
+      "tema": "categorias",
+      "idea": "Una escuela de danza pasa de mezclar a las chicas de inicial con las avanzadas a un horario por categoría, cada uno con sus propios lugares",
+      "angulo": "comparacion",
+      "formato_sugerido": "antes-despues",
+      "hechos": [
+        "categorias-horario",
+        "capacidad-por-clase"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "errores-de-enero-en-el-taller",
+      "tema": "inicio-de-clases",
+      "idea": "Tres errores de enero en el taller: no cerrar quién debe diciembre, olvidarte de bloquear los días que no abrís y dejar los horarios del año para marzo",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "cambio-de-mes-dia-1",
+        "pagos-al-dia",
+        "feriados",
+        "horarios-una-vez"
+      ],
+      "ventana": {
+        "desde": "01-02",
+        "hasta": "01-31"
+      },
+      "origen": "temporada"
+    },
+    {
+      "id": "errores-del-profe-con-los-recuperos",
+      "tema": "recuperos",
+      "idea": "Tres errores del profe con los recuperos: buscarle vos el lugar a cada alumno, llevar la cuenta de memoria y no mostrarle cuántas clases le quedan",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "recuperos-repartidos",
+        "un-credito-una-clase",
+        "historial-creditos"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "errores-con-la-cancelacion-tardia",
+      "tema": "cancelaciones",
+      "idea": "Tres errores con la cancelación tardía: devolver el crédito para no quedar mal, no dejarla anotada y enterarte cuando el lugar ya está vacío",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "cancelacion-tardia",
+        "historial-cancelaciones",
+        "aviso-al-profe"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "errores-del-whatsapp-de-la-noche",
+      "tema": "caos-whatsapp",
+      "idea": "Tres errores del WhatsApp de la noche: contestar cada reserva al toque, anotar las bajas en un papel y no darle al alumno dónde anotarse solo",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "inscripciones-24-7",
+        "aviso-al-profe",
+        "mas-secretario"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "errores-con-los-lugares-de-cada-clase",
+      "tema": "cupos",
+      "idea": "Tres errores con los lugares de cada clase: el mismo cupo para todas, rehacer la agenda para cambiar una sola y cortar la lista de espera",
+      "angulo": "error",
+      "formato_sugerido": "lista-de-errores",
+      "hechos": [
+        "capacidad-por-clase",
+        "cupo-puntual",
+        "espera-sin-tope"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "pregunta-cuantas-clases-me-quedan",
+      "tema": "recuperos",
+      "idea": "¿Cómo sé cuántas clases me quedan? Abrís la app y ves tus clases disponibles: cada crédito es una clase y cada movimiento queda anotado",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "un-credito-una-clase",
+        "historial-creditos"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "pregunta-avisos-a-toda-hora",
+      "tema": "avisos",
+      "idea": "¿Me van a llegar avisos de todo a toda hora? No: elegís qué recibís, si cancelaciones, inscripciones, créditos o los anuncios del taller",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "aviso-al-profe",
+        "avisos-por-categoria"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "pregunta-reservar-el-feriado",
+      "tema": "horarios",
+      "idea": "¿Y si alguien reserva justo el feriado? No puede: el día que marcás como sin clase queda bloqueado para reservas nuevas",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "feriados"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "pregunta-quien-me-debe-el-mes",
+      "tema": "pagos",
+      "idea": "¿Cómo sé quién me debe el mes sin repasar los chats? La ficha de pagos de cada alumno te muestra si está al día o si lo debe",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "pagos-al-dia"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "pregunta-horario-solo-para-chicos",
+      "tema": "categorias",
+      "idea": "¿Puedo tener un horario sólo para chicos y otro sólo para adultos? Sí: con categorías elegís qué grupo de alumnos reserva cada horario",
+      "angulo": "pregunta",
+      "formato_sugerido": "pregunta",
+      "hechos": [
+        "categorias-horario"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "cuenta-por-hijo-o-por-familia",
+      "tema": "familias",
+      "idea": "Una cuenta por hijo contra una cuenta por familia: de qué saldo sale cada clase, a dónde vuelve si cancela a tiempo y en qué plan viene",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "familia-una-cuenta",
+        "familia-credito-vuelve",
+        "familias-desde-pro"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "probar-con-tarjeta-o-sin",
+      "tema": "prueba-gratis",
+      "idea": "Probar una app dejando la tarjeta contra probar Assistify: 15 días con todo, sin datos de pago, y si después no te sirve no hay permanencia",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "prueba-15-dias",
+        "sin-permanencia"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "alumno-que-pide-todo-o-se-gestiona",
+      "tema": "autogestion",
+      "idea": "El alumno que te pide todo contra el que se arregla solo: cambiar su teléfono, ver sus créditos y cancelar una clase sin escribirte",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "perfil-autogestion",
+        "historial-creditos",
+        "que-es-assistify"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "recupero-por-chat-o-en-el-calendario",
+      "tema": "caos-whatsapp",
+      "idea": "Pedir un recupero por WhatsApp contra buscarlo en el calendario: cuánto tarda, quién busca el lugar y cómo se descuenta la clase",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "recuperos-repartidos",
+        "un-credito-una-clase"
+      ],
+      "ventana": null,
+      "origen": "rendimiento"
+    },
+    {
+      "id": "memoria-o-historial",
+      "tema": "historial",
+      "idea": "La memoria del profe contra el historial: quién canceló tarde, qué crédito volvió y qué se descontó en el mes",
+      "angulo": "comparacion",
+      "formato_sugerido": "comparador",
+      "hechos": [
+        "historial-cancelaciones",
+        "historial-creditos"
+      ],
+      "ventana": null,
+      "origen": "hechos"
+    },
+    {
+      "id": "regresiva-1-de-febrero-pagos-de-enero",
+      "tema": "pagos",
+      "idea": "Cuenta regresiva al 1 de febrero: mirá en la ficha quién debe enero, anotá si pagó en efectivo o transferencia y que el mes nuevo arranque limpio",
+      "angulo": "calendario",
+      "formato_sugerido": "cuenta-regresiva",
+      "hechos": [
+        "cambio-de-mes-dia-1",
+        "pagos-al-dia",
+        "pagos-metodos"
+      ],
+      "ventana": {
+        "desde": "01-20",
+        "hasta": "01-31"
+      },
+      "origen": "temporada"
+    },
+    {
+      "id": "regresiva-1-de-marzo-atajos",
+      "tema": "horarios",
+      "idea": "Cuenta regresiva al 1 de marzo: cargá la semana con el atajo de lunes a viernes, agrupá los días con el mismo horario y el mes se prepara solo",
+      "angulo": "calendario",
+      "formato_sugerido": "cuenta-regresiva",
+      "hechos": [
+        "cambio-de-mes-dia-1",
+        "atajos-dias",
+        "grupos-de-dias"
+      ],
+      "ventana": {
+        "desde": "02-10",
+        "hasta": "02-28"
+      },
+      "origen": "temporada"
+    },
+    {
+      "id": "regresiva-1-de-marzo-codigo-y-google",
+      "tema": "invitacion",
+      "idea": "Cuenta regresiva al 1 de marzo: pasale el código del taller a cada alumno nuevo y que entre con Google, sin otra contraseña, antes de su primera clase",
+      "angulo": "calendario",
+      "formato_sugerido": "cuenta-regresiva",
+      "hechos": [
+        "cambio-de-mes-dia-1",
+        "codigo-invitacion",
+        "entrar-con-google"
+      ],
+      "ventana": {
+        "desde": "02-15",
+        "hasta": "02-28"
+      },
+      "origen": "temporada"
+    },
+    {
+      "id": "regresiva-1-de-marzo-como-se-recupera",
+      "tema": "recuperos",
+      "idea": "Cuenta regresiva al 1 de marzo: contale a tus alumnos que un crédito es una clase y que la recuperan en cualquier horario con lugar del mes",
+      "angulo": "calendario",
+      "formato_sugerido": "cuenta-regresiva",
+      "hechos": [
+        "cambio-de-mes-dia-1",
+        "un-credito-una-clase",
+        "recuperos-repartidos"
+      ],
+      "ventana": {
+        "desde": "02-15",
+        "hasta": "02-28"
+      },
+      "origen": "temporada"
+    },
+    {
+      "id": "regresiva-1-de-marzo-categorias",
+      "tema": "categorias",
+      "idea": "Cuenta regresiva al 1 de marzo: separá principiantes y avanzados con categorías para que cada grupo reserve sólo su horario desde el primer día",
+      "angulo": "calendario",
+      "formato_sugerido": "cuenta-regresiva",
+      "hechos": [
+        "cambio-de-mes-dia-1",
+        "categorias-horario"
+      ],
+      "ventana": {
+        "desde": "02-15",
+        "hasta": "02-28"
+      },
+      "origen": "temporada"
     }
   ]
 }
