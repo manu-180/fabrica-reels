@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "clave": "174-atajos-para-marzo",
+  "titulo": "El mes se arma solo con atajos",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "horarios",
+  "idea": "regresiva-1-de-marzo-atajos",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "atajos-dias",
+    "grupos-de-dias"
+  ],
+  "hooks": [
+    "Marzo sin cargar día por día",
+    "Lunes a viernes de una",
+    "Agrupá los días y listo"
+  ],
+  "voz": "Cargar cada día a mano y repetir el mismo horario una y otra vez. Así llega marzo en muchos estudios. Ahora elegís lunes a viernes de una, agrupás los días que comparten horario, hasta cuatro grupos, y el mes nuevo se prepara solo. Se activa el día 1.",
+  "contenido": {
+    "negocio": {
+      "rubro": "gimnasio",
+      "nombre": "Estudio Ritmo",
+      "lema": "Pilates y funcional por turnos"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Cada día cargado a mano",
+        "Mismo horario, varias veces",
+        "El mes se arma un domingo"
+      ]
+    },
+    "despues": {
+      "titular": "El mes se arma solo",
+      "boton": "Cargar horarios",
+      "secciones": [
+        "Atajos de días",
+        "Grupos de días",
+        "Mes nuevo"
+      ],
+      "pantallas": [
+        "calendario",
+        "misclases"
+      ]
+    }
+  },
+  "captions": [
+    "Antes del 1 de marzo, cargá la semana con el atajo de lunes a viernes y agrupá los días que comparten horario.",
+    "Hay atajos para elegir días de una: lunes a viernes, fin de semana o todos los días.",
+    "El mes nuevo se prepara solo y se activa el día 1."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "marzo",
+    "horarios",
+    "atajos",
+    "antesydespues"
+  ],
+  "ventana": {
+    "desde": "02-10",
+    "hasta": "02-28"
+  }
+}

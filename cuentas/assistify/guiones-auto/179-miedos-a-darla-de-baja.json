@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "clave": "179-miedos-a-darla-de-baja",
+  "titulo": "Tres miedos a cancelar una app",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "suscripcion",
+  "idea": "darla-de-baja-en-julio",
+  "hechos": [
+    "sin-permanencia"
+  ],
+  "hooks": [
+    "Tres miedos a darla de baja",
+    "Si cerrás unos meses, ¿qué pasa?",
+    "Cerrar en julio sin quedar atada"
+  ],
+  "voz": "Aguantar una app que ya no usás. Cancelás en cualquier momento. No empezar por miedo al compromiso. Sin permanencia, nadie queda atada. Pensar que cerrar en julio es un lío. Sin permanencia, cancelás cuando cerrás.",
+  "contenido": {
+    "titulo": "Miedos a darla de baja",
+    "errores": [
+      {
+        "error": "Aguantar una app que ya no usás",
+        "arreglo": "Cancelás en cualquier momento"
+      },
+      {
+        "error": "No empezar por miedo al compromiso",
+        "arreglo": "Sin permanencia, nadie queda atada"
+      },
+      {
+        "error": "Pensar que cerrar en julio es un lío",
+        "arreglo": "Sin permanencia, cancelás cuando cerrás"
+      }
+    ]
+  },
+  "captions": [
+    "Si en julio cerrás unos meses y querés dar de baja la app, se puede cancelar en cualquier momento, sin permanencia.",
+    "Ese miedo a quedar atada no hace falta.",
+    "Pasale este reel a la colega que lo está pensando."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "sinpermanencia",
+    "suscripcion",
+    "errores",
+    "cancelar"
+  ]
+}

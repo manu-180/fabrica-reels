@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "clave": "185-aviso-antes-de-la-clase",
+  "titulo": "El aviso le llega antes de la clase",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "recordatorios",
+  "idea": "como-llega-el-recordatorio",
+  "hechos": [
+    "recordatorio-de-clase",
+    "avisos-por-categoria"
+  ],
+  "hooks": [
+    "Se olvidó de la clase, otra vez",
+    "El aviso le llega a ella",
+    "Cada alumna arma sus avisos"
+  ],
+  "voz": "Una alumna se olvida de su clase y vos lo notás tarde. Ahora le llega un aviso antes de su próxima clase. Y además elige qué otros avisos recibir: cancelaciones, lista de espera, créditos y anuncios del taller. Cada una arma sus avisos a su gusto.",
+  "contenido": {
+    "negocio": {
+      "rubro": "gimnasio",
+      "nombre": "Estudio Aire",
+      "lema": "Yoga y pilates por turnos"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Alumnas que se olvidan",
+        "Mensajes de último momento",
+        "Lugares que quedan vacíos"
+      ]
+    },
+    "despues": {
+      "titular": "El aviso le llega a ella",
+      "boton": "Ver mis clases",
+      "secciones": [
+        "Recordatorio",
+        "Tus avisos",
+        "Próxima clase"
+      ],
+      "pantallas": [
+        "inicio",
+        "misclases"
+      ]
+    }
+  },
+  "captions": [
+    "Hay recordatorios de clase: un aviso antes de la próxima clase del alumno.",
+    "Además, cada uno elige qué avisos recibe por categoría.",
+    "Vos no tenés que acordarte de avisar."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "recordatorios",
+    "avisos",
+    "yoga",
+    "antesydespues"
+  ]
+}

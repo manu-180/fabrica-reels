@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "clave": "173-marzo-listo-antes-del-1",
+  "titulo": "Marzo listo antes del día 1",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "inicio-de-clases",
+  "idea": "regresiva-1-de-marzo",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "horarios-una-vez",
+    "capacidad-por-clase",
+    "codigo-invitacion"
+  ],
+  "hooks": [
+    "Armá marzo antes de que arranque",
+    "Último día o con tiempo: elegí",
+    "El código del taller, con tiempo"
+  ],
+  "voz": "Dejarlo para el último día es correr. Hacerlo antes cambia todo. Cargás los horarios fijos una sola vez. Definís los lugares de cada clase, para todas a la vez. Pasás el código del taller. Y el mes nuevo se activa el día 1. El mes arranca con todo listo.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Todo el último día",
+      "puntos": [
+        "Horarios a último momento",
+        "Lugares clase por clase",
+        "Código pasado a las apuradas"
+      ]
+    },
+    "b": {
+      "etiqueta": "Con tiempo",
+      "puntos": [
+        "Horarios fijos cargados una vez",
+        "Lugares de todas a la vez",
+        "Código del taller ya compartido"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "El mes arranca con todo listo"
+  },
+  "captions": [
+    "Antes del 1 de marzo: cargá los horarios fijos, definí los lugares de cada clase y pasá el código del taller.",
+    "Con el cambio de mes automático, el próximo mes se prepara solo y se activa el día 1.",
+    "Hacelo hoy y marzo te encuentra tranquila."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "marzo",
+    "horarios",
+    "cupos",
+    "codigo"
+  ],
+  "ventana": {
+    "desde": "02-10",
+    "hasta": "02-28"
+  }
+}

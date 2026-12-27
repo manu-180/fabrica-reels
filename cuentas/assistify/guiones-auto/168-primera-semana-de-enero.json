@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "clave": "168-primera-semana-de-enero",
+  "titulo": "Qué mirar la primera semana de enero",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "inicio-de-clases",
+  "idea": "primera-semana-de-enero",
+  "hechos": [
+    "pagos-al-dia",
+    "feriados",
+    "horarios-una-vez"
+  ],
+  "hooks": [
+    "Tres mitos de la primera semana de enero",
+    "Enero empieza: revisá estas tres cosas",
+    "Diciembre pasó, pero las deudas no"
+  ],
+  "voz": "Diciembre ya pasó, nadie debe nada. Mentira: en la ficha de pagos ves quién debe el mes. En enero no hace falta bloquear nada. Tampoco: marcá los días sin trabajo y quedan bloqueados. Hay que cargar los horarios cada mes. No: los cargás una sola vez.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Diciembre ya pasó, nadie debe nada",
+        "realidad": "La ficha de pagos te muestra quién debe el mes."
+      },
+      {
+        "mito": "En enero no hace falta bloquear nada",
+        "realidad": "Marcá los días sin trabajo y quedan bloqueados."
+      },
+      {
+        "mito": "Hay que cargar los horarios cada mes",
+        "realidad": "Cargás los horarios fijos una sola vez."
+      }
+    ]
+  },
+  "captions": [
+    "La primera semana de enero, tres cosas para mirar: quién quedó debiendo diciembre, qué días del verano están bloqueados y qué horarios fijos siguen.",
+    "La ficha de pagos muestra si cada alumno está al día con el mes o si lo debe.",
+    "¿Cuál de los tres mitos creías vos?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "enero",
+    "pagos",
+    "mitos",
+    "horarios",
+    "feriados"
+  ],
+  "ventana": {
+    "desde": "01-02",
+    "hasta": "01-20"
+  }
+}

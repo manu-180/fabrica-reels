@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "clave": "172-marzo-sin-whatsapp-explotado",
+  "titulo": "¿Cómo evito que marzo me explote el teléfono?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "inicio-de-clases",
+  "idea": "pilates-marzo-sin-whatsapp",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "inscripciones-24-7",
+    "invitar-link"
+  ],
+  "hooks": [
+    "Marzo y el teléfono explotado",
+    "¿Cómo llegás a marzo sin mensajes?",
+    "Que tus alumnas se anoten solas"
+  ],
+  "voz": "¿Cómo hago para que marzo no me explote el WhatsApp? Que tus alumnas se anoten solas. Compartís el link del taller. Se anotan las veinticuatro horas, los siete días. Y el mes nuevo se activa solo el día 1.",
+  "contenido": {
+    "pregunta": "¿Cómo hago para que marzo no me explote el WhatsApp?",
+    "respuesta": "Que tus alumnas se anoten solas",
+    "claves": [
+      "Compartís el link del taller",
+      "Se anotan las 24 horas, los 7 días",
+      "El mes nuevo se activa el día 1"
+    ]
+  },
+  "captions": [
+    "Un estudio de pilates en marzo: el teléfono explotado o las alumnas recibiendo el link y anotándose solas.",
+    "Las inscripciones funcionan las 24 horas, los 7 días.",
+    "Si marzo te asusta por los mensajes, esto es para vos."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "marzo",
+    "pilates",
+    "inscripciones",
+    "whatsapp"
+  ],
+  "ventana": {
+    "desde": "02-10",
+    "hasta": "03-31"
+  }
+}

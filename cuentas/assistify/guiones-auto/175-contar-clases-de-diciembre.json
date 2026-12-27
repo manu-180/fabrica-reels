@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "175-contar-clases-de-diciembre",
+  "titulo": "Tres errores al contar clases en diciembre",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "cierre-de-anio",
+  "idea": "diciembre-cuantas-me-quedan",
+  "hechos": [
+    "mes-activo",
+    "un-credito-una-clase"
+  ],
+  "hooks": [
+    "Tres errores al contar clases de diciembre",
+    "No cuentes créditos de memoria",
+    "Cuántas quedan: la respuesta ya está"
+  ],
+  "voz": "Contestar cuántas le quedan una por una. Cada alumna lo ve en su app como clases disponibles. Pensar que cada crédito vale por varias clases. Un crédito es una clase. Contar con recuperar en el mes que viene. Las del mes anterior ya no se recuperan.",
+  "contenido": {
+    "titulo": "Errores al contar clases",
+    "errores": [
+      {
+        "error": "Contestar cuántas le quedan una por una",
+        "arreglo": "Cada alumna lo ve en su app como clases disponibles"
+      },
+      {
+        "error": "Pensar que cada crédito vale por varias clases",
+        "arreglo": "Un crédito es una clase: cada inscripción consume uno"
+      },
+      {
+        "error": "Contar con recuperar en el mes que viene",
+        "arreglo": "Las del mes anterior ya no se recuperan"
+      }
+    ]
+  },
+  "captions": [
+    "En diciembre todas preguntan cuántas clases les quedan. La respuesta está en su app, como clases disponibles.",
+    "Un crédito es una clase: cada inscripción consume uno.",
+    "Solo se puede reservar en clases del mes activo: las del mes anterior ya no se recuperan."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "diciembre",
+    "creditos",
+    "errores",
+    "recuperos"
+  ],
+  "ventana": {
+    "desde": "11-15",
+    "hasta": "12-20"
+  }
+}

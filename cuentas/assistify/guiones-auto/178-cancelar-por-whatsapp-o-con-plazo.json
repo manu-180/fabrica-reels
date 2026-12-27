@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "clave": "178-cancelar-por-whatsapp-o-con-plazo",
+  "titulo": "Cancelar por WhatsApp o con plazo claro",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "caos-whatsapp",
+  "idea": "cancelacion-a-medianoche",
+  "hechos": [
+    "tres-dolores",
+    "cancelacion-tardia",
+    "plazo-lo-define-el-taller"
+  ],
+  "hooks": [
+    "Cancelar por WhatsApp: el caos",
+    "El plazo para cancelar lo ponés vos",
+    "Avisa antes de confirmar la cancelación"
+  ],
+  "voz": "Cancelar y reprogramar por WhatsApp es un caos. Nadie sabe si avisó a tiempo y cada caso es una charla. Ahora el taller define las horas mínimas para cancelar con crédito. Si es tarde, la app lo avisa antes de confirmar. Y el cupo se libera igual.",
+  "contenido": {
+    "negocio": {
+      "rubro": "gimnasio",
+      "nombre": "Estudio Compás",
+      "lema": "Danza y movimiento por turnos"
+    },
+    "antes": {
+      "tipo": "papel",
+      "defectos": [
+        "Cancelan por WhatsApp",
+        "Nadie sabe si fue a tiempo",
+        "Reprogramar es un caos"
+      ]
+    },
+    "despues": {
+      "titular": "Cada cancelación, ordenada",
+      "boton": "Cancelar clase",
+      "secciones": [
+        "Mis clases",
+        "Cancelar",
+        "Plazo del taller"
+      ],
+      "pantallas": [
+        "misclases",
+        "cancelar",
+        "confirmar"
+      ]
+    }
+  },
+  "captions": [
+    "Cancelar y reprogramar por WhatsApp es un caos. Las horas mínimas para cancelar con crédito las define cada taller en Configuración.",
+    "Si el alumno cancela fuera del plazo, el cupo se libera igual pero el crédito no se devuelve, y la app lo avisa antes de confirmar.",
+    "Menos charlas, más reglas claras."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "cancelaciones",
+    "whatsapp",
+    "plazos",
+    "antesydespues"
+  ]
+}

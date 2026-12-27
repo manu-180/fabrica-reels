@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "clave": "170-mitos-del-alumno-nuevo-de-marzo",
+  "titulo": "Mitos del alumno nuevo de marzo",
+  "categoria": "negocio",
+  "formato": "explicador",
+  "tema": "inicio-de-clases",
+  "idea": "mitos-del-alumno-nuevo-de-marzo",
+  "hechos": [
+    "invitar-link",
+    "cuenta-sin-smartphone",
+    "cancelacion-tardia"
+  ],
+  "hooks": [
+    "Llega alumno nuevo: tres mitos",
+    "Sin smartphone tampoco queda afuera",
+    "El alumno nuevo no es un trámite"
+  ],
+  "voz": "Llega una alumna nueva y los mitos. Que la das de alta vos: no, compartís el link del taller. Que sin smartphone queda afuera: tampoco, le creás la cuenta de forma manual y asistida. Y que le explicás cuándo pierde la clase: no hace falta, la app le avisa antes de confirmar.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "compartís el link del taller",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Un link para todos"
+        }
+      },
+      {
+        "frase": "sin smartphone queda afuera",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Cuenta manual y asistida"
+        }
+      },
+      {
+        "frase": "le avisa antes de confirmar",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Cancela tarde",
+            "items": [
+              "El cupo se libera",
+              "El crédito no vuelve"
+            ]
+          },
+          "der": {
+            "titulo": "La app",
+            "items": [
+              "Te avisa antes",
+              "Antes de confirmar"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Marzo trae alumnos nuevos y los mismos mitos: que los das de alta vos, que sin smartphone quedan afuera y que hay que explicarles todo.",
+    "Compartís el link del taller para invitar a todos a la vez. Y para quien no tiene smartphone, le creás la cuenta de forma manual y asistida.",
+    "Si un alumno cancela fuera del plazo, la app se lo avisa antes de confirmar."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "marzo",
+    "alumnosnuevos",
+    "invitaciones",
+    "cancelaciones"
+  ],
+  "ventana": {
+    "desde": "02-01",
+    "hasta": "03-20"
+  }
+}

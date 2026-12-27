@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "clave": "180-doy-clases-sola-en-mi-casa",
+  "titulo": "¿Sirve si doy clases sola en mi casa?",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "que-es",
+  "idea": "doy-clases-sola",
+  "hechos": [
+    "rubros-que-sirve",
+    "que-es-assistify"
+  ],
+  "hooks": [
+    "¿Doy clases sola? También es para vos",
+    "Tres mitos de quién usa Assistify",
+    "No hace falta un instituto grande"
+  ],
+  "voz": "Es solo para institutos grandes. Falso: sirve para cualquiera que maneje clases por turnos. Si doy clases sola, no me sirve. Tampoco: vos administrás horarios y alumnos, y ellos reservan desde el celular. Es solo para cerámica o yoga. No: también idiomas, danza y teatro.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Es solo para institutos grandes",
+        "realidad": "Sirve para cualquiera que maneje clases por turnos."
+      },
+      {
+        "mito": "Si doy clases sola, no me sirve",
+        "realidad": "Vos administrás horarios y alumnos; ellos reservan."
+      },
+      {
+        "mito": "Es solo para cerámica o yoga",
+        "realidad": "También idiomas, danza, música, arte, pilates y teatro."
+      }
+    ]
+  },
+  "captions": [
+    "Assistify sirve para cualquiera que maneje clases por turnos: cerámica, yoga, idiomas, danza, música, arte, pilates, teatro y más.",
+    "Es una app donde el dueño o profesor administra horarios y alumnos, y el alumno reserva, cancela y recupera sus clases desde el celular.",
+    "¿Cuál de estos mitos creías?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "mitos",
+    "rubros",
+    "ceramica",
+    "yoga",
+    "danza"
+  ]
+}

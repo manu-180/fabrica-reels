@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "clave": "171-arrancar-el-anio-en-el-taller",
+  "titulo": "¿Arrancar el año es cargar todo de nuevo?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "inicio-de-clases",
+  "idea": "marzo-mitos",
+  "hechos": [
+    "horarios-una-vez",
+    "invitar-link",
+    "cambio-de-mes-dia-1"
+  ],
+  "hooks": [
+    "¿Arrancar el año es cargar todo otra vez?",
+    "Marzo con el taller casi armado",
+    "Mitos de arrancar el año en el taller"
+  ],
+  "voz": "¿Arrancar el año significa cargar todo de nuevo? No, mucho se arma solo. Cargás los horarios fijos una sola vez. Compartís el link del taller para invitar a todos a la vez. Y el mes nuevo se prepara solo y se activa el día 1.",
+  "contenido": {
+    "pregunta": "¿Arrancar el año significa cargar todo de nuevo?",
+    "respuesta": "No, mucho se arma solo",
+    "claves": [
+      "Horarios fijos: una sola vez",
+      "Un link invita a todos a la vez",
+      "El mes nuevo se activa el día 1"
+    ]
+  },
+  "captions": [
+    "Arrancar el año en el taller no es empezar de cero. Los horarios fijos se cargan una sola vez y el mes nuevo se prepara solo.",
+    "Un link del taller para invitar a todos a la vez.",
+    "¿Qué es lo que más te pesa de arrancar el año?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "marzo",
+    "inicioclases",
+    "horarios",
+    "invitaciones"
+  ],
+  "ventana": {
+    "desde": "02-10",
+    "hasta": "03-31"
+  }
+}

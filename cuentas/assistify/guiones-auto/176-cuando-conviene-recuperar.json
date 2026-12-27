@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "clave": "176-cuando-conviene-recuperar",
+  "titulo": "¿Cuándo me conviene recuperar una clase?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "recuperos",
+  "idea": "recuperos-del-28",
+  "hechos": [
+    "recupero-dia-28",
+    "recuperos-repartidos"
+  ],
+  "hooks": [
+    "¿Cuándo conviene recuperar una clase?",
+    "Disponibilidad real, a la vista",
+    "Recuperá cuando te conviene a vos"
+  ],
+  "voz": "¿Cómo sé cuándo me conviene recuperar una clase? Mirás la disponibilidad real en el calendario. Sin sistema, todos se acuerdan el día veintiocho. Con la app, cada uno usa sus créditos cuando le conviene. Y la asistencia queda repartida en todo el mes.",
+  "contenido": {
+    "pregunta": "¿Cómo sé cuándo me conviene recuperar una clase?",
+    "respuesta": "Mirás la disponibilidad real en el calendario",
+    "claves": [
+      "Ves los lugares reales del mes",
+      "Usás tus créditos cuando querés",
+      "La asistencia se reparte en el mes"
+    ]
+  },
+  "captions": [
+    "Sin sistema, todos se acuerdan de recuperar el día 28 y el profe hace malabares con los horarios.",
+    "Con la disponibilidad real en el calendario, cada alumno usa sus créditos cuando le conviene.",
+    "La asistencia queda repartida en todo el mes."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "recuperos",
+    "calendario",
+    "creditos",
+    "asistencia"
+  ]
+}

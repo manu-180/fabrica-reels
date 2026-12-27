@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "clave": "167-errores-de-enero-en-el-taller",
+  "titulo": "Tres errores de enero en el taller",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "inicio-de-clases",
+  "idea": "errores-de-enero-en-el-taller",
+  "hechos": [
+    "pagos-al-dia",
+    "feriados",
+    "horarios-una-vez"
+  ],
+  "hooks": [
+    "Tres errores de enero en tu taller",
+    "Enero: lo que no conviene dejar",
+    "Antes de febrero, revisá esto"
+  ],
+  "voz": "No cerrar quién debe diciembre. Abrí la ficha de pagos y mirá quién está al día. Olvidarte de bloquear los días sin clase. Marcá los feriados y nadie reserva. Dejar los horarios del año para marzo. Cargalos una sola vez y Assistify crea todas las clases del mes.",
+  "contenido": {
+    "titulo": "Errores de enero",
+    "errores": [
+      {
+        "error": "No cerrar quién debe diciembre",
+        "arreglo": "Abrí la ficha de pagos y mirá quién está al día"
+      },
+      {
+        "error": "Olvidarte de bloquear los días sin clase",
+        "arreglo": "Marcá los feriados y nadie reserva"
+      },
+      {
+        "error": "Dejar los horarios del año para marzo",
+        "arreglo": "Cargalos una sola vez y se arma el mes"
+      }
+    ]
+  },
+  "captions": [
+    "Enero es el mes de ordenar: quién debe diciembre, qué días no abrís y cuándo cargás los horarios del año.",
+    "La ficha de pagos te muestra si cada alumno está al día con el mes o si lo debe.",
+    "Los feriados y los días que no se trabaja se marcan y quedan bloqueados para nuevas reservas."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "enero",
+    "pagos",
+    "feriados",
+    "horarios",
+    "errores"
+  ],
+  "ventana": {
+    "desde": "01-02",
+    "hasta": "01-31"
+  }
+}

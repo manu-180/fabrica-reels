@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "clave": "183-avisos-a-gusto",
+  "titulo": "¿Cada uno elige qué avisos recibir?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "avisos",
+  "idea": "avisos-a-gusto",
+  "hechos": [
+    "avisos-por-categoria"
+  ],
+  "hooks": [
+    "¿Cada uno elige sus avisos?",
+    "Los avisos, a gusto de cada uno",
+    "Qué avisos querés recibir"
+  ],
+  "voz": "¿Cada uno puede elegir qué avisos recibir? Sí, cada uno elige por categoría. Cancelaciones e inscripciones. Lista de espera y créditos. Cambios del profesor, recordatorios y anuncios del taller. Cada uno se entera de lo que le importa.",
+  "contenido": {
+    "pregunta": "¿Cada uno puede elegir qué avisos recibir?",
+    "respuesta": "Sí, cada uno elige por categoría",
+    "claves": [
+      "Cancelaciones e inscripciones",
+      "Lista de espera y créditos",
+      "Cambios, recordatorios y anuncios"
+    ]
+  },
+  "captions": [
+    "Cada usuario elige qué avisos recibe por categoría: cancelaciones, inscripciones, lista de espera, créditos, cambios del profesor, recordatorios y anuncios del taller.",
+    "Cada uno se entera de lo que le importa.",
+    "¿Qué aviso te sirve más a vos?"
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "avisos",
+    "notificaciones",
+    "organizacion"
+  ]
+}

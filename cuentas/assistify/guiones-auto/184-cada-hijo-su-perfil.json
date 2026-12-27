@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "clave": "184-cada-hijo-su-perfil",
+  "titulo": "¿Cada hijo ve sus clases?",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "familias",
+  "idea": "cada-hijo-ve-sus-clases",
+  "hechos": [
+    "familia-una-cuenta"
+  ],
+  "hooks": [
+    "¿Mis hijos comparten cuenta?",
+    "Una cuenta, cada hijo con lo suyo",
+    "Cada hijo con su historial"
+  ],
+  "voz": "Tenés dos hijos en el taller y una sola cuenta. Vos creás la cuenta como titular y agregás a cada hijo. Cada hijo tiene su perfil y su historial. Los créditos salen de tu saldo. Una cuenta, cada hijo con lo suyo.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Vos, la titular",
+      "puntos": [
+        "Creás una sola cuenta",
+        "Agregás a cada hijo",
+        "Los créditos salen de tu saldo"
+      ]
+    },
+    "b": {
+      "etiqueta": "Cada hijo",
+      "puntos": [
+        "Tiene su propio perfil",
+        "Tiene su propio historial",
+        "Ve lo suyo, no lo del otro"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Una cuenta, cada hijo con lo suyo"
+  },
+  "captions": [
+    "Un padre o madre crea una cuenta como titular y agrega a cada hijo. Cada hijo tiene su perfil y su historial.",
+    "Los créditos salen del saldo del titular.",
+    "Etiquetá a la mamá o al papá que anota a todos los chicos."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "familias",
+    "hijos",
+    "creditos",
+    "danza"
+  ]
+}

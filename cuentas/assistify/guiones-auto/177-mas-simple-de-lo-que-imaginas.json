@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "177-mas-simple-de-lo-que-imaginas",
+  "titulo": "Más simple de lo que imaginás",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "autogestion",
+  "idea": "mitos-es-muy-tecnologico",
+  "hechos": [
+    "plataformas",
+    "entrar-con-google",
+    "perfil-autogestion"
+  ],
+  "hooks": [
+    "Más simple de lo que imaginás",
+    "Tus alumnos entran con su cuenta de Google",
+    "Tres miedos de la app, uno por uno"
+  ],
+  "voz": "Pensás que es complicado para tus alumnos. Una clave más para recordar, un celular que no sirve, datos que solo cambiás vos. Pero entran con Google, sin contraseñas. Funciona en Android, iOS, web y Windows. Y cada uno actualiza su foto y su teléfono. Más simple de lo que imaginás.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Lo que imaginás",
+      "puntos": [
+        "Una clave más para recordar",
+        "Un celular que no sirve",
+        "Datos que solo cambiás vos"
+      ]
+    },
+    "b": {
+      "etiqueta": "Lo que pasa",
+      "puntos": [
+        "Entran con su cuenta de Google",
+        "Anda en Android, iOS y web",
+        "Cambian su foto y su teléfono"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Más simple de lo que imaginás"
+  },
+  "captions": [
+    "Los alumnos pueden entrar con Google, sin contraseñas.",
+    "Assistify funciona en Android, iOS, web y Windows, y cada alumno actualiza su foto, teléfono y contraseña desde la app.",
+    "Si creés que tus alumnos no se van a animar, mirá cuánto cambia."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "autogestion",
+    "google",
+    "mitos",
+    "alumnos"
+  ]
+}

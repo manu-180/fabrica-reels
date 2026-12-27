@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "clave": "186-se-desconto-o-no",
+  "titulo": "Se descontó o no: la ficha responde",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "historial",
+  "idea": "danza-se-desconto-o-no",
+  "hechos": [
+    "ficha-alumno",
+    "historial-creditos"
+  ],
+  "hooks": [
+    "Tres errores al contar los créditos",
+    "Un estudio de danza dejó de discutir",
+    "La ficha termina la discusión"
+  ],
+  "voz": "Discutir si una clase se descontó. Abrí la ficha y mirá el historial. Llevar los créditos de memoria. La ficha muestra créditos disponibles, clases tomadas e historial. Que la alumna no vea sus créditos. En su app ve ingresos, descuentos y reintegros.",
+  "contenido": {
+    "titulo": "Errores con los créditos",
+    "errores": [
+      {
+        "error": "Discutir si una clase se descontó",
+        "arreglo": "Abrí la ficha y mirá el historial"
+      },
+      {
+        "error": "Llevar los créditos de memoria",
+        "arreglo": "La ficha muestra créditos disponibles"
+      },
+      {
+        "error": "Que la alumna no vea sus créditos",
+        "arreglo": "En su app ve ingresos, descuentos y reintegros"
+      }
+    ]
+  },
+  "captions": [
+    "La ficha de cada alumno muestra créditos disponibles, clases tomadas e historial.",
+    "Cada alumno ve en su app el registro de ingresos, descuentos y reintegros de créditos.",
+    "Un estudio de danza pasó de discutir a mirar la ficha."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "danza",
+    "creditos",
+    "historial",
+    "errores"
+  ]
+}

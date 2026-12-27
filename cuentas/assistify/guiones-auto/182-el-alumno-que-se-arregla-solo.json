@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "clave": "182-el-alumno-que-se-arregla-solo",
+  "titulo": "El alumno que se arregla solo",
+  "categoria": "comparacion",
+  "formato": "explicador",
+  "tema": "autogestion",
+  "idea": "alumno-que-pide-todo-o-se-gestiona",
+  "hechos": [
+    "perfil-autogestion",
+    "historial-creditos",
+    "que-es-assistify"
+  ],
+  "hooks": [
+    "El alumno que te pide todo",
+    "Tus alumnos pueden arreglarse solos",
+    "Menos mensajes: que lo vean ellos"
+  ],
+  "voz": "Hay alumnos que te escriben para todo: cambiar su teléfono, ver sus créditos, cancelar una clase. Y hay alumnos que se arreglan solos. Actualizan su foto, teléfono y contraseña desde la app. Ven el registro de ingresos, descuentos y reintegros de créditos. Y cancelan o recuperan desde el celular.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "te escriben para todo",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Te escribe",
+            "items": [
+              "Cambiar su teléfono",
+              "Ver sus créditos",
+              "Cancelar una clase"
+            ]
+          },
+          "der": {
+            "titulo": "Se arregla solo",
+            "items": [
+              "Lo cambia en la app",
+              "Ve su registro",
+              "Cancela desde el celular"
+            ]
+          }
+        }
+      },
+      {
+        "frase": "foto, teléfono y contraseña",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Su perfil, desde la app"
+        }
+      },
+      {
+        "frase": "ingresos, descuentos y reintegros",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Cada crédito, a la vista"
+        }
+      },
+      {
+        "frase": "cancelan o recuperan",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Cancelan o recuperan solos"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Cada alumno actualiza su foto, teléfono y contraseña desde la app, y ve el registro de ingresos, descuentos y reintegros de créditos.",
+    "Reserva, cancela y recupera sus clases desde el celular.",
+    "Menos mensajes para vos."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "autogestion",
+    "creditos",
+    "alumnos",
+    "mensajes"
+  ]
+}

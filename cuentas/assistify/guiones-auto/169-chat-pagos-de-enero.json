@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "clave": "169-chat-pagos-de-enero",
+  "titulo": "Quién debe enero, a la vista",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "pagos",
+  "idea": "regresiva-1-de-febrero-pagos-de-enero",
+  "hechos": [
+    "cambio-de-mes-dia-1",
+    "pagos-al-dia",
+    "pagos-metodos"
+  ],
+  "hooks": [
+    "Se termina enero y los pagos, ¿qué?",
+    "Quién debe enero, sin cuaderno",
+    "Que febrero arranque limpio"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Vero, profe de yoga",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Se termina enero y me hago un lío con los pagos"
+      },
+      {
+        "de": "yo",
+        "texto": "Abrí la ficha de cada alumno"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y ahí veo quién debe enero?"
+      },
+      {
+        "de": "yo",
+        "texto": "Sí, te dice si está al día con el mes o si lo debe"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y si me pagaron en efectivo?"
+      },
+      {
+        "de": "yo",
+        "texto": "Anotás el pago: efectivo, transferencia u otro"
+      },
+      {
+        "de": "ellos",
+        "texto": "O sea que febrero arranca limpio"
+      },
+      {
+        "de": "yo",
+        "texto": "Y el mes nuevo se activa el día 1"
+      }
+    ],
+    "remate": "Que febrero arranque limpio"
+  },
+  "captions": [
+    "Antes del 1 de febrero, mirá en la ficha de pagos quién debe enero.",
+    "Cada pago se anota como efectivo, transferencia u otro, y el mes nuevo se activa el día 1.",
+    "Mandáselo a la colega que todavía lleva los pagos en un cuaderno."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "humor",
+    "pagos",
+    "enero",
+    "cierredemes"
+  ],
+  "ventana": {
+    "desde": "01-20",
+    "hasta": "01-31"
+  }
+}

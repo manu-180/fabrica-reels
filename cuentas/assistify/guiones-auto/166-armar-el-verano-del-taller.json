@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "clave": "166-armar-el-verano-del-taller",
+  "titulo": "Armar el verano de tu taller",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "horarios",
+  "idea": "armar-el-verano-del-taller",
+  "hechos": [
+    "capacidad-por-clase",
+    "cupo-puntual",
+    "feriados"
+  ],
+  "hooks": [
+    "Cómo armar el verano de tu taller",
+    "Menos lugares en el horario vacío",
+    "Los días que cerrás, bloqueados"
+  ],
+  "voz": "Armar el verano a ciegas es repetir los mismos lugares en todos los horarios. Armarlo con cabeza es otra cosa. Definís cuántos lugares tiene cada clase y ajustás el horario que se vacía. Cambiás el cupo de una clase puntual sin tocar el resto. Y bloqueás los días que cerrás. Un verano a tu medida.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Verano a ciegas",
+      "puntos": [
+        "Los mismos lugares en todo",
+        "Un cambio toca toda la agenda",
+        "Días de cierre sin marcar"
+      ]
+    },
+    "b": {
+      "etiqueta": "Verano armado",
+      "puntos": [
+        "Lugares por clase y horario",
+        "Cupo puntual sin tocar el resto",
+        "Días que cerrás, bloqueados"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Un verano a tu medida"
+  },
+  "captions": [
+    "El verano en el taller se arma distinto: menos lugares en el horario que se vacía y los días que cerrás bloqueados para nuevas reservas.",
+    "Si una clase puntual necesita otro cupo, lo ajustás ahí y el resto de la agenda queda como estaba.",
+    "Definí cuántos lugares tiene cada clase, para todas a la vez, con ajuste por horario."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "verano",
+    "horarios",
+    "cupos",
+    "feriados",
+    "organizacion"
+  ],
+  "ventana": {
+    "desde": "01-02",
+    "hasta": "02-15"
+  }
+}

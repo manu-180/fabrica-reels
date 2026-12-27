@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "clave": "181-chat-alta-de-alumnos",
+  "titulo": "El alta de cada alumno, sin planilla",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "invitacion",
+  "idea": "alta-alumno-por-alumno",
+  "hechos": [
+    "codigo-invitacion",
+    "invitar-link"
+  ],
+  "hooks": [
+    "¿Doy de alta a cada alumno?",
+    "Un link y todos adentro",
+    "El alta de alumnos, sin planilla"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Caro, profe de música",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "¿Tengo que dar de alta yo a cada alumno?"
+      },
+      {
+        "de": "yo",
+        "texto": "No, compartís el link del taller"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y los que no abren links?"
+      },
+      {
+        "de": "yo",
+        "texto": "Les pasás el código y se unen solos"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿O sea que no cargo a nadie?"
+      },
+      {
+        "de": "yo",
+        "texto": "Cada uno entra con el link o el código"
+      },
+      {
+        "de": "ellos",
+        "texto": "Y yo armando una planilla de altas"
+      }
+    ],
+    "remate": "Compartís una vez y se suman todos"
+  },
+  "captions": [
+    "No hace falta dar de alta a cada alumno: compartís el link del taller o le pasás el código, y cada uno se une solo.",
+    "El link invita a todos a la vez.",
+    "Mandáselo a quien todavía carga alumno por alumno."
+  ],
+  "hashtags": [
+    "assistify",
+    "profesores",
+    "docentes",
+    "talleres",
+    "clases",
+    "humor",
+    "invitaciones",
+    "altas",
+    "musica"
+  ]
+}
