@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "clave": "110-first-website-mistakes",
+  "titulo": "First website mistakes to skip",
+  "categoria": "negocio",
+  "formato": "antes-despues",
+  "tema": "primera-web",
+  "idea": "errores-de-la-primera-web",
+  "hechos": [
+    "diseno-a-medida-sin-plantillas",
+    "whatsapp-con-consulta-escrita",
+    "se-adapta-al-celular"
+  ],
+  "hooks": [
+    "Your first website: three mistakes",
+    "A template with your logo is no site",
+    "Does your site fall apart on phones?"
+  ],
+  "voz": "Your first website, three common mistakes. A stock template with your logo on it. No easy way to message you. A layout that falls apart on phones. Here it's 100% custom design, with a WhatsApp button and the message already written, checked on different devices before delivery.",
+  "contenido": {
+    "negocio": {
+      "rubro": "estetica",
+      "nombre": "Glow Beauty Studio",
+      "lema": "Facials, brows and skin care"
+    },
+    "antes": {
+      "defectos": [
+        "Stock template, your logo",
+        "No easy way to message you",
+        "Falls apart on phones"
+      ]
+    },
+    "despues": {
+      "titular": "Made for you, easy to message",
+      "boton": "Message us",
+      "secciones": [
+        "Services",
+        "Gallery",
+        "Book by message"
+      ]
+    }
+  },
+  "captions": [
+    "A stock template with your logo on it, no easy way to message you and a layout that breaks on phones. Three first website mistakes.",
+    "Custom design, a message button that is already written and a site checked on different devices before delivery.",
+    "Is your first website making any of these mistakes?"
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "beautysalon",
+    "customwebsite",
+    "mobilefriendly"
+  ]
+}

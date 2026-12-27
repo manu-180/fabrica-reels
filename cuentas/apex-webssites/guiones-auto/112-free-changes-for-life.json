@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "clave": "112-free-changes-for-life",
+  "titulo": "Paying for every small change?",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "mantenimiento",
+  "idea": "errores-despues-del-lanzamiento",
+  "hechos": [
+    "cambios-ilimitados-de-por-vida"
+  ],
+  "hooks": [
+    "Paying for every tiny website change?",
+    "Your site, a monthly fee, and a bill",
+    "What happens after your site launches"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Rick · Plumbing",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "My old web guy charges me for every tiny change"
+      },
+      {
+        "de": "yo",
+        "texto": "Even swapping a photo?"
+      },
+      {
+        "de": "ellos",
+        "texto": "Yep. Plus a monthly fee just to keep it up"
+      },
+      {
+        "de": "yo",
+        "texto": "Here, changes are unlimited and free for life"
+      },
+      {
+        "de": "ellos",
+        "texto": "And hosting?"
+      },
+      {
+        "de": "yo",
+        "texto": "Included. No monthly fee"
+      },
+      {
+        "de": "ellos",
+        "texto": "So what do I pay for after launch?"
+      },
+      {
+        "de": "yo",
+        "texto": "Nothing. Maintenance is free for life"
+      }
+    ],
+    "remate": "Free changes beat a monthly invoice"
+  },
+  "captions": [
+    "Paying for every small change and a monthly fee on top is the most common mistake after launch.",
+    "Unlimited changes and free maintenance for life, with hosting included and no monthly fee.",
+    "Send this to someone still paying their web guy for every tweak."
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "websitemaintenance",
+    "humor",
+    "plumber"
+  ]
+}

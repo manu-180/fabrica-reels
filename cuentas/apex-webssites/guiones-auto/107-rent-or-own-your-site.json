@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "clave": "107-rent-or-own-your-site",
+  "titulo": "Rent a site or own the code?",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "codigo-propio",
+  "idea": "alquilar-contra-ser-dueno",
+  "hechos": [
+    "codigo-es-tuyo"
+  ],
+  "hooks": [
+    "Rented site or one you own?",
+    "Stop paying and your site vanishes",
+    "Who really owns your website?"
+  ],
+  "voz": "A rented site works until you stop paying. Then it disappears. When you own the code, it's yours once it's paid off. You take it with your data at no cost. Rent it, or pick the one you keep.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Rented site",
+      "puntos": [
+        "Gone when you stop paying",
+        "Your data stays behind",
+        "You never own a thing"
+      ]
+    },
+    "b": {
+      "etiqueta": "Code you own",
+      "puntos": [
+        "Yours once it is paid off",
+        "Take it with you",
+        "Your data comes along"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Pick the one you keep"
+  },
+  "captions": [
+    "One site disappears the day you stop paying. The other is yours once it is paid off, and you take your data with you.",
+    "Before you sign anything, ask who owns the code. The answer says a lot.",
+    "Rent a website or own it? Tell us which one you would rather keep."
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "webownership",
+    "domainandhosting"
+  ]
+}

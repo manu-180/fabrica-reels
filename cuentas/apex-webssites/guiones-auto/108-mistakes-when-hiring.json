@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "clave": "108-mistakes-when-hiring",
+  "titulo": "Three mistakes when hiring a web pro",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "errores-al-contratar",
+  "idea": "errores-al-contratar-una-web",
+  "hechos": [
+    "plazo-por-escrito-o-devolucion",
+    "codigo-es-tuyo",
+    "demo-gratis-antes-de-pagar"
+  ],
+  "hooks": [
+    "Three mistakes when hiring a web pro",
+    "Hiring someone for your website? Read this",
+    "Check this before you hire anyone"
+  ],
+  "voz": "Paying before seeing anything. Ask for a free demo first, and pay only if you like it. No deadline in writing. Get it in writing, or get your money back. Never asking who owns the code. It should be yours once it's paid off.",
+  "contenido": {
+    "titulo": "Hiring a web pro",
+    "errores": [
+      {
+        "error": "Paying before seeing anything",
+        "arreglo": "Ask for a free demo first"
+      },
+      {
+        "error": "No deadline in writing",
+        "arreglo": "Get the date in writing"
+      },
+      {
+        "error": "Never asking who owns the code",
+        "arreglo": "It should be yours once paid off"
+      }
+    ]
+  },
+  "captions": [
+    "Three mistakes that cost small business owners the most when they hire someone for a website.",
+    "See the demo first, get the deadline in writing and ask who owns the code. Simple, and it saves a lot of trouble.",
+    "Which of these have you seen happen to someone you know?"
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "hiringawebdesigner",
+    "websitetips",
+    "smallbusinessadvice"
+  ]
+}

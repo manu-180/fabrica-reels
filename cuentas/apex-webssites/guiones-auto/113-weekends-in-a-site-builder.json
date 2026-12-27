@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "clave": "113-weekends-in-a-site-builder",
+  "titulo": "Weekends lost in a site builder",
+  "categoria": "comparacion",
+  "formato": "explicador",
+  "tema": "hacerla-uno-mismo",
+  "idea": "fines-de-semana-en-un-builder",
+  "hechos": [
+    "demo-en-24-horas",
+    "cambios-ilimitados-de-por-vida"
+  ],
+  "hooks": [
+    "Your weekends are not for site builders",
+    "Dragging blocks all weekend? Skip it",
+    "Build it yourself or have it done?"
+  ],
+  "voz": "Spending weekends dragging blocks around a site builder? There is another way. The free demo is ready in under 24 hours. Then every change is done for you. Unlimited changes and free maintenance for life, hosting included, no monthly fee.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "dragging blocks around a site builder",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Weekends lost to a builder"
+        }
+      },
+      {
+        "frase": "ready in under 24 hours",
+        "visual": {
+          "tipo": "navegador",
+          "url": "tunegocio.com",
+          "estado": "rapido"
+        }
+      },
+      {
+        "frase": "every change is done for you",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Site builder",
+            "items": [
+              "You drag every block",
+              "You make every change"
+            ]
+          },
+          "der": {
+            "titulo": "Done for you",
+            "items": [
+              "Free demo first",
+              "We make every change"
+            ]
+          }
+        }
+      },
+      {
+        "frase": "free maintenance for life",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "No monthly fee, ever"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Your weekends are worth more than dragging blocks around a site builder.",
+    "A free demo ready in under 24 hours, then every change done for you.",
+    "Unlimited changes and free maintenance for life, hosting included, no monthly fee."
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "sitebuilder",
+    "diy",
+    "freedemo"
+  ]
+}

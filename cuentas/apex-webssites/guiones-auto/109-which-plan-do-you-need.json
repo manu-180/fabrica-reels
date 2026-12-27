@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "clave": "109-which-plan-do-you-need",
+  "titulo": "Which website plan do you need?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "que-plan-elegir",
+  "idea": "errores-al-elegir-plan",
+  "hechos": [
+    "plazos-por-plan",
+    "tienda-sin-comision",
+    "formularios-consulta-completa"
+  ],
+  "hooks": [
+    "Which website plan do you need?",
+    "Skip the plan you will not use",
+    "Store, site or landing page?"
+  ],
+  "voz": "Which website plan do I need? The one that matches how customers reach you. If they only call, skip the full store. If every inquiry needs details, get forms that bring it in complete. Selling online? Your own store takes 0% commission, so every sale is 100% yours.",
+  "contenido": {
+    "pregunta": "Which website plan do I need?",
+    "respuesta": "The one that matches how customers reach you",
+    "claves": [
+      "Only calls? Skip the full store",
+      "Inquiries need details? Use forms",
+      "Selling online? Keep 100% of sales"
+    ]
+  },
+  "captions": [
+    "A full store when customers only call is the most common plan mistake. Match the plan to how people reach you.",
+    "Your own store means 0% commission, so every sale is 100% yours.",
+    "Not sure which plan fits? Tell us what your customers do and we will point you to the right one."
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "onlinestore",
+    "websiteplan",
+    "ecommerce"
+  ]
+}

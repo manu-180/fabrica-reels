@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "clave": "111-contact-form-myths",
+  "titulo": "Contact form myths that cost leads",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "formularios",
+  "idea": "errores-del-formulario",
+  "hechos": [
+    "formularios-consulta-completa"
+  ],
+  "hooks": [
+    "Contact form myths that lose leads",
+    "A form that just says hi loses leads",
+    "Stop chasing every lead back"
+  ],
+  "voz": "A message that just says hi is fine. Not really: a good form brings each inquiry in complete. I'll ask what they want later. Skip that, you get the details up front. Chasing every lead back is normal. It shouldn't be.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "A message that just says hi is fine",
+        "realidad": "A good form brings each inquiry in complete."
+      },
+      {
+        "mito": "I'll ask what they want later",
+        "realidad": "Get the details up front, not three messages later."
+      },
+      {
+        "mito": "Chasing every lead back is normal",
+        "realidad": "It is not, when each inquiry arrives complete."
+      }
+    ]
+  },
+  "captions": [
+    "A hi with no details means more back and forth before you even know what the customer wants.",
+    "A good contact form brings each inquiry in complete, so you can reply with something useful.",
+    "Which of these have you believed about your contact form?"
+  ],
+  "hashtags": [
+    "webdesign",
+    "website",
+    "smallbusiness",
+    "smallbusinessowner",
+    "entrepreneur",
+    "digitalmarketing",
+    "smallbusinesstips",
+    "contactform",
+    "leadgeneration",
+    "customerservice"
+  ]
+}
