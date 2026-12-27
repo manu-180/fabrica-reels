@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-27T02:51:46.154Z",
+  "actualizado": "2026-12-27T07:20:09.756Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8415,8 +8415,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-27T07:20:09.755Z",
+              "motivo_descarte": "no salió el 2026-12-26",
               "metricas": null,
               "metricas_72h": null
             }
@@ -8807,8 +8807,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-27T07:20:09.755Z",
+              "motivo_descarte": "no salió el 2026-12-26",
               "metricas": null,
               "metricas_72h": null
             }
