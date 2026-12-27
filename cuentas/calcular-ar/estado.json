@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-27T15:20:09.107Z",
+  "actualizado": "2026-12-27T15:20:10.670Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9515,6 +9515,24 @@
           }
         }
       ]
+    },
+    "2026-12-28-179-desempleo-cuantas-cuotas": {
+      "id": "2026-12-28-179-desempleo-cuantas-cuotas",
+      "clave": "179-desempleo-cuantas-cuotas",
+      "idea": "desempleo-cuantas-cuotas",
+      "tema": "desempleo",
+      "fecha": "2026-12-28",
+      "titulo": "Cuántas cuotas de desempleo cobrás",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
