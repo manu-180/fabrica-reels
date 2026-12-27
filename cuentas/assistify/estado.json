@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-27T15:17:39.744Z",
+  "actualizado": "2026-12-27T15:17:41.174Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7891,6 +7891,24 @@
           }
         }
       ]
+    },
+    "2026-12-28-134-como-se-cobra": {
+      "id": "2026-12-28-134-como-se-cobra",
+      "clave": "134-como-se-cobra",
+      "idea": "como-se-cobra-la-suscripcion",
+      "tema": "suscripcion",
+      "fecha": "2026-12-28",
+      "titulo": "¿Cómo se cobra Assistify?",
+      "categoria": "pregunta",
+      "formato": "pregunta",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
