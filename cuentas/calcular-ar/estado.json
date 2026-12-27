@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-27T15:21:57.521Z",
+  "actualizado": "2026-12-27T15:21:58.984Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9434,6 +9434,24 @@
           }
         }
       ]
+    },
+    "2026-12-28-176-plazo-fijo-impuestos-mitos": {
+      "id": "2026-12-28-176-plazo-fijo-impuestos-mitos",
+      "clave": "176-plazo-fijo-impuestos-mitos",
+      "idea": "plazo-fijo-ganancias-exento",
+      "tema": "plazo-fijo",
+      "fecha": "2026-12-28",
+      "titulo": "Plazo fijo e impuestos: mitos",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 4,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-28-178-chat-mama-pension-viaje": {
       "id": "2026-12-28-178-chat-mama-pension-viaje",
