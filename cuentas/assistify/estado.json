@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-27T15:16:16.398Z",
+  "actualizado": "2026-12-27T15:16:17.877Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7725,6 +7725,24 @@
           }
         }
       ]
+    },
+    "2026-12-28-001-chat-cancela-a-medianoche": {
+      "id": "2026-12-28-001-chat-cancela-a-medianoche",
+      "clave": "001-chat-cancela-a-medianoche",
+      "idea": "cancelacion-a-medianoche",
+      "tema": "caos-whatsapp",
+      "fecha": "2026-12-28",
+      "titulo": "La alumna que cancela a medianoche",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 1,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-28-133-celular-y-calendario-web": {
       "id": "2026-12-28-133-celular-y-calendario-web",
