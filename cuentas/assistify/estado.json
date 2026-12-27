@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-27T15:16:17.877Z",
+  "actualizado": "2026-12-27T15:17:39.744Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7737,12 +7737,75 @@
       "formato": "chat",
       "ronda": 1,
       "slot": 1,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-27T15:17:39.744Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
+      "intentos": 0,
       "voz": null,
-      "variantes": []
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 1,
+          "firma": {
+            "formato": "chat",
+            "layout": "hoja",
+            "motivo": "papel",
+            "paleta": "noche",
+            "hook": 1,
+            "musica": "tech-house-1",
+            "cierre": "noche-tipografico",
+            "color": "mate",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 2 · hoja · noche · papel · mate · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2026-12-28/2026-12-28-001-chat-cancela-a-medianoche-0-reel-afcdfe34.mp4",
+          "video_historia_url": null,
+          "duracion_s": 28.033,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Cancelar y reprogramar por WhatsApp es un lío para cualquier profe. Con Assistify tu alumna cancela desde el celular y, si fue a tiempo, el crédito vuelve solo.\n\n#profesores #docentes #talleres #academias #yoga\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2026-12-28T16:33:01.000Z",
+              "vence": "2026-12-29T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2026-12-29T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     },
     "2026-12-28-133-celular-y-calendario-web": {
       "id": "2026-12-28-133-celular-y-calendario-web",
