@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-27T14:51:30.792Z",
+  "actualizado": "2026-12-27T15:15:09.469Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5336,6 +5336,24 @@
           }
         }
       ]
+    },
+    "2026-12-28-030-confianza": {
+      "id": "2026-12-28-030-confianza",
+      "clave": "030-confianza",
+      "idea": null,
+      "tema": "confianza",
+      "fecha": "2026-12-28",
+      "titulo": "Why people don't trust a business without a website",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
