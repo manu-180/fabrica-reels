@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "251-impuestos-internos-eliminados-desde-el-1-de-abril",
+  "titulo": "Impuestos internos: el cambio fue el 1 de abril",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "impuestos-internos",
+  "idea": "impuestos-internos-1-abril",
+  "hechos": [
+    "impuestos-internos-1-abril"
+  ],
+  "hooks": [
+    "Los impuestos internos no cayeron ese día",
+    "Internos eliminados: desde cuándo",
+    "Dos mitos de la reforma y los internos"
+  ],
+  "voz": "Se dejaron de pagar el día de la ley. Falso: la ley rige desde el seis de marzo, pero quedaron sin efecto el primero de abril. Marzo ya no se pagó. Tampoco: marzo sí.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Se dejaron de pagar el día de la ley",
+        "realidad": "Sin efecto desde el 1 de abril, no desde el 6 de marzo."
+      },
+      {
+        "mito": "Marzo ya no se pagó",
+        "realidad": "Marzo sí: la baja rige recién desde el 1 de abril."
+      }
+    ]
+  },
+  "captions": [
+    "Los impuestos internos que eliminó la reforma no dejaron de pagarse el día de la ley, sino el 1 de abril.",
+    "La ley rige desde el 6 de marzo, pero la baja es el primer día del mes siguiente.",
+    "Compartilo con quien haya revisado sus precios y facturas de marzo."
+  ],
+  "hashtags": [
+    "impuestosinternos",
+    "reforma",
+    "impuestos",
+    "comercio",
+    "pymes",
+    "abril",
+    "argentina",
+    "mitos",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 27.802, texto oficial (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/impuestos-internos.ts:12"
+  ]
+}

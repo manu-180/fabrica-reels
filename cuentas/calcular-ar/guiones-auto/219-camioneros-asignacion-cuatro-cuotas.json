@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "clave": "219-camioneros-asignacion-cuatro-cuotas",
+  "titulo": "Camioneros: asignación extra en cuatro cuotas",
+  "categoria": "calendario",
+  "formato": "pregunta",
+  "tema": "camioneros",
+  "idea": "camioneros-asignacion-2027",
+  "hechos": [
+    "camioneros-asignacion-2027"
+  ],
+  "hooks": [
+    "Camioneros: llega una asignación extra",
+    "Si sos camionero, mirá enero",
+    "Cuatro cuotas extra para camioneros"
+  ],
+  "voz": "¿Cobrás la asignación extraordinaria si sos camionero? Sí, en cuatro cuotas, de enero a abril. Es una suma no remunerativa, o sea que viene aparte de tu sueldo. Fijate en enero cuándo cae la primera. Y guardá cada recibo para comparar.",
+  "contenido": {
+    "pregunta": "¿Cobrás la asignación extraordinaria si sos camionero?",
+    "respuesta": "Sí, en cuatro cuotas, de enero a abril",
+    "claves": [
+      "Son cuatro cuotas",
+      "De enero a abril",
+      "No remunerativa: va aparte"
+    ]
+  },
+  "captions": [
+    "Si sos camionero, entre enero y abril hay una asignación extraordinaria para vos. Se paga en cuatro cuotas.",
+    "Es una suma no remunerativa: viene aparte de tu sueldo. Guardá los recibos de cada cuota.",
+    "Mandáselo a un camionero que conozcas. Capaz todavía no lo sabe."
+  ],
+  "hashtags": [
+    "camioneros",
+    "asignacion",
+    "convenio",
+    "sueldo",
+    "trabajo",
+    "derechoslaborales",
+    "argentina",
+    "transporte",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley de Contrato de Trabajo 20.744, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/convenios/camioneros.ts:386"
+  ],
+  "ventana": {
+    "desde": "12-15",
+    "hasta": "01-31"
+  },
+  "caduca": "2027-04-30"
+}

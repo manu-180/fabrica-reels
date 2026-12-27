@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "242-edad-avanzada-diez-anios-cinco-cerca",
+  "titulo": "¿Diez años de aportes alcanzan por edad avanzada?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "edad-avanzada",
+  "idea": "edad-avanzada-5-de-8",
+  "hechos": [
+    "edad-avanzada-5-de-8"
+  ],
+  "hooks": [
+    "Diez años de aportes sueltos no alcanzan",
+    "Edad avanzada: ¿alcanza con diez años?",
+    "El requisito que casi nadie mira"
+  ],
+  "voz": "¿Con diez años de aportes sueltos alcanza para jubilarte por edad avanzada? No: cinco, dentro de los ocho años antes de dejar de trabajar. Esos cinco tienen que estar bien cerca del final. Revisá tus últimos años de aportes.",
+  "contenido": {
+    "pregunta": "¿Con diez años de aportes sueltos alcanza para jubilarte por edad avanzada?",
+    "respuesta": "No: cinco, dentro de los ocho años antes de dejar de trabajar",
+    "claves": [
+      "Diez años de aportes en total",
+      "Cinco dentro de los ocho últimos",
+      "Se cuentan hasta que dejás de trabajar"
+    ]
+  },
+  "captions": [
+    "Para la jubilación por edad avanzada no alcanza con tener diez años de aportes sueltos.",
+    "De esos diez, cinco tienen que estar dentro de los ocho años anteriores a dejar de trabajar.",
+    "Revisá tu historial de aportes y compartilo con quien esté cerca de jubilarse."
+  ],
+  "hashtags": [
+    "jubilacion",
+    "edadavanzada",
+    "aportes",
+    "anses",
+    "previsional",
+    "jubilados",
+    "argentina",
+    "requisitos",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 24.241, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/639/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/edad-avanzada.ts:52"
+  ]
+}

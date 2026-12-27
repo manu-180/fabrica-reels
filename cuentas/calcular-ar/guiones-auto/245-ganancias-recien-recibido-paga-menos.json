@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "245-ganancias-recien-recibido-paga-menos",
+  "titulo": "Tu amigo recién recibido paga menos Ganancias",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "ganancias-autonomos",
+  "idea": "ganancias-autonomos-36-meses",
+  "hechos": [
+    "ganancias-autonomos-36-meses"
+  ],
+  "hooks": [
+    "Tu amigo paga menos Ganancias que vos",
+    "Recién recibido: deducción más grande",
+    "Mismo ingreso, menos Ganancias: es legal"
+  ],
+  "voz": "Pagás igual que tu amigo recién recibido. Falso: un profesional nuevo deduce cuatro veces el mínimo no imponible en vez de tres coma cinco. Y es legal. El beneficio dura para siempre. No: hasta treinta y seis meses desde la matrícula.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Pagás igual que tu amigo recién recibido",
+        "realidad": "Deduce 4 veces el mínimo no imponible, no 3,5."
+      },
+      {
+        "mito": "El beneficio dura para siempre",
+        "realidad": "Dura hasta 36 meses desde la matrícula."
+      }
+    ]
+  },
+  "captions": [
+    "Con lo mismo facturado, un profesional recién recibido puede pagar menos Ganancias que vos, y es legal.",
+    "Tiene hasta 36 meses desde la matrícula para usar una deducción especial más grande.",
+    "Mandáselo a tu amigo recién recibido para que lo aproveche."
+  ],
+  "hashtags": [
+    "ganancias",
+    "autonomos",
+    "profesionales",
+    "matricula",
+    "deduccion",
+    "impuestos",
+    "argentina",
+    "mitos",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Decreto 862/2019, art. 99, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/330000-334999/332991/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/ganancias-autonomos.ts:14"
+  ]
+}

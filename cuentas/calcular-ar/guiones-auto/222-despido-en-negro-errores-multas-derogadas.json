@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "clave": "222-despido-en-negro-errores-multas-derogadas",
+  "titulo": "Tres errores si te despidieron en negro",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "indemnizacion",
+  "idea": "indemnizacion-multas-derogadas",
+  "hechos": [
+    "indemnizacion-multas-derogadas"
+  ],
+  "hooks": [
+    "Si trabajaste en negro, revisá esta cuenta",
+    "Esas multas ya no existen",
+    "Tres errores al calcular tu despido"
+  ],
+  "voz": "Esperar el doble de indemnización. Esa multa se derogó en julio de dos mil veinticuatro. Sumar la multa por trabajo en negro. También la derogaron, no va en tu cuenta. Usar una calculadora desactualizada. Fijate que no sume multas derogadas.",
+  "contenido": {
+    "titulo": "Errores al calcular tu despido",
+    "errores": [
+      {
+        "error": "Esperar el doble de indemnización",
+        "arreglo": "Esa multa se derogó en julio de 2024"
+      },
+      {
+        "error": "Sumar la multa por trabajo en negro",
+        "arreglo": "También la derogaron: no va en tu cuenta"
+      },
+      {
+        "error": "Usar una calculadora desactualizada",
+        "arreglo": "Fijate que no sume multas derogadas"
+      }
+    ]
+  },
+  "captions": [
+    "Si trabajabas en negro, ya no hay doble indemnización: esas multas se derogaron en julio de 2024.",
+    "Una calculadora vieja puede sumarte multas que ya no existen. Revisá siempre de dónde sale la cuenta.",
+    "Compartilo con alguien que esté por reclamar su indemnización."
+  ],
+  "hashtags": [
+    "despido",
+    "indemnizacion",
+    "trabajoennegro",
+    "derechoslaborales",
+    "trabajo",
+    "multas",
+    "argentina",
+    "abogados",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 27.742 (Bases), arts. 99 y 100 (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=401266",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/blog/como-se-calcula-la-indemnizacion-por-despido-2026/page.tsx:61"
+  ]
+}

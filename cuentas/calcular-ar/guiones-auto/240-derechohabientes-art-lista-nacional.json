@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "clave": "240-derechohabientes-art-lista-nacional",
+  "titulo": "Caja provincial, pero la lista de la ART es nacional",
+  "categoria": "tecnico",
+  "formato": "explicador",
+  "tema": "derechohabientes-art",
+  "idea": "derechohabientes-art-caja-provincial",
+  "hechos": [
+    "derechohabientes-art-caja-provincial"
+  ],
+  "hooks": [
+    "Aportaste a una caja provincial: ojo",
+    "Para la ART rige la lista nacional",
+    "¿Quién cobra si pasa lo peor?"
+  ],
+  "voz": "Aportaste a una caja provincial. Aun así, para cobrarle a la ART, la aseguradora de riesgos del trabajo, se usa la lista del sistema nacional. Esa lista nombra a los derechohabientes, o sea los familiares con derecho a cobrar. Vale cualquiera sea el régimen del trabajador accidentado.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "una caja provincial",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Caja provincial"
+        }
+      },
+      {
+        "frase": "la lista del sistema nacional",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Tu caja",
+            "items": [
+              "Provincial",
+              "Tu régimen de aportes"
+            ]
+          },
+          "der": {
+            "titulo": "Para la ART",
+            "items": [
+              "Lista nacional",
+              "Sin importar la caja"
+            ]
+          }
+        }
+      },
+      {
+        "frase": "los familiares con derecho a cobrar",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Derechohabientes"
+        }
+      },
+      {
+        "frase": "cualquiera sea el régimen",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Sirve cualquiera sea el régimen"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Aunque aportaras a una caja provincial, para cobrarle a la ART se usa la lista de derechohabientes del sistema nacional.",
+    "Rige cualquiera sea el régimen del trabajador accidentado.",
+    "Compartilo con alguien de tu familia que trabaje en el sector público provincial."
+  ],
+  "hashtags": [
+    "art",
+    "derechohabientes",
+    "accidentedetrabajo",
+    "cajaprovincial",
+    "derechoslaborales",
+    "trabajo",
+    "argentina",
+    "tecnico",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Decreto 334/96, art. 7 (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=36110",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/derechohabientes-art.ts:85"
+  ]
+}

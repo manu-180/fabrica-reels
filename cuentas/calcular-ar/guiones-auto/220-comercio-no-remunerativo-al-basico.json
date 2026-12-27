@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "clave": "220-comercio-no-remunerativo-al-basico",
+  "titulo": "Comercio: tu total no cambia, tus aportes sí",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "comercio",
+  "idea": "comercio-incorporacion-diciembre",
+  "hechos": [
+    "comercio-incorporacion-diciembre"
+  ],
+  "hooks": [
+    "Tu sueldo en comercio está cambiando",
+    "Lo no remunerativo se va yendo",
+    "Comercio: mismo total, otros aportes"
+  ],
+  "voz": "Antes, una parte no remunerativa. Ahora, pasa al básico de a poco. Esa parte no lleva aportes. Ahora esa parte empieza a aportar. Antes, el básico más chico. Cada mes un escalón más, hasta llegar a cero. Tu total no cambia, tus aportes sí.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Antes",
+      "puntos": [
+        "Una parte no remunerativa",
+        "Esa parte no lleva aportes",
+        "El básico más chico"
+      ]
+    },
+    "b": {
+      "etiqueta": "Ahora",
+      "puntos": [
+        "Pasa al básico de a poco",
+        "Esa parte empieza a aportar",
+        "Cada mes un escalón más"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Tu total no cambia, tus aportes sí"
+  },
+  "captions": [
+    "En comercio, desde diciembre la suma no remunerativa pasa al básico de a poco, mes a mes.",
+    "Tu total no cambia, pero tus aportes sí. Mirá tu recibo y fijate cómo viene el escalón de cada mes.",
+    "El proceso termina cuando lo no remunerativo llega a cero. Guardá este reel para comparar tus recibos."
+  ],
+  "hashtags": [
+    "comercio",
+    "sueldo",
+    "recibo",
+    "aportes",
+    "trabajo",
+    "derechoslaborales",
+    "argentina",
+    "convenio",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 14.250 de convenciones colectivas (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/95000-99999/98232/norma.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/convenios/comercio.ts:430"
+  ],
+  "ventana": {
+    "desde": "11-20",
+    "hasta": "12-31"
+  },
+  "caduca": "2027-05-31"
+}

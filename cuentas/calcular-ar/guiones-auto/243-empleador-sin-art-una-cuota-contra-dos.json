@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "clave": "243-empleador-sin-art-una-cuota-contra-dos",
+  "titulo": "Una cuota impaga de la ART contra dos",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "empleador-sin-art",
+  "idea": "empleador-sin-art-dos-cuotas",
+  "hechos": [
+    "empleador-sin-art-dos-cuotas"
+  ],
+  "hooks": [
+    "Tu empleador debe cuotas de la ART",
+    "Una cuota o dos: la diferencia",
+    "¿Cuándo te dan de baja de la ART?"
+  ],
+  "voz": "Una cuota impaga. La ART no puede dar de baja. Dos cuotas impagas. La ART puede dar de baja. Con una, tu contrato sigue vigente. Con dos, seguidas o salteadas. Con una, seguís con cobertura. Con dos, el contrato se extingue. Con dos cuotas impagas, la ART puede dar de baja.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Una cuota impaga",
+      "puntos": [
+        "La ART no puede dar de baja",
+        "Tu contrato sigue vigente",
+        "Seguís con cobertura"
+      ]
+    },
+    "b": {
+      "etiqueta": "Dos cuotas impagas",
+      "puntos": [
+        "La ART puede dar de baja",
+        "Seguidas o salteadas",
+        "El contrato se extingue"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Con dos cuotas impagas, la ART puede dar de baja"
+  },
+  "captions": [
+    "La ART recién puede dar de baja el contrato con dos cuotas impagas, seguidas o salteadas.",
+    "Con una sola cuota impaga, el contrato sigue vigente.",
+    "Compartilo con alguien que sospeche que su empleador no está al día."
+  ],
+  "hashtags": [
+    "art",
+    "empleadorsinart",
+    "cuotas",
+    "derechoslaborales",
+    "trabajo",
+    "accidentedetrabajo",
+    "argentina",
+    "seguro",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 24.557, arts. 27, 28 y 29 (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=27971",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/empleador-sin-art.ts:65"
+  ]
+}

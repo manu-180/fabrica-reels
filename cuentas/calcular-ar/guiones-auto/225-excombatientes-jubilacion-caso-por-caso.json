@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "clave": "225-excombatientes-jubilacion-caso-por-caso",
+  "titulo": "Ex combatientes: se mira caso por caso",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "82-por-ciento-movil",
+  "idea": "82-por-ciento-movil-excombatientes",
+  "hechos": [
+    "82-por-ciento-movil-excombatientes"
+  ],
+  "hooks": [
+    "Ex combatientes: la regla no es igual",
+    "Un solo caso se mira distinto",
+    "Este jubilado no entra en la tabla"
+  ],
+  "voz": "Los demás casos tienen un múltiplo fijo. La jubilación de ex combatientes no tiene múltiplo fijo. Los demás se calculan igual para todos. Ex combatientes se mira persona por persona. Los demás se comparan con ese múltiplo. Ex combatientes, contra el haber real. Acá se mira caso por caso.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Los demás casos",
+      "puntos": [
+        "Tienen un múltiplo fijo",
+        "Se calculan igual para todos",
+        "Se comparan con ese múltiplo"
+      ]
+    },
+    "b": {
+      "etiqueta": "Ex combatientes",
+      "puntos": [
+        "No tiene múltiplo fijo",
+        "Se mira persona por persona",
+        "Contra el haber real"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Acá se mira caso por caso"
+  },
+  "captions": [
+    "En casi todos los casos hay un múltiplo fijo del haber mínimo. La jubilación especial de ex combatientes es la excepción.",
+    "Esa jubilación no tiene múltiplo fijo: se compara contra el haber real de cada persona.",
+    "Si tenés un familiar ex combatiente, compartile este reel."
+  ],
+  "hashtags": [
+    "jubilacion",
+    "excombatientes",
+    "haberminimo",
+    "anses",
+    "jubilados",
+    "previsional",
+    "argentina",
+    "derechos",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Resolución SSS 25-E/2017, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/305000-309999/305749/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/82-por-ciento-movil/page.tsx:100"
+  ]
+}

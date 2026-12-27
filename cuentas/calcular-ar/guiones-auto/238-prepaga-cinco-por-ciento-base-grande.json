@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "clave": "238-prepaga-cinco-por-ciento-base-grande",
+  "titulo": "El 5 % de la prepaga tiene su propia base",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "deducciones-generales",
+  "idea": "deducciones-generales-base-mas-grande",
+  "hechos": [
+    "deducciones-generales-base-mas-grande"
+  ],
+  "hooks": [
+    "El 5 % de la prepaga, ¿de dónde sale?",
+    "Le pregunté a mi contadora por la prepaga",
+    "La base que tu recibo no muestra"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Vero · Contadora",
+    "mensajes": [
+      {
+        "de": "yo",
+        "texto": "Vero, ¿el 5 % de la prepaga va sobre la ganancia neta de mi recibo?"
+      },
+      {
+        "de": "ellos",
+        "texto": "No, se calcula sobre una base más grande"
+      },
+      {
+        "de": "yo",
+        "texto": "¿Más grande? ¿Cómo es eso?"
+      },
+      {
+        "de": "ellos",
+        "texto": "Es la ganancia neta antes de restar esos conceptos"
+      },
+      {
+        "de": "yo",
+        "texto": "¿Y los quebrantos, o sea las pérdidas?"
+      },
+      {
+        "de": "ellos",
+        "texto": "También, y el artículo 30"
+      }
+    ],
+    "remate": "El 5 % tiene su propia base"
+  },
+  "captions": [
+    "El 5 % de la prepaga se calcula sobre una base más grande que la ganancia neta de tu recibo.",
+    "La base es la ganancia neta antes de restar esos conceptos, los quebrantos y el artículo 30.",
+    "Compartilo con quien deduzca la prepaga en Ganancias."
+  ],
+  "hashtags": [
+    "ganancias",
+    "prepaga",
+    "deducciones",
+    "recibo",
+    "humor",
+    "contadora",
+    "argentina",
+    "impuestos",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley de Impuesto a las Ganancias (t.o. 2019), texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/330000-334999/332890/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/deducciones-generales.ts:19"
+  ]
+}

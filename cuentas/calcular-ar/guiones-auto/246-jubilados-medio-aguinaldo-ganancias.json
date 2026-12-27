@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "clave": "246-jubilados-medio-aguinaldo-ganancias",
+  "titulo": "El medio aguinaldo de los jubilados y Ganancias",
+  "categoria": "tecnico",
+  "formato": "explicador",
+  "tema": "ganancias-jubilados",
+  "idea": "ganancias-jubilados-blog-aguinaldo-jubilados",
+  "hechos": [
+    "ganancias-jubilados-blog-aguinaldo-jubilados"
+  ],
+  "hooks": [
+    "¿Pagan Ganancias los jubilados por el aguinaldo?",
+    "El medio aguinaldo y Ganancias",
+    "Jubilados: casi nadie paga"
+  ],
+  "voz": "A la mayoría de los jubilados no les retienen Ganancias por el medio aguinaldo. Tienen una deducción propia, que es la deducción específica. Por eso, solo pagan los haberes más altos. Si el tuyo es alto, mirá tu recibo.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "el medio aguinaldo",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Medio aguinaldo: casi sin retención"
+        }
+      },
+      {
+        "frase": "la deducción específica",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Deducción específica"
+        }
+      },
+      {
+        "frase": "los haberes más altos",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Haberes comunes",
+            "items": [
+              "Deducción propia",
+              "Sin retención"
+            ]
+          },
+          "der": {
+            "titulo": "Haberes altos",
+            "items": [
+              "Superan la deducción",
+              "Pagan Ganancias"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "captions": [
+    "A la mayoría de los jubilados no les retienen Ganancias por el medio aguinaldo.",
+    "Tienen una deducción propia, y solo pagan los haberes más altos.",
+    "Compartilo con un jubilado que se asusta cada junio y diciembre."
+  ],
+  "hashtags": [
+    "jubilados",
+    "ganancias",
+    "aguinaldo",
+    "haberes",
+    "deduccion",
+    "anses",
+    "argentina",
+    "tecnico",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "ARCA: Ganancias para empleados y jubilados, conceptos básicos",
+      "url": "https://www.afip.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/empleados-jubilados/conceptos-basicos.asp",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/blog/aguinaldo-paga-ganancias/page.tsx:38"
+  ]
+}

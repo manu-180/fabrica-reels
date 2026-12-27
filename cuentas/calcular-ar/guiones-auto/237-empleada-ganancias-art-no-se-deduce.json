@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "clave": "237-empleada-ganancias-art-no-se-deduce",
+  "titulo": "Qué deducís de Ganancias por tu empleada",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "deduccion-empleada-domestica",
+  "idea": "deduccion-empleada-domestica-art-no-entra",
+  "hechos": [
+    "deduccion-empleada-domestica-art-no-entra"
+  ],
+  "hooks": [
+    "La ART de tu empleada no se deduce",
+    "Qué sí y qué no deducís",
+    "Ganancias y empleada: lo que no entra"
+  ],
+  "voz": "Se deduce la contribución jubilatoria. No se deduce la cuota de ART, el seguro de accidentes. Se deduce la contribución de salud. La ART nace de otra norma. Las dos primeras son del mismo régimen. Y la ART no se resta en Ganancias. La ART no entra en la deducción.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Se deduce",
+      "puntos": [
+        "Contribución jubilatoria",
+        "Contribución de salud",
+        "Del mismo régimen"
+      ]
+    },
+    "b": {
+      "etiqueta": "No se deduce",
+      "puntos": [
+        "Cuota de ART",
+        "Nace de otra norma",
+        "No se resta en Ganancias"
+      ]
+    },
+    "ganador": "a",
+    "veredicto": "La ART no entra en la deducción"
+  },
+  "captions": [
+    "De lo que pagás a ARCA por tu empleada, la cuota de ART no entra en la deducción de Ganancias.",
+    "Sí se deducen las contribuciones de jubilación y de salud.",
+    "Si tenés empleada, compartile esto a quien te hace la declaración."
+  ],
+  "hashtags": [
+    "ganancias",
+    "empleadadomestica",
+    "casasparticulares",
+    "deduccion",
+    "art",
+    "arca",
+    "argentina",
+    "empleadores",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 25.239, Título XVIII art. 3 (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/61784/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/deduccion-domestica.ts:23"
+  ]
+}

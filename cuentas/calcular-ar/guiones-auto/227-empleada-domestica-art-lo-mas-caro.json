@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "227-empleada-domestica-art-lo-mas-caro",
+  "titulo": "Con pocas horas, lo más caro es la ART",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "aportes-empleada-domestica",
+  "idea": "aportes-empleada-domestica-art-lo-mas-caro",
+  "hechos": [
+    "aportes-empleada-domestica-art-lo-mas-caro"
+  ],
+  "hooks": [
+    "¿Qué es lo más caro de tu empleada?",
+    "Con pocas horas, la ART pesa más",
+    "Lo que pagás a ARCA por tu empleada"
+  ],
+  "voz": "Lo más caro es la obra social. Falso: con menos de doce horas por semana, lo más caro es la ART, el seguro de accidentes de trabajo. La jubilación es el mayor gasto. Tampoco: en la tabla de ARCA, la ART supera a obra social y jubilación sumadas.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Lo más caro es la obra social",
+        "realidad": "Con menos de 12 horas por semana, lo más caro es la ART."
+      },
+      {
+        "mito": "La jubilación es el mayor gasto",
+        "realidad": "En la tabla de ARCA, la ART supera a obra social y jubilación sumadas."
+      }
+    ]
+  },
+  "captions": [
+    "Con menos de 12 horas por semana, lo más caro de lo que pagás a ARCA por tu empleada es la ART.",
+    "En la tabla oficial de ARCA, esa cuota supera a obra social y jubilación sumadas.",
+    "Si tenés empleada, revisá la tabla antes de asumir qué pesa más."
+  ],
+  "hashtags": [
+    "empleadadomestica",
+    "casasparticulares",
+    "art",
+    "arca",
+    "aportes",
+    "empleadores",
+    "argentina",
+    "mitos",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "ARCA: Aportes, contribuciones y ART de casas particulares",
+      "url": "https://www.arca.gob.ar/casasparticulares/aportes-contribuciones-ART/documentos.asp",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/aportes-casas-particulares.ts:78"
+  ]
+}

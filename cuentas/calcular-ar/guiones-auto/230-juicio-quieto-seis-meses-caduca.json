@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "230-juicio-quieto-seis-meses-caduca",
+  "titulo": "¿Tu juicio puede caerse por estar quieto?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "caducidad-de-instancia",
+  "idea": "caducidad-chat-abogado",
+  "hechos": [
+    "caducidad-chat-abogado"
+  ],
+  "hooks": [
+    "Tu abogado frenó el expediente seis meses",
+    "¿Y si tu juicio queda quieto?",
+    "El juicio que se cae sin aviso"
+  ],
+  "voz": "¿Se puede caer mi juicio si el expediente queda quieto? Sí, a los seis meses, sin aviso previo. Pasa en primera instancia. Nadie te intima antes. Preguntale a tu abogado cómo viene tu causa.",
+  "contenido": {
+    "pregunta": "¿Se puede caer mi juicio si el expediente queda quieto?",
+    "respuesta": "Sí, a los seis meses, sin aviso previo",
+    "claves": [
+      "Seis meses sin movimiento",
+      "En primera instancia",
+      "Sin intimación previa"
+    ]
+  },
+  "captions": [
+    "En primera instancia, un expediente quieto seis meses puede caducar, y no hace falta que nadie te avise antes.",
+    "Preguntale a tu abogado en qué estado está tu causa.",
+    "Compartilo con alguien que tenga un juicio laboral en marcha."
+  ],
+  "hashtags": [
+    "caducidad",
+    "juiciolaboral",
+    "abogados",
+    "derechoslaborales",
+    "expediente",
+    "trabajo",
+    "argentina",
+    "justicia",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 27.802, texto oficial (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/caducidad-instancia.ts:161"
+  ]
+}

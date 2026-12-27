@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "clave": "235-costas-juicio-laboral-tope",
+  "titulo": "Tres errores con las costas del juicio laboral",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "credito-laboral",
+  "idea": "credito-laboral-costas-25",
+  "hechos": [
+    "credito-laboral-costas-25"
+  ],
+  "hooks": [
+    "Las costas tienen un tope",
+    "Tres errores con las costas del juicio",
+    "Cuánto pueden ser las costas, como máximo"
+  ],
+  "voz": "Creer que las costas no tienen tope. Son los gastos del juicio, y en primera instancia no pasan del veinticinco por ciento de la sentencia. Olvidarte de los honorarios. Entran en ese mismo tope. Calcular sobre un monto equivocado. El tope es sobre el monto de la sentencia.",
+  "contenido": {
+    "titulo": "Errores con las costas",
+    "errores": [
+      {
+        "error": "Creer que las costas no tienen tope",
+        "arreglo": "En primera instancia no pasan del 25 %"
+      },
+      {
+        "error": "Olvidarte de los honorarios",
+        "arreglo": "Entran en ese mismo tope"
+      },
+      {
+        "error": "Calcular sobre un monto equivocado",
+        "arreglo": "El tope es sobre el monto de la sentencia"
+      }
+    ]
+  },
+  "captions": [
+    "Las costas de primera instancia de un juicio laboral no pueden pasar del 25 % de la sentencia.",
+    "Los honorarios están incluidos en ese tope.",
+    "Compartilo con quien esté evaluando iniciar un juicio."
+  ],
+  "hashtags": [
+    "costas",
+    "juiciolaboral",
+    "honorarios",
+    "sentencia",
+    "derechoslaborales",
+    "abogados",
+    "argentina",
+    "errores",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/actualizacion-creditos.ts:59"
+  ]
+}

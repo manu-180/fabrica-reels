@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "clave": "239-congresal-gremial-tutela-solo-dias-de-congreso",
+  "titulo": "El congresal gremial no tiene tutela siempre",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "delegado-gremial",
+  "idea": "delegado-congresal-dias",
+  "hechos": [
+    "delegado-congresal-dias"
+  ],
+  "hooks": [
+    "Congresal gremial: ¿tutela todos los días?",
+    "La tutela del congresal tiene cupo",
+    "Dos mitos del congresal gremial"
+  ],
+  "voz": "El congresal gremial tiene tutela todos los días. Falso: la tutela, que es la protección contra el despido, rige solo los días que va al congreso. Todas las empresas tienen el mismo cupo. No: hasta dos titulares en las grandes y uno en las pymes.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "El congresal gremial tiene tutela todos los días",
+        "realidad": "Solo mientras asiste al congreso."
+      },
+      {
+        "mito": "Todas las empresas tienen el mismo cupo",
+        "realidad": "Hasta 2 titulares en grandes y 1 en pymes."
+      }
+    ]
+  },
+  "captions": [
+    "El congresal gremial tiene tutela solo los días que va al congreso.",
+    "Y con cupo: hasta dos congresales titulares en empresas grandes y uno en pymes.",
+    "Mandáselo a un delegado o a un compañero de gremio."
+  ],
+  "hashtags": [
+    "delegadogremial",
+    "congresal",
+    "tutelasindical",
+    "sindicato",
+    "derechoslaborales",
+    "trabajo",
+    "argentina",
+    "mitos",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 23.551 de Asociaciones Sindicales, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/20000-24999/20993/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/tutela-sindical.ts:94"
+  ]
+}

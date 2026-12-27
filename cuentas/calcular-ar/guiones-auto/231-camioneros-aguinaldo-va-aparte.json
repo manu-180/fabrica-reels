@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "clave": "231-camioneros-aguinaldo-va-aparte",
+  "titulo": "En camioneros, el aguinaldo va aparte",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "camioneros",
+  "idea": "camioneros-aguinaldo-aparte",
+  "hechos": [
+    "camioneros-aguinaldo-aparte"
+  ],
+  "hooks": [
+    "Tu básico no trae el aguinaldo",
+    "Camioneros: el aguinaldo va aparte",
+    "Básico y aguinaldo no son lo mismo"
+  ],
+  "voz": "El básico no lo trae adentro. El aguinaldo va aparte. El básico es lo que cobrás por mes. Del aguinaldo, la mitad de tu mejor mes. El básico no se paga en cuotas. El aguinaldo se paga en dos cuotas. Es un extra: no viene dentro del básico.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Básico",
+      "puntos": [
+        "No lo trae adentro",
+        "Es lo que cobrás por mes",
+        "No se paga en cuotas"
+      ]
+    },
+    "b": {
+      "etiqueta": "Aguinaldo",
+      "puntos": [
+        "Va aparte",
+        "La mitad de tu mejor mes",
+        "Se paga en dos cuotas"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Es un extra: no viene dentro del básico"
+  },
+  "captions": [
+    "El básico de camioneros no trae el aguinaldo adentro: va aparte.",
+    "Se calcula con la mitad de tu mejor sueldo del semestre y se paga en dos cuotas, al 30 de junio y al 18 de diciembre.",
+    "Mandáselo a un camionero que crea que ya lo tiene incluido."
+  ],
+  "hashtags": [
+    "camioneros",
+    "aguinaldo",
+    "sac",
+    "convenio",
+    "sueldo",
+    "transporte",
+    "argentina",
+    "derechoslaborales",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 23.041: Sueldo Anual Complementario",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-23041-1983-28165",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/convenios/camioneros/page.tsx:91"
+  ]
+}

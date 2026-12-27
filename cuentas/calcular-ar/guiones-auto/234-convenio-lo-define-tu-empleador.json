@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "clave": "234-convenio-lo-define-tu-empleador",
+  "titulo": "Tu convenio lo define tu empleador",
+  "categoria": "tecnico",
+  "formato": "explicador",
+  "tema": "convenios",
+  "idea": "convenios-actividad-empleador",
+  "hechos": [
+    "convenios-actividad-empleador"
+  ],
+  "hooks": [
+    "Tu convenio no depende de tu tarea",
+    "¿Qué convenio te corresponde?",
+    "El convenio lo define la empresa"
+  ],
+  "voz": "Tu convenio no depende de la tarea que hacés. Depende de a qué se dedica tu empleador. Un administrativo de un supermercado está en el convenio de Comercio. Es el ciento treinta barra setenta y cinco. Mirá la actividad de la empresa, no tu puesto.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "la tarea que hacés",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "No es tu tarea"
+        }
+      },
+      {
+        "frase": "a qué se dedica tu empleador",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Es la actividad del empleador"
+        }
+      },
+      {
+        "frase": "un administrativo de un supermercado",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Tu tarea",
+            "items": [
+              "Administrativo",
+              "Un puesto de oficina"
+            ]
+          },
+          "der": {
+            "titulo": "Tu empleador",
+            "items": [
+              "Supermercado",
+              "Convenio de Comercio"
+            ]
+          }
+        }
+      },
+      {
+        "frase": "ciento treinta barra setenta y cinco",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Comercio: convenio 130/75"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Tu convenio lo define a qué se dedica tu empleador, no la tarea que hacés vos.",
+    "Un administrativo de un supermercado está en Comercio, el convenio 130/75.",
+    "Fijate en qué convenio está tu empresa. Compartilo con alguien que no lo tenga claro."
+  ],
+  "hashtags": [
+    "convenios",
+    "convenio",
+    "comercio",
+    "trabajo",
+    "derechoslaborales",
+    "sueldo",
+    "argentina",
+    "tecnico",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 14.250 de convenciones colectivas (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/95000-99999/98232/norma.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/convenios/page.tsx:39"
+  ]
+}

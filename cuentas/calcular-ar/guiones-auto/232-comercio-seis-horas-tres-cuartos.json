@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "clave": "232-comercio-seis-horas-tres-cuartos",
+  "titulo": "Seis horas en comercio no son la mitad",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "comercio",
+  "idea": "comercio-6-horas-75",
+  "hechos": [
+    "comercio-6-horas-75"
+  ],
+  "hooks": [
+    "Seis horas en comercio, ¿cuánto cobrás?",
+    "Media jornada no es la mitad",
+    "Me ofrecieron seis horas en un local"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Lu · Compañera",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Me ofrecieron 6 horas en un local de comercio"
+      },
+      {
+        "de": "yo",
+        "texto": "Eso paga el 75 % de la jornada completa"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y cuánto dura la jornada completa?"
+      },
+      {
+        "de": "yo",
+        "texto": "8 horas. Con 4 horas cobrás el 50 %"
+      },
+      {
+        "de": "ellos",
+        "texto": "O sea que la mitad de horas es la mitad del sueldo"
+      },
+      {
+        "de": "yo",
+        "texto": "Exacto. Pero 6 horas no son el 50 %, son el 75 %"
+      },
+      {
+        "de": "ellos",
+        "texto": "Menos mal que preguntaste vos"
+      }
+    ],
+    "remate": "Seis horas no son la mitad"
+  },
+  "captions": [
+    "En comercio, 6 horas por día pagan el 75 % del sueldo de jornada completa. Con 4 horas, el 50 %.",
+    "La jornada completa del sector es de 8 horas.",
+    "Compartilo con alguien que esté por aceptar un horario reducido."
+  ],
+  "hashtags": [
+    "comercio",
+    "jornadareducida",
+    "sueldo",
+    "trabajo",
+    "humor",
+    "derechoslaborales",
+    "argentina",
+    "convenio",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley de Contrato de Trabajo 20.744, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/convenios/comercio/page.tsx:84"
+  ]
+}

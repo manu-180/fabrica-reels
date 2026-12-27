@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "248-honorarios-baja-piso-peritos-no-abogados",
+  "titulo": "¿La baja del piso de honorarios es para abogados?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "honorarios-periciales",
+  "idea": "honorarios-abogados-no",
+  "hechos": [
+    "honorarios-abogados-no"
+  ],
+  "hooks": [
+    "Baja de honorarios: ¿incluye a abogados?",
+    "El piso de honorarios es para peritos",
+    "Abogados: esa baja no es para vos"
+  ],
+  "voz": "¿La baja del piso de honorarios es también para los abogados? No, es para peritos y auxiliares de la Justicia. El Título cuatro de la reforma no incluye a abogados ni procuradores. Si sos abogado, esa baja no te toca.",
+  "contenido": {
+    "pregunta": "¿La baja del piso de honorarios es también para los abogados?",
+    "respuesta": "No, es para peritos y auxiliares de la Justicia",
+    "claves": [
+      "Toca a peritos y auxiliares",
+      "No a abogados ni procuradores",
+      "Está en el Título IV de la reforma"
+    ]
+  },
+  "captions": [
+    "La baja del piso de honorarios es para los peritos, no para los abogados.",
+    "El Título IV de la reforma toca a peritos y auxiliares de la Justicia, no a abogados y procuradores.",
+    "Compartilo con un colega o con un perito que lo necesite."
+  ],
+  "hashtags": [
+    "honorarios",
+    "peritos",
+    "abogados",
+    "reforma",
+    "justicia",
+    "procuradores",
+    "argentina",
+    "derecho",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 27.802, Título IV (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=423680",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/uma.ts:53"
+  ]
+}

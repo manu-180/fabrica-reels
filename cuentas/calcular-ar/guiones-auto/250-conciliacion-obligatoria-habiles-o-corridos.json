@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "clave": "250-conciliacion-obligatoria-habiles-o-corridos",
+  "titulo": "Conciliación obligatoria: ¿hábiles o corridos?",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "servicios-esenciales",
+  "idea": "huelga-15-dias-sin-calificar",
+  "hechos": [
+    "huelga-15-dias-sin-calificar"
+  ],
+  "hooks": [
+    "Conciliación obligatoria: ¿hábiles o corridos?",
+    "La ley no aclara si son hábiles",
+    "Me dictaron la conciliación obligatoria"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Rubén · Gremio",
+    "mensajes": [
+      {
+        "de": "yo",
+        "texto": "Dictaron la conciliación obligatoria. ¿Los días son hábiles?"
+      },
+      {
+        "de": "ellos",
+        "texto": "El artículo 11 fija el plazo, pero no lo aclara"
+      },
+      {
+        "de": "yo",
+        "texto": "¿En serio? ¿Y no lo dice en otro lado?"
+      },
+      {
+        "de": "ellos",
+        "texto": "El artículo 6 sí: diez días hábiles"
+      },
+      {
+        "de": "yo",
+        "texto": "O sea que en el 11 quedó sin calificar"
+      }
+    ],
+    "remate": "Hábiles o corridos: la ley no lo dice"
+  },
+  "captions": [
+    "La conciliación obligatoria tiene un plazo en el artículo 11 de la ley, y no aclara si los días son hábiles o corridos.",
+    "En otro artículo de la misma ley sí lo dice: diez días hábiles.",
+    "Compartilo con un delegado o un abogado laboralista."
+  ],
+  "hashtags": [
+    "conciliacionobligatoria",
+    "huelga",
+    "serviciosesenciales",
+    "gremios",
+    "humor",
+    "derechoslaborales",
+    "argentina",
+    "trabajo",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 14.786: conciliación obligatoria (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/115000-119999/115423/norma.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/servicios-esenciales.ts:39"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "224-monotributo-un-mes-no-te-saca",
+  "titulo": "¿Un mes alto te saca del monotributo?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "monotributo",
+  "idea": "monotributo-blog-tope-un-mes",
+  "hechos": [
+    "monotributo-blog-tope-un-mes"
+  ],
+  "hooks": [
+    "¿Un mes alto te saca del monotributo?",
+    "Me pasé del tope un mes",
+    "Un mes suelto no define tu categoría"
+  ],
+  "voz": "¿Si me paso del tope un mes, salgo del monotributo? No, se miran los últimos doce meses. Un mes suelto no te saca. Si lo facturado queda por debajo del tope máximo, te recategorizás. Mirá la suma, no el mes más alto.",
+  "contenido": {
+    "pregunta": "¿Si me paso del tope un mes, salgo del monotributo?",
+    "respuesta": "No, se miran los últimos doce meses",
+    "claves": [
+      "Se miran los últimos doce meses",
+      "Un mes suelto no te saca",
+      "Por debajo del tope, recategorizás"
+    ]
+  },
+  "captions": [
+    "Pasarte del tope en un mes no te saca del monotributo: se evalúa lo facturado en los últimos doce meses.",
+    "Si lo facturado queda por debajo del tope máximo, lo que corresponde es recategorizarte.",
+    "Mandáselo a quien tuvo un mes de mucha facturación y se asustó."
+  ],
+  "hashtags": [
+    "monotributo",
+    "tope",
+    "facturacion",
+    "arca",
+    "recategorizacion",
+    "autonomos",
+    "argentina",
+    "independientes",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "ARCA: ayuda sobre recategorización del monotributo",
+      "url": "https://www.afip.gob.ar/monotributo/ayuda/recategorizacion.asp",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/blog/que-pasa-si-me-paso-del-limite-de-facturacion-del-monotributo/page.tsx:53"
+  ]
+}

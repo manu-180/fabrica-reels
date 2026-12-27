@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "clave": "228-empleada-art-liquida-sobre-el-minimo",
+  "titulo": "Si tu empleada se accidenta, la ART liquida el mínimo",
+  "categoria": "tecnico",
+  "formato": "explicador",
+  "tema": "art-empleada-domestica",
+  "idea": "art-empleada-domestica-base-minimo",
+  "hechos": [
+    "art-empleada-domestica-base-minimo"
+  ],
+  "hooks": [
+    "La ART no liquida lo que ella cobra",
+    "Tu empleada se accidenta: ¿sobre qué se paga?",
+    "Lo que no sabés de la ART"
+  ],
+  "voz": "Si tu empleada se accidenta, la ART, el seguro de accidentes de trabajo, no liquida sobre lo que cobra. Liquida sobre el mínimo de su categoría. Eso vale mientras no puede trabajar. La base es la remuneración mensual mínima de la categoría. Fijate cuál es la tuya.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "no liquida sobre lo que cobra",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "La ART no liquida lo que cobra"
+        }
+      },
+      {
+        "frase": "el mínimo de su categoría",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "Lo que cobra",
+            "items": [
+              "Lo que le pagás",
+              "No es la base"
+            ]
+          },
+          "der": {
+            "titulo": "Lo que liquida",
+            "items": [
+              "Mínimo de la categoría",
+              "Es la base"
+            ]
+          }
+        }
+      },
+      {
+        "frase": "mientras no puede trabajar",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Incapacidad temporaria"
+        }
+      },
+      {
+        "frase": "la remuneración mensual mínima",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Remuneración mensual mínima"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "Si tu empleada se accidenta, la ART no liquida sobre lo que cobra: liquida sobre el mínimo de su categoría.",
+    "Esa base rige para la incapacidad temporaria, mientras no puede trabajar.",
+    "Si tenés empleada, fijate cuál es el mínimo de su categoría. Compartilo con otro empleador."
+  ],
+  "hashtags": [
+    "empleadadomestica",
+    "casasparticulares",
+    "art",
+    "accidentedetrabajo",
+    "empleadores",
+    "derechoslaborales",
+    "argentina",
+    "tecnico",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Decreto 467/2014, reglamentación del art. 74 (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=228927",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/art-casas-particulares.ts:99"
+  ]
+}

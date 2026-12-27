@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "clave": "221-monotributo-recategorizacion-cinco-de-febrero",
+  "titulo": "Recategorizá antes del 5 de febrero",
+  "categoria": "calendario",
+  "formato": "cuenta-regresiva",
+  "tema": "monotributo",
+  "idea": "monotributo-recategorizacion-cierra-5-febrero",
+  "hechos": [
+    "legado-recategorizacion-dia-5",
+    "monotributo-recategorizacion-agosto-rige-enero"
+  ],
+  "hooks": [
+    "El monotributo cierra el cinco de febrero",
+    "Recategorizá antes de que cierre",
+    "Tu categoría de febrero se define ya"
+  ],
+  "voz": "Falta poco para el cinco de febrero. Primero, mirá tu categoría actual. Después, calculá cuánto facturaste. El día antes, confirmá la categoría nueva. Lo que declares te dura de febrero a julio. El último día es el cinco de febrero.",
+  "contenido": {
+    "evento": "Recategorización del monotributo",
+    "fecha": "2027-02-05",
+    "pasos": [
+      {
+        "cuando": "Dos semanas antes",
+        "que": "Mirá tu categoría actual"
+      },
+      {
+        "cuando": "Una semana antes",
+        "que": "Calculá cuánto facturaste"
+      },
+      {
+        "cuando": "El día antes",
+        "que": "Confirmá la categoría nueva"
+      }
+    ]
+  },
+  "captions": [
+    "La recategorización del monotributo cierra el 5 de febrero. Tres pasos para llegar tranquilo.",
+    "La categoría que declares en febrero te dura de febrero a julio. Conviene hacerlo con tiempo.",
+    "Guardalo y avisale a ese amigo monotributista que siempre lo deja para último momento."
+  ],
+  "hashtags": [
+    "monotributo",
+    "recategorizacion",
+    "arca",
+    "autonomos",
+    "facturacion",
+    "febrero",
+    "argentina",
+    "independientes",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "ARCA: ayuda sobre recategorización del monotributo",
+      "url": "https://www.afip.gob.ar/monotributo/ayuda/recategorizacion.asp",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/monotributo.ts:112"
+  ],
+  "ventana": {
+    "desde": "01-20",
+    "hasta": "02-05"
+  },
+  "caduca": "2027-02-05"
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "clave": "244-fondo-asistencia-laboral-alicuotas",
+  "titulo": "El aporte al fondo tiene techo",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "fondo-asistencia-laboral",
+  "idea": "fal-alicuotas",
+  "hechos": [
+    "fal-alicuotas"
+  ],
+  "hooks": [
+    "Le pregunté a Gaby por el fondo",
+    "El aporte al fondo puede subir",
+    "Grandes y pymes aportan distinto"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Gaby · Contadora",
+    "mensajes": [
+      {
+        "de": "yo",
+        "texto": "Gaby, ¿cuánto aporta mi empresa al fondo de asistencia laboral?"
+      },
+      {
+        "de": "ellos",
+        "texto": "El 1 % si es grande y el 2,5 % si es pyme"
+      },
+      {
+        "de": "yo",
+        "texto": "¿Y siempre es eso?"
+      },
+      {
+        "de": "ellos",
+        "texto": "Puede subir hasta 1,5 % en grandes y 3 % en pymes"
+      },
+      {
+        "de": "yo",
+        "texto": "O sea que el 2,5 % no es fijo"
+      },
+      {
+        "de": "ellos",
+        "texto": "Es el aporte base. El techo es 3 %"
+      },
+      {
+        "de": "yo",
+        "texto": "Ahora entiendo por qué me avisaste"
+      }
+    ],
+    "remate": "El aporte tiene techo"
+  },
+  "captions": [
+    "El aporte al fondo de asistencia laboral es del 1 % en empresas grandes y del 2,5 % en pymes.",
+    "Puede subir hasta 1,5 % y 3 %, respectivamente.",
+    "Compartilo con quien lleve la administración de una pyme."
+  ],
+  "hashtags": [
+    "fal",
+    "fondodeasistencialaboral",
+    "pymes",
+    "empleadores",
+    "humor",
+    "contadora",
+    "argentina",
+    "derechoslaborales",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 27.802, texto oficial (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/fal.ts:109"
+  ]
+}

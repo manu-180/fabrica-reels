@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "clave": "229-buena-fe-multa-errores-diez-dias",
+  "titulo": "Tres errores con la multa por obstruir",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "negociacion-buena-fe",
+  "idea": "buena-fe-cesar-10-dias-borra",
+  "hechos": [
+    "buena-fe-cesar-10-dias-borra"
+  ],
+  "hooks": [
+    "La multa ya no baja a la mitad",
+    "Diez días pueden borrar la multa",
+    "Tres errores con la negociación de buena fe"
+  ],
+  "voz": "Contar con la rebaja de la mitad. Eso era antes: hoy, si cesás dentro de diez días, la multa se puede borrar. Seguir obstruyendo después del plazo. Cesá dentro de diez días. Dar por hecho que el juez la borra. Puede eliminarla, no es automático.",
+  "contenido": {
+    "titulo": "Multa por obstruir la negociación",
+    "errores": [
+      {
+        "error": "Contar con la rebaja de la mitad",
+        "arreglo": "Eso era antes: hoy la multa se puede borrar"
+      },
+      {
+        "error": "Seguir obstruyendo después del plazo",
+        "arreglo": "Cesá dentro de diez días"
+      },
+      {
+        "error": "Dar por hecho que el juez la borra",
+        "arreglo": "Puede eliminarla, no es automático"
+      }
+    ]
+  },
+  "captions": [
+    "Antes, cesar en plazo reducía la multa hasta la mitad. Hoy, si dejás de obstruir dentro de diez días, la multa puede eliminarse.",
+    "El juez puede borrarla, pero no es automático. No des nada por hecho.",
+    "Compartilo con quien esté en una negociación laboral."
+  ],
+  "hashtags": [
+    "negociacion",
+    "buenafe",
+    "multa",
+    "derechoslaborales",
+    "trabajo",
+    "abogados",
+    "argentina",
+    "errores",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 23.546 (t.o. 2004), texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/20000-24999/21112/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/negociacion-buena-fe.ts:99"
+  ]
+}

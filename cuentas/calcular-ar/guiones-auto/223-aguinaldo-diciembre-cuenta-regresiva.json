@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "clave": "223-aguinaldo-diciembre-cuenta-regresiva",
+  "titulo": "Cuenta regresiva para la segunda cuota",
+  "categoria": "calendario",
+  "formato": "cuenta-regresiva",
+  "tema": "aguinaldo",
+  "idea": "aguinaldo-diciembre-antes-del-cierre",
+  "hechos": [
+    "aguinaldo-diciembre-antes-del-cierre"
+  ],
+  "hooks": [
+    "Cuenta regresiva para tu segunda cuota",
+    "Marcá este día de diciembre",
+    "Antes del 18, revisá tus recibos"
+  ],
+  "voz": "El semestre termina el treinta y uno, pero la cuota vence antes. Marcá la fecha en el calendario. Una semana antes, juntá los recibos del semestre. El día antes, chequeá si ya te lo depositaron. El dieciocho de diciembre es el último día.",
+  "contenido": {
+    "evento": "Segunda cuota del aguinaldo",
+    "fecha": "2027-12-18",
+    "pasos": [
+      {
+        "cuando": "Principios de diciembre",
+        "que": "Marcá la fecha en el calendario"
+      },
+      {
+        "cuando": "Una semana antes",
+        "que": "Juntá los recibos del semestre"
+      },
+      {
+        "cuando": "El día antes",
+        "que": "Chequeá si ya te lo depositaron"
+      }
+    ]
+  },
+  "captions": [
+    "El semestre del aguinaldo termina el 31 de diciembre, pero la segunda cuota vence el 18.",
+    "Tres cosas para hacer antes de que llegue la fecha. Ninguna lleva más de unos minutos.",
+    "Guardalo para diciembre y compartilo con quien siempre se olvida."
+  ],
+  "hashtags": [
+    "aguinaldo",
+    "diciembre",
+    "sueldo",
+    "trabajo",
+    "sac",
+    "derechoslaborales",
+    "argentina",
+    "finanzaspersonales",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley de Contrato de Trabajo 20.744, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/aguinaldo.ts:46"
+  ],
+  "ventana": {
+    "desde": "12-01",
+    "hasta": "12-18"
+  }
+}

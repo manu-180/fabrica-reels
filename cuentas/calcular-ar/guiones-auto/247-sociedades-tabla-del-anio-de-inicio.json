@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "clave": "247-sociedades-tabla-del-anio-de-inicio",
+  "titulo": "Tres errores con la tabla de tu sociedad",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "ganancias-sociedades",
+  "idea": "ganancias-sociedades-anio-inicio",
+  "hechos": [
+    "ganancias-sociedades-anio-inicio"
+  ],
+  "hooks": [
+    "Tabla de sociedades: cuenta el año de inicio",
+    "Tres errores con Ganancias de sociedades",
+    "No es la tabla del año del balance"
+  ],
+  "voz": "Usar la tabla del año del balance. Va la tabla del año en que empezó el ejercicio. Mirar cuándo cierra el ejercicio. Mirá cuándo se inició. Aplicar montos nuevos a un ejercicio en curso. Los montos ajustados rigen para los que se inician después de cada actualización.",
+  "contenido": {
+    "titulo": "Errores con la tabla de Ganancias",
+    "errores": [
+      {
+        "error": "Usar la tabla del año del balance",
+        "arreglo": "Va la tabla del año en que empezó el ejercicio"
+      },
+      {
+        "error": "Mirar cuándo cierra el ejercicio",
+        "arreglo": "Mirá cuándo se inició"
+      },
+      {
+        "error": "Aplicar montos nuevos a un ejercicio en curso",
+        "arreglo": "Rigen para los que se inician después"
+      }
+    ]
+  },
+  "captions": [
+    "La tabla que le toca a tu sociedad no es la del año en que cierra el balance, sino la del año en que empezó el ejercicio.",
+    "Los montos ajustados se aplican a los ejercicios que se inician después de cada actualización.",
+    "Compartilo con tu contador o con quien lleve la sociedad."
+  ],
+  "hashtags": [
+    "ganancias",
+    "sociedades",
+    "balance",
+    "ejercicio",
+    "contadores",
+    "pymes",
+    "argentina",
+    "errores",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley de Impuesto a las Ganancias (t.o. 2019), texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/330000-334999/332890/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/ganancias-sociedades.ts:125"
+  ]
+}

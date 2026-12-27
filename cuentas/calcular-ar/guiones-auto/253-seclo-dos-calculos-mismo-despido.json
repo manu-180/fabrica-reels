@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "clave": "253-seclo-dos-calculos-mismo-despido",
+  "titulo": "Un despido, dos cálculos: qué evitar",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "informe-indemnizacion",
+  "idea": "informe-indemnizacion-chat-dos-cifras",
+  "hechos": [
+    "informe-indemnizacion-chat-dos-cifras"
+  ],
+  "hooks": [
+    "Llegás al SECLO con dos cálculos",
+    "Un despido, dos cifras distintas",
+    "Tres errores antes de la conciliación"
+  ],
+  "voz": "Llegar al SECLO con dos cálculos. El SECLO es la conciliación laboral obligatoria, y el informe y la calculadora usan el mismo motor. Cargar datos distintos en cada lado. Usá los mismos datos y te da lo mismo. Desconfiar del informe. Es el mismo cálculo que la calculadora.",
+  "contenido": {
+    "titulo": "Errores antes de la conciliación",
+    "errores": [
+      {
+        "error": "Llegar al SECLO con dos cálculos",
+        "arreglo": "El informe y la calculadora usan el mismo motor"
+      },
+      {
+        "error": "Cargar datos distintos en cada lado",
+        "arreglo": "Usá los mismos datos y te da lo mismo"
+      },
+      {
+        "error": "Desconfiar del informe",
+        "arreglo": "Es el mismo cálculo que la calculadora"
+      }
+    ]
+  },
+  "captions": [
+    "Si llegás al SECLO con dos cálculos distintos del mismo despido, algo cargaste distinto.",
+    "El informe y la calculadora usan el mismo motor y la misma traducción de entradas.",
+    "Compartilo con alguien que esté por ir a una conciliación."
+  ],
+  "hashtags": [
+    "seclo",
+    "indemnizacion",
+    "despido",
+    "conciliacion",
+    "calculadora",
+    "derechoslaborales",
+    "argentina",
+    "errores",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 20.744 de Contrato de Trabajo, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/informes/indemnizacion/_modelo.ts:3"
+  ]
+}

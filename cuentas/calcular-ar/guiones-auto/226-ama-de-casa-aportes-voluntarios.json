@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "clave": "226-ama-de-casa-aportes-voluntarios",
+  "titulo": "Nora creía que no podía aportar",
+  "categoria": "comedia",
+  "formato": "chat",
+  "tema": "aportes",
+  "idea": "aportes-ama-de-casa",
+  "hechos": [
+    "aportes-ama-de-casa"
+  ],
+  "hooks": [
+    "Nunca trabajé en blanco, ¿y ahora?",
+    "Ama de casa y jubilación: ¿se puede?",
+    "La vecina que no se animaba a aportar"
+  ],
+  "voz": null,
+  "contenido": {
+    "contacto": "Nora · Vecina",
+    "mensajes": [
+      {
+        "de": "ellos",
+        "texto": "Yo nunca trabajé en blanco, así que no aporto a nada"
+      },
+      {
+        "de": "yo",
+        "texto": "Nora, como ama de casa podés aportar a la jubilación"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Aportar yo? ¿Se puede?"
+      },
+      {
+        "de": "yo",
+        "texto": "Sí, de forma voluntaria y desde la categoría mínima"
+      },
+      {
+        "de": "ellos",
+        "texto": "¿Y si quiero aportar más?"
+      },
+      {
+        "de": "yo",
+        "texto": "Podés elegir una categoría superior"
+      },
+      {
+        "de": "ellos",
+        "texto": "Años de casa y nadie me lo dijo"
+      }
+    ],
+    "remate": "Ama de casa también puede aportar"
+  },
+  "captions": [
+    "Si sos ama de casa, podés aportar a la jubilación de forma voluntaria, desde la categoría mínima.",
+    "También podés optar por una categoría superior. Es tu decisión.",
+    "Mandáselo a esa persona de tu familia que nunca se enteró."
+  ],
+  "hashtags": [
+    "amadecasa",
+    "jubilacion",
+    "aportes",
+    "afiliacionvoluntaria",
+    "anses",
+    "humor",
+    "argentina",
+    "previsional",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 24.347 (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=729",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/aportes-obligatorios.ts:113"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "clave": "233-comision-medica-abogado-lo-paga-la-art",
+  "titulo": "En la comisión médica, el abogado lo paga la ART",
+  "categoria": "mito",
+  "formato": "mito",
+  "tema": "comision-medica",
+  "idea": "comision-medica-abogado-paga-art",
+  "hechos": [
+    "comision-medica-abogado-paga-art"
+  ],
+  "hooks": [
+    "Abogado en la comisión médica: ¿quién paga?",
+    "No pagás el abogado, lo paga la ART",
+    "Tres mitos de la comisión médica"
+  ],
+  "voz": "Un abogado te sale caro. No: sus honorarios y gastos los paga la ART, la aseguradora. Las pruebas se pagan aparte. Tampoco: la prueba es gratuita. Podés ir sin abogado. Falso: en la comisión médica necesitás abogado.",
+  "contenido": {
+    "tarjetas": [
+      {
+        "mito": "Un abogado te sale caro",
+        "realidad": "Sus honorarios y gastos los paga la ART."
+      },
+      {
+        "mito": "Las pruebas se pagan aparte",
+        "realidad": "La prueba es gratuita."
+      },
+      {
+        "mito": "Podés ir sin abogado",
+        "realidad": "En la comisión médica necesitás abogado."
+      }
+    ]
+  },
+  "captions": [
+    "En la comisión médica necesitás abogado, pero sus honorarios y gastos los paga la ART, no vos.",
+    "La prueba también es gratuita. Tres mitos que te pueden frenar.",
+    "Si conocés a alguien con un accidente de trabajo, compartile este reel."
+  ],
+  "hashtags": [
+    "comisionmedica",
+    "art",
+    "accidentedetrabajo",
+    "abogados",
+    "derechoslaborales",
+    "trabajo",
+    "argentina",
+    "mitos",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 27.348, texto actualizado (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/270000-274999/272119/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/comision-medica.ts:96"
+  ]
+}

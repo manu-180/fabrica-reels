@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "clave": "236-crianza-cuatro-anios-cuesta-menos",
+  "titulo": "¿Criar a un chico de 4 años cuesta más?",
+  "categoria": "pregunta",
+  "formato": "pregunta",
+  "tema": "crianza",
+  "idea": "criar-hijo-4-anos-cuesta-menos",
+  "hechos": [
+    "criar-hijo-4-anos-cuesta-menos"
+  ],
+  "hooks": [
+    "Dos años cuesta más que cuatro",
+    "El jardín baja el costo de crianza",
+    "Criar a un chico de cuatro, ¿más caro?"
+  ],
+  "voz": "¿Criar a un chico de cuatro años cuesta más que a uno de dos? No, cuesta menos. Suben los bienes y servicios, pero baja más el cuidado. El jardín obligatorio reemplaza horas de cuidado. Por eso el total queda por debajo del tramo de uno a tres años.",
+  "contenido": {
+    "pregunta": "¿Criar a un chico de cuatro años cuesta más que a uno de dos?",
+    "respuesta": "No, cuesta menos",
+    "claves": [
+      "Suben bienes y servicios",
+      "Baja más el cuidado",
+      "El jardín reemplaza horas de cuidado"
+    ]
+  },
+  "captions": [
+    "Criar a un chico de 4 años cuesta menos que a uno de 2: el jardín obligatorio reemplaza horas de cuidado.",
+    "En el tramo de 4 a 5 años suben bienes y servicios, pero baja más el cuidado.",
+    "Compartilo con quien esté armando el presupuesto de crianza."
+  ],
+  "hashtags": [
+    "crianza",
+    "hijos",
+    "canastadecrianza",
+    "indec",
+    "familia",
+    "jardin",
+    "argentina",
+    "presupuesto",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "INDEC: Valorización mensual de la canasta de crianza",
+      "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-43-173",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/blog/cuanto-cuesta-criar-un-hijo-argentina/page.tsx:373"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "clave": "241-discapacidad-alicuota-errores-decreto-viejo",
+  "titulo": "Tres errores con la alícuota de discapacidad",
+  "categoria": "errores",
+  "formato": "lista-de-errores",
+  "tema": "discapacidad",
+  "idea": "discapacidad-alicuota-1950",
+  "hechos": [
+    "discapacidad-alicuota-1950"
+  ],
+  "hooks": [
+    "El decreto te muestra otra alícuota",
+    "Tres errores al contratar con discapacidad",
+    "Cuál alícuota rige de verdad"
+  ],
+  "voz": "Sacar la alícuota del decreto. Te da diecinueve coma cinco cero por ciento, pero no es la que rige. Usar un solo porcentaje. Rige veinte coma cuatro cero por ciento o dieciocho. Confiar solo en el texto ordenado. La ley que rige manda sobre ese texto.",
+  "contenido": {
+    "titulo": "Alícuota al contratar con discapacidad",
+    "errores": [
+      {
+        "error": "Sacar la alícuota del decreto",
+        "arreglo": "Te da 19,50 %, pero no es la que rige"
+      },
+      {
+        "error": "Usar un solo porcentaje",
+        "arreglo": "Rige 20,40 % o 18 %"
+      },
+      {
+        "error": "Confiar solo en el texto ordenado",
+        "arreglo": "La ley que rige manda sobre ese texto"
+      }
+    ]
+  },
+  "captions": [
+    "Si sacás la alícuota del decreto 814 de 2001, te da 19,50 %. Pero la que rige es 20,40 % o 18 %.",
+    "El texto ordenado del decreto sigue mostrando el 19,50 %. La ley vigente manda.",
+    "Compartilo con quien lleve la contabilidad de una pyme."
+  ],
+  "hashtags": [
+    "discapacidad",
+    "contratacion",
+    "alicuota",
+    "empleadores",
+    "pymes",
+    "derechoslaborales",
+    "argentina",
+    "errores",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ley 27.541, arts. 19 y 22 (InfoLEG)",
+      "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/330000-334999/333564/texact.htm",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/data/contratacion-discapacidad.ts:19"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "clave": "249-canasta-basica-en-horas-de-trabajo",
+  "titulo": "Cuántas horas trabajás para no ser pobre",
+  "categoria": "comparacion",
+  "formato": "comparador",
+  "tema": "horas-trabajo",
+  "idea": "horas-trabajo-canasta",
+  "hechos": [
+    "horas-trabajo-canasta"
+  ],
+  "hooks": [
+    "Medí la canasta en horas de trabajo",
+    "Cuántas horas necesitás por mes",
+    "La canasta básica, pero en tu tiempo"
+  ],
+  "voz": "La canasta básica es lo que cuesta no ser pobre. Ahora, el valor de una hora. La canasta la mide el INDEC. Esa hora es del salario mínimo vigente. La canasta es la de un adulto. Dividís la canasta por esa hora. Así sabés cuántas horas por mes te hacen falta.",
+  "contenido": {
+    "a": {
+      "etiqueta": "Canasta básica",
+      "puntos": [
+        "Lo que cuesta no ser pobre",
+        "La mide el INDEC",
+        "Es la de un adulto"
+      ]
+    },
+    "b": {
+      "etiqueta": "Una hora mínima",
+      "puntos": [
+        "El valor de una hora",
+        "Del salario mínimo vigente",
+        "Dividís la canasta por esa hora"
+      ]
+    },
+    "ganador": "b",
+    "veredicto": "Así sabés cuántas horas por mes te hacen falta"
+  },
+  "captions": [
+    "Medí la canasta básica en horas de salario mínimo: cuánto tenés que trabajar para no ser pobre un mes.",
+    "Se divide la canasta básica total de un adulto, según el INDEC, por el valor de una hora del salario mínimo.",
+    "Hacé la cuenta y compartila."
+  ],
+  "hashtags": [
+    "canastabasica",
+    "indec",
+    "salariominimo",
+    "horasdetrabajo",
+    "pobreza",
+    "economia",
+    "argentina",
+    "sueldo",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "INDEC: precios promedio y canasta básica",
+      "url": "https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_cba_cbt.xls",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/lib/horas-ar/catalogo.ts:43"
+  ]
+}

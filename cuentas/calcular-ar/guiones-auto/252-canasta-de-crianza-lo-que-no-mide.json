@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "clave": "252-canasta-de-crianza-lo-que-no-mide",
+  "titulo": "Lo que la canasta de crianza no ve",
+  "categoria": "tecnico",
+  "formato": "explicador",
+  "tema": "informe-cuota",
+  "idea": "informe-cuota-chat-lo-que-no-mide",
+  "hechos": [
+    "informe-cuota-chat-lo-que-no-mide"
+  ],
+  "hooks": [
+    "Lo que la canasta de crianza no mide",
+    "Cuota alimentaria: anotá estos gastos",
+    "La canasta se deja cosas afuera"
+  ],
+  "voz": "La canasta de crianza no lo mide todo. Deja afuera el colegio privado, la obra social o prepaga, los gastos extraordinarios y la vivienda. Eso lo tenés que llevar anotado a la mediación.",
+  "contenido": {
+    "bloques": [
+      {
+        "frase": "no lo mide todo",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "La canasta no mide todo"
+        }
+      },
+      {
+        "frase": "el colegio privado",
+        "visual": {
+          "tipo": "comparacion",
+          "izq": {
+            "titulo": "La canasta mide",
+            "items": [
+              "Costos de crianza",
+              "Valor del INDEC"
+            ]
+          },
+          "der": {
+            "titulo": "Queda afuera",
+            "items": [
+              "Colegio privado",
+              "Obra social o prepaga"
+            ]
+          }
+        }
+      },
+      {
+        "frase": "los gastos extraordinarios",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Gastos extraordinarios"
+        }
+      },
+      {
+        "frase": "llevar anotado a la mediación",
+        "visual": {
+          "tipo": "titulo",
+          "texto": "Llevalo anotado a mediación"
+        }
+      }
+    ]
+  },
+  "captions": [
+    "La canasta de crianza no ve el colegio privado, la obra social o prepaga, los gastos extraordinarios ni la vivienda.",
+    "Eso lo tenés que llevar anotado a la mediación.",
+    "Compartilo con quien esté negociando una cuota alimentaria."
+  ],
+  "hashtags": [
+    "cuotaalimentaria",
+    "canastadecrianza",
+    "mediacion",
+    "indec",
+    "familia",
+    "hijos",
+    "argentina",
+    "derechodefamilia",
+    "calcularar"
+  ],
+  "fuentes": [
+    {
+      "nombre": "INDEC: Valorización mensual de la canasta de crianza",
+      "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-43-173",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "respaldo": [
+    "src/app/(ar)/cuota-alimentaria/page.tsx:274"
+  ]
+}
