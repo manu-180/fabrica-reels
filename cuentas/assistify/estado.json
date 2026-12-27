@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-27T14:51:23.206Z",
+  "actualizado": "2026-12-27T15:14:55.906Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -7725,6 +7725,24 @@
           }
         }
       ]
+    },
+    "2026-12-28-133-celular-y-calendario-web": {
+      "id": "2026-12-28-133-celular-y-calendario-web",
+      "clave": "133-celular-y-calendario-web",
+      "idea": "celular-o-compu",
+      "tema": "dispositivos",
+      "fecha": "2026-12-28",
+      "titulo": "Celular para ellos, calendario web para vos",
+      "categoria": "comparacion",
+      "formato": "comparador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
