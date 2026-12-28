@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-28T15:51:32.309Z",
+  "actualizado": "2026-12-28T15:51:45.988Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8060,6 +8060,24 @@
           }
         }
       ]
+    },
+    "2026-12-29-135-dos-sedes-una-app": {
+      "id": "2026-12-29-135-dos-sedes-una-app",
+      "clave": "135-dos-sedes-una-app",
+      "idea": "dos-sedes-dos-cuentas",
+      "tema": "planes",
+      "fecha": "2026-12-29",
+      "titulo": "¿Dos sedes, dos cuentas? No",
+      "categoria": "errores",
+      "formato": "lista-de-errores",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
