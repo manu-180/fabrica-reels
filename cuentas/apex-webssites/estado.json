@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-28T15:51:22.985Z",
+  "actualizado": "2026-12-28T15:51:53.250Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5539,6 +5539,24 @@
           }
         }
       ]
+    },
+    "2026-12-29-034-presupuesto-un-domingo": {
+      "id": "2026-12-29-034-presupuesto-un-domingo",
+      "clave": "034-presupuesto-un-domingo",
+      "idea": null,
+      "tema": "presupuesto",
+      "fecha": "2026-12-29",
+      "titulo": "The Sunday night quote request",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
