@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-28T15:54:43.488Z",
+  "actualizado": "2026-12-28T15:54:45.234Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8230,6 +8230,24 @@
           }
         }
       ]
+    },
+    "2026-12-29-137-sirve-para-piano": {
+      "id": "2026-12-29-137-sirve-para-piano",
+      "clave": "137-sirve-para-piano",
+      "idea": "sirve-para-piano",
+      "tema": "rubros",
+      "fecha": "2026-12-29",
+      "titulo": "¿Sirve para clases de piano?",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
