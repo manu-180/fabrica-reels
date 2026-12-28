@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-28T15:51:25.638Z",
+  "actualizado": "2026-12-28T15:51:49.309Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9811,6 +9811,24 @@
           }
         }
       ]
+    },
+    "2026-12-29-219-camioneros-asignacion-cuatro-cuotas": {
+      "id": "2026-12-29-219-camioneros-asignacion-cuatro-cuotas",
+      "clave": "219-camioneros-asignacion-cuatro-cuotas",
+      "idea": "camioneros-asignacion-2027",
+      "tema": "camioneros",
+      "fecha": "2026-12-29",
+      "titulo": "Camioneros: asignación extra en cuatro cuotas",
+      "categoria": "calendario",
+      "formato": "pregunta",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
