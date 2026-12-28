@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-28T16:00:40.842Z",
+  "actualizado": "2026-12-28T16:00:42.549Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9981,6 +9981,24 @@
           }
         }
       ]
+    },
+    "2026-12-29-182-periodo-de-prueba-dos-veces-mitos": {
+      "id": "2026-12-29-182-periodo-de-prueba-dos-veces-mitos",
+      "clave": "182-periodo-de-prueba-dos-veces-mitos",
+      "idea": "periodo-de-prueba-una-sola-vez",
+      "tema": "periodo-de-prueba",
+      "fecha": "2026-12-29",
+      "titulo": "El período de prueba, una sola vez",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 4,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-29-219-camioneros-asignacion-cuatro-cuotas": {
       "id": "2026-12-29-219-camioneros-asignacion-cuatro-cuotas",
