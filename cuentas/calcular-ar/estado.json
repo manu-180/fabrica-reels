@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-28T15:53:43.302Z",
+  "actualizado": "2026-12-28T15:53:45.026Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9896,6 +9896,24 @@
           }
         }
       ]
+    },
+    "2026-12-29-220-comercio-no-remunerativo-al-basico": {
+      "id": "2026-12-29-220-comercio-no-remunerativo-al-basico",
+      "clave": "220-comercio-no-remunerativo-al-basico",
+      "idea": "comercio-incorporacion-diciembre",
+      "tema": "comercio",
+      "fecha": "2026-12-29",
+      "titulo": "Comercio: tu total no cambia, tus aportes sí",
+      "categoria": "comparacion",
+      "formato": "comparador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
