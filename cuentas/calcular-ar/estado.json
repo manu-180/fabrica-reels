@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-28T15:58:45.748Z",
+  "actualizado": "2026-12-28T15:58:47.861Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9896,6 +9896,24 @@
           }
         }
       ]
+    },
+    "2026-12-29-181-descuento-pami-escalonado": {
+      "id": "2026-12-29-181-descuento-pami-escalonado",
+      "clave": "181-descuento-pami-escalonado",
+      "idea": "descuento-pami-tramos",
+      "tema": "descuento-pami",
+      "fecha": "2026-12-29",
+      "titulo": "El descuento de PAMI a jubilados es escalonado",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-29-219-camioneros-asignacion-cuatro-cuotas": {
       "id": "2026-12-29-219-camioneros-asignacion-cuatro-cuotas",
