@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-29T15:51:26.895Z",
+  "actualizado": "2026-12-29T16:11:13.852Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5738,6 +5738,24 @@
           }
         }
       ]
+    },
+    "2026-12-30-031-negocio-atendiendo-de-noche": {
+      "id": "2026-12-30-031-negocio-atendiendo-de-noche",
+      "clave": "031-negocio-atendiendo-de-noche",
+      "idea": null,
+      "tema": "web-que-vende-de-noche",
+      "fecha": "2026-12-30",
+      "titulo": "Your business answering at night without you",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
