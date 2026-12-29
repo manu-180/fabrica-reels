@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-29T15:54:59.870Z",
+  "actualizado": "2026-12-29T15:55:01.853Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -10532,6 +10532,24 @@
           }
         }
       ]
+    },
+    "2026-12-30-187-despido-por-maternidad": {
+      "id": "2026-12-30-187-despido-por-maternidad",
+      "clave": "187-despido-por-maternidad",
+      "idea": "maternidad-indemnizacion-especial",
+      "tema": "maternidad",
+      "fecha": "2026-12-30",
+      "titulo": "Despido por maternidad: la indemnización especial",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
