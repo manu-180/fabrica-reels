@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-29T15:54:36.548Z",
+  "actualizado": "2026-12-29T15:54:38.316Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8385,6 +8385,24 @@
           }
         }
       ]
+    },
+    "2026-12-30-010-mitos-creditos": {
+      "id": "2026-12-30-010-mitos-creditos",
+      "clave": "010-mitos-creditos",
+      "idea": "mitos-creditos",
+      "tema": "recuperos",
+      "fecha": "2026-12-30",
+      "titulo": "Tres mitos de los créditos",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 1,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-30-138-chicos-y-adultos-en-arte": {
       "id": "2026-12-30-138-chicos-y-adultos-en-arte",
