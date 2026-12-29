@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-29T15:58:29.910Z",
+  "actualizado": "2026-12-29T15:58:31.822Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -10362,6 +10362,24 @@
           }
         }
       ]
+    },
+    "2026-12-30-001-aguinaldo-mejor-sueldo": {
+      "id": "2026-12-30-001-aguinaldo-mejor-sueldo",
+      "clave": "001-aguinaldo-mejor-sueldo",
+      "idea": null,
+      "tema": "aguinaldo",
+      "fecha": "2026-12-30",
+      "titulo": "Cómo se calcula el aguinaldo",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 1,
+      "slot": 4,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2026-12-30-184-propinas-mitos": {
       "id": "2026-12-30-184-propinas-mitos",
