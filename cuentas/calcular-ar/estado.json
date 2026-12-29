@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-29T15:51:36.621Z",
+  "actualizado": "2026-12-29T15:51:58.018Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -10362,6 +10362,24 @@
           }
         }
       ]
+    },
+    "2026-12-30-185-renuncia-o-mutuo-acuerdo": {
+      "id": "2026-12-30-185-renuncia-o-mutuo-acuerdo",
+      "clave": "185-renuncia-o-mutuo-acuerdo",
+      "idea": "renuncia-vs-mutuo-acuerdo-desempleo",
+      "tema": "renuncia",
+      "fecha": "2026-12-30",
+      "titulo": "Renuncia o mutuo acuerdo",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
