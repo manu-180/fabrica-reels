@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-29T15:52:29.284Z",
+  "actualizado": "2026-12-29T15:52:30.944Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8385,24 +8385,6 @@
           }
         }
       ]
-    },
-    "2026-12-30-138-chicos-y-adultos-en-arte": {
-      "id": "2026-12-30-138-chicos-y-adultos-en-arte",
-      "clave": "138-chicos-y-adultos-en-arte",
-      "idea": "arte-chicos-y-adultos",
-      "tema": "categorias",
-      "fecha": "2026-12-30",
-      "titulo": "Chicos y adultos, cada grupo en su horario",
-      "categoria": "comedia",
-      "formato": "chat",
-      "ronda": 0,
-      "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
     }
   }
 }
