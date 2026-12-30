@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-30T15:51:49.241Z",
+  "actualizado": "2026-12-30T15:51:50.281Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -10932,6 +10932,24 @@
           }
         }
       ]
+    },
+    "2026-12-31-190-desempleo-quien-cobra-mitos": {
+      "id": "2026-12-31-190-desempleo-quien-cobra-mitos",
+      "clave": "190-desempleo-quien-cobra-mitos",
+      "idea": "desempleo-fin-de-contrato",
+      "tema": "desempleo",
+      "fecha": "2026-12-31",
+      "titulo": "Quién puede cobrar el seguro de desempleo",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
