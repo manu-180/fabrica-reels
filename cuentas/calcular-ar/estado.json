@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-30T02:51:11.570Z",
+  "actualizado": "2026-12-30T02:51:58.610Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -10216,9 +10216,9 @@
               "vence": "2026-12-30T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": "18002619539886200",
-              "ig_media_id": null,
-              "permalink": null,
-              "publicado_at": null,
+              "ig_media_id": "18103732394439226",
+              "permalink": "https://www.instagram.com/reel/Dhjnuh8CuLW/",
+              "publicado_at": "2026-12-30T02:51:58.609Z",
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
@@ -10240,8 +10240,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-30T02:51:58.609Z",
+              "motivo_descarte": "la anterior salió después de las 23: una historia a esa hora no la ve nadie",
               "metricas": null,
               "metricas_72h": null
             }
