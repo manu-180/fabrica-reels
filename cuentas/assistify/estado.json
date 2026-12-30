@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-30T15:55:00.730Z",
+  "actualizado": "2026-12-30T15:55:02.245Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8904,6 +8904,24 @@
           }
         }
       ]
+    },
+    "2026-12-31-142-errores-al-probar": {
+      "id": "2026-12-31-142-errores-al-probar",
+      "clave": "142-errores-al-probar",
+      "idea": "errores-al-probar",
+      "tema": "prueba-gratis",
+      "fecha": "2026-12-31",
+      "titulo": "Tres errores al probar una app para tu taller",
+      "categoria": "errores",
+      "formato": "lista-de-errores",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
