@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-30T15:53:05.729Z",
+  "actualizado": "2026-12-30T15:55:00.730Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8831,12 +8831,79 @@
       "formato": "comparador",
       "ronda": 0,
       "slot": 1,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-30T15:55:00.730Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 236,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "comparador",
+            "layout": "rondas",
+            "motivo": "pizarra",
+            "paleta": "indigo",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "indigo-buscador",
+            "color": "frio",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · rondas · indigo · pizarra · frío · acústica 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2026-12-31/2026-12-31-141-como-leer-el-historial-0-reel-babd7ce9.mp4",
+          "video_historia_url": null,
+          "duracion_s": 23.3,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Y cada cancelación aparece como cancelación a tiempo o cancelación tardía.\n\n#assistify #profesores #docentes #talleres #historial\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2026-12-31T17:13:50.000Z",
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
