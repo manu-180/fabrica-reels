@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-30T15:51:16.777Z",
+  "actualizado": "2026-12-30T15:51:24.149Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8638,11 +8638,11 @@
               "ig_media_id": null,
               "permalink": null,
               "publicado_at": null,
-              "error_publicar": null,
-              "clase_error": null,
+              "error_publicar": "Meta no pudo procesar el video: Error: Media upload has failed with error code 2207077",
+              "clase_error": "publicacion",
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2026-12-30T15:51:24.149Z",
+              "motivo_descarte": "historia no disponible",
               "metricas": null,
               "metricas_72h": null
             }
