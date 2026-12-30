@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-30T15:53:04.086Z",
+  "actualizado": "2026-12-30T15:53:05.729Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8819,6 +8819,24 @@
           }
         }
       ]
+    },
+    "2026-12-31-141-como-leer-el-historial": {
+      "id": "2026-12-31-141-como-leer-el-historial",
+      "clave": "141-como-leer-el-historial",
+      "idea": "como-leer-el-historial",
+      "tema": "historial",
+      "fecha": "2026-12-31",
+      "titulo": "Cómo se lee el historial de un alumno",
+      "categoria": "comparacion",
+      "formato": "comparador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
