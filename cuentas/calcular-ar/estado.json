@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-30T15:58:19.189Z",
+  "actualizado": "2026-12-30T15:59:52.477Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11342,12 +11342,93 @@
       "formato": "chat",
       "ronda": 0,
       "slot": 4,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-30T15:59:52.477Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
+      "intentos": 0,
       "voz": null,
-      "variantes": []
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "chat",
+            "layout": "telefono",
+            "motivo": "cuaderno",
+            "paleta": "pizarra",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "pizarra-buscador",
+            "color": "neutro",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · telefono · pizarra · cuaderno · acústica 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-31/2026-12-31-196-chat-contadora-local-grande-0-reel-5aabd34b.mp4",
+          "video_historia_url": null,
+          "duracion_s": 30.133,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "En el monotributo la categoría la define el mayor de tus parámetros: facturación, superficie, energía eléctrica y alquileres. Aunque factures poco, un local grande te puede subir.\n\n#monotributo #recategorizacion #emprendedores #comercio #local\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2027-01-01T00:16:13.000Z",
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "Superficie máxima por categoría: 30 m² en la A, 45 en la B, 60 en la C y 85 en la D.\n\n#monotributo #recategorizacion #emprendedores #comercio #local\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
