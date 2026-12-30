@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-30T15:51:26.905Z",
+  "actualizado": "2026-12-30T15:51:31.776Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -8734,6 +8734,24 @@
           }
         }
       ]
+    },
+    "2026-12-31-140-cada-uno-su-color": {
+      "id": "2026-12-31-140-cada-uno-su-color",
+      "clave": "140-cada-uno-su-color",
+      "idea": "cada-uno-su-color",
+      "tema": "autogestion",
+      "fecha": "2026-12-31",
+      "titulo": "¿Cada alumno elige el color de su app?",
+      "categoria": "pregunta",
+      "formato": "pregunta",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
