@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-30T15:56:45.591Z",
+  "actualizado": "2026-12-30T15:56:47.054Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11227,6 +11227,24 @@
           }
         }
       ]
+    },
+    "2026-12-31-194-cuota-alimentaria-proporcion": {
+      "id": "2026-12-31-194-cuota-alimentaria-proporcion",
+      "clave": "194-cuota-alimentaria-proporcion",
+      "idea": "cuota-alimentaria-no-es-mitad-mitad",
+      "tema": "cuota-alimentaria",
+      "fecha": "2026-12-31",
+      "titulo": "La cuota alimentaria no es mitad y mitad",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
