@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-30T15:56:47.054Z",
+  "actualizado": "2026-12-30T15:58:17.440Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11239,12 +11239,97 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 3,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-30T15:58:17.440Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 286,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "menta",
+            "hook": 0,
+            "musica": "tech-house-1",
+            "cierre": "menta-buscador",
+            "color": "frio",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · menta · cuaderno · frío · tech house 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-31/2026-12-31-194-cuota-alimentaria-proporcion-0-reel-b04d5bff.mp4",
+          "video_historia_url": null,
+          "duracion_s": 26.9,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "En la cuota alimentaria cada progenitor aporta según su capacidad económica. La parte de cada uno sale de su ingreso sobre la suma de los dos.\n\n#cuotaalimentaria #alimentos #hijos #divorcio #crianza\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-31T22:28:13.000Z",
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "Las tareas cotidianas de cuidado del progenitor que convive con los chicos tienen valor económico y se computan como aporte.\n\n#cuotaalimentaria #alimentos #hijos #divorcio #crianza\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
