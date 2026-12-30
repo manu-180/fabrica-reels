@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-30T15:53:47.826Z",
+  "actualizado": "2026-12-30T15:53:49.398Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11021,6 +11021,24 @@
           }
         }
       ]
+    },
+    "2026-12-31-193-descuentos-tope-veinte": {
+      "id": "2026-12-31-193-descuentos-tope-veinte",
+      "clave": "193-descuentos-tope-veinte",
+      "idea": "descuentos-tope-20",
+      "tema": "descuentos",
+      "fecha": "2026-12-31",
+      "titulo": "Cuánto te pueden descontar del sueldo",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
