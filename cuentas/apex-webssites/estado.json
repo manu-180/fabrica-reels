@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-30T15:51:30.599Z",
+  "actualizado": "2026-12-30T15:51:31.213Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -5941,6 +5941,24 @@
           }
         }
       ]
+    },
+    "2026-12-31-035-cliente-clava-el-visto-precio": {
+      "id": "2026-12-31-035-cliente-clava-el-visto-precio",
+      "clave": "035-cliente-clava-el-visto-precio",
+      "idea": null,
+      "tema": "precio",
+      "fecha": "2026-12-31",
+      "titulo": "The customer who leaves you on read",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
