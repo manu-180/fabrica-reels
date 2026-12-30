@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-30T15:58:17.440Z",
+  "actualizado": "2026-12-30T15:58:19.189Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11330,6 +11330,24 @@
           }
         }
       ]
+    },
+    "2026-12-31-196-chat-contadora-local-grande": {
+      "id": "2026-12-31-196-chat-contadora-local-grande",
+      "clave": "196-chat-contadora-local-grande",
+      "idea": "monotributo-planilla-chat-local",
+      "tema": "monotributo",
+      "fecha": "2026-12-31",
+      "titulo": "Monotributo: el local también define la categoría",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 0,
+      "slot": 4,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
