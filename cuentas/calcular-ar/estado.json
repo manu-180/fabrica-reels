@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-30T15:53:49.398Z",
+  "actualizado": "2026-12-30T15:55:15.183Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11033,12 +11033,97 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 1,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-30T15:55:15.183Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 300,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "cuaderno",
+            "paleta": "selva",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "selva-tipografico",
+            "color": "neutro",
+            "textura": "grano",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · selva · cuaderno · tech house 2 · grano",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2026-12-31/2026-12-31-193-descuentos-tope-veinte-0-reel-7e290a60.mp4",
+          "video_historia_url": null,
+          "duracion_s": 27.7,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "El art. 133 de la Ley de Contrato de Trabajo limita las deducciones, retenciones y compensaciones a un 20 % de la remuneración en dinero del mes.\n\n#sueldo #descuentos #recibodesueldo #retenciones #trabajo\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2026-12-31T15:59:26.000Z",
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "La Resolución 436/2004 del Ministerio de Trabajo permite pasar ese límite sólo para retener Ganancias.\n\n#sueldo #descuentos #recibodesueldo #retenciones #trabajo\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": null,
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-01T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
