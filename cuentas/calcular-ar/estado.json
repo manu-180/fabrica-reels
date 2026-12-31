@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-31T15:52:11.688Z",
+  "actualizado": "2026-12-31T15:52:13.311Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11574,24 +11574,6 @@
           }
         }
       ]
-    },
-    "2027-01-01-129-ganancias-tabla-enero": {
-      "id": "2027-01-01-129-ganancias-tabla-enero",
-      "clave": "129-ganancias-tabla-enero",
-      "idea": "ganancias-calendario-enero",
-      "tema": "ganancias",
-      "fecha": "2027-01-01",
-      "titulo": "En enero cambia la tabla de Ganancias",
-      "categoria": "tecnico",
-      "formato": "explicador",
-      "ronda": 0,
-      "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
     }
   }
 }
