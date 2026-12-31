@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2026-12-31T15:51:08.938Z",
+  "actualizado": "2026-12-31T15:51:28.566Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6140,6 +6140,24 @@
           }
         }
       ]
+    },
+    "2027-01-01-032-cuatro-claves-web-negocio": {
+      "id": "2027-01-01-032-cuatro-claves-web-negocio",
+      "clave": "032-cuatro-claves-web-negocio",
+      "idea": null,
+      "tema": "claves-de-una-web",
+      "fecha": "2027-01-01",
+      "titulo": "The four things your website needs to sell",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
