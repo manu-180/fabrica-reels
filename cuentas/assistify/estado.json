@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-31T15:52:45.802Z",
+  "actualizado": "2026-12-31T15:52:47.570Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9054,24 +9054,6 @@
           }
         }
       ]
-    },
-    "2027-01-01-143-errores-con-los-hermanos": {
-      "id": "2027-01-01-143-errores-con-los-hermanos",
-      "clave": "143-errores-con-los-hermanos",
-      "idea": "errores-con-los-hermanos",
-      "tema": "familias",
-      "fecha": "2027-01-01",
-      "titulo": "Hermanos en el taller: una cuenta familiar",
-      "categoria": "negocio",
-      "formato": "antes-despues",
-      "ronda": 0,
-      "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
-      "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
     }
   }
 }
