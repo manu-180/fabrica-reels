@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-31T15:57:45.755Z",
+  "actualizado": "2026-12-31T15:59:31.810Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11756,12 +11756,79 @@
       "formato": "mito",
       "ronda": 0,
       "slot": 3,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2026-12-31T15:59:31.810Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 299,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "panel",
+            "motivo": "cuaderno",
+            "paleta": "papel",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "papel-buscador",
+            "color": "contraste",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · panel · papel · cuaderno · contraste · acústica 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2027-01-01/2027-01-01-197-obra-social-monotributo-mitos-0-reel-123c3ef2.mp4",
+          "video_historia_url": null,
+          "duracion_s": 29.133,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Durante esa espera, la ley permite que la obra social te ofrezca la cobertura completa cobrándote un coseguro.\n\n#monotributo #obrasocial #monotributista #salud #cobertura\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2027-01-01T22:44:05.000Z",
+              "vence": "2027-01-02T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-02T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     },
     "2027-01-01-200-cuanto-guardar-recibos": {
       "id": "2027-01-01-200-cuanto-guardar-recibos",
