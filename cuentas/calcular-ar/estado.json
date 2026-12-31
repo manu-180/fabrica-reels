@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-31T15:59:31.810Z",
+  "actualizado": "2026-12-31T15:59:34.036Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11914,6 +11914,24 @@
           }
         }
       ]
+    },
+    "2027-01-01-202-plazo-fijo-cuenta": {
+      "id": "2027-01-01-202-plazo-fijo-cuenta",
+      "clave": "202-plazo-fijo-cuenta",
+      "idea": "plazo-fijo-interes-simple",
+      "tema": "plazo-fijo",
+      "fecha": "2027-01-01",
+      "titulo": "Cómo se calcula un plazo fijo",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 4,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
