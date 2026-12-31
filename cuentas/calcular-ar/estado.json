@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-31T15:55:42.853Z",
+  "actualizado": "2026-12-31T15:55:44.811Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11744,6 +11744,24 @@
           }
         }
       ]
+    },
+    "2027-01-01-200-cuanto-guardar-recibos": {
+      "id": "2027-01-01-200-cuanto-guardar-recibos",
+      "clave": "200-cuanto-guardar-recibos",
+      "idea": "recibos-dos-y-diez",
+      "tema": "recibos",
+      "fecha": "2027-01-01",
+      "titulo": "Cuánto se guardan los recibos de sueldo",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
