@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-31T15:57:43.792Z",
+  "actualizado": "2026-12-31T15:57:45.755Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11744,6 +11744,24 @@
           }
         }
       ]
+    },
+    "2027-01-01-197-obra-social-monotributo-mitos": {
+      "id": "2027-01-01-197-obra-social-monotributo-mitos",
+      "clave": "197-obra-social-monotributo-mitos",
+      "idea": "obra-social-monotributo-internacion-3-meses",
+      "tema": "obra-social-monotributo",
+      "fecha": "2027-01-01",
+      "titulo": "La obra social del monotributo, por etapas",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2027-01-01-200-cuanto-guardar-recibos": {
       "id": "2027-01-01-200-cuanto-guardar-recibos",
