@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2026-12-31T22:51:56.852Z",
+  "actualizado": "2026-12-31T23:50:57.972Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11543,7 +11543,7 @@
               "caption": "",
               "no_antes_de": "2026-12-31T23:28:54.789Z",
               "vence": "2027-01-01T02:59:59.000Z",
-              "creando_at": null,
+              "creando_at": "2026-12-31T23:50:57.972Z",
               "ig_container_id": null,
               "ig_media_id": null,
               "permalink": null,
