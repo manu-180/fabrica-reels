@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2026-12-31T15:55:59.537Z",
+  "actualizado": "2026-12-31T15:56:01.376Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9260,6 +9260,24 @@
           }
         }
       ]
+    },
+    "2027-01-01-158-recuperos-que-no-caigan-todos-juntos": {
+      "id": "2027-01-01-158-recuperos-que-no-caigan-todos-juntos",
+      "clave": "158-recuperos-que-no-caigan-todos-juntos",
+      "idea": "recuperos-del-28",
+      "tema": "recuperos",
+      "fecha": "2027-01-01",
+      "titulo": "Cómo evitar que todos recuperen el mismo día",
+      "categoria": "pregunta",
+      "formato": "pregunta",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
