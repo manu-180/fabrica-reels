@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2027-01-01T15:51:35.136Z",
+  "actualizado": "2027-01-01T15:52:03.971Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9466,6 +9466,24 @@
           }
         }
       ]
+    },
+    "2027-01-02-152-cargar-los-horarios-antes-de-marzo": {
+      "id": "2027-01-02-152-cargar-los-horarios-antes-de-marzo",
+      "clave": "152-cargar-los-horarios-antes-de-marzo",
+      "idea": "cuando-cargar-los-horarios-del-anio",
+      "tema": "inicio-de-clases",
+      "fecha": "2027-01-02",
+      "titulo": "Cargá los horarios antes de marzo",
+      "categoria": "calendario",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
