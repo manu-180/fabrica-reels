@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-01T15:59:09.749Z",
+  "actualizado": "2027-01-01T16:01:22.954Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12151,12 +12151,75 @@
       "formato": "chat",
       "ronda": 1,
       "slot": 3,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2027-01-01T16:01:22.954Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
+      "intentos": 0,
       "voz": null,
-      "variantes": []
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 1,
+          "firma": {
+            "formato": "chat",
+            "layout": "telefono",
+            "motivo": "cuaderno",
+            "paleta": "papel",
+            "hook": 1,
+            "musica": "acustica-2",
+            "cierre": "papel-buscador",
+            "color": "calido",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 2 · telefono · papel · cuaderno · cálido · acústica 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2027-01-02/2027-01-02-003-chat-jefe-aguinaldo-0-reel-c518e55f.mp4",
+          "video_historia_url": null,
+          "duracion_s": 26.7,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Etiquetá a alguien que todavía espera su aguinaldo para cuando se pueda.\n\n#aguinaldo #humorlaboral #jefe #sueldo #diciembre\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2027-01-02T22:34:52.000Z",
+              "vence": "2027-01-03T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-03T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     },
     "2027-01-02-199-salario-minimo-mitos": {
       "id": "2027-01-02-199-salario-minimo-mitos",
