@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-01T15:51:09.741Z",
+  "actualizado": "2027-01-01T15:51:31.185Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12153,6 +12153,24 @@
           }
         }
       ]
+    },
+    "2027-01-02-199-salario-minimo-mitos": {
+      "id": "2027-01-02-199-salario-minimo-mitos",
+      "clave": "199-salario-minimo-mitos",
+      "idea": "smvm-media-jornada",
+      "tema": "salario-minimo",
+      "fecha": "2027-01-02",
+      "titulo": "Salario mínimo: tres mitos",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
