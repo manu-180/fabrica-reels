@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-01T15:56:54.510Z",
+  "actualizado": "2027-01-01T15:59:08.263Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12321,12 +12321,79 @@
       "formato": "mito",
       "ronda": 0,
       "slot": 2,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2027-01-01T15:59:08.263Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 326,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "mito",
+            "layout": "hoja",
+            "motivo": "cuaderno",
+            "paleta": "selva",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "selva-buscador",
+            "color": "neutro",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · selva · cuaderno · tech house 2 · viñeta",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2027-01-02/2027-01-02-205-cuota-alimentaria-mitos-0-reel-61688258.mp4",
+          "video_historia_url": null,
+          "duracion_s": 31.6,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Art. 660: las tareas de cuidado que hace el progenitor que convive con el hijo tienen valor económico y son un aporte a su manutención.\n\n#cuotaalimentaria #alimentos #hijos #familia #divorcio\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2027-01-02T20:22:26.000Z",
+              "vence": "2027-01-03T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-03T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
