@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-01T15:54:17.480Z",
+  "actualizado": "2027-01-01T15:54:19.048Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12224,6 +12224,24 @@
           }
         }
       ]
+    },
+    "2027-01-02-203-canasta-familia-tipo": {
+      "id": "2027-01-02-203-canasta-familia-tipo",
+      "clave": "203-canasta-familia-tipo",
+      "idea": "canasta-familia-tipo-3-09",
+      "tema": "canasta-basica",
+      "fecha": "2027-01-02",
+      "titulo": "La familia tipo no son cuatro personas",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
