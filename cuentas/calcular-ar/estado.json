@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-01T15:59:08.263Z",
+  "actualizado": "2027-01-01T15:59:09.749Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12139,6 +12139,24 @@
           }
         }
       ]
+    },
+    "2027-01-02-003-chat-jefe-aguinaldo": {
+      "id": "2027-01-02-003-chat-jefe-aguinaldo",
+      "clave": "003-chat-jefe-aguinaldo",
+      "idea": null,
+      "tema": "aguinaldo",
+      "fecha": "2027-01-02",
+      "titulo": "Cuándo vence el aguinaldo",
+      "categoria": "comedia",
+      "formato": "chat",
+      "ronda": 1,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2027-01-02-199-salario-minimo-mitos": {
       "id": "2027-01-02-199-salario-minimo-mitos",
