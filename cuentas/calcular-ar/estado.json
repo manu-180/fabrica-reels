@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-01T16:01:22.954Z",
+  "actualizado": "2027-01-01T16:01:24.588Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12475,6 +12475,24 @@
           }
         }
       ]
+    },
+    "2027-01-02-206-ajuste-alquiler-mitos": {
+      "id": "2027-01-02-206-ajuste-alquiler-mitos",
+      "clave": "206-ajuste-alquiler-mitos",
+      "idea": "alquiler-porcentajes-se-multiplican",
+      "tema": "alquiler",
+      "fecha": "2027-01-02",
+      "titulo": "Mitos del ajuste del alquiler",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 4,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
