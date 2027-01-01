@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-01T15:56:52.895Z",
+  "actualizado": "2027-01-01T15:56:54.510Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12309,6 +12309,24 @@
           }
         }
       ]
+    },
+    "2027-01-02-205-cuota-alimentaria-mitos": {
+      "id": "2027-01-02-205-cuota-alimentaria-mitos",
+      "clave": "205-cuota-alimentaria-mitos",
+      "idea": "cuota-alimentaria-no-hay-porcentaje",
+      "tema": "cuota-alimentaria",
+      "fecha": "2027-01-02",
+      "titulo": "Cuota alimentaria: tres mitos",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
