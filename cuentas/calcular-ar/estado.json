@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-01T02:52:01.084Z",
+  "actualizado": "2027-01-01T07:43:26.968Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -11178,8 +11178,8 @@
               "error_publicar": "Meta 10/2207081: Application does not have permission for this action",
               "clase_error": "permiso-trial",
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2027-01-01T07:43:26.967Z",
+              "motivo_descarte": "no salió el 2026-12-31",
               "metricas": null,
               "metricas_72h": null
             },
@@ -11228,8 +11228,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2027-01-01T07:43:26.967Z",
+              "motivo_descarte": "no salió el 2026-12-31",
               "metricas": null,
               "metricas_72h": null
             }
@@ -11295,8 +11295,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2027-01-01T07:43:26.967Z",
+              "motivo_descarte": "no salió el 2026-12-31",
               "metricas": null,
               "metricas_72h": null
             },
@@ -11412,8 +11412,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2027-01-01T07:43:26.967Z",
+              "motivo_descarte": "no salió el 2026-12-31",
               "metricas": null,
               "metricas_72h": null
             },
@@ -11529,8 +11529,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2027-01-01T07:43:26.967Z",
+              "motivo_descarte": "no salió el 2026-12-31",
               "metricas": null,
               "metricas_72h": null
             },
@@ -11642,8 +11642,8 @@
               "error_publicar": null,
               "clase_error": null,
               "intentos_publicar": 0,
-              "descartada_at": null,
-              "motivo_descarte": null,
+              "descartada_at": "2027-01-01T07:43:26.967Z",
+              "motivo_descarte": "no salió el 2026-12-31",
               "metricas": null,
               "metricas_72h": null
             },
