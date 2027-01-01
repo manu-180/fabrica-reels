@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2027-01-01T15:52:33.819Z",
+  "actualizado": "2027-01-01T15:53:40.633Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9450,6 +9450,91 @@
               "caption": "",
               "no_antes_de": null,
               "vence": "2027-01-02T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
+    },
+    "2027-01-02-152-cargar-los-horarios-antes-de-marzo": {
+      "id": "2027-01-02-152-cargar-los-horarios-antes-de-marzo",
+      "clave": "152-cargar-los-horarios-antes-de-marzo",
+      "idea": "cuando-cargar-los-horarios-del-anio",
+      "tema": "inicio-de-clases",
+      "fecha": "2027-01-02",
+      "titulo": "Cargá los horarios antes de marzo",
+      "categoria": "calendario",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": "2027-01-01T15:53:40.633Z",
+      "error": null,
+      "falla": null,
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 224,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "zoom",
+            "motivo": "pizarra",
+            "paleta": "indigo",
+            "hook": 0,
+            "musica": "acustica-1",
+            "cierre": "indigo-buscador",
+            "color": "calido",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · zoom · indigo · pizarra · cálido · acústica 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2027-01-02/2027-01-02-152-cargar-los-horarios-antes-de-marzo-0-reel-3f5a3ab5.mp4",
+          "video_historia_url": null,
+          "duracion_s": 24.9,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Cargás los horarios fijos una sola vez y Assistify crea todas las clases del mes.\n\n#assistify #profesores #docentes #talleres #academias\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2027-01-02T15:47:21.000Z",
+              "vence": "2027-01-03T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-03T02:59:59.000Z",
               "creando_at": null,
               "ig_container_id": null,
               "ig_media_id": null,
