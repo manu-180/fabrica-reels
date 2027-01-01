@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2027-01-01T15:55:22.758Z",
+  "actualizado": "2027-01-01T15:55:24.489Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9636,6 +9636,24 @@
           }
         }
       ]
+    },
+    "2027-01-02-154-esperar-a-marzo-para-armar-el-anio": {
+      "id": "2027-01-02-154-esperar-a-marzo-para-armar-el-anio",
+      "clave": "154-esperar-a-marzo-para-armar-el-anio",
+      "idea": "mitos-de-preparar-el-anio",
+      "tema": "inicio-de-clases",
+      "fecha": "2027-01-02",
+      "titulo": "¿Hay que esperar a marzo para armar el año?",
+      "categoria": "pregunta",
+      "formato": "pregunta",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
