@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-02T15:22:20.432Z",
+  "actualizado": "2027-01-02T15:24:56.315Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12882,12 +12882,79 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 4,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2027-01-02T15:24:56.315Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 330,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "hoja",
+            "motivo": "cuaderno",
+            "paleta": "pizarra",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "pizarra-tipografico",
+            "color": "calido",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · hoja · pizarra · cuaderno · cálido · acústica 2",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/calcular-ar/2027-01-03/2027-01-03-211-indemnizacion-por-fallecimiento-0-reel-3bdd8044.mp4",
+          "video_historia_url": null,
+          "duracion_s": 30.2,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "La cobran el cónyuge o conviviente, los hijos menores y los hijos mayores con certificado de discapacidad, en partes iguales. Los demás hijos mayores, sólo si no hay ninguno de ellos.\n\n#indemnizacion #fallecimiento #familia #trabajo #derechoslaborales\n\nHacé la cuenta con tus números, gratis, en calcular.ar",
+              "no_antes_de": "2027-01-04T00:33:22.000Z",
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     },
     "2027-01-03-212-fallecimiento-trabajador-mitos": {
       "id": "2027-01-03-212-fallecimiento-trabajador-mitos",
