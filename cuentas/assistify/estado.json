@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2027-01-02T15:15:31.473Z",
+  "actualizado": "2027-01-02T15:16:52.499Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9803,12 +9803,79 @@
       "formato": "comparador",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2027-01-02T15:16:52.499Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 326,
+        "caracteres_cache": 0
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "comparador",
+            "layout": "columnas",
+            "motivo": "pizarra",
+            "paleta": "cielo",
+            "hook": 0,
+            "musica": "tech-house-2",
+            "cierre": "cielo-buscador",
+            "color": "contraste",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · columnas · cielo · pizarra · contraste · viñeta",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/assistify/2027-01-03/2027-01-03-166-armar-el-verano-del-taller-0-reel-0603f5d5.mp4",
+          "video_historia_url": null,
+          "duracion_s": 31.3,
+          "publicaciones": {
+            "normal": {
+              "destino": "normal",
+              "caption": "Si una clase puntual necesita otro cupo, lo ajustás ahí y el resto de la agenda queda como estaba.\n\n#assistify #profesores #docentes #talleres #clases\n\nProbá Assistify gratis 15 días, sin cargar datos de pago. El link está en el perfil.",
+              "no_antes_de": "2027-01-03T12:49:59.000Z",
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
