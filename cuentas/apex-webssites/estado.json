@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2027-01-02T14:50:59.034Z",
+  "actualizado": "2027-01-02T15:14:58.730Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6541,6 +6541,24 @@
           }
         }
       ]
+    },
+    "2027-01-03-033-claves-web-profesional": {
+      "id": "2027-01-03-033-claves-web-profesional",
+      "clave": "033-claves-web-profesional",
+      "idea": null,
+      "tema": "claves-de-una-web",
+      "fecha": "2027-01-03",
+      "titulo": "The three things that make your website professional",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
