@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-02T15:20:24.463Z",
+  "actualizado": "2027-01-02T15:20:26.130Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12955,6 +12955,24 @@
           }
         }
       ]
+    },
+    "2027-01-03-222-despido-en-negro-errores-multas-derogadas": {
+      "id": "2027-01-03-222-despido-en-negro-errores-multas-derogadas",
+      "clave": "222-despido-en-negro-errores-multas-derogadas",
+      "idea": "indemnizacion-multas-derogadas",
+      "tema": "indemnizacion",
+      "fecha": "2027-01-03",
+      "titulo": "Tres errores si te despidieron en negro",
+      "categoria": "errores",
+      "formato": "lista-de-errores",
+      "ronda": 0,
+      "slot": 3,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
