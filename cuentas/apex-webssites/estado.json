@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "apex-webssites",
-  "actualizado": "2027-01-02T15:14:58.730Z",
+  "actualizado": "2027-01-02T15:17:20.497Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -6553,12 +6553,177 @@
       "formato": "explicador",
       "ronda": 0,
       "slot": 0,
-      "producido_at": null,
-      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "producido_at": "2027-01-02T15:17:20.497Z",
+      "error": null,
       "falla": null,
-      "intentos": 1,
-      "voz": null,
-      "variantes": []
+      "intentos": 0,
+      "voz": {
+        "proveedor": "elevenlabs",
+        "caracteres_pagados": 300,
+        "caracteres_cache": 222
+      },
+      "variantes": [
+        {
+          "indice": 0,
+          "hook": 0,
+          "firma": {
+            "formato": "explicador",
+            "layout": "pantallas",
+            "motivo": "luz",
+            "paleta": "arcilla",
+            "hook": 0,
+            "musica": "acustica-2",
+            "cierre": "arcilla-tipografico",
+            "color": "contraste",
+            "textura": "vineta",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 1 · pantallas · arcilla · luz · contraste · viñeta",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2027-01-03/2027-01-03-033-claves-web-profesional-0-reel-296ab1eb.mp4",
+          "video_historia_url": null,
+          "duracion_s": 22.133,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "A website isn't just about being online. It's about the person who visits understanding fast what you do and being able to reach you right away.\n\n#webdesign #website #smallbusiness #smallbusinessowner #localbusiness\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2027-01-03T22:47:20.000Z",
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "If your website is slow or hard to read on a phone screen, the customer goes to someone else in two seconds.\n\n#webdesign #website #smallbusiness #smallbusinessowner #localbusiness\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": null,
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        },
+        {
+          "indice": 1,
+          "hook": 1,
+          "firma": {
+            "formato": "explicador",
+            "layout": "pantallas",
+            "motivo": "luz",
+            "paleta": "bosque",
+            "hook": 1,
+            "musica": "acustica-1",
+            "cierre": "bosque-tipografico",
+            "color": "mate",
+            "textura": "nada",
+            "ffmpeg": {
+              "zoom": 1,
+              "encuadre": "centro",
+              "velocidad": 1
+            }
+          },
+          "resumen": "gancho 2 · pantallas · bosque · luz · mate · acústica 1",
+          "video_url": "https://6d2vxocwxwzl1mtx.public.blob.vercel-storage.com/videos/apex-webssites/2027-01-03/2027-01-03-033-claves-web-profesional-1-reel-6f38aa30.mp4",
+          "video_historia_url": null,
+          "duracion_s": 22.133,
+          "publicaciones": {
+            "prueba": {
+              "destino": "prueba",
+              "caption": "Custom design means thinking about whoever's visiting your business: speed, clarity and direct contact without the hassle.\n\n#webdesign #website #smallbusiness #smallbusinessowner #localbusiness\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": "2027-01-04T00:18:35.000Z",
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "normal": {
+              "destino": "normal",
+              "caption": "The secret to a useful website is in the simple details: it loads in a snap and it puts the way to reach you right there.\n\n#webdesign #website #smallbusiness #smallbusinessowner #localbusiness\n\nComment WEB and we'll build your business website for free. You only pay the first installment once you've seen it and love it.",
+              "no_antes_de": null,
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            },
+            "historia": {
+              "destino": "historia",
+              "caption": "",
+              "no_antes_de": null,
+              "vence": "2027-01-04T02:59:59.000Z",
+              "creando_at": null,
+              "ig_container_id": null,
+              "ig_media_id": null,
+              "permalink": null,
+              "publicado_at": null,
+              "error_publicar": null,
+              "clase_error": null,
+              "intentos_publicar": 0,
+              "descartada_at": null,
+              "motivo_descarte": null,
+              "metricas": null,
+              "metricas_72h": null
+            }
+          }
+        }
+      ]
     }
   }
 }
