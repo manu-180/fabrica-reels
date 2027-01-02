@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2027-01-02T15:16:52.499Z",
+  "actualizado": "2027-01-02T15:16:54.342Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9876,6 +9876,24 @@
           }
         }
       ]
+    },
+    "2027-01-03-167-errores-de-enero-en-el-taller": {
+      "id": "2027-01-03-167-errores-de-enero-en-el-taller",
+      "clave": "167-errores-de-enero-en-el-taller",
+      "idea": "errores-de-enero-en-el-taller",
+      "tema": "inicio-de-clases",
+      "fecha": "2027-01-03",
+      "titulo": "Tres errores de enero en el taller",
+      "categoria": "errores",
+      "formato": "lista-de-errores",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
