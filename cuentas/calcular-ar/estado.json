@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-02T14:51:43.469Z",
+  "actualizado": "2027-01-02T15:14:58.780Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12700,6 +12700,24 @@
           }
         }
       ]
+    },
+    "2027-01-03-208-desempleo-cuotas-por-tramos": {
+      "id": "2027-01-03-208-desempleo-cuotas-por-tramos",
+      "clave": "208-desempleo-cuotas-por-tramos",
+      "idea": "desempleo-baja-por-tramos",
+      "tema": "desempleo",
+      "fecha": "2027-01-03",
+      "titulo": "El seguro de desempleo baja por tramos",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 0,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
