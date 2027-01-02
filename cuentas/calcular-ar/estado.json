@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-02T15:22:19.040Z",
+  "actualizado": "2027-01-02T15:22:20.432Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12870,6 +12870,24 @@
           }
         }
       ]
+    },
+    "2027-01-03-211-indemnizacion-por-fallecimiento": {
+      "id": "2027-01-03-211-indemnizacion-por-fallecimiento",
+      "clave": "211-indemnizacion-por-fallecimiento",
+      "idea": "fallecimiento-30-dias",
+      "tema": "fallecimiento",
+      "fecha": "2027-01-03",
+      "titulo": "Indemnización por fallecimiento del trabajador",
+      "categoria": "tecnico",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 4,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2027-01-03-212-fallecimiento-trabajador-mitos": {
       "id": "2027-01-03-212-fallecimiento-trabajador-mitos",
