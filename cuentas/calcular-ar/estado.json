@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-02T15:16:43.157Z",
+  "actualizado": "2027-01-02T15:16:44.672Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12785,6 +12785,24 @@
           }
         }
       ]
+    },
+    "2027-01-03-212-fallecimiento-trabajador-mitos": {
+      "id": "2027-01-03-212-fallecimiento-trabajador-mitos",
+      "clave": "212-fallecimiento-trabajador-mitos",
+      "idea": "fallecimiento-mitad",
+      "tema": "fallecimiento",
+      "fecha": "2027-01-03",
+      "titulo": "Si muere un trabajador: qué cobra la familia",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 1,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
