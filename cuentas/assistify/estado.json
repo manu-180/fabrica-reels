@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "assistify",
-  "actualizado": "2027-01-02T15:18:12.163Z",
+  "actualizado": "2027-01-02T15:18:13.635Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -9961,6 +9961,24 @@
           }
         }
       ]
+    },
+    "2027-01-03-168-primera-semana-de-enero": {
+      "id": "2027-01-03-168-primera-semana-de-enero",
+      "clave": "168-primera-semana-de-enero",
+      "idea": "primera-semana-de-enero",
+      "tema": "inicio-de-clases",
+      "fecha": "2027-01-03",
+      "titulo": "Qué mirar la primera semana de enero",
+      "categoria": "mito",
+      "formato": "mito",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     }
   }
 }
