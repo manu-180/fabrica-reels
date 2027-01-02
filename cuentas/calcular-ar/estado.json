@@ -1,7 +1,7 @@
 {
   "version": 2,
   "cuenta": "calcular-ar",
-  "actualizado": "2027-01-02T15:18:28.111Z",
+  "actualizado": "2027-01-02T15:18:29.603Z",
   "pausado": null,
   "pausado_por": null,
   "pausado_hasta": null,
@@ -12785,6 +12785,24 @@
           }
         }
       ]
+    },
+    "2027-01-03-209-tope-horas-extra": {
+      "id": "2027-01-03-209-tope-horas-extra",
+      "clave": "209-tope-horas-extra",
+      "idea": "horas-extras-topes",
+      "tema": "horas-extras",
+      "fecha": "2027-01-03",
+      "titulo": "Las horas extra tienen tope",
+      "categoria": "negocio",
+      "formato": "explicador",
+      "ronda": 0,
+      "slot": 2,
+      "producido_at": null,
+      "error": "produciendo: si queda así, la corrida se cortó a la mitad",
+      "falla": null,
+      "intentos": 1,
+      "voz": null,
+      "variantes": []
     },
     "2027-01-03-212-fallecimiento-trabajador-mitos": {
       "id": "2027-01-03-212-fallecimiento-trabajador-mitos",
